@@ -1,0 +1,99 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--scrim);
+  animation: fade var(--dur-base) var(--ease-out);
+}
+
+.content {
+  position: fixed;
+  z-index: 51;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+  padding: var(--space-6);
+  overflow-y: auto;
+}
+
+.content:focus {
+  outline: none;
+}
+
+.center {
+  top: 50%;
+  left: 50%;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 64px);
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-card);
+  animation: rise var(--dur-base) var(--ease-out);
+}
+
+.sheet {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(360px, 100vw);
+  border-radius: var(--radius-card) 0 0 var(--radius-card);
+  animation: slide var(--dur-slow) var(--ease-out);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  font-size: var(--text-3);
+}
+
+.description {
+  color: var(--muted);
+  margin-bottom: var(--space-4);
+}
+
+.close {
+  display: inline-grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  margin-right: calc(var(--space-2) * -1);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--surface-sunk);
+}
+
+.close svg {
+  width: 20px;
+  height: 20px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 8px));
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}

@@ -726,3 +726,14 @@ Rules for main:
 - Build the shared web shell (P1-04 to P1-07) before anything else, so the UI lanes inherit it quickly.
 - Keep the dev server on port 3000 and docs/LIVE_URL current.
 - Write docs/REPORT.md only after all five docs/lanes/<lane>.DONE files are on main, every phase gate passes after merge, and your own tasks are done.
+
+## 42. Iteration after the build
+
+The founder wants the product iterated, not just finished. Once docs/REPORT.md exists and all lanes are DONE, run improvement rounds on main, one round per session, up to 10 rounds:
+
+1. Screenshot every public page at 390 and 1440px in light and dark; run the full self-check loop (section 36), Lighthouse and axe.
+2. Use the product as each user in section 3 would: find a pricing page and pull it through the MCP, press a real public site, check some code, fork a system, finish a lesson. Time each against section 2 and 34 targets.
+3. Review as a demanding senior designer and engineer against sections 5, 30 and 31. List the 10 weakest things, fix the top 5 (causes, not symptoms), commit after each fix, and log the rest in docs/IMPROVEMENTS.md.
+4. Write docs/iterations/round-N.md: what you found, what you fixed, before and after screenshots, scores before and after. Update docs/REPORT.md and the time machine.
+
+Stop early and write docs/iterations/DONE if a round finds nothing worth fixing above "nit" level.

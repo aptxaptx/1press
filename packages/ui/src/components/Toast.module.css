@@ -1,0 +1,51 @@
+.viewport {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(380px, 100vw);
+  margin: 0;
+  padding: var(--space-6);
+  list-style: none;
+  outline: none;
+}
+
+.toast {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  animation: in var(--dur-slow) var(--ease-out);
+}
+
+.success {
+  border-left-color: var(--success);
+}
+
+.danger {
+  border-left-color: var(--danger);
+}
+
+.title {
+  font-weight: var(--weight-strong);
+  font-size: var(--text-1);
+}
+
+.description {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

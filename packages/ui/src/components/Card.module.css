@@ -1,0 +1,25 @@
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.padded {
+  padding: var(--space-6);
+}
+
+.interactive {
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-base) var(--ease-out);
+}
+
+.interactive:hover {
+  border-color: var(--muted);
+}
+
+.interactive:focus-within {
+  border-color: var(--accent);
+}
