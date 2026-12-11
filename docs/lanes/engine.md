@@ -59,4 +59,4 @@ Weakest five, top three fixed:
 
 ## Progress (2026-12-11 cloud)
 
-P4-12 scale crawl running against `onepress_engine` on 127.0.0.1:54322 (tmux session `1press-scale`, log `logs/scale-p4.log`). Concurrency 3, 8 pages/app, full seed+wave plan queued. Tick P4-12 only after `DATABASE_URL=…onepress_engine pnpm --filter @1press/workers explorer:report` has no problems and counts meet phase 4 targets (or log a justified stub in IMPROVEMENTS after 3 failed attempts).
+P4-12 scale crawl still running (`tmux 1press-scale`, `logs/scale-p4.log`, `onepress_engine` :54322). Snapshot 2026-12-11 23:05 UTC: ~44 apps / ~1588 screens / ~122 flows; queue ~141 queued / 5 running / 40 done / 0 dead (~183 apps planned in jobs). Thin apps to re-run after drain: clerk,instagram,miro,neon,resend,threads,revolut,perplexity (+ named planner list). Frames loop healthy (~143 frames). Tick P4-12 only after clean `explorer:report`.
