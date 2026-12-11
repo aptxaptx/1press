@@ -4,12 +4,44 @@ import { migrate } from '../src/migrate';
 import { freshDb } from './helpers';
 
 const TABLES = [
-  'profiles', 'creator_applications', 'apps', 'app_versions', 'screens', 'flows', 'element_crops', 'patterns',
-  'systems', 'system_versions', 'brands', 'presses', 'checks', 'pulls', 'saves', 'votes', 'follows',
-  'collections', 'collection_items', 'comments', 'reports', 'submissions', 'taxonomy', 'lessons',
-  'lesson_progress', 'drills', 'drill_answers', 'weekly_issues', 'benchmark_runs', 'benchmark_votes',
-  'explorer_jobs', 'search_queries', 'api_keys', 'oauth_clients', 'oauth_tokens', 'notifications',
-  'tool_saves', 'takedown_requests',
+  'profiles',
+  'creator_applications',
+  'apps',
+  'app_versions',
+  'screens',
+  'flows',
+  'element_crops',
+  'patterns',
+  'systems',
+  'system_versions',
+  'brands',
+  'presses',
+  'checks',
+  'pulls',
+  'saves',
+  'votes',
+  'follows',
+  'collections',
+  'collection_items',
+  'comments',
+  'reports',
+  'submissions',
+  'taxonomy',
+  'lessons',
+  'lesson_progress',
+  'drills',
+  'drill_answers',
+  'weekly_issues',
+  'benchmark_runs',
+  'benchmark_votes',
+  'explorer_jobs',
+  'search_queries',
+  'api_keys',
+  'oauth_clients',
+  'oauth_tokens',
+  'notifications',
+  'tool_saves',
+  'takedown_requests',
 ];
 
 describe('schema', () => {
@@ -22,7 +54,9 @@ describe('schema', () => {
   afterAll(async () => ctx.drop());
 
   it('creates every table from section 29', async () => {
-    const rows = await sql<{ tablename: string }[]>`select tablename from pg_tables where schemaname = 'public'`;
+    const rows = await sql<
+      { tablename: string }[]
+    >`select tablename from pg_tables where schemaname = 'public'`;
     const names = new Set(rows.map((r) => r.tablename));
     for (const t of TABLES) expect(names, t).toContain(t);
   });
@@ -39,7 +73,9 @@ describe('schema', () => {
   });
 
   it('has vector and full-text indexes on screens', async () => {
-    const rows = await sql<{ indexdef: string }[]>`select indexdef from pg_indexes where tablename = 'screens'`;
+    const rows = await sql<
+      { indexdef: string }[]
+    >`select indexdef from pg_indexes where tablename = 'screens'`;
     const defs = rows.map((r) => r.indexdef).join('\n');
     expect(defs).toMatch(/hnsw \(text_embedding/);
     expect(defs).toMatch(/hnsw \(image_embedding/);
@@ -55,7 +91,9 @@ describe('schema', () => {
       insert into apps (slug, name, url, credit_name, credit_url) values ('t', 'T', 'https://t.dev', 'T', 'https://t.dev')
       returning id, updated_at`;
     await new Promise((r) => setTimeout(r, 20));
-    const [after] = await sql<{ updated_at: Date }[]>`update apps set name = 'T2' where id = ${app!.id} returning updated_at`;
+    const [after] = await sql<
+      { updated_at: Date }[]
+    >`update apps set name = 'T2' where id = ${app!.id} returning updated_at`;
     expect(after!.updated_at.getTime()).toBeGreaterThan(app!.updated_at.getTime());
   });
 });

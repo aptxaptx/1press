@@ -15,7 +15,12 @@ export function Card({
   as?: 'div' | 'article' | 'section' | 'li';
 } & HTMLAttributes<HTMLElement>) {
   return (
-    <Tag className={[s.card, padded && s.padded, interactive && s.interactive, className].filter(Boolean).join(' ')} {...rest}>
+    <Tag
+      className={[s.card, padded && s.padded, interactive && s.interactive, className]
+        .filter(Boolean)
+        .join(' ')}
+      {...rest}
+    >
       {children}
     </Tag>
   );

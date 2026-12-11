@@ -1,0 +1,42 @@
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--gutter) var(--space-24);
+  display: grid;
+  gap: var(--space-10);
+}
+
+@media (min-width: 960px) {
+  .page {
+    padding-top: var(--space-16);
+    gap: var(--space-12);
+  }
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 680px;
+}
+
+.title {
+  font-size: var(--text-5);
+}
+
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--text-6);
+  }
+}
+
+.lede {
+  color: var(--muted);
+  font-size: var(--text-3);
+  line-height: 1.5;
+}
+
+.fine {
+  color: var(--muted);
+  font-size: var(--text-1);
+  max-width: 680px;
+}

@@ -1,0 +1,77 @@
+.sample {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.ratio {
+  font-family: var(--font-head);
+  font-size: var(--text-6);
+  line-height: var(--leading-head);
+}
+
+.large {
+  font-size: 24px;
+  line-height: 1.33;
+}
+
+.small {
+  font-size: var(--text-1);
+}
+
+.verdicts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.verdict > :first-child {
+  min-width: 64px;
+  justify-content: center;
+}
+
+.verdict {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.need {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.fixes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.fix {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  padding: 0 var(--space-4) 0 var(--space-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--text-1);
+}
+
+.fix:hover {
+  border-color: var(--accent);
+}
+
+.chip {
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+}

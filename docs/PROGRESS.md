@@ -15,7 +15,7 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 ## Phase 1. Wedge
 
 - [x] P1-01 Monorepo scaffold
-- [ ] P1-02 Self-check loop runner
+- [x] P1-02 Self-check loop runner
 - [ ] P1-03 Time machine recorder
 - [x] P1-04 Web app shell and tokens
 - [x] P1-05 UI primitives

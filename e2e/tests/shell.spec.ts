@@ -15,7 +15,9 @@ for (const width of widths) {
       await page.getByRole('button', { name: 'Menu' }).click();
       await expect(page.getByRole('dialog').getByRole('link', { name: 'Library' })).toBeVisible();
     } else {
-      await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Library' })).toBeVisible();
+      await expect(
+        page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Library' }),
+      ).toBeVisible();
     }
   });
 }
@@ -34,7 +36,9 @@ test('404 page has an illustration and no serious axe issues', async ({ page }) 
   expect(res?.status()).toBe(404);
   await expect(page.getByRole('heading', { level: 1 })).toContainText('not here');
   const results = await new AxeBuilder({ page }).analyze();
-  const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  const serious = results.violations.filter(
+    (v) => v.impact === 'serious' || v.impact === 'critical',
+  );
   expect(serious, JSON.stringify(serious.map((v) => v.id))).toEqual([]);
 });
 
@@ -53,14 +57,21 @@ for (const path of ['/', '/dev/ui']) {
       await page.emulateMedia({ colorScheme: scheme });
       await page.goto(path);
       const results = await new AxeBuilder({ page }).analyze();
-      const serious = results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-      expect(serious, JSON.stringify(serious.map((v) => [v.id, v.nodes.map((n) => n.target)]))).toEqual([]);
+      const serious = results.violations.filter(
+        (v) => v.impact === 'serious' || v.impact === 'critical',
+      );
+      expect(
+        serious,
+        JSON.stringify(serious.map((v) => [v.id, v.nodes.map((n) => n.target)])),
+      ).toEqual([]);
     });
   }
   test(`${path} does not scroll sideways at 390px`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(path);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }

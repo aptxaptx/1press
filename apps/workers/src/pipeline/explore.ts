@@ -1,0 +1,294 @@
+import type { Sql } from '@1press/db';
+import type { PageSample } from '@1press/taste';
+import { screenColors } from '../analyze/colors';
+import { extractDesignSystem, isDarkHex } from '../analyze/design-system';
+import { EmbeddingUnavailableError, embedImage, embedText } from '../analyze/embeddings';
+import { ocrTextFromSample } from '../analyze/ocr';
+import { tagScreen } from '../analyze/tag';
+import { capturePage, type CaptureOptions } from '../capture/capture';
+import { collectSitemapUrls, planPages, type PlannedPage } from '../discover/site-map';
+import { detectFlows, stepNote } from '../flows/detect';
+import { robotsCache, safeFetch } from '../net/safe-fetch';
+import { scorePage } from '../score';
+import { storage as defaultStorage, type Storage } from '../storage';
+import type { CaptureResult, ScreenTags } from '../types';
+import { createVersion, upsertApp, upsertFlow, upsertScreen, type AppInput } from './publish';
+
+/**
+ * The Explorer for one web app (section 21 steps 2 to 6): map, capture, analyze, score, publish.
+ * Re-runnable: screens upsert by version, page, viewport and theme; flows upsert by slug.
+ */
+
+export interface ExploreApp extends AppInput {
+  seedPaths?: string[];
+  seedFlow?: { name: string; type: string; paths: string[]; notes: string[] };
+}
+
+export interface ExploreOptions {
+  maxPages?: number;
+  storage?: Storage;
+  capture?: Partial<CaptureOptions>;
+  log?: (msg: string) => void;
+  /** Use sitemaps when mapping (default true). */
+  sitemaps?: boolean;
+}
+
+export interface ExploreReport {
+  app: string;
+  appId: string;
+  versionId: string | null;
+  pages: { url: string; pageType: string; screenType?: string; ok: boolean; error?: string }[];
+  screens: number;
+  flows: number;
+  costCents: number;
+  embeddings: boolean;
+}
+
+const norm = (u: string) => {
+  const x = new URL(u);
+  x.hash = '';
+  x.search = '';
+  return x.href.replace(/\/$/, '');
+};
+
+export async function exploreApp(
+  sql: Sql,
+  app: ExploreApp,
+  opts: ExploreOptions = {},
+): Promise<ExploreReport> {
+  const log = opts.log ?? (() => undefined);
+  const store = opts.storage ?? defaultStorage();
+  const appId = await upsertApp(sql, app);
+  const report: ExploreReport = {
+    app: app.slug,
+    appId,
+    versionId: null,
+    pages: [],
+    screens: 0,
+    flows: 0,
+    costCents: 0,
+    embeddings: true,
+  };
+  const captureOpts = { appSlug: app.slug, storage: store, ...opts.capture };
+  const guard = opts.capture?.browser?.guard;
+
+  // 1. Home first: its links seed the page plan.
+  const captures = new Map<string, { plan: PlannedPage; result: CaptureResult }>();
+  const home: PlannedPage = { url: new URL(app.url).href, pageType: 'home', rank: 0, from: 'root' };
+  try {
+    const result = await capturePage(home.url, captureOpts);
+    captures.set(home.url, { plan: home, result });
+    report.pages.push({ url: home.url, pageType: 'home', ok: true });
+  } catch (e) {
+    report.pages.push({ url: home.url, pageType: 'home', ok: false, error: msg(e) });
+    log(`${app.slug}: home failed: ${msg(e)}`);
+  }
+
+  // 2. Map the rest from seed paths, navigation and sitemaps.
+  const homeShot = [...captures.values()][0]?.result.shots.find(
+    (s) => s.viewport === 1440 && s.theme === 'light',
+  );
+  let sitemapUrls: string[] = [];
+  if (opts.sitemaps !== false) {
+    try {
+      const origin = new URL(app.url).origin;
+      const robotsSitemaps = await robotsCache(guard).sitemaps(origin);
+      sitemapUrls = await collectSitemapUrls(
+        origin,
+        async (u) => (await safeFetch(u, { maxBytes: 8_000_000, guard })).text(),
+        robotsSitemaps,
+        { files: 3, urls: 3000 },
+      );
+    } catch (e) {
+      log(`${app.slug}: sitemaps skipped: ${msg(e)}`);
+    }
+  }
+  const robots = robotsCache(guard);
+  const plan = planPages({
+    appUrl: app.url,
+    seedPaths: app.seedPaths,
+    navLinks: homeShot?.links ?? [],
+    sitemapUrls,
+    cap: opts.maxPages ?? 8,
+  });
+  for (const p of plan) {
+    if (
+      captures.has(p.url) ||
+      [...captures.values()].some((c) => norm(c.result.finalUrl) === norm(p.url))
+    )
+      continue;
+    if (!(await robots.isAllowed(p.url).catch(() => false))) {
+      report.pages.push({ url: p.url, pageType: p.pageType, ok: false, error: 'robots' });
+      continue;
+    }
+    try {
+      const result = await capturePage(p.url, captureOpts);
+      if (result.status >= 400) throw new Error(`HTTP ${result.status}`);
+      if (
+        new URL(result.finalUrl).hostname.replace(/^www\./, '') !==
+        new URL(app.url).hostname.replace(/^www\./, '')
+      )
+        throw new Error(`redirected off-site to ${result.finalUrl}`);
+      if ([...captures.values()].some((c) => norm(c.result.finalUrl) === norm(result.finalUrl)))
+        throw new Error('duplicate after redirect');
+      captures.set(p.url, { plan: p, result });
+      report.pages.push({ url: p.url, pageType: p.pageType, ok: true });
+      log(`${app.slug}: captured ${p.url}`);
+    } catch (e) {
+      report.pages.push({ url: p.url, pageType: p.pageType, ok: false, error: msg(e) });
+      log(`${app.slug}: skip ${p.url}: ${msg(e)}`);
+    }
+  }
+  if (!captures.size) return report;
+
+  // 3. Analyze: one design system per capture run.
+  const samples: PageSample[] = [];
+  for (const { result } of captures.values()) {
+    for (const s of result.shots)
+      if (s.viewport === 1440 && (s.theme === 'light' || result.hasDarkMode))
+        samples.push(s.sample);
+  }
+  const ds = extractDesignSystem(samples);
+  const versionId = await createVersion(sql, appId, ds);
+  report.versionId = versionId;
+
+  // 4. Tag, score, embed and publish every variant.
+  const screenIdsByUrl = new Map<string, string>();
+  for (const [key, { result }] of captures) {
+    const primary =
+      result.shots.find((s) => s.viewport === 1440 && s.theme === 'light') ?? result.shots[0]!;
+    const shot = await store.get(primary.view.key);
+    const tagged = await tagScreen({
+      url: result.finalUrl,
+      title: result.title,
+      sample: primary.sample,
+      outline: primary.outline,
+      appName: app.name,
+      screenshot: shot ?? undefined,
+    });
+    report.costCents += tagged.usage?.costCents ?? 0;
+    const tags: ScreenTags = tagged.tags;
+    const page = report.pages.find((p) => p.url === key);
+    if (page) page.screenType = tags.screenType;
+    const ocr = ocrTextFromSample(primary.sample);
+    let textEmb: number[] | null = null;
+    try {
+      [textEmb] = (await embedText([`${tags.title}. ${tags.summary} ${ocr.slice(0, 1500)}`])) as [
+        number[],
+      ];
+    } catch (e) {
+      if (!(e instanceof EmbeddingUnavailableError)) throw e;
+      report.embeddings = false;
+    }
+    for (const s of result.shots) {
+      if (s.theme === 'dark' && !result.hasDarkMode) continue;
+      let imgEmb: number[] | null = null;
+      if (report.embeddings) {
+        const buf = await store.get(s.view.key);
+        try {
+          imgEmb = buf ? await embedImage(buf) : null;
+        } catch (e) {
+          if (!(e instanceof EmbeddingUnavailableError)) throw e;
+          report.embeddings = false;
+        }
+      }
+      const score = scorePage(s.sample);
+      // Without dark mode the single render is labeled by how it actually looks (D-engine-12).
+      const theme = result.hasDarkMode ? s.theme : appearance(s.sample);
+      const id = await upsertScreen(sql, {
+        appId,
+        versionId,
+        pageUrl: norm(result.finalUrl),
+        viewport: s.viewport,
+        theme,
+        image: s.full,
+        tags: {
+          ...tags,
+          styles:
+            theme === 'dark' && !tags.styles.includes('dark')
+              ? [...tags.styles, 'dark']
+              : tags.styles,
+        },
+        ocrText: ocr,
+        colors: screenColors(s.sample),
+        tasteScore: score.score,
+        textEmbedding: textEmb,
+        imageEmbedding: imgEmb,
+      });
+      report.screens++;
+      if (s.viewport === 1440 && s.theme === 'light') screenIdsByUrl.set(norm(result.finalUrl), id);
+    }
+  }
+
+  // 5. Flows from navigation, falling back to the seed flow.
+  const pages = [...captures.values()].map(({ result }) => {
+    const primary =
+      result.shots.find((s) => s.viewport === 1440 && s.theme === 'light') ?? result.shots[0]!;
+    const page = report.pages.find(
+      (p) => norm(p.url) === norm(result.url) || norm(p.url) === norm(result.finalUrl),
+    );
+    return {
+      url: norm(result.finalUrl),
+      pageType: page?.screenType ?? page?.pageType ?? 'other',
+      links: [
+        ...new Set(primary.links.map((l) => safeNorm(l.href)).filter((x): x is string => !!x)),
+      ],
+    };
+  });
+  let flows = detectFlows(pages, { maxFlows: 2 });
+  if (!flows.length && app.seedFlow) {
+    const urls = app.seedFlow.paths
+      .map((p) => safeNorm(new URL(p, app.url).href))
+      .filter((u): u is string => !!u && screenIdsByUrl.has(u));
+    if (urls.length >= 2)
+      flows = [
+        {
+          flowType: app.seedFlow.type,
+          name: app.seedFlow.name,
+          urls,
+          stepNotes: urls.map(
+            (u, i) =>
+              app.seedFlow!.notes[
+                app.seedFlow!.paths.findIndex((p) => safeNorm(new URL(p, app.url).href) === u)
+              ] ?? stepNote('other', i, urls.length),
+          ),
+        },
+      ];
+  }
+  for (const f of flows) {
+    const ids = f.urls.map((u) => screenIdsByUrl.get(u)).filter((x): x is string => !!x);
+    if (ids.length < 2) continue;
+    await upsertFlow(sql, {
+      appId,
+      slug: `${app.slug}-${f.flowType}-${slugify(f.name)}`,
+      name: f.name,
+      flowType: f.flowType,
+      screenIds: ids,
+      stepNotes: f.stepNotes,
+    });
+    report.flows++;
+  }
+  return report;
+}
+
+function safeNorm(u: string): string | null {
+  try {
+    return norm(u);
+  } catch {
+    return null;
+  }
+}
+
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+/** Light or dark from the page's own background, for pages that ignore prefers-color-scheme. */
+function appearance(sample: PageSample): 'light' | 'dark' {
+  const ds = extractDesignSystem([sample]);
+  const bg = ds.palette.find((p) => p.role === 'background')?.hex;
+  return bg && isDarkHex(bg) ? 'dark' : 'light';
+}

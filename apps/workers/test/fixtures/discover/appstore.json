@@ -1,4 +1,23 @@
-{"feed":{"title":"Top Free Apps","results":[
-{"artistName":"OpenAI","id":"6448311069","name":"ChatGPT","kind":"apps","url":"https://apps.apple.com/us/app/chatgpt/id6448311069","genres":[{"name":"Productivity"}]},
-{"artistName":"Duolingo","id":"570060128","name":"Duolingo - Language Lessons","kind":"apps","url":"https://apps.apple.com/us/app/duolingo-language-lessons/id570060128","genres":[{"name":"Education"}]}
-]}}
+{
+  "feed": {
+    "title": "Top Free Apps",
+    "results": [
+      {
+        "artistName": "OpenAI",
+        "id": "6448311069",
+        "name": "ChatGPT",
+        "kind": "apps",
+        "url": "https://apps.apple.com/us/app/chatgpt/id6448311069",
+        "genres": [{ "name": "Productivity" }]
+      },
+      {
+        "artistName": "Duolingo",
+        "id": "570060128",
+        "name": "Duolingo - Language Lessons",
+        "kind": "apps",
+        "url": "https://apps.apple.com/us/app/duolingo-language-lessons/id570060128",
+        "genres": [{ "name": "Education" }]
+      }
+    ]
+  }
+}

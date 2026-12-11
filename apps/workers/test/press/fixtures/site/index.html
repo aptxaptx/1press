@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:site_name" content="Ledgerly">
+<title>Ledgerly | Bookkeeping for small teams</title>
+<style>
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #ffffff; color: #222; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 14px 37px; background: #fafafa; }
+  .logo img { height: 28px; }
+  nav a { margin: 0 13px; color: #333; font-size: 15px; text-decoration: none; }
+  nav .signup { background: #ff3366; color: #fff; padding: 6px 10px; border-radius: 3px; font-size: 11px; }
+  .hero { padding: 90px 37px; text-align: center; background: linear-gradient(135deg, #7f5af0, #2cb67d); color: #fff; }
+  .hero h1 { font-size: 61px; font-weight: 900; margin: 0 0 18px; text-shadow: 0 2px 6px rgba(0,0,0,.3); }
+  .hero p { font-size: 21px; }
+  .btn { display: inline-block; background: #ffcc00; color: #222; padding: 15px 27px; border-radius: 30px; font-weight: 700; text-decoration: none; }
+  .ghost { display: inline-block; color: #fff; padding: 15px 27px; text-decoration: underline; }
+  .features { padding: 70px 37px; }
+  .features h2 { font-size: 39px; font-weight: 800; }
+  .grid { display: flex; gap: 23px; }
+  .card { flex: 1; padding: 21px; border: 1px solid #eee; border-radius: 7px; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  .card h3 { font-size: 22px; font-weight: 600; color: #e91e63; }
+  .card p { font-size: 13px; color: #aaa; }
+  .pricing { padding: 70px 37px; background: #f4f4ff; }
+  .pricing h2 { font-size: 35px; color: #3366ff; }
+  .plans { display: flex; gap: 19px; }
+  .plan { flex: 1; background: #fff; padding: 25px; border-radius: 11px; }
+  .plan strong { font-size: 26px; }
+  .plan .price { font-size: 44px; font-weight: 300; color: #00aa88; }
+  .plan button { font-size: 12px; padding: 4px 8px; background: #3366ff; color: #fff; border: 0; border-radius: 2px; }
+  .quote { padding: 70px 37px; }
+  blockquote { font-size: 27px; font-style: italic; margin: 0; }
+  cite { font-size: 14px; color: #bbb; }
+  .cta { padding: 60px 37px; text-align: center; background: #111; color: #fff; }
+  .cta h2 { font-size: 33px; }
+  footer { padding: 30px 37px; font-size: 12px; color: #999; }
+  footer a { color: #999; margin-right: 11px; }
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/"><img src="logo.png" alt="Ledgerly logo"></a>
+  <svg class="brand-mark" width="24" height="24" viewBox="0 0 24 24" aria-label="Ledgerly wordmark"><circle cx="12" cy="12" r="10" fill="#ff3366"/></svg>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#customers">Customers</a>
+    <a href="/login">Log in</a>
+    <a class="signup" href="/signup">Sign up</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <h1>🚀 The revolutionary, game-changing way to do your books</h1>
+    <p>Ledgerly reconciles your bank feeds, chases receipts and closes the month for teams of 2 to 50.</p>
+    <a class="btn" href="/signup">Start free trial</a>
+    <a class="ghost" href="/demo">Watch a demo</a>
+  </section>
+  <section class="features" id="features">
+    <h2>Everything your books need</h2>
+    <p>Three things Ledgerly does every day so you do not have to.</p>
+    <div class="grid">
+      <div class="card"><h3>⚡ Bank feeds</h3><p>Connect 12,000 banks and match every transaction automatically.</p></div>
+      <div class="card"><h3>🧾 Receipt capture</h3><p>Forward a receipt by email and Ledgerly files it against the right expense.</p></div>
+      <div class="card"><h3>📅 Month-end close</h3><p>A checklist that closes the month in an afternoon instead of a week.</p></div>
+    </div>
+  </section>
+  <section class="pricing" id="pricing">
+    <h2>Simple pricing</h2>
+    <div class="plans">
+      <div class="plan"><strong>Starter</strong><p class="price">$19/mo</p><p>For freelancers and two-person teams.</p><button>Choose Starter</button></div>
+      <div class="plan"><strong>Team</strong><p class="price">$49/mo</p><p>Up to 20 people, approvals and roles.</p><button>Choose Team</button></div>
+      <div class="plan"><strong>Scale</strong><p class="price">$129/mo</p><p>Multiple entities and a named accountant.</p><button>Choose Scale</button></div>
+    </div>
+  </section>
+  <section class="quote" id="customers">
+    <figure>
+      <blockquote><p>"We closed March in four hours. It used to take our team the whole first week of April."</p></blockquote>
+      <figcaption><cite>Maya Ortiz, finance lead at Northwind Studio</cite></figcaption>
+    </figure>
+  </section>
+  <section class="cta">
+    <h2>Close your next month in an afternoon</h2>
+    <a class="btn" href="/signup">Start free trial</a>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2026 Ledgerly Inc. All rights reserved.</p>
+  <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/security">Security</a>
+  <img src="badge-logo.png" alt="SOC 2 badge logo">
+</footer>
+</body>
+</html>

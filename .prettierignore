@@ -9,3 +9,4 @@ logs
 pnpm-lock.yaml
 *.md
 CLAUDE.md
+**/next-env.d.ts

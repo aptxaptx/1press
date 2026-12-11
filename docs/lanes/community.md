@@ -6,8 +6,8 @@ Worktree ~/1press-lanes/community, branch lane/community, dev port 3005. Owns ph
 
 ### Phase 6. Creators
 - [x] P6-01 Creator schema
-- [ ] P6-02 Profile page
-- [ ] P6-03 Applications and invites
+- [x] P6-02 Profile page
+- [x] P6-03 Applications and invites
 - [ ] P6-04 Studio for patterns
 - [ ] P6-05 Design systems
 - [ ] P6-06 Exports
@@ -51,8 +51,22 @@ Worktree ~/1press-lanes/community, branch lane/community, dev port 3005. Owns ph
 
 ## Decisions (lane)
 
+- D-community-02 New versions of an approved public system publish directly (versioned, credited); curators can unpublish. Brand-new systems still need a curator (section 19).
+- D-community-03 Trending: pull 1, save 2, vote 1.5 x value, half-life 48 h, 7-day window (packages/community/src/trending.ts).
+- D-community-04 New-follower notifications are in-app only; other kinds email unless unsubscribed (per kind or 'all'). Unsubscribe tokens are HMAC and never expire; rotating the secret revokes all.
+- D-community-05 `pulls_fill_creator` trigger fills pulls.creator_id from creator_for_item() when a writer leaves it empty, so claims and creators get credit from every channel.
+- D-community-06 Creator review lives at /creators/review (curator only) until main links it from /curate.
 - D-community-01 Profiles live at `/u/[handle]`; Next.js reserves `@` folder names for parallel routes. A rewrite `/@:handle -> /u/:handle` is requested from main (docs/lanes/requests.md). Links render as `/@handle`.
 
 ## Notes and next steps
 
-- Main has not landed the web shell (root layout, nav) yet. Build logic and migrations first; pages use tokens.css variables and wait for the shell.
+### Status (2026-12-11, session 2)
+- Committed: all lane logic and SQL, systems data helpers/actions, studio + item_social migrations, funnel + markdown logic, P6-01 to P6-03 UI.
+- Session 2 dispatched 4 subagents (uncommitted until the lead reviews): systems UI (/systems, /s/[slug], export, /studio/systems; migration range 16xxxx), studio + analytics + notifications + outbox + lifecycle + claims (/studio, /studio/review, /studio/analytics, /me/notifications, /unsubscribe, /claim; 17xxxx), community social (Save/Vote/Comments, /feed, /collections, /weekly, /guidelines, /featuring-log, /community/moderation, /me/privacy, analytics; 18xxxx), brand builder (/brand, /brand/[id], PDF, phase10 gate; 19xxxx).
+- If a session restarts with uncommitted files: run tsc/eslint/vitest/e2e on them, fix, commit per task.
+- Then: gates P6-11 (e2e/community/gates/phase6.spec.ts: invite, publish system, pull via copy and MCP via log_system_pull, see pulls in analytics), P9-10 (first weekly to outbox), P10-05; senior review per phase (5 weakest, fix top 3, log rest in docs/IMPROVEMENTS.md with lane prefix); tag phase-6/9/10 locally; write docs/lanes/community.DONE.
+
+- e2e: `cd e2e && pnpm exec playwright test -c community/playwright.config.ts` (dev server on 3005, seed loaded: `pnpm --filter @1press/community seed`).
+- Postgres and the dev server on 3005 need commands run outside the sandbox (local sockets blocked).
+- Screenshots: `WIDTHS=1440,390 node scripts/community/shots.mjs /u/mira` (SESSION_COOKIE env for signed-in pages).
+

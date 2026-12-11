@@ -9,7 +9,9 @@ export function Footer() {
       <div className={s.inner}>
         <div className={s.brand}>
           <Logo />
-          <p className={s.tagline}>Taste, in one press. Every screen credited to the people who made it.</p>
+          <p className={s.tagline}>
+            Taste, in one press. Every screen credited to the people who made it.
+          </p>
         </div>
         {footerNav.map((group) => (
           <nav key={group.title} aria-label={group.title} className={s.group}>
@@ -27,7 +29,10 @@ export function Footer() {
         ))}
       </div>
       <div className={s.base}>
-        <p>Screens shown for study and credited to their makers. Reprints are inspired by, never affiliated with, the apps they reference.</p>
+        <p>
+          Screens shown for study and credited to their makers. Reprints are inspired by, never
+          affiliated with, the apps they reference.
+        </p>
       </div>
     </footer>
   );

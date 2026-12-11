@@ -1,7 +1,15 @@
 import type { ReactNode } from 'react';
 import s from './Table.module.css';
 
-export function Table({ caption, head, rows }: { caption?: string; head: ReactNode[]; rows: ReactNode[][] }) {
+export function Table({
+  caption,
+  head,
+  rows,
+}: {
+  caption?: string;
+  head: ReactNode[];
+  rows: ReactNode[][];
+}) {
   return (
     <div className={s.wrap} tabIndex={0} role="region" aria-label={caption ?? 'Table'}>
       <table className={s.table}>
