@@ -751,3 +751,7 @@ The owner points to https://mobbin.com as the reference for visual style. Take t
 Every iteration round (section 42) judges pages against this reference and lists the gaps among its 10 weakest things. Don't copy Mobbin's logo, name, copy or images.
 
 Section 43 is carried out by a sixth lane, `design` (port 3006, branch lane/design, run by run-design.sh). Main merges lane/design like the others and writes REPORT.md only after docs/lanes/design.DONE also exists. Reference screenshots of the style are in ~/1press/docs/design-ref/ (local only, not committed).
+
+## 44. Skill and MCP (owner request)
+
+The 1press Skill and MCP must beat every existing UI/UX skill on the market and work in all LLM clients (Claude Code, Claude.ai, ChatGPT, Cursor, VS Code/Copilot, Codex, Gemini CLI, Windsurf, any MCP client). A seventh lane, `skill` (branch lane/mcp, run-skill.sh), researches competitors, builds the portable Agent Skill plus a sharper MCP, and proves the win with a blind-judged eval in docs/skill/EVAL.md. Main merges lane/mcp as usual and writes REPORT.md only after docs/lanes/skill.DONE also exists.
