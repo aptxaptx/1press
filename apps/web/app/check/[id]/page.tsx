@@ -34,12 +34,20 @@ export default async function SharedCheckPage({ params }: Props) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Taste checker', item: '/check' },
-      { '@type': 'ListItem', position: 2, name: `Shared check ${check.result.score}/100`, item: `/check/${check.id}` },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: `Shared check ${check.result.score}/100`,
+        item: `/check/${check.id}`,
+      },
     ],
   };
   return (
     <Container>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <header className={s.head}>
         <nav aria-label="Breadcrumb" className={s.crumbs}>
           <Link href="/check">Taste checker</Link>
@@ -54,7 +62,11 @@ export default async function SharedCheckPage({ params }: Props) {
           Only the score and marks were saved; the code was not.
         </p>
       </header>
-      <CheckResult result={check.result} roast={check.roast ?? roast(check.result)} tastes={tasteChoices()} />
+      <CheckResult
+        result={check.result}
+        roast={check.roast ?? roast(check.result)}
+        tastes={tasteChoices()}
+      />
       <div className={s.cta}>
         <ButtonLink href="/check" variant="primary">
           Check your own code

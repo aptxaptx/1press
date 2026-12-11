@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { loadLessons } from '../src/learn/load';
 import { GLOSSARY, findTerm } from '../src/learn/glossary';
-import { TRACKS, lessonJsonLd, lessonsByTrack, lintLesson, readingMinutes, wordCount } from '../src/learn/lessons';
+import {
+  TRACKS,
+  lessonJsonLd,
+  lessonsByTrack,
+  lintLesson,
+  readingMinutes,
+  wordCount,
+} from '../src/learn/lessons';
 import { DRILLS } from '../src/learn/drills';
 
 const lessons = loadLessons();
@@ -51,7 +58,14 @@ describe('lesson content lint', () => {
     }
     const foundations = lessons.filter((l) => l.track === 'foundations').map((l) => l.slug);
     expect(foundations).toEqual(['visual-hierarchy', 'grids', 'typography', 'color', 'spacing']);
-    expect(TRACKS.map((t) => t.slug)).toEqual(['foundations', 'principles', 'interaction', 'platforms', 'history', 'ai-era']);
+    expect(TRACKS.map((t) => t.slug)).toEqual([
+      'foundations',
+      'principles',
+      'interaction',
+      'platforms',
+      'history',
+      'ai-era',
+    ]);
   });
 
   it('only links to learn and glossary pages that exist', () => {
@@ -59,7 +73,12 @@ describe('lesson content lint', () => {
     const hrefs: string[] = [];
     const visit = (nodes: unknown): void => {
       if (!Array.isArray(nodes)) return;
-      for (const n of nodes as { type: string; href?: string; children?: unknown; items?: unknown[] }[]) {
+      for (const n of nodes as {
+        type: string;
+        href?: string;
+        children?: unknown;
+        items?: unknown[];
+      }[]) {
         if (n.type === 'link' && n.href) hrefs.push(n.href);
         if (n.children) visit(n.children);
         if (n.items) n.items.forEach(visit);

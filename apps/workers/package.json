@@ -14,7 +14,9 @@
     "seed": "tsx src/seed/run.ts",
     "lint": "eslint --no-error-on-unmatched-pattern src test",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run",
+    "seed:verify": "tsx src/seed/verify.ts",
+    "seed:patterns": "tsx src/seed/load-patterns.ts"
   },
   "dependencies": {
     "@1press/db": "workspace:*",

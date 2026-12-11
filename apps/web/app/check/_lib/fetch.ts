@@ -20,8 +20,7 @@ export const MAX_REDIRECTS = 4;
 const USER_AGENT = '1press-taste-checker/1.0 (+https://1press.com/check)';
 
 export type FetchResult =
-  | { ok: true; url: string; body: string; contentType: string }
-  | { ok: false; reason: string };
+  { ok: true; url: string; body: string; contentType: string } | { ok: false; reason: string };
 
 class BlockedAddressError extends Error {}
 
@@ -108,7 +107,11 @@ function requestOnce(url: URL, accept: string, limit: number, deadline: number):
         });
         res.on('end', () => {
           try {
-            resolve({ status, contentType, body: decode(Buffer.concat(chunks), res.headers['content-encoding'], limit * 4) });
+            resolve({
+              status,
+              contentType,
+              body: decode(Buffer.concat(chunks), res.headers['content-encoding'], limit * 4),
+            });
           } catch {
             reject(new Error('decode'));
           }
@@ -149,16 +152,23 @@ export async function safeFetch(
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
       const res = await requestOnce(url, opts.accept, opts.limit, deadline);
       if (res.status >= 300 && res.status < 400) {
-        if (!res.location) return { ok: false, reason: 'The site sent a redirect with no address.' };
+        if (!res.location)
+          return { ok: false, reason: 'The site sent a redirect with no address.' };
         const next = parsePublicUrl(new URL(res.location, url).toString());
         if (!next.ok) return next;
         url = next.url;
         continue;
       }
-      if (res.status >= 400) return { ok: false, reason: `The site answered with status ${res.status}.` };
+      if (res.status >= 400)
+        return { ok: false, reason: `The site answered with status ${res.status}.` };
       const type = res.contentType.split(';')[0]?.trim().toLowerCase() ?? '';
       if (!opts.types.test(type)) return { ok: false, reason: 'That address is not a web page.' };
-      return { ok: true, url: url.toString(), contentType: type, body: (res.body ?? Buffer.alloc(0)).toString(charsetOf(res.contentType)) };
+      return {
+        ok: true,
+        url: url.toString(),
+        contentType: type,
+        body: (res.body ?? Buffer.alloc(0)).toString(charsetOf(res.contentType)),
+      };
     }
     return { ok: false, reason: 'The site redirected too many times.' };
   } catch (err) {
@@ -200,7 +210,9 @@ export function pageSource(html: string, sheets: string[]): string {
 }
 
 /** Fetch a public page and its first stylesheets as one HTML source for the checker. */
-export async function fetchPageForCheck(raw: string): Promise<{ ok: true; url: string; source: string } | { ok: false; reason: string }> {
+export async function fetchPageForCheck(
+  raw: string,
+): Promise<{ ok: true; url: string; source: string } | { ok: false; reason: string }> {
   const page = await safeFetch(raw, {
     accept: 'text/html,application/xhtml+xml;q=0.9,text/css;q=0.5',
     types: /^(text\/html|application\/xhtml\+xml|text\/css|text\/plain)$/,
@@ -211,7 +223,12 @@ export async function fetchPageForCheck(raw: string): Promise<{ ok: true; url: s
   const hrefs = stylesheetHrefs(page.body, page.url);
   const sheets = await Promise.all(
     hrefs.map(async (href) => {
-      const r = await safeFetch(href, { accept: 'text/css,*/*;q=0.1', types: /^(text\/css|text\/plain)$/, limit: MAX_SHEET_BYTES, timeoutMs: 5_000 });
+      const r = await safeFetch(href, {
+        accept: 'text/css,*/*;q=0.1',
+        types: /^(text\/css|text\/plain)$/,
+        limit: MAX_SHEET_BYTES,
+        timeoutMs: 5_000,
+      });
       return r.ok ? r.body : '';
     }),
   );

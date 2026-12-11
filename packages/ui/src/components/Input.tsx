@@ -1,7 +1,12 @@
 import { forwardRef, useId, type InputHTMLAttributes } from 'react';
 import s from './Input.module.css';
 
-type Props = InputHTMLAttributes<HTMLInputElement> & { label: string; hint?: string; error?: string; hideLabel?: boolean };
+type Props = InputHTMLAttributes<HTMLInputElement> & {
+  label: string;
+  hint?: string;
+  error?: string;
+  hideLabel?: boolean;
+};
 
 export const Input = forwardRef<HTMLInputElement, Props>(function Input(
   { label, hint, error, hideLabel, id, className, ...rest },
@@ -24,8 +29,16 @@ export const Input = forwardRef<HTMLInputElement, Props>(function Input(
         aria-describedby={[hintId, errorId].filter(Boolean).join(' ') || undefined}
         {...rest}
       />
-      {hint ? <p id={hintId} className={s.hint}>{hint}</p> : null}
-      {error ? <p id={errorId} className={s.error}>{error}</p> : null}
+      {hint ? (
+        <p id={hintId} className={s.hint}>
+          {hint}
+        </p>
+      ) : null}
+      {error ? (
+        <p id={errorId} className={s.error}>
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 });

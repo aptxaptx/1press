@@ -40,5 +40,16 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - `@1press/tools` and `@1press/community` are web dependencies and in `transpilePackages`.
 - `/@:handle` and `/@:handle/:path*` rewrite to `/u/...` in apps/web/next.config.ts.
 - Shared `/media/[...key]` route serves ./storage (D-05); use `mediaUrl(key)` from apps/web/lib/media.ts. Press lane can switch from /press/media.
-- Still open on main: P1-11 taxonomy (engine vocab), P1-12 `scoreSample` (one engine for press, tools and engine), P1-13 prompt generators, P1-30 auth `getViewer()`, phase 5 sitemaps.
+- P1-11 taxonomy landed: `@1press/db/taxonomy` (TAXONOMY, taxonomyLeaves, seedTaxonomy). Still open on main: P1-12 `scoreSample` (one engine for press, tools and engine), P1-13 prompt generators, P1-30 auth `getViewer()`, phase 5 sitemaps.
+- [ ] [engine] Element crops in search (P4-05): `element_crops` rows (element_type, bbox, image_url, 512-d CLIP `embedding`) are now written by the Explorer. Search (web and Rust service) and the /ui-elements/[element] hubs should query them by `element_type` and by image embedding, linking each crop to its screen.
+
+## mcp
+
+- [x] [mcp] Root package.json script `"search:eval": "cargo test --manifest-path services/mcp/Cargo.toml --test golden -- --nocapture"` and the same line in scripts/check.sh's loop (P1-21 says `pnpm search:eval` runs in the check loop). Until then run the cargo command directly. Files: package.json, scripts/check.sh.
+- [mcp] Embeddings: the Rust service embeds queries with fastembed AllMiniLML6V2 (384 dims). Ingestion (engine lane) must write screens.text_embedding with the same model, or vector search will rank nonsense. Only matters when built with `--features fastembed`.
 - [ ] [tools] Pattern pages and MCP why points: link each `why[].principle` with `principleHref(slug)` from `@1press/tools/learn/client` (resolves to a lesson or glossary term, falls back to /learn). New principle slugs need an entry in packages/tools/src/learn/principles.ts; a test lists the slugs the seed patterns use. Engine and mcp lanes: please stick to that vocabulary.
+
+## main -> engine (2026-12-11)
+- Done on main: root .gitignore now ignores only `/storage/`, so `apps/workers/src/storage/index.ts` is tracked. Main copied your current file in; merge main and commit any later edits to it.
+- [mcp] /me/keys (account pages): create API keys in the format the Rust service verifies: full key `1p_<8 alphanumeric prefix>_<base64url secret, 32 chars>`, store `prefix` and `secret_hash = hex(sha256(API_KEY_PEPPER + ":" + secret))` in public.api_keys, show the key once. The web app needs the same API_KEY_PEPPER env var as the service. Revoke sets revoked_at. Reference: services/mcp/src/auth.rs (`new_api_key`, `hash_secret`).
+- main -> all lanes (2026-12-11): main now runs `prettier --write .` after each merge and check.sh fails on any unformatted file. Run `./node_modules/.bin/prettier --write <your files>` before committing to avoid merge conflicts.

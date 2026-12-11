@@ -5,10 +5,10 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 ## Tasks
 
 - [x] P1-19 Rust service scaffold
-- [ ] P1-20 Hybrid search
-- [ ] P1-21 Golden search set
-- [ ] P1-22 MCP server
-- [ ] P1-23 REST API, keys and rate limits
+- [x] P1-20 Hybrid search
+- [x] P1-21 Golden search set
+- [x] P1-22 MCP server
+- [x] P1-23 REST API, keys and rate limits
 - [ ] P2-10 press and check_taste MCP tools
 - [ ] P7-01 OAuth 2.1
 - [ ] P7-02 Workspace and get_my_system
@@ -27,5 +27,8 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 - Rust tests create their own database per test binary (`onepress_mcp_t_<rand>`), apply packages/db/local/supabase_shim.sql + packages/db/migrations/*.sql, then services/mcp/tests/fixtures/seed.sql. Admin URL from TEST_DATABASE_ADMIN_URL (default postgres://postgres@127.0.0.1:54322/postgres).
 
 ## Decisions (lane-local; mirrored to docs/DECISIONS.md as D-mcp-NN)
+
+- D-mcp-07 MCP sessions on for older protocol clients (pull attribution needs clientInfo).
+- D-mcp-08 API key format and per-machine rate limits.
 
 ## Next steps

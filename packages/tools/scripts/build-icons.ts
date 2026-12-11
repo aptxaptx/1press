@@ -35,8 +35,9 @@ function parseSvg(raw: string): { inner: string; viewBox: string } {
   const inner = noComments
     .slice(start, end)
     // Paint lives on the root at render time; keep only fill="none" (it matters inside filled sets).
-    .replace(/\s+(stroke-linecap|stroke-linejoin|stroke-width|stroke|fill)="([^"]*)"/g, (m, attr: string, value: string) =>
-      attr === 'fill' && value === 'none' ? m : '',
+    .replace(
+      /\s+(stroke-linecap|stroke-linejoin|stroke-width|stroke|fill)="([^"]*)"/g,
+      (m, attr: string, value: string) => (attr === 'fill' && value === 'none' ? m : ''),
     )
     .replace(/\s*\n\s*/g, '')
     .replace(/\s{2,}/g, ' ')
@@ -59,7 +60,10 @@ function cap(entries: Entry[], priority?: (e: Entry) => number): Entry[] {
 
 function lucide(): Entry[] {
   const dir = join(nm, 'lucide-static', 'icons');
-  const tags = JSON.parse(readFileSync(join(nm, 'lucide-static', 'tags.json'), 'utf8')) as Record<string, string[]>;
+  const tags = JSON.parse(readFileSync(join(nm, 'lucide-static', 'tags.json'), 'utf8')) as Record<
+    string,
+    string[]
+  >;
   const entries = readdirSync(dir)
     .filter((f) => f.endsWith('.svg'))
     .sort()
@@ -74,7 +78,9 @@ function lucide(): Entry[] {
 
 async function phosphor(): Promise<Entry[]> {
   const dir = join(nm, '@phosphor-icons', 'core', 'assets', 'regular');
-  const mod = (await import('@phosphor-icons/core')) as unknown as { icons: readonly { name: string; tags: readonly string[] }[] };
+  const mod = (await import('@phosphor-icons/core')) as unknown as {
+    icons: readonly { name: string; tags: readonly string[] }[];
+  };
   const meta = new Map(mod.icons.map((i) => [i.name, i.tags.filter((t) => !t.startsWith('*'))]));
   const entries = readdirSync(dir)
     .filter((f) => f.endsWith('.svg'))
@@ -110,7 +116,9 @@ async function main(): Promise<void> {
   for (const [id, entries] of sets) {
     const json = JSON.stringify(entries);
     writeFileSync(join(out, `icons-${id}.json`), json);
-    console.log(`icons-${id}.json: ${entries.length} icons, ${(Buffer.byteLength(json) / 1024).toFixed(0)} KB`);
+    console.log(
+      `icons-${id}.json: ${entries.length} icons, ${(Buffer.byteLength(json) / 1024).toFixed(0)} KB`,
+    );
   }
 }
 

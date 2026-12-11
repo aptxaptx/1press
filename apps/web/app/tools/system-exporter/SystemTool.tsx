@@ -23,7 +23,14 @@ import c from './system.module.css';
 const SERVER = '\u0000server';
 
 /** Tools whose output is a system part, in the order the empty state suggests them. */
-const PART_TOOLS: ToolId[] = ['color-palette', 'type-scale', 'spacing-radius', 'icon-picker', 'logo-starter', 'screenshot-to-tokens'];
+const PART_TOOLS: ToolId[] = [
+  'color-palette',
+  'type-scale',
+  'spacing-radius',
+  'icon-picker',
+  'logo-starter',
+  'screenshot-to-tokens',
+];
 
 const SECTION_LABELS: Record<SystemSection, string> = {
   color: 'Color',
@@ -58,23 +65,38 @@ export function SystemTool() {
     if (!ready) return [];
     const list: { tool: ToolId; tokens: ToolTokens; at: string }[] = [];
     for (const [tool, part] of Object.entries(parseParts(raw)) as [ToolId, Parts[ToolId]][]) {
-      if (tool === 'system-exporter' || !findTool(tool) || !part || typeof part !== 'object' || !part.tokens) continue;
+      if (
+        tool === 'system-exporter' ||
+        !findTool(tool) ||
+        !part ||
+        typeof part !== 'object' ||
+        !part.tokens
+      )
+        continue;
       list.push({ tool, tokens: part.tokens, at: String(part.at ?? '') });
     }
     return list.sort((a, b) => a.at.localeCompare(b.at));
   }, [raw, ready]);
 
-  const merged = useMemo(() => mergeTokens(...parts.map((p) => p.tokens), { name: systemName }), [parts, systemName]);
+  const merged = useMemo(
+    () => mergeTokens(...parts.map((p) => p.tokens), { name: systemName }),
+    [parts, systemName],
+  );
   const coverage = useMemo(() => systemCoverage(merged), [merged]);
   const files = useMemo(() => exportAll(merged, { name: systemName }), [merged, systemName]);
   const output: ToolOutput = useMemo(
-    () => ({ tool: 'system-exporter', tokens: completeSystem(merged), prompt: systemPrompt(merged) }),
+    () => ({
+      tool: 'system-exporter',
+      tokens: completeSystem(merged),
+      prompt: systemPrompt(merged),
+    }),
     [merged],
   );
 
   /** Which part supplies each section: the newest part that has it. */
   function sourceOf(section: SystemSection): ToolId | null {
-    for (let i = parts.length - 1; i >= 0; i--) if (parts[i]?.tokens[section]) return parts[i]!.tool;
+    for (let i = parts.length - 1; i >= 0; i--)
+      if (parts[i]?.tokens[section]) return parts[i]!.tool;
     return null;
   }
 
@@ -93,8 +115,8 @@ export function SystemTool() {
           Your system has no parts yet
         </h2>
         <p className={s.help}>
-          Open a tool, make something you like, then press Add to my system. Parts stay in this browser until you export
-          them. Anything you leave out is filled with the 1press defaults.
+          Open a tool, make something you like, then press Add to my system. Parts stay in this
+          browser until you export them. Anything you leave out is filled with the 1press defaults.
         </p>
         <ul className={c.toolLinks}>
           {PART_TOOLS.map((id) => {
@@ -131,7 +153,11 @@ export function SystemTool() {
 
   return (
     <div className={s.workspace}>
-      <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="System settings">
+      <form
+        className={s.controls}
+        onSubmit={(e) => e.preventDefault()}
+        aria-label="System settings"
+      >
         <div className={s.field}>
           <label className={s.fieldLabel} htmlFor="system-name">
             System name
@@ -160,7 +186,12 @@ export function SystemTool() {
                       : `Added ${new Date(p.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`}
                   </span>
                 </span>
-                <Button size="sm" variant="ghost" onClick={() => removePart(p.tool)} aria-label={`Remove ${toolName(p.tool)}`}>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => removePart(p.tool)}
+                  aria-label={`Remove ${toolName(p.tool)}`}
+                >
                   Remove
                 </Button>
               </li>
@@ -184,7 +215,11 @@ export function SystemTool() {
                 <li key={section} className={c.cover} data-source={source}>
                   <span className={c.coverName}>{SECTION_LABELS[section]}</span>
                   <span className={c.coverFrom}>
-                    {from ? `From ${toolName(from)}` : source === 'default' ? '1press default' : 'Not included'}
+                    {from
+                      ? `From ${toolName(from)}`
+                      : source === 'default'
+                        ? '1press default'
+                        : 'Not included'}
                   </span>
                 </li>
               );

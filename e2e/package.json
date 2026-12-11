@@ -3,7 +3,11 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "e2e": "playwright test", "lint": "eslint --no-error-on-unmatched-pattern tests", "typecheck": "tsc --noEmit" },
+  "scripts": {
+    "e2e": "playwright test",
+    "lint": "eslint --no-error-on-unmatched-pattern tests",
+    "typecheck": "tsc --noEmit"
+  },
   "devDependencies": {
     "@1press/db": "workspace:*",
     "@playwright/test": "^1.66.0",

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fixture pricing</title>
+    <style>
+      :root {
+        --bg: #f3f2fa;
+        --ink: #1c1b3a;
+        --accent: #5b45e0;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14132a;
+          --ink: #eeedf9;
+          --accent: #8f7dff;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        gap: 24px;
+        padding: 16px 24px;
+        border-bottom: 1px solid #e3e1f0;
+      }
+      main {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 48px 24px;
+      }
+      h1 {
+        font-size: 40px;
+        line-height: 1.1;
+        margin: 0 0 16px;
+      }
+      .plans {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: color-mix(in srgb, var(--bg) 80%, white);
+        border-radius: 16px;
+        padding: 24px;
+        height: 600px;
+      }
+      a {
+        color: var(--accent);
+      }
+      button {
+        background: var(--accent);
+        color: white;
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 20px;
+        font-size: 16px;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      #cookie-banner {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: red;
+        height: 120px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="/">Home</a> <a href="/pricing">Pricing</a>
+        <a href="https://example.org/docs">Docs</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Simple pricing</h1>
+      <p>Pick the plan that fits your team.</p>
+      <div class="plans">
+        <div class="card">
+          <h2>Free</h2>
+          <p>For individuals.</p>
+          <button>Start free</button>
+        </div>
+        <div class="card">
+          <h2>Team</h2>
+          <p>For small teams.</p>
+          <button>Start trial</button>
+        </div>
+        <div class="card">
+          <h2>Business</h2>
+          <p>For companies.</p>
+          <button>Contact sales</button>
+        </div>
+      </div>
+      <img alt="" width="1" height="1" src="/redirect-private" />
+      <img alt="" width="1" height="1" src="http://169.254.169.254/latest/meta-data/" />
+      <footer><a href="/terms">Terms</a></footer>
+    </main>
+    <div id="cookie-banner">We use cookies <button>Accept</button></div>
+  </body>
+</html>

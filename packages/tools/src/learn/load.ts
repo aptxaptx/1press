@@ -17,14 +17,23 @@ export function defaultLessonsDir(start: string = process.cwd()): string {
   if (override) return override;
   let dir = start;
   for (;;) {
-    for (const candidate of [join(dir, 'packages', 'tools', 'content', 'lessons'), join(dir, 'content', 'lessons')]) {
-      if (existsSync(/*turbopackIgnore: true*/ candidate) && existsSync(/*turbopackIgnore: true*/ join(candidate, 'foundations'))) return candidate;
+    for (const candidate of [
+      join(dir, 'packages', 'tools', 'content', 'lessons'),
+      join(dir, 'content', 'lessons'),
+    ]) {
+      if (
+        existsSync(/*turbopackIgnore: true*/ candidate) &&
+        existsSync(/*turbopackIgnore: true*/ join(candidate, 'foundations'))
+      )
+        return candidate;
     }
     const parent = dirname(dir);
     if (parent === dir) break;
     dir = parent;
   }
-  throw new Error(`packages/tools/content/lessons not found above ${start}; set ONEPRESS_LESSONS_DIR`);
+  throw new Error(
+    `packages/tools/content/lessons not found above ${start}; set ONEPRESS_LESSONS_DIR`,
+  );
 }
 
 function walk(dir: string): string[] {
@@ -39,7 +48,11 @@ function walk(dir: string): string[] {
 
 /** Read and parse every lesson under `dir` (one folder per track), sorted by track and position. */
 export function loadLessons(dir: string = defaultLessonsDir()): Lesson[] {
-  return sortLessons(walk(dir).map((path) => parseLesson(readFileSync(/*turbopackIgnore: true*/ path, 'utf8'), path)));
+  return sortLessons(
+    walk(dir).map((path) =>
+      parseLesson(readFileSync(/*turbopackIgnore: true*/ path, 'utf8'), path),
+    ),
+  );
 }
 
 /** Load one lesson by key ("track/slug"), or undefined. */

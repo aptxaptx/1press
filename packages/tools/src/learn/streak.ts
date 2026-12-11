@@ -65,7 +65,8 @@ export function utcDay(date: Date = new Date()): Day {
  */
 export function updateStreak(prev: Streak, today: Day): Streak {
   const t = dayNumber(today);
-  if (prev.lastDay === null) return { current: 1, longest: Math.max(prev.longest, 1), lastDay: today };
+  if (prev.lastDay === null)
+    return { current: 1, longest: Math.max(prev.longest, 1), lastDay: today };
   const diff = t - dayNumber(prev.lastDay);
   if (diff <= 0) return prev;
   const current = diff === 1 ? prev.current + 1 : 1;
@@ -80,7 +81,8 @@ export function displayStreak(streak: Streak, today: Day): number {
 
 /** Index of the drill for a UTC day. Deterministic, and cycles through every drill before repeating. */
 export function dailyDrillIndex(day: Day, count: number): number {
-  if (!Number.isInteger(count) || count <= 0) throw new RangeError('count must be a positive integer');
+  if (!Number.isInteger(count) || count <= 0)
+    throw new RangeError('count must be a positive integer');
   const n = dayNumber(day);
   return ((n % count) + count) % count;
 }
@@ -98,9 +100,17 @@ export const BADGES: readonly Badge[] = [
     name: `${t.name} complete`,
     description: `Finished every lesson in ${t.name}.`,
   })),
-  { id: 'all-foundations', name: 'Solid foundations', description: 'Finished every Foundations lesson with a perfect quiz.' },
+  {
+    id: 'all-foundations',
+    name: 'Solid foundations',
+    description: 'Finished every Foundations lesson with a perfect quiz.',
+  },
   { id: 'streak-7', name: 'Seven days', description: 'Did the daily drill seven days in a row.' },
-  { id: 'streak-30', name: 'Thirty days', description: 'Did the daily drill thirty days in a row.' },
+  {
+    id: 'streak-30',
+    name: 'Thirty days',
+    description: 'Did the daily drill thirty days in a row.',
+  },
   { id: 'drills-50', name: 'Fifty drills', description: 'Answered fifty taste drills.' },
 ];
 
@@ -115,7 +125,11 @@ export function earnedBadges(progress: LocalProgress, catalog: LessonCatalog): B
   for (const t of TRACKS) {
     const keys = catalog.filter((l) => l.track === t.slug).map((l) => l.key);
     if (keys.length > 0 && keys.every((k) => done[k])) earned.add(`track-complete-${t.slug}`);
-    if (t.slug === 'foundations' && keys.length > 0 && keys.every((k) => (done[k]?.quizScore ?? 0) >= 100)) {
+    if (
+      t.slug === 'foundations' &&
+      keys.length > 0 &&
+      keys.every((k) => (done[k]?.quizScore ?? 0) >= 100)
+    ) {
       earned.add('all-foundations');
     }
   }
@@ -136,7 +150,10 @@ export function mergeProgress(local: LocalProgress, remote: LocalProgress): Loca
   for (const [key, l] of Object.entries(local.completed)) {
     const r = completed[key];
     completed[key] = r
-      ? { completedAt: l.completedAt < r.completedAt ? l.completedAt : r.completedAt, quizScore: Math.max(l.quizScore, r.quizScore) }
+      ? {
+          completedAt: l.completedAt < r.completedAt ? l.completedAt : r.completedAt,
+          quizScore: Math.max(l.quizScore, r.quizScore),
+        }
       : { ...l };
   }
 
@@ -162,13 +179,25 @@ export function mergeProgress(local: LocalProgress, remote: LocalProgress): Loca
 }
 
 /** Record a drill answer for today: stores the first answer per drill and advances the streak. */
-export function recordDrill(progress: LocalProgress, drillId: string, correct: boolean, today: Day): LocalProgress {
-  const drills = progress.drills[drillId] ? progress.drills : { ...progress.drills, [drillId]: { correct, day: today } };
+export function recordDrill(
+  progress: LocalProgress,
+  drillId: string,
+  correct: boolean,
+  today: Day,
+): LocalProgress {
+  const drills = progress.drills[drillId]
+    ? progress.drills
+    : { ...progress.drills, [drillId]: { correct, day: today } };
   return { ...progress, drills, streak: updateStreak(progress.streak, today) };
 }
 
 /** Record a lesson completion, keeping the best score and the first completion time. */
-export function recordLesson(progress: LocalProgress, key: string, quizScore: number, at: string): LocalProgress {
+export function recordLesson(
+  progress: LocalProgress,
+  key: string,
+  quizScore: number,
+  at: string,
+): LocalProgress {
   const prev = progress.completed[key];
   const entry: LessonCompletion = prev
     ? { completedAt: prev.completedAt, quizScore: Math.max(prev.quizScore, quizScore) }

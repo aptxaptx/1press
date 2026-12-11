@@ -4,7 +4,13 @@ import { useEffect } from 'react';
 import { Button, ErrorState } from '@1press/ui';
 import { StatePanel } from '@/components/page/StatePanel';
 
-export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+export default function ErrorPage({
+  error,
+  reset,
+}: {
+  error: Error & { digest?: string };
+  reset: () => void;
+}) {
   useEffect(() => {
     console.error(error);
   }, [error]);
@@ -18,7 +24,9 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         </Button>
       }
     >
-      <p>Something broke on our side. It has been logged{error.digest ? ` as ${error.digest}` : ''}.</p>
+      <p>
+        Something broke on our side. It has been logged{error.digest ? ` as ${error.digest}` : ''}.
+      </p>
     </StatePanel>
   );
 }

@@ -2,7 +2,10 @@ import postgres from 'postgres';
 import { createDb, LOCAL_DATABASE_URL, type Sql } from '../src/index';
 import { migrate } from '../src/migrate';
 
-const ADMIN_URL = (process.env.TEST_DATABASE_ADMIN_URL || LOCAL_DATABASE_URL).replace(/\/[^/]+$/, '/postgres');
+const ADMIN_URL = (process.env.TEST_DATABASE_ADMIN_URL || LOCAL_DATABASE_URL).replace(
+  /\/[^/]+$/,
+  '/postgres',
+);
 
 /** Fresh, migrated database for one test file. */
 export async function freshDb(): Promise<{ sql: Sql; url: string; drop: () => Promise<void> }> {

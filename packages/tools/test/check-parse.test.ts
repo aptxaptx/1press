@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { detectKind, findEmoji, parseCode, parseFontSize, tailwindColor, MAX_INPUT } from '../src/check';
+import {
+  detectKind,
+  findEmoji,
+  parseCode,
+  parseFontSize,
+  tailwindColor,
+  MAX_INPUT,
+} from '../src/check';
 import { AI_LANDING, PLAIN_HTML, RESTRAINED_CSS } from './check-fixtures';
 
 describe('detectKind', () => {
@@ -95,7 +102,19 @@ describe('parseCode on restrained CSS', () => {
 
 describe('parseCode robustness', () => {
   it('does not throw on empty or odd input', () => {
-    for (const input of ['', '   ', null, undefined, 42, {}, '<<<<>>>>', '{{{{', '<div className={', '\u0000\u0001\u0002<a', '}}}}{{{{;;;:::']) {
+    for (const input of [
+      '',
+      '   ',
+      null,
+      undefined,
+      42,
+      {},
+      '<<<<>>>>',
+      '{{{{',
+      '<div className={',
+      '\u0000\u0001\u0002<a',
+      '}}}}{{{{;;;:::',
+    ]) {
       expect(() => parseCode(input)).not.toThrow();
     }
   });

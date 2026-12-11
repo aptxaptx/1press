@@ -29,7 +29,9 @@ async function expectExports(page: Page, opts: { tokens?: boolean } = {}) {
 async function expectAccessible(page: Page) {
   const { violations } = await new AxeBuilder({ page }).analyze();
   const serious = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
-  expect(serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+  expect(
+    serious.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`),
+  ).toEqual([]);
 }
 
 const DIRECT = ['color-palette', 'type-scale', 'spacing-radius', 'icon-picker', 'logo-starter'];
@@ -82,14 +84,23 @@ test('taste checker scores pasted code and exports a fix prompt', async ({ page 
   await page.goto('/check');
   await page
     .getByRole('textbox', { name: 'Code to check' })
-    .fill('<button style="background: linear-gradient(#f0f, #0ff); font-size: 13px">🚀 Get started</button>');
+    .fill(
+      '<button style="background: linear-gradient(#f0f, #0ff); font-size: 13px">🚀 Get started</button>',
+    );
   await page.getByRole('button', { name: 'Check', exact: true }).click();
   await page.getByRole('button', { name: 'Copy fix prompt' }).click();
   expect((await clipboard(page)).length).toBeGreaterThan(40);
   await expectAccessible(page);
 });
 
-for (const path of ['/tools', '/learn', '/learn/foundations', '/learn/foundations/color', '/learn/drills', '/glossary']) {
+for (const path of [
+  '/tools',
+  '/learn',
+  '/learn/foundations',
+  '/learn/foundations/color',
+  '/learn/drills',
+  '/glossary',
+]) {
   test(`${path} has no serious accessibility issues`, async ({ page }) => {
     await page.goto(path);
     await expectAccessible(page);

@@ -25,9 +25,10 @@ export default function Page() {
           What it checks
         </h2>
         <p className={s.help}>
-          The rules of the <Link href="/standard">taste standard</Link>: type scale, typefaces and weights, accent colors,
-          the AI-default look, emoji icons, radius, shadows, the spacing grid, eyebrow labels, hype copy, effects, text
-          contrast, touch targets, focus and missing states. Every mark links to a lesson that explains why.
+          The rules of the <Link href="/standard">taste standard</Link>: type scale, typefaces and
+          weights, accent colors, the AI-default look, emoji icons, radius, shadows, the spacing
+          grid, eyebrow labels, hype copy, effects, text contrast, touch targets, focus and missing
+          states. Every mark links to a lesson that explains why.
         </p>
       </section>
     </ToolPage>

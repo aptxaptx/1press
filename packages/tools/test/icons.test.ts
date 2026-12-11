@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { ICON_SETS, iconsPrompt, loadIconSet, renderIconSvg, searchIcons, type IconEntry, type IconSetId } from '../src/icons';
+import {
+  ICON_SETS,
+  iconsPrompt,
+  loadIconSet,
+  renderIconSvg,
+  searchIcons,
+  type IconEntry,
+  type IconSetId,
+} from '../src/icons';
 import { isValidSvg } from '../src/logo';
 
 const SETS: IconSetId[] = ['lucide', 'phosphor', 'heroicons'];
@@ -27,7 +35,13 @@ describe('searchIcons', () => {
     { n: 'user', t: ['person', 'account'], s: '<path d="M0 0"/>', v: '0 0 24 24' },
   ];
   it('ranks exact name, then prefix, then contains, then tag', () => {
-    expect(searchIcons(entries, 'user').map((e) => e.n)).toEqual(['user', 'users', 'user-plus', 'circle-user', 'contact']);
+    expect(searchIcons(entries, 'user').map((e) => e.n)).toEqual([
+      'user',
+      'users',
+      'user-plus',
+      'circle-user',
+      'contact',
+    ]);
   });
   it('matches multi-word queries on names and tags', () => {
     expect(searchIcons(entries, 'user add').map((e) => e.n)).toEqual(['user-plus']);
@@ -63,11 +77,20 @@ describe('renderIconSvg', () => {
 
 describe('iconsPrompt', () => {
   it('names the package, size, stroke and components', () => {
-    const p = iconsPrompt({ set: 'lucide', size: 20, stroke: 1.5, icons: ['house', 'arrow-right'] });
+    const p = iconsPrompt({
+      set: 'lucide',
+      size: 20,
+      stroke: 1.5,
+      icons: ['house', 'arrow-right'],
+    });
     expect(p).toContain('lucide-react');
     expect(p).toContain('strokeWidth={1.5}');
     expect(p).toContain('ArrowRight');
-    expect(iconsPrompt({ set: 'phosphor', size: 24, stroke: 0, icons: ['house'] })).toContain('HouseIcon');
-    expect(iconsPrompt({ set: 'heroicons', size: 24, stroke: 1.5, icons: ['home'] })).toContain('@heroicons/react/24/outline');
+    expect(iconsPrompt({ set: 'phosphor', size: 24, stroke: 0, icons: ['house'] })).toContain(
+      'HouseIcon',
+    );
+    expect(iconsPrompt({ set: 'heroicons', size: 24, stroke: 1.5, icons: ['home'] })).toContain(
+      '@heroicons/react/24/outline',
+    );
   });
 });

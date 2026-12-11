@@ -20,20 +20,34 @@ export function PaletteTool() {
   const [tint, setTint] = useState<number>(0.012);
   const tokens = useMemo(() => generatePalette(brand, { neutralTint: tint }), [brand, tint]);
   const output: ToolOutput = useMemo(
-    () => ({ tool: 'color-palette', tokens: { name: 'Color palette', color: tokens }, prompt: palettePrompt(tokens) }),
+    () => ({
+      tool: 'color-palette',
+      tokens: { name: 'Color palette', color: tokens },
+      prompt: palettePrompt(tokens),
+    }),
     [tokens],
   );
 
   return (
     <div className={s.workspace}>
-      <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Palette settings">
+      <form
+        className={s.controls}
+        onSubmit={(e) => e.preventDefault()}
+        aria-label="Palette settings"
+      >
         <ColorInput label="Brand color" value={brand} onChange={setBrand} />
         <fieldset className={`${s.field} ${p.fieldset}`}>
           <legend className={s.fieldLabel}>Neutral tint</legend>
           <div className={s.segmented}>
             {TINTS.map((t) => (
               <label key={t.label} title={t.help}>
-                <input type="radio" name="tint" value={t.value} checked={tint === t.value} onChange={() => setTint(t.value)} />
+                <input
+                  type="radio"
+                  name="tint"
+                  value={t.value}
+                  checked={tint === t.value}
+                  onChange={() => setTint(t.value)}
+                />
                 {t.label}
               </label>
             ))}
@@ -47,7 +61,9 @@ export function PaletteTool() {
           <h2 id="ramps-title" className={s.sectionTitle}>
             Ramps
           </h2>
-          <p className={s.help}>50 is lightest, 950 is darkest. Use steps for hover and pressed states.</p>
+          <p className={s.help}>
+            50 is lightest, 950 is darkest. Use steps for hover and pressed states.
+          </p>
           <RampRows tokens={tokens} />
         </section>
 

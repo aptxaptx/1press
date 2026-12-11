@@ -48,9 +48,17 @@ function tokenBlock(t: PatternTokens): string {
   ].join('\n');
 }
 
+/** "pricing" -> "pricing page", "sign-in" -> "sign in page"; types naming a part stay as they are. */
+export function screenNoun(type: string): string {
+  const words = type.replace(/-/g, ' ');
+  return /\b(page|screen|modal|dialog|flow|panel|sheet|card|form)$/.test(words)
+    ? words
+    : `${words} page`;
+}
+
 export function buildPrompt(i: PromptInput): string {
   return [
-    `Build a ${i.screenType.replace(/-/g, ' ')} in the spirit of ${i.appName}'s, adapted to my product's content. Do not copy their logo, name or copy.`,
+    `Build a ${screenNoun(i.screenType)} in the spirit of ${i.appName}'s, adapted to my product's content. Do not copy their logo, name or copy.`,
     '',
     'Structure, top to bottom:',
     ...i.structure.map((s, n) => `${n + 1}. ${s}`),

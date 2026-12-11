@@ -24,11 +24,15 @@ export async function checkUrl(raw: string): Promise<UrlCheckResult> {
   }
   const page = await fetchPageForCheck(String(raw ?? ''));
   if (!page.ok) return page;
-  const { result, facts } = checkCode(page.source, /\.css($|\?)/i.test(page.url) ? 'page.css' : 'page.html');
+  const { result, facts } = checkCode(
+    page.source,
+    /\.css($|\?)/i.test(page.url) ? 'page.css' : 'page.html',
+  );
   return { ok: true, url: page.url, result, kind: facts.kind, truncated: facts.truncated };
 }
 
-export type ShareInput = { mode: 'code'; code: string; filename?: string } | { mode: 'url'; url: string };
+export type ShareInput =
+  { mode: 'code'; code: string; filename?: string } | { mode: 'url'; url: string };
 export type ShareResult = { ok: true; id: string; href: string } | { ok: false; reason: string };
 
 /**
@@ -53,7 +57,10 @@ export async function shareCheck(input: ShareInput): Promise<ShareResult> {
   } else if (input?.mode === 'url') {
     const page = await fetchPageForCheck(String(input.url ?? ''));
     if (!page.ok) return page;
-    result = checkCode(page.source, /\.css($|\?)/i.test(page.url) ? 'page.css' : 'page.html').result;
+    result = checkCode(
+      page.source,
+      /\.css($|\?)/i.test(page.url) ? 'page.css' : 'page.html',
+    ).result;
     source = page.url;
     seedText = page.url;
   } else {
@@ -67,7 +74,9 @@ export async function shareCheck(input: ShareInput): Promise<ShareResult> {
       result,
       roast: roast(result, seedOf(seedText)),
     });
-    return id ? { ok: true, id, href: `/check/${id}` } : { ok: false, reason: 'Could not share right now. Try again.' };
+    return id
+      ? { ok: true, id, href: `/check/${id}` }
+      : { ok: false, reason: 'Could not share right now. Try again.' };
   } catch {
     return { ok: false, reason: 'Could not share right now. Try again.' };
   }

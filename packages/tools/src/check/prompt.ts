@@ -22,7 +22,9 @@ export const BASELINE_RULES = [
 export function fixPrompt(result: TasteResult, opts: FixPromptOptions = {}): string {
   const lines: string[] = [];
   const marks = sortMarks(result.marks);
-  lines.push(`Improve the design of this UI. It scored ${result.score}/100 on the 1press taste standard.`);
+  lines.push(
+    `Improve the design of this UI. It scored ${result.score}/100 on the 1press taste standard.`,
+  );
   lines.push('');
   if (marks.length) {
     lines.push('Fix these, in this order:');
@@ -43,6 +45,8 @@ export function fixPrompt(result: TasteResult, opts: FixPromptOptions = {}): str
   lines.push('Always keep the taste-standard baseline:');
   for (const r of BASELINE_RULES) lines.push(`- ${r}`);
   lines.push('');
-  lines.push('Keep the content and behavior the same; change only the design. Taste standard: https://1press.com/standard');
+  lines.push(
+    'Keep the content and behavior the same; change only the design. Taste standard: https://1press.com/standard',
+  );
   return lines.join('\n');
 }

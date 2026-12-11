@@ -1,4 +1,4 @@
-export * from "./types";
+export * from './types';
 export * from './oklch';
 export * from './palette';
 export * from './contrast';

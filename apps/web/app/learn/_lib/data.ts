@@ -1,7 +1,13 @@
 /** Server-only lesson data for /learn and /glossary (loadLessons reads node:fs). */
 import { cache } from 'react';
 import { loadLessons } from '@1press/tools/learn/load';
-import { findTrack, readingMinutes, wordCount, type Lesson, type Track } from '@1press/tools/learn/client';
+import {
+  findTrack,
+  readingMinutes,
+  wordCount,
+  type Lesson,
+  type Track,
+} from '@1press/tools/learn/client';
 
 /** Every lesson, read from disk once per render pass (pages are statically generated). */
 export const allLessons = cache((): Lesson[] => loadLessons());

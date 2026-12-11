@@ -75,7 +75,11 @@ export function CheckResult({
 }) {
   const [roastMode, setRoastMode] = useState(false);
   const [tasteId, setTasteId] = useState<string>(NONE);
-  const [share, setShare] = useState<{ state: 'idle' | 'busy' } | { state: 'done'; href: string } | { state: 'error'; reason: string }>({ state: 'idle' });
+  const [share, setShare] = useState<
+    | { state: 'idle' | 'busy' }
+    | { state: 'done'; href: string }
+    | { state: 'error'; reason: string }
+  >({ state: 'idle' });
   const system = useMySystem();
   const ids = useId();
   const groups = useMemo(() => groupBySeverity(result.marks), [result.marks]);
@@ -98,7 +102,10 @@ export function CheckResult({
     }
   }
 
-  const absolute = share.state === 'done' && typeof window !== 'undefined' ? new URL(share.href, window.location.origin).toString() : '';
+  const absolute =
+    share.state === 'done' && typeof window !== 'undefined'
+      ? new URL(share.href, window.location.origin).toString()
+      : '';
   const counts = groups.map((g) => `${g.marks.length} ${g.label.toLowerCase()}`).join(', ');
 
   return (
@@ -116,7 +123,9 @@ export function CheckResult({
         </div>
         <p className={s.verdict}>{scoreLabel(result.score)}</p>
         <p className={s.help}>
-          {result.marks.length ? `${result.marks.length} ${result.marks.length === 1 ? 'mark' : 'marks'}: ${counts}.` : 'No marks. It follows the standard.'}
+          {result.marks.length
+            ? `${result.marks.length} ${result.marks.length === 1 ? 'mark' : 'marks'}: ${counts}.`
+            : 'No marks. It follows the standard.'}
         </p>
         {meta ? <p className={s.help}>{meta}</p> : null}
 
@@ -140,13 +149,21 @@ export function CheckResult({
             <Button onClick={doShare} disabled={share.state === 'busy' || share.state === 'done'}>
               {share.state === 'busy' ? 'Sharing' : 'Share result'}
             </Button>
-            <p className={s.help}>Sharing saves the score and marks at a public link. The code is not stored.</p>
+            <p className={s.help}>
+              Sharing saves the score and marks at a public link. The code is not stored.
+            </p>
             {share.state === 'done' ? (
               <div className={s.shareDone} role="status">
                 <label className={s.fieldLabel} htmlFor={`${ids}-link`}>
                   Shared link
                 </label>
-                <input id={`${ids}-link`} className={s.linkInput} readOnly value={absolute} onFocus={(e) => e.currentTarget.select()} />
+                <input
+                  id={`${ids}-link`}
+                  className={s.linkInput}
+                  readOnly
+                  value={absolute}
+                  onFocus={(e) => e.currentTarget.select()}
+                />
                 <div className={s.row}>
                   <CopyButton text={absolute} label="Copy link" />
                   <Link className={s.textLink} href={share.href}>
@@ -176,7 +193,9 @@ export function CheckResult({
                 const fix = roast.fixes[i];
                 return (
                   <li key={i} className={s.roastItem}>
-                    <p className={s.roastLine} data-testid="roast-line">{line}</p>
+                    <p className={s.roastLine} data-testid="roast-line">
+                      {line}
+                    </p>
                     {fix ? (
                       <p className={s.fix}>
                         <strong>Fix:</strong> {fix}
@@ -194,7 +213,9 @@ export function CheckResult({
             <h2 id={`${ids}-marks`} className={s.sectionTitle}>
               Marks
             </h2>
-            {groups.length === 0 ? <p className={s.help}>Nothing to fix against the baseline rules.</p> : null}
+            {groups.length === 0 ? (
+              <p className={s.help}>Nothing to fix against the baseline rules.</p>
+            ) : null}
             {groups.map((g) => (
               <div key={g.id} className={s.group}>
                 <h3 className={s.groupTitle}>
@@ -242,7 +263,12 @@ export function CheckResult({
             <label className={s.fieldLabel} htmlFor={`${ids}-taste`}>
               Follow a taste
             </label>
-            <select id={`${ids}-taste`} className={s.select} value={tasteId} onChange={(e) => setTasteId(e.target.value)}>
+            <select
+              id={`${ids}-taste`}
+              className={s.select}
+              value={tasteId}
+              onChange={(e) => setTasteId(e.target.value)}
+            >
               <option value={NONE}>Taste standard only</option>
               {tastes.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -254,8 +280,11 @@ export function CheckResult({
               </option>
             </select>
             <p className={s.help}>
-              {tasteId === MINE ? 'Uses the parts you added from the tools in this browser. ' : null}
-              Paste the prompt into Claude Code, Cursor, v0 or any AI tool. Build your own system with the{' '}
+              {tasteId === MINE
+                ? 'Uses the parts you added from the tools in this browser. '
+                : null}
+              Paste the prompt into Claude Code, Cursor, v0 or any AI tool. Build your own system
+              with the{' '}
               <Link className={s.textLink} href="/tools">
                 free tools
               </Link>

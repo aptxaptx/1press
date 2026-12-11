@@ -10,7 +10,10 @@ const CODE = `<section class="${MARKER}">
   <button style="padding: 4px 8px; font-size: 13px; outline: none">Get started</button>
 </section>`;
 
-test('paste, check, roast, copy the fix prompt, share and open the shared result', async ({ page, context }) => {
+test('paste, check, roast, copy the fix prompt, share and open the shared result', async ({
+  page,
+  context,
+}) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/check');
   await expect(page.getByRole('heading', { level: 1, name: 'Taste checker' })).toBeVisible();
@@ -78,7 +81,9 @@ test('upload a file and check it in the browser', async ({ page }) => {
   await page.getByLabel('File to check').setInputFiles({
     name: 'styles.css',
     mimeType: 'text/css',
-    buffer: Buffer.from('.btn { font-size: 13px; padding: 3px 7px; outline: none; box-shadow: 0 0 60px #a855f7; }\n.h { font-size: 61px; font-weight: 900; }'),
+    buffer: Buffer.from(
+      '.btn { font-size: 13px; padding: 3px 7px; outline: none; box-shadow: 0 0 60px #a855f7; }\n.h { font-size: 61px; font-weight: 900; }',
+    ),
   });
   await expect(page.getByTestId('check-score')).toBeVisible();
   await expect(page.getByText('Read as CSS.')).toBeVisible();
@@ -89,7 +94,9 @@ test('URL mode refuses private addresses', async ({ page }) => {
   await page.getByRole('tab', { name: 'Check a URL' }).click();
   await page.getByRole('textbox', { name: 'Page URL' }).fill('http://127.0.0.1/admin');
   await page.getByRole('button', { name: 'Check', exact: true }).click();
-  await expect(page.getByRole('form', { name: 'Taste checker' }).getByRole('alert')).toHaveText('Private and local addresses cannot be checked.');
+  await expect(page.getByRole('form', { name: 'Taste checker' }).getByRole('alert')).toHaveText(
+    'Private and local addresses cannot be checked.',
+  );
   await expect(page.getByTestId('check-score')).toHaveCount(0);
 });
 

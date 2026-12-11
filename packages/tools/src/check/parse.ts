@@ -3,7 +3,17 @@
  * rendering: CSS, HTML, JSX/TSX (Vue and Svelte are treated as HTML plus CSS). Extracts the facts
  * the code rules need. Never throws; input is capped at 200 KB.
  */
-import { composite, contrastRatio, extractColors, hslToRgb, parseColor, rgbToHsl, chroma, hue, toHex } from '@1press/taste/color';
+import {
+  composite,
+  contrastRatio,
+  extractColors,
+  hslToRgb,
+  parseColor,
+  rgbToHsl,
+  chroma,
+  hue,
+  toHex,
+} from '@1press/taste/color';
 import type { RGBA } from '@1press/taste/color';
 
 export const MAX_INPUT = 200_000;
@@ -139,7 +149,10 @@ export function emptyFacts(kind: CodeKind = 'text', length = 0, truncated = fals
 
 const EMOJI_RE = /\p{Extended_Pictographic}/gu;
 /** Extended_Pictographic code points that are ordinary typography, not emoji icons. */
-const NOT_EMOJI = new Set([0xa9, 0xae, 0x203c, 0x2049, 0x2122, 0x2139, 0x2194, 0x2195, 0x2196, 0x2197, 0x2198, 0x2199, 0x21a9, 0x21aa]);
+const NOT_EMOJI = new Set([
+  0xa9, 0xae, 0x203c, 0x2049, 0x2122, 0x2139, 0x2194, 0x2195, 0x2196, 0x2197, 0x2198, 0x2199,
+  0x21a9, 0x21aa,
+]);
 
 /** Emoji characters in a string, skipping (c), (r), (tm) and plain arrows. */
 export function findEmoji(text: string): string[] {
@@ -245,10 +258,14 @@ function isMono(name: string): boolean {
 
 function primaryFamily(value: string): string | null {
   const first = splitTopLevel(value)[0] ?? '';
-  let name = first.replace(/^['"]|['"]$/g, '').trim().toLowerCase();
+  let name = first
+    .replace(/^['"]|['"]$/g, '')
+    .trim()
+    .toLowerCase();
   if (name.startsWith('var(')) return null;
   if (SKIP_FAMILIES.has(name)) return null;
-  if (GENERIC_FAMILIES.has(name)) name = name === 'serif' || name === 'ui-serif' ? 'default-serif' : 'default-sans';
+  if (GENERIC_FAMILIES.has(name))
+    name = name === 'serif' || name === 'ui-serif' ? 'default-serif' : 'default-sans';
   if (name === 'monospace' || name === 'ui-monospace') name = 'default-mono';
   return name;
 }
@@ -290,12 +307,28 @@ export const TAILWIND_500: Record<string, string> = {
 };
 const NEUTRAL_PALETTES = new Set(['slate', 'gray', 'zinc', 'neutral', 'stone']);
 const NEUTRAL_L: Record<string, number> = {
-  '50': 0.98, '100': 0.96, '200': 0.91, '300': 0.84, '400': 0.65, '600': 0.31,
-  '700': 0.24, '800': 0.15, '900': 0.09, '950': 0.04,
+  '50': 0.98,
+  '100': 0.96,
+  '200': 0.91,
+  '300': 0.84,
+  '400': 0.65,
+  '600': 0.31,
+  '700': 0.24,
+  '800': 0.15,
+  '900': 0.09,
+  '950': 0.04,
 };
 const CHROMA_L: Record<string, number> = {
-  '50': 0.97, '100': 0.93, '200': 0.86, '300': 0.77, '400': 0.67, '600': 0.5,
-  '700': 0.42, '800': 0.35, '900': 0.29, '950': 0.18,
+  '50': 0.97,
+  '100': 0.93,
+  '200': 0.86,
+  '300': 0.77,
+  '400': 0.67,
+  '600': 0.5,
+  '700': 0.42,
+  '800': 0.35,
+  '900': 0.29,
+  '950': 0.18,
 };
 
 /** Approximate a Tailwind palette color such as ("blue", "600"). */
@@ -313,17 +346,51 @@ export function tailwindColor(palette: string, shade: string): RGBA | null {
 }
 
 const TW_TEXT_SIZES: Record<string, number> = {
-  xs: 12, sm: 14, base: 16, lg: 18, xl: 20, '2xl': 24, '3xl': 30, '4xl': 36, '5xl': 48,
-  '6xl': 60, '7xl': 72, '8xl': 96, '9xl': 128,
+  xs: 12,
+  sm: 14,
+  base: 16,
+  lg: 18,
+  xl: 20,
+  '2xl': 24,
+  '3xl': 30,
+  '4xl': 36,
+  '5xl': 48,
+  '6xl': 60,
+  '7xl': 72,
+  '8xl': 96,
+  '9xl': 128,
 };
 const TW_WEIGHTS: Record<string, number> = {
-  thin: 100, extralight: 200, light: 300, normal: 400, medium: 500, semibold: 600, bold: 700,
-  extrabold: 800, black: 900,
+  thin: 100,
+  extralight: 200,
+  light: 300,
+  normal: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+  extrabold: 800,
+  black: 900,
 };
 const TW_RADII: Record<string, number> = {
-  none: 0, sm: 2, '': 4, md: 6, lg: 8, xl: 12, '2xl': 16, '3xl': 24, full: 9999,
+  none: 0,
+  sm: 2,
+  '': 4,
+  md: 6,
+  lg: 8,
+  xl: 12,
+  '2xl': 16,
+  '3xl': 24,
+  full: 9999,
 };
-const TW_SHADOW_BLUR: Record<string, number> = { sm: 2, '': 3, md: 6, lg: 15, xl: 25, '2xl': 50, inner: 4 };
+const TW_SHADOW_BLUR: Record<string, number> = {
+  sm: 2,
+  '': 3,
+  md: 6,
+  lg: 15,
+  xl: 25,
+  '2xl': 50,
+  inner: 4,
+};
 
 /** A Tailwind color token like "blue-500", "white", "[#333]" with optional "/50" opacity. */
 function twColorToken(token: string): RGBA | null {
@@ -336,7 +403,8 @@ function twColorToken(token: string): RGBA | null {
   let c: RGBA | null = null;
   if (name === 'white') c = { r: 255, g: 255, b: 255, a: 1 };
   else if (name === 'black') c = { r: 0, g: 0, b: 0, a: 1 };
-  else if (name.startsWith('[') && name.endsWith(']')) c = parseColor(name.slice(1, -1).replace(/_/g, ' '));
+  else if (name.startsWith('[') && name.endsWith(']'))
+    c = parseColor(name.slice(1, -1).replace(/_/g, ' '));
   else {
     const m = /^([a-z]+)-(\d{2,3})$/.exec(name);
     if (m) c = tailwindColor(m[1] ?? '', m[2] ?? '');
@@ -364,7 +432,10 @@ function parseDecls(body: string): Decl[] {
     const i = part.indexOf(':');
     if (i <= 0) continue;
     const prop = part.slice(0, i).trim().toLowerCase();
-    const value = part.slice(i + 1).replace(/!important/i, '').trim();
+    const value = part
+      .slice(i + 1)
+      .replace(/!important/i, '')
+      .trim();
     if (!/^-{0,2}[a-z][a-z0-9-]*$/.test(prop) || value === '') continue;
     out.push({ prop, value });
   }
@@ -389,7 +460,8 @@ function parseStyleObject(src: string): Decl[] {
     const key = (m[1] ?? '').replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
     let value = m[2] ?? '';
     if (/^['"]/.test(value)) value = value.slice(1, -1);
-    else if (/size|padding|margin|gap|radius|height|width|spacing/.test(key) && value !== '0') value = `${value}px`;
+    else if (/size|padding|margin|gap|radius|height|width|spacing/.test(key) && value !== '0')
+      value = `${value}px`;
     out.push({ prop: key, value });
   }
   return out;
@@ -424,9 +496,12 @@ class Collector {
 
   resolve(value: string, depth = 0): string {
     if (depth > 5 || !value.includes('var(')) return value;
-    const next = value.replace(/var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*(?:\([^()]*\))?[^()]*))?\)/g, (_m, name: string, fb?: string) => {
-      return this.vars[name] ?? fb ?? '';
-    });
+    const next = value.replace(
+      /var\(\s*(--[\w-]+)\s*(?:,\s*([^()]*(?:\([^()]*\))?[^()]*))?\)/g,
+      (_m, name: string, fb?: string) => {
+        return this.vars[name] ?? fb ?? '';
+      },
+    );
     return this.resolve(next, depth + 1);
   }
 
@@ -444,7 +519,8 @@ class Collector {
 
   addGradient(value: string, colors: RGBA[]): void {
     this.facts.gradients.push({ value: value.slice(0, 120), colors });
-    if (colors.some((c) => chroma(c) > 0.25 && hue(c) >= 230 && hue(c) <= 320)) this.facts.ai.purpleGradient = true;
+    if (colors.some((c) => chroma(c) > 0.25 && hue(c) >= 230 && hue(c) <= 320))
+      this.facts.ai.purpleGradient = true;
   }
 
   addShadow(value: string, where: string): void {
@@ -525,11 +601,13 @@ class Collector {
       case 'filter':
       case 'backdrop-filter':
       case '-webkit-backdrop-filter':
-        if (/blur\(/.test(lower)) this.facts.effects.push(`${prop}: ${lower.slice(0, 40)} on ${where}`);
+        if (/blur\(/.test(lower))
+          this.facts.effects.push(`${prop}: ${lower.slice(0, 40)} on ${where}`);
         break;
       case 'animation':
       case 'animation-name':
-        if (/pulse|bounce|glow|shimmer|float|wiggle|ping/.test(lower)) this.facts.effects.push(`animation ${lower.slice(0, 40)} on ${where}`);
+        if (/pulse|bounce|glow|shimmer|float|wiggle|ping/.test(lower))
+          this.facts.effects.push(`animation ${lower.slice(0, 40)} on ${where}`);
         break;
       case 'background-clip':
       case '-webkit-background-clip':
@@ -538,14 +616,22 @@ class Collector {
       default:
         break;
     }
-    if (/^(margin|padding)(-(top|right|bottom|left|inline|block)(-(start|end))?)?$|^(row-|column-|grid-)?gap$/.test(prop)) {
+    if (
+      /^(margin|padding)(-(top|right|bottom|left|inline|block)(-(start|end))?)?$|^(row-|column-|grid-)?gap$/.test(
+        prop,
+      )
+    ) {
       for (const tok of lower.split(/\s+/)) {
         const n = parseLength(tok);
         if (n !== null && n !== 0) this.facts.spacing.push(round1(Math.abs(n)));
       }
     }
     if (/gradient\(/.test(lower)) this.addGradient(lower, extractColors(lower));
-    if (/^(color|background|background-color|background-image|border|border-[a-z-]*color|border(-top|-right|-bottom|-left)?|outline|outline-color|fill|stroke|box-shadow|text-shadow|caret-color|accent-color|text-decoration-color)$/.test(prop)) {
+    if (
+      /^(color|background|background-color|background-image|border|border-[a-z-]*color|border(-top|-right|-bottom|-left)?|outline|outline-color|fill|stroke|box-shadow|text-shadow|caret-color|accent-color|text-decoration-color)$/.test(
+        prop,
+      )
+    ) {
       // Keep the variable name and selector in the source so status colors stay semantic.
       const source = `${prop}: ${raw.trim().slice(0, 40)} (${where})`;
       for (const c of extractColors(lower)) this.addColor(c, source);
@@ -580,12 +666,18 @@ class Collector {
     if (/:invalid|error|invalid|aria-invalid/.test(sel)) this.facts.states.errorState = true;
     if (/empty/.test(sel)) this.facts.states.emptyState = true;
     const plain = !/:(hover|focus|active|disabled|visited)/.test(sel);
-    if (plain && /(^|[\s,>+~])button\b|\.btn\b|\.button\b|\[role=.?button/.test(sel)) this.facts.states.buttons++;
-    if (plain && /(^|[\s,>+~])(input|select|textarea)\b|\.input\b/.test(sel)) this.facts.states.inputs++;
+    if (plain && /(^|[\s,>+~])button\b|\.btn\b|\.button\b|\[role=.?button/.test(sel))
+      this.facts.states.buttons++;
+    if (plain && /(^|[\s,>+~])(input|select|textarea)\b|\.input\b/.test(sel))
+      this.facts.states.inputs++;
 
     // Focus outline removed, and replacements.
     const outline = (map['outline'] ?? '').trim().toLowerCase();
-    const removes = outline === 'none' || outline === '0' || outline === '0px' || (map['outline-style'] ?? '') === 'none';
+    const removes =
+      outline === 'none' ||
+      outline === '0' ||
+      outline === '0px' ||
+      (map['outline-style'] ?? '') === 'none';
     if (/:focus/.test(sel)) {
       const replaces =
         (map['box-shadow'] !== undefined && map['box-shadow'] !== 'none') ||
@@ -605,21 +697,42 @@ class Collector {
     // Eyebrow labels: small uppercase text with letter spacing.
     const size = map['font-size'] !== undefined ? parseFontSize(map['font-size']) : null;
     const ls = (map['letter-spacing'] ?? '').trim();
-    if ((map['text-transform'] ?? '').trim() === 'uppercase' && ls && ls !== 'normal' && ls !== '0' && (size === null || size <= 14)) {
+    if (
+      (map['text-transform'] ?? '').trim() === 'uppercase' &&
+      ls &&
+      ls !== 'normal' &&
+      ls !== '0' &&
+      (size === null || size <= 14)
+    ) {
       this.facts.eyebrows.push(where);
     }
 
     // Touch targets.
-    if (/(^|[\s,>+~])(button|a|input|select)\b|\.btn\b|\.button\b|icon-?button|\[role=.?button/.test(sel)) {
+    if (
+      /(^|[\s,>+~])(button|a|input|select)\b|\.btn\b|\.button\b|icon-?button|\[role=.?button/.test(
+        sel,
+      )
+    ) {
       const h = map['height'] !== undefined ? parseLength(map['height']) : null;
       const minH = map['min-height'] !== undefined ? parseLength(map['min-height']) : null;
       const eff = Math.max(h ?? 0, minH ?? 0);
-      if ((h !== null || minH !== null) && eff > 0 && eff < 44) this.facts.smallTargets.push(`${where} (${round1(eff)}px tall)`);
+      if ((h !== null || minH !== null) && eff > 0 && eff < 44)
+        this.facts.smallTargets.push(`${where} (${round1(eff)}px tall)`);
     }
 
     // Cards: radius >= 12 with a shadow.
-    const radius = map['border-radius'] !== undefined ? parseLength(map['border-radius'].split(/\s+/)[0] ?? '') : null;
-    if (radius !== null && radius >= 12 && radius < 100 && map['box-shadow'] && map['box-shadow'] !== 'none') this.cssCards++;
+    const radius =
+      map['border-radius'] !== undefined
+        ? parseLength(map['border-radius'].split(/\s+/)[0] ?? '')
+        : null;
+    if (
+      radius !== null &&
+      radius >= 12 &&
+      radius < 100 &&
+      map['box-shadow'] &&
+      map['box-shadow'] !== 'none'
+    )
+      this.cssCards++;
 
     // Color pairs.
     const fgRaw = map['color'];
@@ -628,15 +741,18 @@ class Collector {
     let bg: RGBA | null = null;
     if (bgRaw !== undefined) {
       bg = parseColor(bgRaw.trim()) ?? extractColors(bgRaw)[0] ?? null;
-      if (bg && bg.a < 1 && !/gradient/.test(bgRaw)) bg = composite(bg, this.pageBg ?? { r: 255, g: 255, b: 255, a: 1 });
+      if (bg && bg.a < 1 && !/gradient/.test(bgRaw))
+        bg = composite(bg, this.pageBg ?? { r: 255, g: 255, b: 255, a: 1 });
     }
     if (bg && bg.a >= 0.99) {
       this.declaredBgs.push(bg);
       if (/^(html|body|:root)$|(^|,)\s*(html|body|:root)\s*(,|$)/.test(sel)) this.pageBg = bg;
     }
-    const weight = map['font-weight'] !== undefined ? (parseWeight(map['font-weight']) ?? 400) : 400;
+    const weight =
+      map['font-weight'] !== undefined ? (parseWeight(map['font-weight']) ?? 400) : 400;
     if (fg && fg.a > 0.05) {
-      if (bg && bg.a >= 0.99) this.facts.colorPairs.push({ fg, bg, size: size ?? 16, weight, where, explicit: true });
+      if (bg && bg.a >= 0.99)
+        this.facts.colorPairs.push({ fg, bg, size: size ?? 16, weight, where, explicit: true });
       else if (!bg) this.loosePairs.push({ fg, size: size ?? 16, weight, where });
     }
   }
@@ -644,7 +760,11 @@ class Collector {
   /* -------------------------------------------------------------------------------------- */
 
   /** Tailwind classes of one element. Returns the style that matters for pairs and checks. */
-  classes(classes: string[], tag: string, where: string): ElStyle & { flags: Set<string>; height?: number } {
+  classes(
+    classes: string[],
+    tag: string,
+    where: string,
+  ): ElStyle & { flags: Set<string>; height?: number } {
     const st: ElStyle & { flags: Set<string>; height?: number } = { flags: new Set() };
     const gradientStops: RGBA[] = [];
     let hasGradient = false;
@@ -654,15 +774,22 @@ class Collector {
       const parts = rawCls.replace(/^!/, '').split(':');
       const base = (parts.pop() ?? '').replace(/^!/, '');
       const variants = parts;
-      const stateVariant = variants.find((v) => /^(hover|focus|focus-visible|focus-within|active|disabled|group-hover|aria-disabled|dark|peer-|invalid|aria-invalid)/.test(v));
+      const stateVariant = variants.find((v) =>
+        /^(hover|focus|focus-visible|focus-within|active|disabled|group-hover|aria-disabled|dark|peer-|invalid|aria-invalid)/.test(
+          v,
+        ),
+      );
       for (const v of variants) {
         if (v === 'hover' || v === 'group-hover') this.facts.states.hover++;
-        if (v === 'focus' || v === 'focus-visible' || v === 'focus-within') this.facts.states.focus++;
+        if (v === 'focus' || v === 'focus-visible' || v === 'focus-within')
+          this.facts.states.focus++;
         if (v === 'disabled' || v === 'aria-disabled') this.facts.states.disabled++;
-        if (v === 'invalid' || v === 'aria-invalid' || v.startsWith('peer-invalid')) this.facts.states.errorState = true;
+        if (v === 'invalid' || v === 'aria-invalid' || v.startsWith('peer-invalid'))
+          this.facts.states.errorState = true;
       }
       if (variants.some((v) => v.startsWith('focus'))) {
-        if (/^(ring|outline-(?!none)|border|shadow|bg-|underline)/.test(base)) st.flags.add('focus-replacement');
+        if (/^(ring|outline-(?!none)|border|shadow|bg-|underline)/.test(base))
+          st.flags.add('focus-replacement');
       }
       if (base === 'outline-none' || base === 'outline-0') st.flags.add('outline-none');
       const primary = !stateVariant;
@@ -685,7 +812,11 @@ class Collector {
         }
         continue;
       }
-      if ((m = /^font-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)$/.exec(base))) {
+      if (
+        (m = /^font-(thin|extralight|light|normal|medium|semibold|bold|extrabold|black)$/.exec(
+          base,
+        ))
+      ) {
         const n = TW_WEIGHTS[m[1] ?? ''] ?? 400;
         this.facts.fontWeights.push(n);
         if (primary) st.weight = n;
@@ -714,7 +845,12 @@ class Collector {
       if (base === 'text-transparent') st.flags.add('transparent');
 
       // Colors
-      if ((m = /^(text|bg|from|via|to|border(?:-[trblxy])?|ring|ring-offset|fill|stroke|divide|outline|decoration|accent|caret|placeholder|shadow)-(.+)$/.exec(base))) {
+      if (
+        (m =
+          /^(text|bg|from|via|to|border(?:-[trblxy])?|ring|ring-offset|fill|stroke|divide|outline|decoration|accent|caret|placeholder|shadow)-(.+)$/.exec(
+            base,
+          ))
+      ) {
         const kind = m[1] ?? '';
         const c = twColorToken(m[2] ?? '');
         if (c) {
@@ -735,7 +871,12 @@ class Collector {
       }
 
       // Shape
-      if ((m = /^rounded(?:-(?:t|r|b|l|tl|tr|bl|br|s|e|ss|se|es|ee))?(?:-(none|sm|md|lg|xl|2xl|3xl|full|\[[^\]]+\]))?$/.exec(base))) {
+      if (
+        (m =
+          /^rounded(?:-(?:t|r|b|l|tl|tr|bl|br|s|e|ss|se|es|ee))?(?:-(none|sm|md|lg|xl|2xl|3xl|full|\[[^\]]+\]))?$/.exec(
+            base,
+          ))
+      ) {
         const key = m[1] ?? '';
         let n: number | null | undefined;
         if (key.startsWith('[')) n = parseLength(key.slice(1, -1));
@@ -757,10 +898,16 @@ class Collector {
       }
 
       // Spacing
-      if ((m = /^-?(p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y)-(\d+(?:\.\d+)?|\[[^\]]+\])$/.exec(base))) {
+      if (
+        (m =
+          /^-?(p|px|py|pt|pr|pb|pl|ps|pe|m|mx|my|mt|mr|mb|ml|ms|me|gap|gap-x|gap-y|space-x|space-y)-(\d+(?:\.\d+)?|\[[^\]]+\])$/.exec(
+            base,
+          ))
+      ) {
         const v = m[2] ?? '';
         const n = v.startsWith('[') ? parseLength(v.slice(1, -1)) : parseFloat(v) * 4;
-        if (n !== null && Number.isFinite(n) && n !== 0) this.facts.spacing.push(round1(Math.abs(n)));
+        if (n !== null && Number.isFinite(n) && n !== 0)
+          this.facts.spacing.push(round1(Math.abs(n)));
         continue;
       }
 
@@ -768,7 +915,8 @@ class Collector {
       if ((m = /^(h|size|min-h)-(\d+(?:\.\d+)?|\[[^\]]+\])$/.exec(base)) && primary) {
         const v = m[2] ?? '';
         const n = v.startsWith('[') ? parseLength(v.slice(1, -1)) : parseFloat(v) * 4;
-        if (n !== null && Number.isFinite(n)) st.height = m[1] === 'min-h' ? Math.max(st.height ?? 0, n) : n;
+        if (n !== null && Number.isFinite(n))
+          st.height = m[1] === 'min-h' ? Math.max(st.height ?? 0, n) : n;
         continue;
       }
 
@@ -791,7 +939,11 @@ class Collector {
       this.facts.focus.removed = true;
       this.facts.focus.evidence.push(`outline-none on <${tag}>`);
     } else if (st.flags.has('focus-replacement')) this.focusReplacement = true;
-    if (st.flags.has('uppercase') && st.flags.has('tracking') && (st.size === undefined || st.size <= 14)) {
+    if (
+      st.flags.has('uppercase') &&
+      st.flags.has('tracking') &&
+      (st.size === undefined || st.size <= 14)
+    ) {
       this.facts.eyebrows.push(where);
     }
     return st;
@@ -808,8 +960,23 @@ function round1(n: number): number {
 
 const TAG_RE =
   /<!--[\s\S]*?-->|<\/([A-Za-z][\w.:-]*)?\s*>|<([A-Za-z][\w.:-]*)((?:[^>"'{}]|"[^"]*"|'[^']*'|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})*)>|<>/g;
-const ATTR_RE = /([\w:.@-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\})/g;
-const VOID = new Set(['img', 'input', 'br', 'hr', 'meta', 'link', 'source', 'area', 'col', 'embed', 'track', 'wbr', 'base']);
+const ATTR_RE =
+  /([\w:.@-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\})/g;
+const VOID = new Set([
+  'img',
+  'input',
+  'br',
+  'hr',
+  'meta',
+  'link',
+  'source',
+  'area',
+  'col',
+  'embed',
+  'track',
+  'wbr',
+  'base',
+]);
 const VISIBLE_ATTRS = new Set(['placeholder', 'aria-label', 'title', 'alt', 'label']);
 
 interface OpenEl {
@@ -921,25 +1088,38 @@ function walkMarkup(src: string, col: Collector, jsx: boolean): void {
       } else if (VISIBLE_ATTRS.has(name)) {
         const strs = quoted !== undefined ? [quoted] : stringLiterals(value);
         for (const s of strs) col.addText(decodeEntities(s));
-      } else if (name === 'fill' || name === 'stroke' || name === 'color' || name === 'stop-color' || name === 'stopcolor') {
+      } else if (
+        name === 'fill' ||
+        name === 'stroke' ||
+        name === 'color' ||
+        name === 'stop-color' ||
+        name === 'stopcolor'
+      ) {
         const c = parseColor(value.replace(/['"]/g, ''));
         if (c && value !== 'currentColor') col.addColor(c, `${name} attribute`);
       }
     }
     const bare = ` ${attrs.replace(ATTR_RE, ' ')} `;
-    const hasAttr = (n: string): boolean => attrMap[n] !== undefined || new RegExp(`\\s${n}(?=[\\s/]|$)`).test(bare);
+    const hasAttr = (n: string): boolean =>
+      attrMap[n] !== undefined || new RegExp(`\\s${n}(?=[\\s/]|$)`).test(bare);
 
     const where = `<${rawTag}${classes.length ? ` class="${classes.slice(0, 4).join(' ')}${classes.length > 4 ? ' ...' : ''}"` : ''}>`;
-    const style: ElStyle & { flags?: Set<string>; height?: number } = col.classes(classes, tag, where);
+    const style: ElStyle & { flags?: Set<string>; height?: number } = col.classes(
+      classes,
+      tag,
+      where,
+    );
     // Inline style declarations.
     for (const d of inlineStyle) {
       const v = col.decl(d.prop, d.value, where);
       if (d.prop === 'font-size') style.size = parseFontSize(v) ?? style.size;
       if (d.prop === 'font-weight') style.weight = parseWeight(v) ?? style.weight;
       if (d.prop === 'color') style.fg = parseColor(v) ?? style.fg;
-      if (d.prop === 'background' || d.prop === 'background-color') style.bg = parseColor(v) ?? style.bg;
+      if (d.prop === 'background' || d.prop === 'background-color')
+        style.bg = parseColor(v) ?? style.bg;
       if (d.prop === 'text-align' && v.trim() === 'center') style.centered = true;
-      if ((d.prop === 'height' || d.prop === 'min-height') && parseLength(v) !== null) style.height = parseLength(v) ?? undefined;
+      if ((d.prop === 'height' || d.prop === 'min-height') && parseLength(v) !== null)
+        style.height = parseLength(v) ?? undefined;
       if (d.prop === 'outline' && /^(none|0)$/.test(v.trim())) {
         col.facts.focus.removed = true;
         col.facts.focus.evidence.push(`inline outline: none on ${where}`);
@@ -952,7 +1132,10 @@ function walkMarkup(src: string, col: Collector, jsx: boolean): void {
       role === 'button' ||
       (tag === 'a' && classes.some((c) => /^(btn|button)\b/.test(c) || /^bg-/.test(c))) ||
       (tag === 'input' && /submit|button/.test(attrMap['type'] ?? ''));
-    const isInput = (tag === 'input' && !/hidden|submit|button/.test(attrMap['type'] ?? '')) || tag === 'select' || tag === 'textarea';
+    const isInput =
+      (tag === 'input' && !/hidden|submit|button/.test(attrMap['type'] ?? '')) ||
+      tag === 'select' ||
+      tag === 'textarea';
     const isHeading = /^h[1-6]$/.test(tag);
 
     if (isButton) col.facts.states.buttons++;
@@ -968,17 +1151,30 @@ function walkMarkup(src: string, col: Collector, jsx: boolean): void {
     }
 
     // Touch targets on interactive elements.
-    if ((isButton || tag === 'a' || isInput) && style.height !== undefined && style.height > 0 && style.height < 44) {
+    if (
+      (isButton || tag === 'a' || isInput) &&
+      style.height !== undefined &&
+      style.height > 0 &&
+      style.height < 44
+    ) {
       col.facts.smallTargets.push(`${where} (${round1(style.height)}px tall)`);
     }
 
     // Ancestors for inherited size, weight, background and centering.
     const chain = [...stack].reverse();
-    if (tag === 'h1' && (style.centered || chain.some((el) => el.style.centered))) col.facts.ai.centeredHero = true;
+    if (tag === 'h1' && (style.centered || chain.some((el) => el.style.centered)))
+      col.facts.ai.centeredHero = true;
 
-    if (style.fg && style.fg.a > 0.05 && !(style as { flags?: Set<string> }).flags?.has('transparent')) {
+    if (
+      style.fg &&
+      style.fg.a > 0.05 &&
+      !(style as { flags?: Set<string> }).flags?.has('transparent')
+    ) {
       const size = style.size ?? chain.find((el) => el.style.size !== undefined)?.style.size ?? 16;
-      const weight = style.weight ?? chain.find((el) => el.style.weight !== undefined)?.style.weight ?? (isHeading ? 700 : 400);
+      const weight =
+        style.weight ??
+        chain.find((el) => el.style.weight !== undefined)?.style.weight ??
+        (isHeading ? 700 : 400);
       let bgs: RGBA[] | null = null;
       for (const el of [{ style } as { style: ElStyle }, ...chain]) {
         if (el.style.bg && el.style.bg.a > 0.05) {
@@ -1029,7 +1225,13 @@ export function detectKind(input: string, filename?: string): CodeKind {
   const head = input.slice(0, 20_000);
   const hasTags = /<[A-Za-z][\w.-]*(\s[^>]*)?>/.test(head);
   if (hasTags && /className=|\bimport\s|\bexport\s|return\s*\(|=>\s*\(/.test(head)) return 'jsx';
-  if (hasTags && /<(html|body|div|section|main|header|p|span|button|a|img|style|template|h[1-6]|ul|form)\b/i.test(head)) return 'html';
+  if (
+    hasTags &&
+    /<(html|body|div|section|main|header|p|span|button|a|img|style|template|h[1-6]|ul|form)\b/i.test(
+      head,
+    )
+  )
+    return 'html';
   if (/[^{}]+\{[^{}]*[a-z-]+\s*:[^{}]*\}/i.test(head)) return 'css';
   return 'text';
 }
@@ -1065,14 +1267,19 @@ function run(src: string, kind: CodeKind, col: Collector): void {
   const cssSources: string[] = [];
   if (kind === 'css') cssSources.push(src);
   else if (kind !== 'text') {
-    for (const m of src.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) cssSources.push(m[1] ?? '');
+    for (const m of src.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi))
+      cssSources.push(m[1] ?? '');
     if (kind === 'jsx') {
-      for (const m of src.matchAll(/(?:styled(?:\.\w+|\([^)]*\))|css|createGlobalStyle|keyframes)\s*`([^`]*)`/g)) cssSources.push(m[1] ?? '');
+      for (const m of src.matchAll(
+        /(?:styled(?:\.\w+|\([^)]*\))|css|createGlobalStyle|keyframes)\s*`([^`]*)`/g,
+      ))
+        cssSources.push(m[1] ?? '');
     }
   }
   const rules = cssSources.flatMap((c) => parseCssRules(c));
   // Custom properties first, so var() resolves regardless of order.
-  for (const r of rules) for (const d of r.decls) if (d.prop.startsWith('--')) col.vars[d.prop] = d.value;
+  for (const r of rules)
+    for (const d of r.decls) if (d.prop.startsWith('--')) col.vars[d.prop] = d.value;
   // Page background first so translucent backgrounds composite over it.
   for (const r of rules) {
     if (/(^|,)\s*(html|body|:root)\s*(,|$)/.test(r.selector)) {
@@ -1093,7 +1300,12 @@ function run(src: string, kind: CodeKind, col: Collector): void {
     // next/font imports name the typeface.
     for (const m of src.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]next\/font\/google['"]/g)) {
       for (const name of (m[1] ?? '').split(',')) {
-        const n = name.trim().split(/\s+as\s+/)[0]?.replace(/_/g, ' ').trim().toLowerCase();
+        const n = name
+          .trim()
+          .split(/\s+as\s+/)[0]
+          ?.replace(/_/g, ' ')
+          .trim()
+          .toLowerCase();
         if (n) col.facts.fontFamilies.push(n);
       }
     }
@@ -1103,7 +1315,8 @@ function run(src: string, kind: CodeKind, col: Collector): void {
       for (const lit of stringLiterals(noImports)) {
         if (lit.length > 300) continue;
         const hasEmoji = findEmoji(lit).length > 0;
-        const looksLikeCopy = SENTENCE_RE.test(lit) && !/^[a-z0-9:[\]/.!#_\s-]+$/.test(lit) && !/[{}<>;=]/.test(lit);
+        const looksLikeCopy =
+          SENTENCE_RE.test(lit) && !/^[a-z0-9:[\]/.!#_\s-]+$/.test(lit) && !/[{}<>;=]/.test(lit);
         if (hasEmoji || looksLikeCopy) col.addText(lit);
       }
     }
@@ -1114,8 +1327,18 @@ function run(src: string, kind: CodeKind, col: Collector): void {
 
   // Heuristic states from raw text.
   if (/\.map\(/.test(src)) col.facts.states.lists++;
-  if (/aria-invalid|:invalid|\berror\b|\binvalid\b|text-red-|border-red-|text-destructive|is-invalid|errorMessage/i.test(src)) col.facts.states.errorState = true;
-  if (/\bempty\b|no results|nothing (here|yet|found)|\.length\s*===?\s*0|!\w+(\?)?\.length\b|\bno \w+ yet\b/i.test(src)) col.facts.states.emptyState = true;
+  if (
+    /aria-invalid|:invalid|\berror\b|\binvalid\b|text-red-|border-red-|text-destructive|is-invalid|errorMessage/i.test(
+      src,
+    )
+  )
+    col.facts.states.errorState = true;
+  if (
+    /\bempty\b|no results|nothing (here|yet|found)|\.length\s*===?\s*0|!\w+(\?)?\.length\b|\bno \w+ yet\b/i.test(
+      src,
+    )
+  )
+    col.facts.states.emptyState = true;
   if (/<form\b/i.test(src) && col.facts.states.forms === 0) col.facts.states.forms = 1;
 }
 
@@ -1131,7 +1354,16 @@ function finish(col: Collector, src: string, kind: CodeKind): void {
         const candidates = page ? [page] : [];
         if (!candidates.length) continue;
         const passesSomewhere = bgs.some((b) => contrastOk(p.fg, b, p.size, p.weight));
-        if (!passesSomewhere) for (const b of candidates) f.colorPairs.push({ fg: p.fg, bg: b, size: p.size, weight: p.weight, where: p.where, explicit: false });
+        if (!passesSomewhere)
+          for (const b of candidates)
+            f.colorPairs.push({
+              fg: p.fg,
+              bg: b,
+              size: p.size,
+              weight: p.weight,
+              where: p.where,
+              explicit: false,
+            });
       }
     }
     if (col.focusReplacement) f.focus.replaced = true;
@@ -1143,13 +1375,22 @@ function finish(col: Collector, src: string, kind: CodeKind): void {
 
     // AI-default signals.
     const families = new Set(f.fontFamilies);
-    f.ai.defaultFontOnly = kind !== 'text' && src.trim().length > 0 && [...families].every((x) => DEFAULT_FAMILIES.has(x));
+    f.ai.defaultFontOnly =
+      kind !== 'text' &&
+      src.trim().length > 0 &&
+      [...families].every((x) => DEFAULT_FAMILIES.has(x));
     const sig: string[] = [];
     if (f.ai.purpleGradient) sig.push('indigo or purple gradient');
     if (f.ai.gradientText) sig.push('gradient text (background-clip: text)');
-    if (f.ai.roundedShadowCards >= 2) sig.push(`${f.ai.roundedShadowCards} rounded cards with large shadows`);
+    if (f.ai.roundedShadowCards >= 2)
+      sig.push(`${f.ai.roundedShadowCards} rounded cards with large shadows`);
     if (f.ai.centeredHero) sig.push('centered hero headline');
-    if (f.ai.defaultFontOnly && (f.texts.length > 0 || f.fontSizes.length > 0)) sig.push(families.size ? `default typeface only (${[...families].join(', ')})` : 'no typeface chosen');
+    if (f.ai.defaultFontOnly && (f.texts.length > 0 || f.fontSizes.length > 0))
+      sig.push(
+        families.size
+          ? `default typeface only (${[...families].join(', ')})`
+          : 'no typeface chosen',
+      );
     f.ai.signals = sig;
   } catch {
     // Keep whatever was collected.

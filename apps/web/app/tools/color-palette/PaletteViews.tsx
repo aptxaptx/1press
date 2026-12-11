@@ -53,7 +53,12 @@ export function RampRows({ tokens }: { tokens: ColorTokens }) {
   return (
     <div className={p.ramps}>
       {RAMP_NAMES.map((r) => (
-        <RampRow key={r.key} label={r.label} ramp={tokens.ramps[r.key]} brandHex={r.key === 'brand' ? tokens.brand : undefined} />
+        <RampRow
+          key={r.key}
+          label={r.label}
+          ramp={tokens.ramps[r.key]}
+          brandHex={r.key === 'brand' ? tokens.brand : undefined}
+        />
       ))}
     </div>
   );
@@ -77,7 +82,17 @@ export function themeVars(t: ThemeColors): CSSProperties {
 }
 
 /** A small real-looking settings card drawn with one theme. */
-export function ThemeCard({ label, theme, style, children }: { label: string; theme: ThemeColors; style?: CSSProperties; children?: ReactNode }) {
+export function ThemeCard({
+  label,
+  theme,
+  style,
+  children,
+}: {
+  label: string;
+  theme: ThemeColors;
+  style?: CSSProperties;
+  children?: ReactNode;
+}) {
   return (
     <figure className={p.theme} style={{ ...themeVars(theme), ...style }}>
       <figcaption className={p.themeLabel}>{label}</figcaption>
@@ -88,7 +103,9 @@ export function ThemeCard({ label, theme, style, children }: { label: string; th
             Active
           </span>
         </div>
-        <p className={p.cardBody}>Your next invoice is $48 on 1 March. You can change seats at any time.</p>
+        <p className={p.cardBody}>
+          Your next invoice is $48 on 1 March. You can change seats at any time.
+        </p>
         <p className={p.cardMuted}>5 of 8 seats used</p>
         <div className={p.badges}>
           <span className={p.badge} data-tone="success">
@@ -141,12 +158,24 @@ function Level({ ratio }: { ratio: number }) {
   return <Tag tone="danger">Fail</Tag>;
 }
 
-function RatioCell({ theme, fg, bg }: { theme: ThemeColors; fg: keyof ThemeColors; bg: keyof ThemeColors }) {
+function RatioCell({
+  theme,
+  fg,
+  bg,
+}: {
+  theme: ThemeColors;
+  fg: keyof ThemeColors;
+  bg: keyof ThemeColors;
+}) {
   const pair = contrastGrid({ fg: theme[fg], bg: theme[bg] }).find((x) => x.fg === 'fg');
   const ratio = pair?.ratio ?? 1;
   return (
     <span className={p.ratioCell}>
-      <span className={p.pairChip} style={{ background: theme[bg], color: theme[fg] }} aria-hidden="true">
+      <span
+        className={p.pairChip}
+        style={{ background: theme[bg], color: theme[fg] }}
+        aria-hidden="true"
+      >
         Aa
       </span>
       <span className={p.ratio}>{ratio.toFixed(2)}:1</span>
@@ -162,7 +191,9 @@ export function ContrastTable({ tokens }: { tokens: ColorTokens }) {
       <h2 id="contrast-title" className={s.sectionTitle}>
         Contrast
       </h2>
-      <p className={s.help}>Body text needs 4.5:1 for AA and 7:1 for AAA. Large text and icons need 3:1.</p>
+      <p className={s.help}>
+        Body text needs 4.5:1 for AA and 7:1 for AAA. Large text and icons need 3:1.
+      </p>
       <Table
         caption="Contrast of key color pairs"
         head={['Pair', 'Light', 'Dark']}

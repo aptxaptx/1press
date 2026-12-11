@@ -8,7 +8,15 @@ import s from './tools.module.css';
  * A color field: native picker plus a text input that accepts hex, rgb() and hsl(). The text
  * stays as typed while invalid and only reports valid colors upward.
  */
-export function ColorInput({ label, value, onChange }: { label: string; value: string; onChange: (hex: string) => void }) {
+export function ColorInput({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (hex: string) => void;
+}) {
   const id = useId();
   const [text, setText] = useState(value);
   useEffect(() => setText(value), [value]);

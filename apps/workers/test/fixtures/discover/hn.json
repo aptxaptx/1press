@@ -1,92 +1,70 @@
 {
- "exhaustive": {
-  "nbHits": false,
-  "typo": true
- },
- "exhaustiveNbHits": false,
- "exhaustiveTypo": true,
- "hits": [
-  {
-   "_tags": [
-    "story",
-    "author_rapaivideo",
-    "story_50850928",
-    "show_hn"
-   ],
-   "author": "rapaivideo",
-   "children": [
-    50850958
-   ],
-   "created_at": "2026-12-11T10:07:41Z",
-   "created_at_i": 1796983661,
-   "num_comments": 1,
-   "objectID": "50850928",
-   "points": 2,
-   "story_id": 50850928,
-   "title": "Show HN: TrovePin \u2013 Interactive GTA 6 Map with 3.6k Tracked Locations",
-   "updated_at": "2026-12-11T10:12:40Z",
-   "url": "https://trovepin.com/"
+  "exhaustive": {
+    "nbHits": false,
+    "typo": true
   },
-  {
-   "_tags": [
-    "story",
-    "author_AccursedGalaxy",
-    "story_50850890",
-    "show_hn"
-   ],
-   "author": "AccursedGalaxy",
-   "children": [
-    50850946,
-    50850904
-   ],
-   "created_at": "2026-12-11T10:02:27Z",
-   "created_at_i": 1796983347,
-   "num_comments": 1,
-   "objectID": "50850890",
-   "points": 2,
-   "story_id": 50850890,
-   "title": "Show HN: Vk-evolve \u2013 Vulkan shader tuning for llama.cpp on AMD/Intel GPUs",
-   "updated_at": "2026-12-11T10:11:40Z",
-   "url": "https://accursedgalaxy.github.io/vk-evolve/"
+  "exhaustiveNbHits": false,
+  "exhaustiveTypo": true,
+  "hits": [
+    {
+      "_tags": ["story", "author_rapaivideo", "story_50850928", "show_hn"],
+      "author": "rapaivideo",
+      "children": [50850958],
+      "created_at": "2026-12-11T10:07:41Z",
+      "created_at_i": 1796983661,
+      "num_comments": 1,
+      "objectID": "50850928",
+      "points": 2,
+      "story_id": 50850928,
+      "title": "Show HN: TrovePin \u2013 Interactive GTA 6 Map with 3.6k Tracked Locations",
+      "updated_at": "2026-12-11T10:12:40Z",
+      "url": "https://trovepin.com/"
+    },
+    {
+      "_tags": ["story", "author_AccursedGalaxy", "story_50850890", "show_hn"],
+      "author": "AccursedGalaxy",
+      "children": [50850946, 50850904],
+      "created_at": "2026-12-11T10:02:27Z",
+      "created_at_i": 1796983347,
+      "num_comments": 1,
+      "objectID": "50850890",
+      "points": 2,
+      "story_id": 50850890,
+      "title": "Show HN: Vk-evolve \u2013 Vulkan shader tuning for llama.cpp on AMD/Intel GPUs",
+      "updated_at": "2026-12-11T10:11:40Z",
+      "url": "https://accursedgalaxy.github.io/vk-evolve/"
+    },
+    {
+      "_tags": ["story", "author_junson", "story_50850877", "show_hn"],
+      "author": "junson",
+      "children": [50850879],
+      "created_at": "2026-12-11T10:00:41Z",
+      "created_at_i": 1796983241,
+      "num_comments": 0,
+      "objectID": "50850877",
+      "points": 1,
+      "story_id": 50850877,
+      "title": "Show HN: Botarium \u2013 a field guide to the wild bots that visit my honeypots",
+      "updated_at": "2026-12-11T10:03:11Z",
+      "url": "https://botarium.org"
+    }
+  ],
+  "hitsPerPage": 3,
+  "nbHits": 517621,
+  "nbPages": 334,
+  "page": 0,
+  "params": "tags=show_hn&hitsPerPage=3&advancedSyntax=true&analyticsTags=backend",
+  "processingTimeMS": 1,
+  "processingTimingsMS": {
+    "_request": {
+      "queue": 1,
+      "roundTrip": 17
+    },
+    "fetch": {
+      "scanning": 1
+    },
+    "total": 1
   },
-  {
-   "_tags": [
-    "story",
-    "author_junson",
-    "story_50850877",
-    "show_hn"
-   ],
-   "author": "junson",
-   "children": [
-    50850879
-   ],
-   "created_at": "2026-12-11T10:00:41Z",
-   "created_at_i": 1796983241,
-   "num_comments": 0,
-   "objectID": "50850877",
-   "points": 1,
-   "story_id": 50850877,
-   "title": "Show HN: Botarium \u2013 a field guide to the wild bots that visit my honeypots",
-   "updated_at": "2026-12-11T10:03:11Z",
-   "url": "https://botarium.org"
-  }
- ],
- "hitsPerPage": 3,
- "nbHits": 517621,
- "nbPages": 334,
- "page": 0,
- "params": "tags=show_hn&hitsPerPage=3&advancedSyntax=true&analyticsTags=backend",
- "processingTimeMS": 1,
- "processingTimingsMS": {
-  "_request": {
-   "queue": 1,
-   "roundTrip": 17
-  },
-  "fetch": {
-   "scanning": 1
-  },
-  "total": 1
- },
- "query": "",
- "serverTimeMS": 2
+  "query": "",
+  "serverTimeMS": 2
 }

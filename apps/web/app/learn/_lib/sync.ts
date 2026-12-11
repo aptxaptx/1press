@@ -5,8 +5,7 @@ import { emptyProgress, mergeProgress, type LocalProgress } from '@1press/tools/
 import { currentUserId } from '../../tools/_lib/session';
 
 export type SyncResult =
-  | { ok: true; progress: LocalProgress }
-  | { ok: false; reason: 'signed-out' | 'invalid' | 'error' };
+  { ok: true; progress: LocalProgress } | { ok: false; reason: 'signed-out' | 'invalid' | 'error' };
 
 /**
  * Merge signed-out local Learn progress into the member's account (CLAUDE.md section 17).
@@ -37,12 +36,14 @@ function isProgress(v: unknown): v is LocalProgress {
 }
 
 export async function syncProgress(local: LocalProgress): Promise<SyncResult> {
-  if (!isProgress(local) || JSON.stringify(local).length > MAX_BYTES) return { ok: false, reason: 'invalid' };
+  if (!isProgress(local) || JSON.stringify(local).length > MAX_BYTES)
+    return { ok: false, reason: 'invalid' };
   const userId = await currentUserId();
   if (!userId) return { ok: false, reason: 'signed-out' };
   try {
     const progress = await as(userClaims(userId), async (sql) => {
-      const rows = await sql`select id, data from public.tool_saves where user_id = ${userId} and tool = ${TOOL} order by created_at limit 1`;
+      const rows =
+        await sql`select id, data from public.tool_saves where user_id = ${userId} and tool = ${TOOL} order by created_at limit 1`;
       const row = rows[0];
       const remote = row && isProgress(row.data) ? (row.data as LocalProgress) : emptyProgress();
       const merged = mergeProgress(local, remote);

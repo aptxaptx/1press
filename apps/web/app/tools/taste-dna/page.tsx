@@ -10,7 +10,7 @@ const tool = findTool('taste-dna')!;
 export const metadata: Metadata = {
   title: 'Taste DNA: the colors, fonts and rhythm of any website',
   description:
-    "Type any website and get its palette, typefaces, type scale, spacing rhythm and a one-line summary of its taste, as a card you can share.",
+    'Type any website and get its palette, typefaces, type scale, spacing rhythm and a one-line summary of its taste, as a card you can share.',
   alternates: { canonical: tool.href },
 };
 
@@ -44,14 +44,17 @@ export default function Page() {
             What you get
           </h2>
           <ul className={c.points}>
-            <li>The palette the site really uses, read from its computed styles, with each color&apos;s job.</li>
+            <li>
+              The palette the site really uses, read from its computed styles, with each
+              color&apos;s job.
+            </li>
             <li>Its typefaces, type scale and weights.</li>
             <li>Its spacing rhythm, corner radius and shadows.</li>
             <li>A one-line summary of its taste, as a card sized for sharing.</li>
           </ul>
           <p className={c.note}>
-            Only public pages are read. Every card credits the site it came from. To restyle your own app in a taste you
-            like, use <Link href="/press">Press my app</Link>.
+            Only public pages are read. Every card credits the site it came from. To restyle your
+            own app in a taste you like, use <Link href="/press">Press my app</Link>.
           </p>
         </section>
       </div>
