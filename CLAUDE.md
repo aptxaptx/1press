@@ -763,3 +763,19 @@ The owner likes fly.io's illustration style and design system. The site is now W
 - The brand layer follows section 30 and fly.io's feel: deep violet ink #241a47, coral primary pills #ff6f57, violet links, lavender tiles, Fraunces serif display heads (italic violet second line), grainy pastel gradient bands, and original hand-drawn ink-outline illustrations with character (balloon, floating islands of UI, the little press). Never reuse Fly.io artwork.
 Approved reference: docs/design-ref/1press-after-fly-light.png and -dark.png (home page as committed).
 Illustrations (2026-12-11): original hand-drawn set generated with Higgsfield lives in apps/web/public/illustrations/ on lane/design: hero.webp (light, transparent) and hero-night.webp (dark theme), mascot.webp (the little press), 404.webp, empty.webp (empty states), press.webp (Press my app), agents.webp (MCP / AI sections). Use them instead of the old SVG mascot everywhere; new ones must match this style (navy ink outlines, pastel lavender/pink/mint/cream fills, risograph grain, characters with dot eyes and rosy cheeks).
+
+## 45. OpenRouter for design (owner vision, 2026-12-11)
+
+1press is the OpenRouter for design: ONE search, API and MCP over every UI/UX reference on the internet. A builder or an agent asks once ("dark pricing page with yearly toggle") and gets the best answers across all sources, ranked, deduplicated, credited, with a link to each source. Sources are "providers"; 1press routes to them like OpenRouter routes to model providers.
+
+Providers to index (each gets an adapter in apps/workers/src/sources/<provider>.ts with a common interface: discover, fetch metadata, normalize, link):
+- Our own Explorer captures of real apps and sites (section 21): full screenshots, tokens, tags. This stays the core.
+- Open sources we may store and show: open-source design systems and component libraries (shadcn/ui and its registry, Radix, Material, Fluent, Carbon, Primer, Polaris, Atlassian, GOV.UK, Ant, Chakra, Mantine, HeroUI, 21st.dev public registry, Untitled UI free, Tailwind UI free samples), Figma Community files with permissive licenses, GitHub UI repos with OSI licenses, Storybook public instances.
+- Galleries and libraries (Mobbin, Refero, Page Flows, UI Sources, Godly, Land-book, Lapa Ninja, SaaS Landing Page, Landingfolio, One Page Love, Awwwards, SiteInspire, Dribbble, Behance, Screenlane, Collect UI, Muzli, Design Vault and others): index only what their terms and robots.txt allow, preferably through an official API, feed, sitemap or a partnership. Store title, tags, source URL and at most a small thumbnail where allowed; never rehost full images, never bypass logins or paywalls, never copy paid content. Results deep-link to the provider (with attribution and, later, partner/affiliate deals), exactly like OpenRouter sends traffic to the provider.
+- Per-provider policy record in the database (providers table: name, url, access method, robots/terms status, what we may store, rate limit, last reviewed, contact). An adapter that has no "allowed" policy record does not run.
+
+Routing and ranking: one normalized schema (item, platform, screen type, UI elements, flow, style, colors, source, license, quality score), hybrid search across providers, dedupe the same app/screen seen in several places (perceptual hash + URL), rank by taste score, freshness and provider trust; filters by provider and license; "open license only" toggle for agents that will copy code.
+
+Surfaces: /sources (all providers with counts, access type and last sync), a provider filter in search, provider field in every MCP/API result, and a public status of every adapter. The MCP and Skill (section 44) search across all providers by default.
+
+Built by an eighth lane, `sources` (worktree ~/1press-lanes/sources, branch lane/sources, port 3007, run by run-sources.sh). Main merges it like the others and writes REPORT.md only after docs/lanes/sources.DONE also exists.
