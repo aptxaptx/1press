@@ -64,7 +64,9 @@ export default async function EditSystemPage({ params, searchParams }: Props) {
       {row.ownerId === user.id && row.visibility === 'private' && row.currentVersionId ? (
         <form action={submitForPublicReview} className={s.ownerBar}>
           <input type="hidden" name="systemId" value={row.id} />
-          <p className={k.muted}>Only you can see this system. Curators review it before it goes public.</p>
+          <p className={k.muted}>
+            Only you can see this system. Curators review it before it goes public.
+          </p>
           <button type="submit" className={k.buttonSecondary}>
             Submit for public review
           </button>

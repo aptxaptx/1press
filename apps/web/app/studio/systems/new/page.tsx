@@ -42,8 +42,8 @@ export default async function NewSystemPage() {
         </nav>
         <h1 className={k.title}>New design system</h1>
         <p className={k.lede}>
-          Starts from the 1press tokens. Change what you like; the preview follows. A curator reviews
-          new public systems before they go live.
+          Starts from the 1press tokens. Change what you like; the preview follows. A curator
+          reviews new public systems before they go live.
         </p>
       </header>
       <SystemEditor
