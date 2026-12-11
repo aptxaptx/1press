@@ -4,6 +4,7 @@
  *   --target N        apps to reach (default 100); the list is padded 15% for failures
  *   --concurrency N   explore jobs at once (default 4)
  *   --pages N         pages per app (default 14)
+ *   --skip-captured   leave out apps that already have current screens
  *   --dry-run         print the app list and stop
  * Jobs go through the queue (explorer_jobs), so failures, costs and replays show in /admin.
  */
@@ -17,6 +18,7 @@ import { makeHandlers, type ExploreJob } from '../pipeline/handlers';
 import { queue, runWorker } from '../queue';
 import { SEED_APPS } from '../seed/apps';
 import { WAVE2_APPS } from '../seed/wave2';
+import { WAVE3_APPS } from '../seed/wave3';
 import { explorerReport } from './report';
 
 /** Free hosting subdomains: personal pages and demos, not products (D-engine-21). */
@@ -24,7 +26,7 @@ const SHARED_HOSTS =
   /\.(github\.io|gitlab\.io|vercel\.app|netlify\.app|pages\.dev|herokuapp\.com|substack\.com|notion\.site|framer\.website|webflow\.io|glitch\.me|replit\.app)$/;
 
 export async function buildPlan(sql: Sql, target: number, pages: number): Promise<ExploreJob[]> {
-  const jobs: ExploreJob[] = [...SEED_APPS, ...WAVE2_APPS].map((a) => ({
+  const jobs: ExploreJob[] = [...SEED_APPS, ...WAVE2_APPS, ...WAVE3_APPS].map((a) => ({
     app: { ...a, seedPaths: a.paths, seedFlow: a.flow },
     maxPages: pages,
     videoPages: 2,
@@ -71,6 +73,7 @@ async function main() {
       target: { type: 'string', default: '100' },
       concurrency: { type: 'string', default: '4' },
       pages: { type: 'string', default: '14' },
+      'skip-captured': { type: 'boolean', default: false },
       'dry-run': { type: 'boolean', default: false },
     },
   });
@@ -87,7 +90,17 @@ async function main() {
       });
       log('discover', r);
     }
-    const plan = await buildPlan(sql, Number(values.target), Number(values.pages));
+    let plan = await buildPlan(sql, Number(values.target), Number(values.pages));
+    if (values['skip-captured']) {
+      const have = new Set(
+        (
+          await sql<{ slug: string }[]>`
+            select distinct a.slug from public.apps a
+            join public.screens s on s.app_id = a.id and s.superseded_at is null`
+        ).map((r) => r.slug),
+      );
+      plan = plan.filter((j) => !have.has(j.app.slug));
+    }
     log(
       `plan: ${plan.length} apps`,
       plan.map((j) => j.app.slug),
