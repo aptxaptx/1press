@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Skill EVAL scored (1press 1.8 vs baseline 0.5); `docs/lanes/skill.DONE`. Engine P4-12 scale crawl on `onepress_engine` at concurrency 5 / pages 14.
+- Skill EVAL scored (1press 2.0 vs baseline 0.5); `docs/lanes/skill.DONE`. Engine P4-12 scale crawl on `onepress_engine` at concurrency 5 / pages 14.
 - Open source docs: user-facing README / CONTRIBUTING / `/docs/*` focus on Skill, MCP and CLI only; system map moved to `docs/internal/`.
 - Open source: Agent Skill (`skills/1press`), Claude Code plugin + marketplace, `/docs/mcp` `/docs/api` `/docs/cli` `/docs/skills`, CONTRIBUTING.md, `@1press/install` client snippets, downloadable `1press.zip`. P7-03/04/06 ticked.
 - Sources (section 45): providers migration, policy-gated adapters, `/sources` pages, vitest policy tests.
