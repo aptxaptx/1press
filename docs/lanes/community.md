@@ -5,7 +5,7 @@ Worktree ~/1press-lanes/community, branch lane/community, dev port 3005. Owns ph
 ## Checklist
 
 ### Phase 6. Creators
-- [ ] P6-01 Creator schema
+- [x] P6-01 Creator schema
 - [ ] P6-02 Profile page
 - [ ] P6-03 Applications and invites
 - [ ] P6-04 Studio for patterns
