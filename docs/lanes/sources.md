@@ -13,12 +13,11 @@ Worktree ~/1press-lanes/sources, branch lane/sources, port 3007. Spec: CLAUDE.md
 - [x] S-07 `/sources` and `/sources/[provider]` pages
 - [x] S-08 `/api/sources` JSON for status; request MCP provider field via requests.md
 - [x] S-09 Vitest + self-check on changed packages
-- [ ] S-10 Lane gate notes + `docs/lanes/sources.DONE`
+- [x] S-10 Lane gate notes + `docs/lanes/sources.DONE`
 
 ## Next steps
 
-1. S-10: senior review of /sources + adapters, write `docs/lanes/sources.DONE`, stop.
-2. Main still owns shared search provider filter / open-license toggle and MCP `provider` field (see requests.md).
+Lane complete on main. Main still owns shared search provider filter / open-license toggle and MCP `provider` field (see requests.md).
 
 ## Decisions
 

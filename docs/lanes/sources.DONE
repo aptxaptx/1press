@@ -1,0 +1,5 @@
+sources lane DONE (2026-12-11), merged on main.
+
+Shipped: `providers` / `provider_items` migration with RLS and seed policy rows (galleries disabled, `may_store=metadata` per D-sources-01); worker adapter contract (`SourceAdapter`, `policyAllowsRun`, `runDiscover` gate); shadcn/ui fixture adapter and gallery deep-link stubs (mobbin, refero, dribbble); dedupe by perceptual hash / normalized URL plus `rankScore`; `/sources` index and `/sources/[provider]` detail pages; `GET /api/sources` JSON status; Sources link in nav; Vitest in `apps/workers/test/sources-policy.test.ts` (5 tests).
+
+Remains for main (see docs/lanes/requests.md): MCP/API `provider` field on search results; library search UI provider filter and open-license-only toggle. Worker registry still lists only shadcn + gallery stubs—primer/carbon/govuk/chakra/mantine are documented on the site and seeded in DB but need adapters when sync jobs land.

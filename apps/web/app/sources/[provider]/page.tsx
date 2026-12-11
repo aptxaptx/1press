@@ -117,7 +117,10 @@ export default async function SourceProviderPage({ params }: Props) {
               <li>Kind: {row.kind}</li>
               <li>Status: {row.status}</li>
               <li>
-                Site: <a href={row.url}>{row.url}</a>
+                Site:{' '}
+                <a href={row.url} target="_blank" rel="noopener noreferrer">
+                  {row.url}
+                </a>
               </li>
             </ul>
           ),
