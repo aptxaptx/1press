@@ -6,12 +6,14 @@ import type { PromptTool } from '@1press/taste';
 import { track } from '@/lib/community/analytics';
 import s from './CopyPrompt.module.css';
 
+// Local copy of PROMPT_TOOL_LABELS: importing the prompt module would ship the builders to the client.
 const LABELS: Record<PromptTool, string> = {
   'claude-code': 'Claude Code',
   cursor: 'Cursor',
   lovable: 'Lovable',
   v0: 'v0',
   bolt: 'Bolt',
+  replit: 'Replit',
 };
 
 async function writeClipboard(text: string) {

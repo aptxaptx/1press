@@ -11,7 +11,15 @@ export const PULL_ITEM_TYPES = [
   'principle',
 ] as const;
 export const PULL_SOURCES = ['copy', 'mcp', 'api', 'export', 'ai_app'] as const;
-export const PULL_CLIENTS = ['claude-code', 'cursor', 'lovable', 'v0', 'bolt', 'web'] as const;
+export const PULL_CLIENTS = [
+  'claude-code',
+  'cursor',
+  'lovable',
+  'v0',
+  'bolt',
+  'replit',
+  'web',
+] as const;
 
 export type PullItemType = (typeof PULL_ITEM_TYPES)[number];
 export type PullSource = (typeof PULL_SOURCES)[number];
