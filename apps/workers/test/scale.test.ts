@@ -16,13 +16,20 @@ describe('page outcomes', () => {
       { ok: false, error: 'redirected off-site to https://x' },
       { ok: false, error: 'near-duplicate of https://a' },
       { ok: false, error: 'HTTP 404' },
+      { ok: false, error: 'Blocked URL https://x/a: disallowed by robots.txt' },
       { ok: false, error: 'page.goto: Timeout 30000ms exceeded' },
     ]);
     expect(r).toEqual({
       ok: 1,
-      skipped: 4,
+      skipped: 5,
       failed: 1,
       errors: ['page.goto: Timeout 30000ms exceeded'],
+      skipReasons: {
+        robots: 2,
+        'redirected off-site': 1,
+        'near-duplicate': 1,
+        'HTTP 404': 1,
+      },
     });
   });
 });

@@ -107,6 +107,8 @@ export interface QueueData {
   totals: Record<JobStatus, number>;
   failed: FailedJob[];
   oldestQueuedMinutes: number | null;
+  /** Pages skipped by policy in the latest explore job per app, by reason (D-engine-24). */
+  skipReasons: Count[];
 }
 
 export async function queue(sql: Sql): Promise<QueueData> {
@@ -136,11 +138,20 @@ export async function queue(sql: Sql): Promise<QueueData> {
   const [oldest] = await sql<{ minutes: number | null }[]>`
     select (extract(epoch from now() - min(run_after)) / 60)::int as minutes from explorer_jobs
     where status = 'queued' and run_after <= now()`;
+  const skipReasons = await sql<Count[]>`
+    select r.key, sum(r.value::int)::int as n
+    from (
+      select distinct on (coalesce(app_id::text, payload->'app'->>'slug')) result
+      from explorer_jobs where kind = 'explore' and status = 'done'
+      order by coalesce(app_id::text, payload->'app'->>'slug'), updated_at desc
+    ) j, jsonb_each_text(coalesce(j.result->'pages'->'skipReasons', '{}'::jsonb)) r
+    group by r.key order by n desc`;
   return {
     byKind: [...map.values()],
     totals,
     failed,
     oldestQueuedMinutes: oldest?.minutes ?? null,
+    skipReasons,
   };
 }
 

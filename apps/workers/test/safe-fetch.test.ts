@@ -17,6 +17,14 @@ beforeAll(async () => {
           .writeHead(200, { 'content-type': 'text/plain' })
           .end(`hello ${req.headers['user-agent']}`);
         return;
+      case '/big-headers':
+        res
+          .writeHead(200, {
+            'content-type': 'text/plain',
+            'content-security-policy': 'a'.repeat(40_000),
+          })
+          .end('fine');
+        return;
       case '/redirect-ok':
         res.writeHead(302, { location: '/ok' }).end();
         return;
@@ -77,6 +85,12 @@ describe('safeFetch', () => {
     const r = await safeFetch(`${base}/ok`, { guard });
     expect(r.status).toBe(200);
     expect(r.text()).toMatch(/1pressExplorer/);
+  });
+
+  it('accepts responses with headers past the 16 KB Node default', async () => {
+    const r = await safeFetch(`${base}/big-headers`, { guard });
+    expect(r.status).toBe(200);
+    expect(r.text()).toBe('fine');
   });
 
   it('follows safe redirects and records the chain', async () => {
