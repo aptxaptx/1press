@@ -19,7 +19,7 @@ import { mediaUrl } from '@/lib/media';
 
 /** Same root as lib/media.ts, so /media/<key> serves what the studio writes. */
 const STORAGE_ROOT = path.resolve(
-  process.env.STORAGE_DIR ?? path.join(process.cwd(), '..', '..', 'storage'),
+  /*turbopackIgnore: true*/ process.env.STORAGE_DIR ?? path.join(process.cwd(), '..', '..', 'storage'),
 );
 
 export interface StoredImage {
@@ -42,7 +42,7 @@ export async function storeStudioImage(
   if (!info) return null;
   const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 32);
   const key = `studio/${userId}/${hash}${IMAGE_EXT[info.format]}`;
-  const file = path.join(STORAGE_ROOT, ...key.split('/'));
+  const file = path.join(/*turbopackIgnore: true*/ STORAGE_ROOT, ...key.split('/'));
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, bytes);
   const px = info.format === 'png' ? decodePng(bytes) : null;
