@@ -11,6 +11,14 @@ async fn main() -> anyhow::Result<()> {
     }
     let db = connect_lazy(&config)?;
     let state = AppState::new(config.clone(), db);
+    let sweeper = state.clone();
+    tokio::spawn(async move {
+        let mut tick = tokio::time::interval(std::time::Duration::from_secs(60));
+        loop {
+            tick.tick().await;
+            sweeper.limits.sweep();
+        }
+    });
     let app = router(state.clone());
     let listener = tokio::net::TcpListener::bind(config.bind).await?;
     tracing::info!(addr = %config.bind, "1press service listening");
@@ -20,7 +28,8 @@ async fn main() -> anyhow::Result<()> {
     )
     .with_graceful_shutdown(shutdown_signal())
     .await?;
-    tracing::info!("shut down cleanly");
+    let written = state.pulls.flush().await;
+    tracing::info!(pulls = written, "shut down cleanly");
     Ok(())
 }
 

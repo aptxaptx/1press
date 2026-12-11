@@ -170,7 +170,7 @@ impl OnePressMcp {
     }
 
     async fn caller(&self, ctx: &RequestContext<RoleServer>) -> Result<Caller, AppError> {
-        let hint = ctx.peer.peer_info().map(|i| i.client_info.name.clone());
+        let hint = ctx.client_info().map(|i| i.name);
         let Some(parts) = ctx.extensions.get::<Parts>() else {
             return Ok(Caller {
                 client: hint.as_deref().and_then(crate::pulls::client_id),
@@ -578,7 +578,7 @@ pub fn allowed_hosts(public_url: &str) -> Vec<String> {
 
 pub fn service(state: AppState) -> StreamableHttpService<OnePressMcp, LocalSessionManager> {
     let mut cfg = StreamableHttpServerConfig::default();
-    cfg.legacy_session_mode = false;
+    cfg.legacy_session_mode = true;
     cfg.json_response = true;
     cfg.sse_keep_alive = None;
     cfg.allowed_hosts = allowed_hosts(&state.config.public_url);
