@@ -21,6 +21,8 @@ export function Analytics() {
     }
     // Paths only: ids in the URL are public item ids, never personal data.
     track('visit', { path: path.slice(0, 200), ...(referrer_host ? { referrer_host } : {}) });
+    const pattern = /^\/p\/([^/]+)$/.exec(path);
+    if (pattern) track('pattern_view', { pattern_id: decodeURIComponent(pattern[1]!) });
   }, [path]);
   return null;
 }

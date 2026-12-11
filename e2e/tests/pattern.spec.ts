@@ -92,3 +92,17 @@ test('screen page opens from the library and links tags to hubs and filtered vie
   );
   expect(serious(await new AxeBuilder({ page }).analyze())).toEqual([]);
 });
+
+test('Pattern comments live on their own page, linked from the pattern', async ({ page }) => {
+  const p = await onePattern();
+  await page.goto(`/p/${p.slug}`);
+  await page.getByRole('link', { name: 'Comments and discussion' }).click();
+  await expect(page).toHaveURL(new RegExp(`/p/${p.slug}/comments$`));
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Comments/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Sign in' }).last()).toHaveAttribute(
+    'href',
+    new RegExp(`next=${encodeURIComponent(`/p/${p.slug}/comments`)}`),
+  );
+  expect(serious(await new AxeBuilder({ page }).analyze())).toEqual([]);
+});

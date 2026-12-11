@@ -158,6 +158,9 @@ export default async function PatternPage({ params }: Props) {
             path={path}
             reportHref={`/takedown?url=${encodeURIComponent(path)}`}
           />
+          <Link href={`${path}/comments`} className={s.comments}>
+            Comments and discussion
+          </Link>
         </aside>
       </div>
 

@@ -7,6 +7,7 @@
 import { useRouter } from 'next/navigation';
 import { useRef, useState, type DragEvent, type FormEvent } from 'react';
 import type { PressStatus } from '@1press/taste/press/types';
+import { track } from '@/lib/community/analytics';
 import { PressProgress } from './PressProgress';
 import { Roller } from './Roller';
 import styles from './PressForm.module.css';
@@ -106,6 +107,10 @@ export function PressForm(props: Props) {
         if (body.field !== 'file') urlInput.current?.focus();
         return;
       }
+      track('press', {
+        taste: String(data.get('taste') ?? 'surprise'),
+        cached: body.status === 'done',
+      });
       if (typeof body.remaining === 'number') setRemaining(Math.max(0, body.remaining));
       if (body.status === 'done') {
         setPhase({ kind: 'opening', id: body.id });

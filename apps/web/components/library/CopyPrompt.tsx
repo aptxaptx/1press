@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useToast } from '@1press/ui';
 import type { PromptTool } from '@1press/taste';
+import { track } from '@/lib/community/analytics';
 import s from './CopyPrompt.module.css';
 
 const LABELS: Record<PromptTool, string> = {
@@ -50,6 +51,7 @@ export function CopyPrompt({
   async function copy() {
     await writeClipboard(variants[tool]);
     setPulls((n) => n + 1);
+    track('pull', { item_type: itemType, item_id: itemId, source: 'copy' });
     toast({
       title: 'Prompt copied',
       description: `Paste it into ${LABELS[tool]}.`,

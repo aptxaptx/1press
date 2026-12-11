@@ -8,6 +8,7 @@ import { site } from '@/lib/site';
 import { Header } from '@/components/shell/Header';
 import { Footer } from '@/components/shell/Footer';
 import { themeScript } from '@/components/shell/ThemeToggle';
+import { Analytics } from '@/components/community/Analytics';
 import s from './layout.module.css';
 
 export const metadata: Metadata = {
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             {children}
           </main>
           <Footer />
+          <Analytics />
         </ToastProvider>
       </body>
     </html>
