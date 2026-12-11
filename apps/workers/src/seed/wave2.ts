@@ -40,7 +40,6 @@ const ROWS: Row[] = [
   ['calcom', 'Cal.com', 'https://cal.com', 'productivity', 'Open scheduling infrastructure.'],
   ['superhuman', 'Superhuman', 'https://superhuman.com', 'productivity', 'Fast email client.'],
   ['craft', 'Craft', 'https://www.craft.do', 'productivity', 'Docs and notes app.'],
-  ['height', 'Height', 'https://height.app', 'productivity', 'Autonomous project management.'],
   ['todoist', 'Todoist', 'https://www.todoist.com', 'productivity', 'To-do list and task manager.'],
   ['dropbox', 'Dropbox', 'https://www.dropbox.com', 'productivity', 'File storage and sharing.'],
   ['miro', 'Miro', 'https://miro.com', 'productivity', 'Online whiteboard for teams.'],
