@@ -1,0 +1,28 @@
+# Setup
+
+What is mocked today, and what each key turns on. All keys go in `.env` (see `.env.example`). Nothing here blocks the build; each part runs on a local mock until its key exists (docs/DECISIONS.md D-01).
+
+| Key(s) | Turns on | Mock used until then |
+| --- | --- | --- |
+| NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, DATABASE_URL | Hosted Postgres, Supabase Auth (magic link, Google, GitHub) | PGlite on port 54329 with an auth shim; dev magic-link mock (D-04, D-07) |
+| ANTHROPIC_API_KEY | AI tagging, Press reprints, reviews, brand builder | Heuristic tagger, template reprints, rule-only scoring (D-08) |
+| UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN | Redis job queue | Postgres queue with SKIP LOCKED (D-06) |
+| R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET | Image storage and CDN | `./storage` served at /media (D-05) |
+| FLY_API_TOKEN | Deploying the Rust service and workers | Run locally |
+| VERCEL_TOKEN | Preview deploys and staging.1press.com | Local production build plus Cloudflare tunnel (D-09) |
+| GITHUB_TOKEN plus a git remote | Pushing, CI, previews per commit | Local commits and tags only (D-03) |
+| RESEND_API_KEY | Email | Local outbox at `storage/outbox/` |
+| NEXT_PUBLIC_POSTHOG_KEY | Product analytics | Events logged to console in dev |
+| SENTRY_DSN | Error reporting | Structured logs only |
+
+Machine tools missing at planning time:
+
+- Docker: needed only for `supabase start`; PGlite replaces it locally.
+- pnpm: use `npx pnpm@9`.
+- flyctl, cloudflared, Supabase CLI: installed into `./.bin` by scripts when needed.
+
+Founder to-dos (human-only, section 39):
+
+- Set the real support email for /about (placeholder `hello@1press.com`).
+- Create a GitHub repo and add it as `origin`.
+- Register the DMCA agent; legal review of terms and privacy.
