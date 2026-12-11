@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { Dialog } from '@1press/ui';
 import { primaryNav } from '@/lib/nav';
 import { ThemeToggle } from './ThemeToggle';
+import { AccountLink } from './AccountLink';
 import s from './Header.module.css';
 
 export function MobileMenu() {
@@ -38,9 +39,7 @@ export function MobileMenu() {
             </li>
           ))}
           <li>
-            <Link href="/signin" className={s.sheetLink} onClick={() => setOpen(false)}>
-              Sign in
-            </Link>
+            <AccountLink className={s.sheetLink} onClick={() => setOpen(false)} />
           </li>
         </ul>
         <div className={s.sheetTheme}>

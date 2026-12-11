@@ -1,0 +1,33 @@
+import Link from 'next/link';
+import s from './account.module.css';
+
+const LINKS = [
+  { href: '/me', label: 'Overview' },
+  { href: '/me/saved', label: 'Saved' },
+  { href: '/me/collections', label: 'Collections' },
+  { href: '/me/workspace', label: 'Workspace' },
+  { href: '/me/keys', label: 'API keys' },
+  { href: '/me/notifications', label: 'Notifications' },
+  { href: '/me/privacy', label: 'Privacy' },
+] as const;
+
+export function AccountNav({ current }: { current: (typeof LINKS)[number]['href'] }) {
+  return (
+    <nav aria-label="Account" className={s.nav}>
+      <ul>
+        {LINKS.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} aria-current={l.href === current ? 'page' : undefined}>
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <form action="/auth/signout" method="post">
+        <button type="submit" className={s.signout}>
+          Sign out
+        </button>
+      </form>
+    </nav>
+  );
+}

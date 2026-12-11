@@ -1,0 +1,82 @@
+.page {
+  display: grid;
+  place-items: start center;
+  min-height: 70vh;
+  padding: var(--space-16) var(--gutter) var(--space-20);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 440px;
+  padding: var(--space-10) var(--space-8);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.mascot {
+  justify-self: start;
+}
+
+.title {
+  font-size: var(--text-4);
+}
+
+.lede {
+  color: var(--muted);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.sent {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+}
+
+.dev {
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.providers {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.or {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.provider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+}
+
+.provider:hover {
+  border-color: var(--accent);
+}
+
+.fine {
+  color: var(--muted);
+  font-size: var(--text-1);
+}

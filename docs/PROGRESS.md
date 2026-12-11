@@ -43,7 +43,7 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P1-27 Pattern page and Copy prompt
 - [x] P1-28 App and flow pages
 - [x] P1-29 Home page
-- [ ] P1-30 Auth and account basics
+- [x] P1-30 Auth and account basics
 - [ ] P1-31 Submit and curator queue
 - [ ] P1-32 Docs and info pages
 - [ ] P1-33 SEO and metadata baseline

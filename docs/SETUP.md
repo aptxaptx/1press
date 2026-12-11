@@ -34,3 +34,13 @@ Founder to-dos (human-only, section 39):
 - `PRESS_WAIT_SECS` (default 45): how long the press tool waits for the press worker.
 - `TRUSTED_IP_HEADER`: defaults to fly-client-ip on Fly; set it only to a header your own proxy overwrites.
 
+
+## Auth (main, P1-30)
+
+- `ONEPRESS_SESSION_SECRET` (16+ random characters): signs the session cookie. Required in production.
+- Supabase Auth turns on when `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are set. In the Supabase dashboard:
+  - Authentication > URL configuration: add `https://<site>/auth/confirm**` and `https://<site>/auth/callback` as redirect URLs.
+  - Authentication > Email templates > Magic Link: make the link `{{ .RedirectTo }}&token_hash={{ .TokenHash }}`.
+  - Enable the Google and GitHub providers with their client ids.
+- Without Supabase keys, development uses the magic link mock: the link appears on /signin and in the server log. `ONEPRESS_ALLOW_MOCK_AUTH=1` allows it on a private staging build only, never on a public one.
+- `API_KEY_PEPPER` must be the same value on the web and the Rust service.

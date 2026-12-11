@@ -1,27 +1,17 @@
 /**
- * Who is looking: a member or an anonymous visitor.
- *
- * TODO(P1-30): auth is not built yet. Until main lands its server helper, everyone is anonymous,
- * except in development and tests, where the `op_dev_uid` cookie (a profiles.id) stands in for a
- * signed-in member. The cookie is ignored in production.
+ * Who is looking: a member or an anonymous visitor. Backed by main's auth (lib/auth, P1-30).
  */
-import { db } from '@1press/db';
-import { cookies } from 'next/headers';
-import { isUuid } from './validate';
+import { sessionUserId } from '@/lib/auth';
 
 export interface Viewer {
   userId: string | null;
   isMember: boolean;
 }
 
+/** Legacy dev cookie (a profiles.id), still honored outside production by lib/auth. */
 export const DEV_USER_COOKIE = 'op_dev_uid';
-const ANONYMOUS: Viewer = { userId: null, isMember: false };
 
 export async function getViewer(): Promise<Viewer> {
-  if (process.env.NODE_ENV === 'production') return ANONYMOUS;
-  const jar = await cookies();
-  const id = jar.get(DEV_USER_COOKIE)?.value;
-  if (!id || !isUuid(id)) return ANONYMOUS;
-  const rows = await db()`select id from public.profiles where id = ${id}`;
-  return rows.length ? { userId: id, isMember: true } : ANONYMOUS;
+  const userId = await sessionUserId();
+  return userId ? { userId, isMember: true } : { userId: null, isMember: false };
 }
