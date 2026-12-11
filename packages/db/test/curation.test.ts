@@ -169,4 +169,29 @@ describe('submissions and the curator queue (P1-31)', () => {
     const log = await sql`select action from featuring_log where item_id = ${strong!.id}`;
     expect(log.map((l) => l.action)).toEqual(['featured']);
   });
+  it('curators turn a featured candidate into a pattern in review; members cannot', async () => {
+    const [app] = await sql<{ id: string }[]>`
+      insert into apps (slug, name, url, credit_name, credit_url)
+      values ('cand', 'Cand', 'https://cand.dev', 'Cand', 'https://cand.dev') returning id`;
+    const [screen] = await sql<{ id: string }[]>`
+      insert into screens (app_id, image_url, width, height, score_route, rubric, rubric_avg)
+      values (${app!.id}, '/c.png', 10, 10, 'candidate', ${sql.json({ hierarchy: 5 })}, 4.4)
+      returning id`;
+    const pattern = (tx: Sql, slug: string) => tx`
+      insert into patterns (slug, screen_id, title, prompt, why, rubric, rubric_avg, status)
+      values (${slug}, ${screen!.id}, 'Cand pricing', 'Build it', ${tx.json([{ title: 'a', body: 'b' }])},
+        ${tx.json({ hierarchy: 5 })}, 4.4, 'review')`;
+    await expect(asT(u('member'), (tx) => pattern(tx, 'cand-member'))).rejects.toThrow();
+    await asT(u('curator'), (tx) => pattern(tx, 'cand-pricing'));
+    const queue = await asT(
+      u('curator'),
+      (tx) => tx<{ slug: string }[]>`select slug from patterns where status = 'review'`,
+    );
+    expect(queue.map((r) => r.slug)).toContain('cand-pricing');
+    // The candidate leaves the /curate list once it has a pattern.
+    const [left] = await sql<{ n: number }[]>`
+      select count(*)::int as n from screens s where s.score_route = 'candidate'
+        and not exists (select 1 from patterns p where p.screen_id = s.id)`;
+    expect(left!.n).toBe(0);
+  });
 });

@@ -128,3 +128,47 @@ test('a /submit?url= link survives sign-in and prefills the form', async ({ page
   await page.goto(`/submit?url=${encodeURIComponent('javascript:alert(1)')}`);
   await expect(page.getByLabel('App link')).toHaveValue('');
 });
+
+test('a curator turns a featured candidate into a pattern in review', async ({ page }) => {
+  const stamp = newStamp();
+  const slug = `e2e-${stamp}-example`;
+  const email = `curator3-${stamp}@example.com`;
+  const image = psql(`select image_url from screens where status = 'published' limit 1`);
+  const appId = psql(
+    `insert into apps (slug, name, url, credit_name, credit_url, status)
+     values ('${slug}', 'Cand ${stamp}', 'https://e2e-${stamp}.example.com', 'Cand', 'https://e2e-${stamp}.example.com', 'published')
+     returning id`,
+  ).split('\n')[0];
+  psql(
+    `insert into screens (app_id, image_url, width, height, screen_type, score_route, rubric_avg, rubric_note, status)
+     values ('${appId}', '${image}', 1440, 900, 'pricing', 'candidate', 4.9, 'Calm plan cards', 'published')`,
+  );
+  await signIn(page, email, '/me');
+  psql(
+    `update profiles set role = 'curator' where id = (select id from auth.users where email = '${email}')`,
+  );
+  await page.goto('/curate#candidates');
+  const card = page.getByTestId('candidate').filter({ hasText: `Cand ${stamp}` });
+  await expect(card).toContainText('rubric 4.9');
+  await card.getByText('Make pattern').click();
+  await card.getByLabel('Title', { exact: true }).fill('Calm plan cards');
+  await card.getByLabel(/Why it works/).fill('Only one: not enough');
+  await card.getByRole('button', { name: 'Send to review' }).click();
+  await expect(card.getByRole('alert')).toContainText('3 to 5 why points');
+  await expect(card.getByLabel('Title', { exact: true })).toHaveValue('Calm plan cards');
+  await card
+    .getByLabel(/Why it works/)
+    .fill(
+      'One action: The plan button is the only filled control.\nRestraint: Two weights only. #typography\nReal copy: Prices and limits, no hype.',
+    );
+  await card.getByRole('button', { name: 'Send to review' }).click();
+  // With a pattern, the screen leaves the candidates list.
+  await expect(card).toHaveCount(0);
+  expect(
+    psql(
+      `select status || ' ' || jsonb_array_length(why) from patterns where screen_id in (select id from screens where app_id = '${appId}')`,
+    ),
+  ).toBe('review 3');
+  await page.goto('/studio/review');
+  await expect(page.getByRole('heading', { name: 'Calm plan cards' })).toBeVisible();
+});

@@ -289,3 +289,49 @@ export async function popularHubs(limit = 10): Promise<HubLink[]> {
     );
   }).catch(() => []);
 }
+
+export interface ElementCrop {
+  id: string;
+  screenId: string;
+  imageUrl: string;
+  width: number;
+  height: number;
+  appName: string;
+}
+
+/**
+ * Close-up crops of one UI element (written by the Explorer, P4-05), one per app, from current
+ * published screens. Each links to its screen.
+ */
+export async function elementCrops(element: string, limit = 8): Promise<ElementCrop[]> {
+  const rows = await asAnon(
+    (sql) => sql<
+      {
+        id: string;
+        screen_id: string;
+        image_url: string;
+        w: unknown;
+        h: unknown;
+        app_name: string;
+      }[]
+    >`
+      select * from (
+        select distinct on (a.id) c.id, c.screen_id, c.image_url, c.bbox->>'w' as w, c.bbox->>'h' as h,
+          a.name as app_name, s.taste_score
+        from element_crops c
+        join screens s on s.id = c.screen_id
+        join apps a on a.id = s.app_id
+        where c.element_type = ${element} and s.status = 'published' and s.superseded_at is null
+          and (c.bbox->>'w')::int > 0 and (c.bbox->>'h')::int > 0
+        order by a.id, s.taste_score desc nulls last, c.created_at desc
+      ) x order by taste_score desc nulls last, app_name limit ${limit}`,
+  );
+  return rows.map((r) => ({
+    id: r.id,
+    screenId: r.screen_id,
+    imageUrl: r.image_url,
+    width: num(r.w),
+    height: num(r.h),
+    appName: r.app_name,
+  }));
+}

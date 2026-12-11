@@ -77,6 +77,21 @@ describe('site mapper', () => {
     expect(paths).not.toContain('/pricing');
     expect(paths).toContain('/product/tour');
   });
+  it('ranks guessed paths after real links, but keeps them when the home page has no links', () => {
+    const seeds = ['/pricing', '/features', '/signup', '/login', '/enterprise'];
+    const withLinks = planPages({
+      appUrl: 'https://acme.com',
+      seedPaths: seeds,
+      navLinks: [
+        { href: '/news', inNav: true },
+        { href: '/research', inNav: true },
+      ],
+      cap: 3,
+    }).map((p) => new URL(p.url).pathname);
+    expect(withLinks).toEqual(['/', '/news', '/research']);
+    const bare = planPages({ appUrl: 'https://acme.com', seedPaths: seeds, cap: 3 });
+    expect(bare.map((p) => new URL(p.url).pathname)).toEqual(['/', '/pricing', '/signup']);
+  });
   it('follows sitemap indexes within limits, pages before posts', async () => {
     const files: Record<string, string> = {
       'https://acme.com/sitemap.xml': INDEX,

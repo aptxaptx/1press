@@ -200,3 +200,33 @@
   color: var(--muted);
   font-size: var(--text-1);
 }
+
+.make {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.make > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  list-style: none;
+}
+
+.make > summary::-webkit-details-marker {
+  display: none;
+}
+
+.make > summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.marks {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: var(--space-4);
+  color: var(--muted);
+  font-size: var(--text-1);
+}

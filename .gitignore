@@ -13,3 +13,4 @@ playwright-report/
 *.tsbuildinfo
 .pglite/
 .next-build/
+docs/design-ref/
