@@ -36,6 +36,8 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 
 ## Next steps
 
+Phase 7 split (2026-12-11): subagents on P7-03/04/06 (skills/, plugins/, packages/install, apps/web/app/docs), P7-07 (packages/cli), P7-08 (apps/extension), P7-09 (packages/taste/src/builders); main lane session does P7-05 (ChatGPT widget in Rust) then P7-10 gate (e2e/gates/phase7.spec.ts). Agents do not commit; review and commit each.
+
 P7-01 OAuth design (done):
 - Rust `src/oauth.rs`: /.well-known/oauth-protected-resource[/mcp|/account/mcp], /.well-known/oauth-authorization-server, POST /oauth/register (DCR), GET /oauth/authorize (validates client, redirect, PKCE S256, then redirects to the web consent page with an HMAC-signed request token), GET /oauth/approve?approval= (web-signed approval: request token + user id; creates a 10 min code), POST /oauth/token (authorization_code with PKCE, refresh_token rotation), POST /oauth/revoke.
 - Shared secret OAUTH_SHARED_SECRET on Rust and web. Web consent page at apps/web/app/oauth/consent (lane-owned), uses getViewer stub until P1-30.
