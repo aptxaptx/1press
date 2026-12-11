@@ -8,7 +8,14 @@ import s from './Illustrations.module.css';
 
 type Props = SVGProps<SVGSVGElement> & { title?: string; size?: number };
 
-function Frame({ title, size = 160, viewBox = '0 0 160 160', children, className, ...rest }: Props & { viewBox?: string }) {
+function Frame({
+  title,
+  size = 160,
+  viewBox = '0 0 160 160',
+  children,
+  className,
+  ...rest
+}: Props & { viewBox?: string }) {
   const labelled = Boolean(title);
   return (
     <svg
@@ -41,7 +48,10 @@ export function PressMascot(props: Props) {
       <path className={s.line} d="M80 31v22" />
       <path className={s.thin} d="M74 37.5l12 -2.5M74 43.5l12 -2.5M74 49.5l12 -2.5" />
       {/* body */}
-      <path className={s.line} d="M46.5 56c11-1.6 56-1.4 67.5-.3 1.6 9 1.2 39 .3 47.6-12 1.3-55.5 1.1-67.6 .2-1.3-9-1.5-38.5-.2-47.5z" />
+      <path
+        className={s.line}
+        d="M46.5 56c11-1.6 56-1.4 67.5-.3 1.6 9 1.2 39 .3 47.6-12 1.3-55.5 1.1-67.6 .2-1.3-9-1.5-38.5-.2-47.5z"
+      />
       {/* face */}
       <circle className={s.inkFill} cx="67" cy="76" r="3" />
       <circle className={s.inkFill} cx="93" cy="76" r="3" />
@@ -95,7 +105,10 @@ export function ErrorState(props: Props) {
   return (
     <Frame {...props}>
       <g transform="rotate(-14 80 88)">
-        <path className={s.line} d="M46.5 60c11-1.6 56-1.4 67.5-.3 1.6 9 1.2 39 .3 47.6-12 1.3-55.5 1.1-67.6 .2-1.3-9-1.5-38.5-.2-47.5z" />
+        <path
+          className={s.line}
+          d="M46.5 60c11-1.6 56-1.4 67.5-.3 1.6 9 1.2 39 .3 47.6-12 1.3-55.5 1.1-67.6 .2-1.3-9-1.5-38.5-.2-47.5z"
+        />
         <path className={s.thin} d="M62 76l8 6M70 76l-8 6M90 76l8 6M98 76l-8 6" />
         <path className={s.thin} d="M72 94c4 -3 12 -3 16 0" />
         <path className={s.line} d="M80 60V38M64 38h32" />

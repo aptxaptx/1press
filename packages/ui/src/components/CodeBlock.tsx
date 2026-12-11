@@ -1,7 +1,15 @@
 import { CopyButton } from './CopyButton';
 import s from './CodeBlock.module.css';
 
-export function CodeBlock({ code, label, language }: { code: string; label?: string; language?: string }) {
+export function CodeBlock({
+  code,
+  label,
+  language,
+}: {
+  code: string;
+  label?: string;
+  language?: string;
+}) {
   return (
     <figure className={s.block}>
       <figcaption className={s.bar}>
