@@ -12,15 +12,20 @@ pub struct Config {
     pub public_url: String,
     /// Server-side pepper mixed into API key and token hashes.
     pub pepper: String,
-    /// Internal API of the Node workers (press, check). None = mock.
-    pub workers_url: Option<String>,
-    pub workers_token: Option<String>,
+    /// Internal API of the web app (taste checker at /api/mcp/check). None = built-in mock rules.
+    pub internal_url: Option<String>,
+    pub internal_token: Option<String>,
+    /// How long press waits for the worker before returning a link to check back.
+    pub press_wait: Duration,
     pub sentry_dsn: Option<String>,
     pub db_max_connections: u32,
     pub pull_flush_interval: Duration,
     pub anon_per_minute: u32,
     pub keyed_per_minute: u32,
     pub cache_ttl: Duration,
+    /// The one request header holding the real client IP, set by our proxy. Defaults to
+    /// fly-client-ip on Fly (FLY_APP_NAME set), otherwise none: the socket address is used.
+    pub trusted_ip_header: Option<String>,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -57,14 +62,18 @@ impl Config {
                 nonempty("PUBLIC_URL").unwrap_or_else(|| format!("http://localhost:{port}")),
             ),
             pepper,
-            workers_url: nonempty("WORKERS_URL").map(trim_slash),
-            workers_token: nonempty("WORKERS_TOKEN"),
+            internal_url: nonempty("INTERNAL_API_URL").map(trim_slash),
+            internal_token: nonempty("INTERNAL_API_TOKEN"),
+            press_wait: Duration::from_secs(parse(&get, "PRESS_WAIT_SECS", 45)?),
             sentry_dsn: nonempty("SENTRY_DSN"),
             db_max_connections: parse(&get, "DB_MAX_CONNECTIONS", 10)?,
             pull_flush_interval: Duration::from_millis(parse(&get, "PULL_FLUSH_MS", 3000)?),
             anon_per_minute: parse(&get, "RATE_ANON_PER_MIN", 30)?,
             keyed_per_minute: parse(&get, "RATE_KEYED_PER_MIN", 600)?,
             cache_ttl: Duration::from_secs(parse(&get, "CACHE_TTL_SECS", 60)?),
+            trusted_ip_header: nonempty("TRUSTED_IP_HEADER")
+                .map(|h| h.trim().to_ascii_lowercase())
+                .or_else(|| nonempty("FLY_APP_NAME").map(|_| "fly-client-ip".into())),
         })
     }
 
@@ -107,7 +116,7 @@ mod tests {
         let c = cfg(&[]).unwrap();
         assert_eq!(c.bind.port(), 3002);
         assert_eq!(c.site_url, "https://1press.com");
-        assert!(c.workers_url.is_none());
+        assert!(c.internal_url.is_none());
         assert_eq!(c.anon_per_minute, 30);
     }
 

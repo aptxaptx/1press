@@ -319,6 +319,72 @@ pub async fn get_principle(
     Ok(r)
 }
 
+#[derive(Debug, Deserialize, ToSchema)]
+pub struct PressBody {
+    /// Public link to press.
+    pub url: String,
+    /// linear, stripe, things, arc, surprise (default) or a design system slug.
+    pub taste: Option<String>,
+    /// Seconds to wait for the result, 0 to 45 (default 0: return at once and poll GET /v1/press/{id}).
+    pub wait: Option<u64>,
+}
+
+/// Press my app: queue a press of a public page (uses one free daily press unless cached).
+#[utoipa::path(post, path = "/v1/press", tag = "press", request_body = PressBody,
+    responses((status = 200, description = "Press result or progress", body = crate::press::PressResult),
+        (status = 400, description = "Invalid link or taste, or daily limit reached", body = ErrorBody)))]
+pub async fn press(
+    State(st): State<AppState>,
+    Authed(caller): Authed,
+    Json(b): Json<PressBody>,
+) -> AppResult<Response> {
+    let url = crate::press::check_url(&b.url)?;
+    let taste = crate::press::resolve_taste(&st.db, b.taste.as_deref()).await?;
+    let started = crate::press::start(&st.db, &caller, &url, &taste).await?;
+    let wait = std::time::Duration::from_secs(b.wait.unwrap_or(0).min(45));
+    let r = crate::press::wait(&st.db, &st.config.site_url, started.id, &caller, wait).await?;
+    if r.done {
+        st.pulls.log(caller.pull("press", r.id, None, None, "api"));
+    }
+    Ok(private(Json(r)))
+}
+
+/// A press result by id (public presses, or your own).
+#[utoipa::path(get, path = "/v1/press/{id}", tag = "press",
+    params(("id" = String, Path, description = "Press id")),
+    responses((status = 200, description = "Press", body = crate::press::PressResult),
+        (status = 404, description = "Not found", body = ErrorBody)))]
+pub async fn get_press(
+    State(st): State<AppState>,
+    Authed(caller): Authed,
+    Path(id): Path<String>,
+) -> AppResult<Response> {
+    let r = crate::press::get(&st.db, &st.config.site_url, &id, &caller).await?;
+    Ok(private(Json(r)))
+}
+
+#[derive(Debug, Deserialize, ToSchema)]
+pub struct CheckBody {
+    /// HTML, CSS, JSX, TSX or Tailwind. Not stored.
+    pub code: String,
+    pub filename: Option<String>,
+    #[serde(default)]
+    pub roast: bool,
+}
+
+/// Taste checker: score code against the taste standard.
+#[utoipa::path(post, path = "/v1/check", tag = "check", request_body = CheckBody,
+    responses((status = 200, description = "Score, marks and fix prompt", body = crate::check::CheckResult),
+        (status = 400, description = "Empty or too large", body = ErrorBody)))]
+pub async fn check(
+    State(st): State<AppState>,
+    _caller: Authed,
+    Json(b): Json<CheckBody>,
+) -> AppResult<Response> {
+    let r = crate::check::check(&st, &b.code, b.filename.as_deref(), b.roast).await?;
+    Ok(private(Json(r)))
+}
+
 struct BearerAuth;
 
 impl Modify for BearerAuth {
@@ -346,10 +412,10 @@ impl Modify for BearerAuth {
         license(name = "Content credited to its creators; see https://1press.com/terms")
     ),
     servers((url = "https://mcp.1press.com")),
-    paths(search_screens, search_patterns, get_pattern, search_systems, get_system, get_my_system, get_principle),
-    components(schemas(ErrorBody, ErrorDetail, SystemList)),
+    paths(search_screens, search_patterns, get_pattern, search_systems, get_system, get_my_system, get_principle, press, get_press, check),
+    components(schemas(ErrorBody, ErrorDetail, SystemList, PressBody, CheckBody)),
     modifiers(&BearerAuth),
-    tags((name = "search"), (name = "patterns"), (name = "systems"), (name = "learn"))
+    tags((name = "search"), (name = "patterns"), (name = "systems"), (name = "learn"), (name = "press"), (name = "check"))
 )]
 pub struct ApiDoc;
 

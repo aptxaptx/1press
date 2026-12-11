@@ -9,7 +9,7 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 - [x] P1-21 Golden search set
 - [x] P1-22 MCP server
 - [x] P1-23 REST API, keys and rate limits
-- [ ] P2-10 press and check_taste MCP tools
+- [x] P2-10 press and check_taste MCP tools
 - [ ] P7-01 OAuth 2.1
 - [ ] P7-02 Workspace and get_my_system
 - [ ] P7-03 Claude skill
@@ -30,5 +30,7 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 
 - D-mcp-07 MCP sessions on for older protocol clients (pull attribution needs clientInfo).
 - D-mcp-08 API key format and per-machine rate limits.
+- D-mcp-09 press goes through the presses queue; check_taste through /api/mcp/check.
+- D-mcp-10 Client IP from one trusted proxy header only.
 
 ## Next steps
