@@ -113,6 +113,8 @@ describe('capturePage', () => {
     const nav = shot.links.filter((l) => l.inNav).map((l) => l.text);
     expect(nav).toEqual(expect.arrayContaining(['Home', 'Pricing', 'Docs']));
     expect(shot.links.at(-1)?.href).toBe('https://example.org/docs');
+    // SVG links resolve too, without the fragment.
+    expect(shot.links.map((l) => l.href)).toContain(`${base}/status`);
   });
 
   it('detects dark mode', () => {
