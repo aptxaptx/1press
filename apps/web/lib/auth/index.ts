@@ -6,7 +6,7 @@
  * - Supabase Auth (magic link, Google, GitHub) when NEXT_PUBLIC_SUPABASE_URL and
  *   NEXT_PUBLIC_SUPABASE_ANON_KEY are set (lib/auth/supabase.ts).
  * - Otherwise a dev magic link mock: the link is logged and shown on the page, never emailed.
- *   Allowed outside production, or with ONEPRESS_ALLOW_MOCK_AUTH=1 on a staging build.
+ *   Local development only — never on a published or production host.
  */
 import { cache } from 'react';
 import { cookies } from 'next/headers';
@@ -32,21 +32,30 @@ export interface SessionUser {
 }
 
 const production = () => process.env.NODE_ENV === 'production';
+/** Set by the Cursor Apps host wherever the app is published. */
+const published = () => (process.env.CURSOR_APP_ID?.trim() ?? '') !== '';
 
 export function supabaseConfigured(): boolean {
-  return !!(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  return !!(url && key);
 }
 
-/** The dev magic link mock signs people in without email, so it never runs in production. */
+/**
+ * Dev magic-link / handle impersonation. Never on a published app or in production —
+ * even if ONEPRESS_ALLOW_MOCK_AUTH=1 is set by mistake.
+ */
 export function mockAuthAllowed(): boolean {
+  if (published() || production()) return false;
   if (supabaseConfigured()) return false;
-  return !production() || process.env.ONEPRESS_ALLOW_MOCK_AUTH === '1';
+  return true;
 }
 
 export function sessionSecret(): string | null {
-  const s = process.env.ONEPRESS_SESSION_SECRET;
+  const s = process.env.ONEPRESS_SESSION_SECRET?.trim();
   if (s && s.length >= 16) return s;
-  return production() ? null : 'dev-only-session-secret-not-secret';
+  if (!production() && !published()) return 'dev-only-session-secret-not-secret';
+  return null;
 }
 
 function legacyLaneId(value: string | undefined): string | null {
