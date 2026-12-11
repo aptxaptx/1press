@@ -11,7 +11,8 @@ import {
   type QuizBlock,
 } from './markdown';
 
-export type TrackSlug = 'foundations' | 'principles' | 'interaction' | 'platforms' | 'history' | 'ai-era';
+export type TrackSlug =
+  'foundations' | 'principles' | 'interaction' | 'platforms' | 'history' | 'ai-era';
 
 export interface Track {
   slug: TrackSlug;
@@ -21,12 +22,38 @@ export interface Track {
 
 /** Tracks in display order. */
 export const TRACKS: readonly Track[] = [
-  { slug: 'foundations', name: 'Foundations', description: 'Hierarchy, grids, typography, color and spacing: the parts every screen is made of.' },
-  { slug: 'principles', name: 'Principles', description: 'Gestalt, the laws of UX and usability heuristics: why some layouts just work.' },
-  { slug: 'interaction', name: 'Interaction', description: 'States, feedback and forms: how an interface responds when people use it.' },
-  { slug: 'platforms', name: 'Platforms', description: 'Accessibility and the conventions of the web, iOS and Android.' },
-  { slug: 'history', name: 'History', description: 'Swiss style, Dieter Rams and the ideas modern interfaces still borrow.' },
-  { slug: 'ai-era', name: 'AI-era design', description: 'Chat interfaces, agents and how to avoid the look every AI tool produces by default.' },
+  {
+    slug: 'foundations',
+    name: 'Foundations',
+    description:
+      'Hierarchy, grids, typography, color and spacing: the parts every screen is made of.',
+  },
+  {
+    slug: 'principles',
+    name: 'Principles',
+    description: 'Gestalt, the laws of UX and usability heuristics: why some layouts just work.',
+  },
+  {
+    slug: 'interaction',
+    name: 'Interaction',
+    description: 'States, feedback and forms: how an interface responds when people use it.',
+  },
+  {
+    slug: 'platforms',
+    name: 'Platforms',
+    description: 'Accessibility and the conventions of the web, iOS and Android.',
+  },
+  {
+    slug: 'history',
+    name: 'History',
+    description: 'Swiss style, Dieter Rams and the ideas modern interfaces still borrow.',
+  },
+  {
+    slug: 'ai-era',
+    name: 'AI-era design',
+    description:
+      'Chat interfaces, agents and how to avoid the look every AI tool produces by default.',
+  },
 ];
 
 const TRACK_SLUGS = new Set<string>(TRACKS.map((t) => t.slug));
@@ -86,13 +113,16 @@ export function parseLesson(source: string, path: string): Lesson {
 
   const fileSlug = path.split(/[\\/]/).pop()?.replace(/\.md$/, '') ?? '';
   const slug = fm.slug?.trim() || fileSlug;
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) errors.push(`slug "${slug}" must be lowercase words joined by hyphens`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))
+    errors.push(`slug "${slug}" must be lowercase words joined by hyphens`);
   const parts = path.split(/[\\/]/);
   const dir = parts[parts.length - 2];
-  if (dir && TRACK_SLUGS.has(dir) && dir !== track) errors.push(`file is in "${dir}" but frontmatter track is "${track}"`);
+  if (dir && TRACK_SLUGS.has(dir) && dir !== track)
+    errors.push(`file is in "${dir}" but frontmatter track is "${track}"`);
 
   const position = Number(fm.position);
-  if (!Number.isInteger(position) || position < 1) errors.push('frontmatter "position" must be a whole number from 1');
+  if (!Number.isInteger(position) || position < 1)
+    errors.push('frontmatter "position" must be a whole number from 1');
   if (!fm.summary) errors.push('frontmatter needs "summary"');
   if (!fm.principle) errors.push('frontmatter needs "principle"');
 
@@ -117,7 +147,10 @@ export function parseLesson(source: string, path: string): Lesson {
 export function sortLessons(lessons: readonly Lesson[]): Lesson[] {
   const order = new Map(TRACKS.map((t, i) => [t.slug, i]));
   return [...lessons].sort(
-    (a, b) => (order.get(a.track) ?? 99) - (order.get(b.track) ?? 99) || a.position - b.position || a.slug.localeCompare(b.slug),
+    (a, b) =>
+      (order.get(a.track) ?? 99) - (order.get(b.track) ?? 99) ||
+      a.position - b.position ||
+      a.slug.localeCompare(b.slug),
   );
 }
 
@@ -128,7 +161,10 @@ export function lessonsByTrack(lessons: readonly Lesson[]): { track: Track; less
 }
 
 /** Previous and next lesson within the same track. */
-export function lessonNeighbours(lessons: readonly Lesson[], key: string): { prev?: Lesson; next?: Lesson } {
+export function lessonNeighbours(
+  lessons: readonly Lesson[],
+  key: string,
+): { prev?: Lesson; next?: Lesson } {
   const lesson = lessons.find((l) => l.key === key);
   if (!lesson) return {};
   const inTrack = sortLessons(lessons.filter((l) => l.track === lesson.track));
@@ -204,8 +240,14 @@ export const MAX_MINUTES = 5;
 export const MAX_SUMMARY = 160;
 
 /** Content lint for one lesson (the "content lint" in the self-check loop). Empty means it passes. */
-export function lintLesson(lesson: Lesson, glossarySlugs: Iterable<string> = GLOSSARY.map((t) => t.slug)): LessonProblem[] {
-  const problems: LessonProblem[] = lesson.errors.map((message) => ({ rule: 'parse' as const, message }));
+export function lintLesson(
+  lesson: Lesson,
+  glossarySlugs: Iterable<string> = GLOSSARY.map((t) => t.slug),
+): LessonProblem[] {
+  const problems: LessonProblem[] = lesson.errors.map((message) => ({
+    rule: 'parse' as const,
+    message,
+  }));
   const words = wordCount(lesson);
   const minutes = readingMinutes(words);
   if (minutes < MIN_MINUTES || minutes > MAX_MINUTES) {
@@ -215,22 +257,36 @@ export function lintLesson(lesson: Lesson, glossarySlugs: Iterable<string> = GLO
     });
   }
 
-  if (lesson.quizzes.length === 0) problems.push({ rule: 'quiz', message: 'needs at least one quiz' });
+  if (lesson.quizzes.length === 0)
+    problems.push({ rule: 'quiz', message: 'needs at least one quiz' });
   lesson.quizzes.forEach((q, i) => {
     const correct = q.options.filter((o) => o.correct).length;
-    if (correct !== 1) problems.push({ rule: 'quiz', message: `quiz ${i + 1} has ${correct} correct answers; it needs exactly 1` });
-    if (q.options.length < 2) problems.push({ rule: 'quiz', message: `quiz ${i + 1} needs at least two options` });
+    if (correct !== 1)
+      problems.push({
+        rule: 'quiz',
+        message: `quiz ${i + 1} has ${correct} correct answers; it needs exactly 1`,
+      });
+    if (q.options.length < 2)
+      problems.push({ rule: 'quiz', message: `quiz ${i + 1} needs at least two options` });
     if (!q.why.trim()) problems.push({ rule: 'quiz', message: `quiz ${i + 1} needs a "why"` });
-    if (!q.question.trim()) problems.push({ rule: 'quiz', message: `quiz ${i + 1} needs a question` });
+    if (!q.question.trim())
+      problems.push({ rule: 'quiz', message: `quiz ${i + 1} needs a question` });
   });
 
   const dos = lesson.blocks.filter((b) => b.type === 'do').length;
   const donts = lesson.blocks.filter((b) => b.type === 'dont').length;
-  if (dos < 1 || donts < 1) problems.push({ rule: 'examples', message: `needs at least one do and one dont (has ${dos} and ${donts})` });
+  if (dos < 1 || donts < 1)
+    problems.push({
+      rule: 'examples',
+      message: `needs at least one do and one dont (has ${dos} and ${donts})`,
+    });
 
   if (!lesson.summary) problems.push({ rule: 'summary', message: 'summary is empty' });
   if (lesson.summary.length > MAX_SUMMARY) {
-    problems.push({ rule: 'summary', message: `summary is ${lesson.summary.length} characters; max ${MAX_SUMMARY}` });
+    problems.push({
+      rule: 'summary',
+      message: `summary is ${lesson.summary.length} characters; max ${MAX_SUMMARY}`,
+    });
   }
   if (!lesson.principle) problems.push({ rule: 'frontmatter', message: 'principle is empty' });
 
@@ -241,7 +297,8 @@ export function lintLesson(lesson: Lesson, glossarySlugs: Iterable<string> = GLO
 
   const known = new Set(glossarySlugs);
   for (const slug of lesson.glossary) {
-    if (!known.has(slug)) problems.push({ rule: 'glossary', message: `glossary term "${slug}" does not exist` });
+    if (!known.has(slug))
+      problems.push({ rule: 'glossary', message: `glossary term "${slug}" does not exist` });
   }
   return problems;
 }
@@ -261,7 +318,9 @@ export function lessonJsonLd(lesson: Lesson, url: string): Record<string, unknow
     articleSection: track?.name ?? lesson.track,
     wordCount: words,
     timeRequired: `PT${readingMinutes(words)}M`,
-    keywords: lesson.glossary.map((slug) => GLOSSARY.find((t) => t.slug === slug)?.term ?? slug).join(', '),
+    keywords: lesson.glossary
+      .map((slug) => GLOSSARY.find((t) => t.slug === slug)?.term ?? slug)
+      .join(', '),
     isAccessibleForFree: true,
     author: { '@type': 'Organization', name: '1press', url: 'https://1press.com' },
     publisher: { '@type': 'Organization', name: '1press', url: 'https://1press.com' },

@@ -41,7 +41,13 @@ export function gradeQuiz(
   const total = quizzes.length;
   const correct = perQuestion.filter((p) => p.correct).length;
   const answered = perQuestion.filter((p) => p.answered).length;
-  return { correct, total, answered, score: total === 0 ? 100 : Math.round((correct / total) * 100), perQuestion };
+  return {
+    correct,
+    total,
+    answered,
+    score: total === 0 ? 100 : Math.round((correct / total) * 100),
+    perQuestion,
+  };
 }
 
 export const PASS_SCORE = 50;

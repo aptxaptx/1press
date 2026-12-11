@@ -102,7 +102,11 @@ export function textOf(n: SnapNode): string {
   return parts.join(' ').replace(/\s+/g, ' ').trim();
 }
 
-function walk(n: SnapNode, visit: (n: SnapNode, parents: SnapNode[]) => boolean | void, parents: SnapNode[] = []) {
+function walk(
+  n: SnapNode,
+  visit: (n: SnapNode, parents: SnapNode[]) => boolean | void,
+  parents: SnapNode[] = [],
+) {
   if (visit(n, parents) === false) return;
   for (const k of n.c ?? []) walk(k, visit, [...parents, n]);
 }
@@ -267,12 +271,18 @@ function buildSection(node: SnapNode, index: number, isFooter: boolean): Outline
   const actions = actionsOf(actionNodes);
 
   if (quoteNode) {
-    const cite = first(quoteNode, (k) => k.t === 'cite' || k.t === 'footer' || k.t === 'figcaption') ??
+    const cite =
+      first(quoteNode, (k) => k.t === 'cite' || k.t === 'footer' || k.t === 'figcaption') ??
       first(node, (k) => k.t === 'figcaption' || k.t === 'cite');
     const citeText = cite ? clip(cleanText(textOf(cite)).replace(/^[—–-]\s*/, ''), 80) : '';
-    const quoteParas = findAll(quoteNode, (k) => k.t === 'p', true).map((p) => cleanText(textOf(p)));
+    const quoteParas = findAll(quoteNode, (k) => k.t === 'p', true).map((p) =>
+      cleanText(textOf(p)),
+    );
     const quote = clip(
-      (quoteParas.length ? quoteParas.join(' ') : cleanText(textOf(quoteNode)).replace(citeText, ''))
+      (quoteParas.length
+        ? quoteParas.join(' ')
+        : cleanText(textOf(quoteNode)).replace(citeText, '')
+      )
         .replace(/^["“]|["”]$/g, '')
         .trim(),
       LIMITS.body,
@@ -309,14 +319,18 @@ function buildSection(node: SnapNode, index: number, isFooter: boolean): Outline
   else if (actions.length > 0 && body.join(' ').length < 200) kind = 'cta';
   else kind = 'content';
 
-  const sectionItems =
-    kind === 'list' ? listItems.map((title) => ({ title, body: '' })) : items;
-  if (!heading && body.length === 0 && sectionItems.length === 0 && actions.length === 0) return null;
+  const sectionItems = kind === 'list' ? listItems.map((title) => ({ title, body: '' })) : items;
+  if (!heading && body.length === 0 && sectionItems.length === 0 && actions.length === 0)
+    return null;
   return { kind, heading, body, items: sectionItems, actions };
 }
 
 /** Section roots: <section>/<article> blocks outside header and footer, else main's children. */
-function sectionRoots(root: SnapNode): { header: SnapNode | null; footer: SnapNode | null; blocks: SnapNode[] } {
+function sectionRoots(root: SnapNode): {
+  header: SnapNode | null;
+  footer: SnapNode | null;
+  blocks: SnapNode[];
+} {
   const header = first(root, (k) => k.t === 'header') ?? first(root, (k) => k.t === 'nav');
   const footers = findAll(root, (k) => k.t === 'footer', true);
   const footer = footers[footers.length - 1] ?? null;
@@ -336,7 +350,8 @@ function sectionRoots(root: SnapNode): { header: SnapNode | null; footer: SnapNo
       container = elements(container).find((k) => k !== header && k !== footer)!;
     }
     for (const k of elements(container)) {
-      if (k === header || k === footer || k.t === 'nav' || k.t === 'header' || k.t === 'footer') continue;
+      if (k === header || k === footer || k.t === 'nav' || k.t === 'header' || k.t === 'footer')
+        continue;
       if (textOf(k).length > 0) blocks.push(k);
     }
   }
@@ -349,8 +364,7 @@ export function extractOutline(snap: DomSnapshot): PressOutline {
   const nav = navLabels(header);
   const sections: OutlineSection[] = [];
   blocks.forEach((b, i) => {
-    const target =
-      b === header ? { ...b, c: (b.c ?? []).filter((k) => k.t !== 'nav') } : b;
+    const target = b === header ? { ...b, c: (b.c ?? []).filter((k) => k.t !== 'nav') } : b;
     const s = buildSection(target, i, false);
     if (s) sections.push(s);
   });

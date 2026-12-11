@@ -372,7 +372,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: 'hicks-law',
     term: "Hick's law",
-    aliases: ['Hicks law', "Hick-Hyman law"],
+    aliases: ['Hicks law', 'Hick-Hyman law'],
     short: 'The time to choose grows with the number of choices.',
     body: "Hick's law explains why long menus and crowded toolbars slow people down. Reduce, group or order the options so the likely choice is easy to find. It applies most when options are unfamiliar; experts scan faster.",
     related: ['fitts-law', 'progressive-disclosure'],
@@ -416,7 +416,8 @@ export const GLOSSARY: GlossaryTerm[] = [
     slug: 'pattern',
     term: 'Pattern',
     aliases: ['patterns', 'design pattern', 'UI pattern'],
-    short: 'A proven solution to a common interface problem, such as a pricing table or sign-up flow.',
+    short:
+      'A proven solution to a common interface problem, such as a pricing table or sign-up flow.',
     body: 'A pattern is bigger than a component: it describes how pieces work together for one job. On 1press a pattern is a curated screen with why points, tokens and a prompt. Patterns are worth copying because many people have already tested them.',
     related: ['component', 'design-system', 'jakobs-law'],
   },
@@ -509,6 +510,10 @@ export function glossaryTermJsonLd(term: GlossaryTerm, url: string): Record<stri
     alternateName: term.aliases.length ? term.aliases : undefined,
     description: term.short,
     url,
-    inDefinedTermSet: { '@type': 'DefinedTermSet', name: '1press design glossary', url: 'https://1press.com/glossary' },
+    inDefinedTermSet: {
+      '@type': 'DefinedTermSet',
+      name: '1press design glossary',
+      url: 'https://1press.com/glossary',
+    },
   };
 }

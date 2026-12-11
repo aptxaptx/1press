@@ -1,1805 +1,1274 @@
 {
- "version": 1,
- "k": 10,
- "thresholds": {
-  "precision_at_10": 0.6,
-  "zero_result_rate": 0.05
- },
- "queries": [
-  {
-   "q": "pricing page",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "pricing page examples",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "saas pricing",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "pricing plans",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "plans page",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "pricing table design",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "pricing with faq",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "pricing tiers",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "onboarding",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ]
-   }
-  },
-  {
-   "q": "onboarding flow",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ]
-   }
-  },
-  {
-   "q": "welcome screens",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ]
-   }
-  },
-  {
-   "q": "onboarding screens mobile",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ]
-   }
-  },
-  {
-   "q": "user onboarding examples",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ]
-   }
-  },
-  {
-   "q": "first run experience",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ]
-   }
-  },
-  {
-   "q": "getting started screen",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ]
-   }
-  },
-  {
-   "q": "sign up page",
-   "relevant": {
-    "screen_type": [
-     "sign-up"
-    ]
-   }
-  },
-  {
-   "q": "signup form",
-   "relevant": {
-    "screen_type": [
-     "sign-up"
-    ]
-   }
-  },
-  {
-   "q": "create account screen",
-   "relevant": {
-    "screen_type": [
-     "sign-up"
-    ]
-   }
-  },
-  {
-   "q": "registration page",
-   "relevant": {
-    "screen_type": [
-     "sign-up"
-    ]
-   }
-  },
-  {
-   "q": "open account flow",
-   "relevant": {
-    "screen_type": [
-     "sign-up"
-    ]
-   }
-  },
-  {
-   "q": "login page",
-   "relevant": {
-    "screen_type": [
-     "sign-in"
-    ]
-   }
-  },
-  {
-   "q": "sign in screen",
-   "relevant": {
-    "screen_type": [
-     "sign-in"
-    ]
-   }
-  },
-  {
-   "q": "log in with google",
-   "relevant": {
-    "screen_type": [
-     "sign-in"
-    ]
-   }
-  },
-  {
-   "q": "auth page",
-   "relevant": {
-    "screen_type": [
-     "sign-in"
-    ]
-   }
-  },
-  {
-   "q": "login form design",
-   "relevant": {
-    "screen_type": [
-     "sign-in"
-    ]
-   }
-  },
-  {
-   "q": "dashboard",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ]
-   }
-  },
-  {
-   "q": "admin dashboard",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ]
-   }
-  },
-  {
-   "q": "analytics dashboard",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ]
-   }
-  },
-  {
-   "q": "saas dashboard",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ]
-   }
-  },
-  {
-   "q": "dashboard with sidebar",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ]
-   }
-  },
-  {
-   "q": "dashboard with chart",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ]
-   }
-  },
-  {
-   "q": "settings page",
-   "relevant": {
-    "screen_type": [
-     "settings"
-    ]
-   }
-  },
-  {
-   "q": "account settings",
-   "relevant": {
-    "screen_type": [
-     "settings"
-    ]
-   }
-  },
-  {
-   "q": "preferences window",
-   "relevant": {
-    "screen_type": [
-     "settings"
-    ]
-   }
-  },
-  {
-   "q": "settings with toggles",
-   "relevant": {
-    "screen_type": [
-     "settings"
-    ]
-   }
-  },
-  {
-   "q": "settings sidebar",
-   "relevant": {
-    "screen_type": [
-     "settings"
-    ]
-   }
-  },
-  {
-   "q": "checkout",
-   "relevant": {
-    "screen_type": [
-     "checkout"
-    ]
-   }
-  },
-  {
-   "q": "checkout page",
-   "relevant": {
-    "screen_type": [
-     "checkout"
-    ]
-   }
-  },
-  {
-   "q": "payment form",
-   "relevant": {
-    "screen_type": [
-     "checkout"
-    ]
-   }
-  },
-  {
-   "q": "card checkout",
-   "relevant": {
-    "screen_type": [
-     "checkout"
-    ]
-   }
-  },
-  {
-   "q": "empty state",
-   "relevant": {
-    "screen_type": [
-     "empty-state"
-    ]
-   }
-  },
-  {
-   "q": "empty state illustration",
-   "relevant": {
-    "screen_type": [
-     "empty-state"
-    ]
-   }
-  },
-  {
-   "q": "blank state",
-   "relevant": {
-    "screen_type": [
-     "empty-state"
-    ]
-   }
-  },
-  {
-   "q": "no data screen",
-   "relevant": {
-    "screen_type": [
-     "empty-state"
-    ]
-   }
-  },
-  {
-   "q": "landing page",
-   "relevant": {
-    "screen_type": [
-     "landing-page"
-    ]
-   }
-  },
-  {
-   "q": "saas landing page",
-   "relevant": {
-    "screen_type": [
-     "landing-page"
-    ]
-   }
-  },
-  {
-   "q": "homepage hero",
-   "relevant": {
-    "screen_type": [
-     "landing-page"
-    ]
-   }
-  },
-  {
-   "q": "marketing page",
-   "relevant": {
-    "screen_type": [
-     "landing-page"
-    ]
-   }
-  },
-  {
-   "q": "paywall",
-   "relevant": {
-    "screen_type": [
-     "paywall"
-    ]
-   }
-  },
-  {
-   "q": "subscription paywall",
-   "relevant": {
-    "screen_type": [
-     "paywall"
-    ]
-   }
-  },
-  {
-   "q": "upgrade screen",
-   "relevant": {
-    "screen_type": [
-     "paywall"
-    ]
-   }
-  },
-  {
-   "q": "premium plan screen",
-   "relevant": {
-    "screen_type": [
-     "paywall"
-    ]
-   }
-  },
-  {
-   "q": "free trial paywall",
-   "relevant": {
-    "screen_type": [
-     "paywall"
-    ]
-   }
-  },
-  {
-   "q": "chat ui",
-   "relevant": {
-    "screen_type": [
-     "chat"
-    ]
-   }
-  },
-  {
-   "q": "ai chat interface",
-   "relevant": {
-    "screen_type": [
-     "chat"
-    ]
-   }
-  },
-  {
-   "q": "chat conversation screen",
-   "relevant": {
-    "screen_type": [
-     "chat"
-    ]
-   }
-  },
-  {
-   "q": "assistant chat",
-   "relevant": {
-    "screen_type": [
-     "chat"
-    ]
-   }
-  },
-  {
-   "q": "home screen",
-   "relevant": {
-    "screen_type": [
-     "home"
-    ]
-   }
-  },
-  {
-   "q": "mobile home screen",
-   "relevant": {
-    "screen_type": [
-     "home"
-    ]
-   }
-  },
-  {
-   "q": "today screen",
-   "relevant": {
-    "screen_type": [
-     "home"
-    ]
-   }
-  },
-  {
-   "q": "documentation page",
-   "relevant": {
-    "screen_type": [
-     "docs"
-    ]
-   }
-  },
-  {
-   "q": "api docs",
-   "relevant": {
-    "screen_type": [
-     "docs"
-    ]
-   }
-  },
-  {
-   "q": "changelog",
-   "relevant": {
-    "screen_type": [
-     "changelog"
-    ]
-   }
-  },
-  {
-   "q": "release notes page",
-   "relevant": {
-    "screen_type": [
-     "changelog"
-    ]
-   }
-  },
-  {
-   "q": "search results",
-   "relevant": {
-    "screen_type": [
-     "search-results"
-    ]
-   }
-  },
-  {
-   "q": "extension store",
-   "relevant": {
-    "screen_type": [
-     "search-results"
-    ]
-   }
-  },
-  {
-   "q": "lesson screen",
-   "relevant": {
-    "screen_type": [
-     "lesson"
-    ]
-   }
-  },
-  {
-   "q": "quiz question",
-   "relevant": {
-    "screen_type": [
-     "lesson"
-    ]
-   }
-  },
-  {
-   "q": "leaderboard",
-   "relevant": {
-    "screen_type": [
-     "leaderboard"
-    ]
-   }
-  },
-  {
-   "q": "league ranking",
-   "relevant": {
-    "screen_type": [
-     "leaderboard"
-    ]
-   }
-  },
-  {
-   "q": "send money",
-   "relevant": {
-    "screen_type": [
-     "payment"
-    ]
-   }
-  },
-  {
-   "q": "currency exchange screen",
-   "relevant": {
-    "screen_type": [
-     "payment"
-    ]
-   }
-  },
-  {
-   "q": "money transfer",
-   "relevant": {
-    "screen_type": [
-     "payment"
-    ]
-   }
-  },
-  {
-   "q": "activity feed",
-   "relevant": {
-    "screen_type": [
-     "feed"
-    ]
-   }
-  },
-  {
-   "q": "meditation player",
-   "relevant": {
-    "screen_type": [
-     "player"
-    ]
-   }
-  },
-  {
-   "q": "audio player",
-   "relevant": {
-    "screen_type": [
-     "player"
-    ]
-   }
-  },
-  {
-   "q": "dark pricing",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ],
-    "theme": [
-     "dark"
-    ]
-   }
-  },
-  {
-   "q": "pricing dark mode",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ],
-    "theme": [
-     "dark"
-    ]
-   }
-  },
-  {
-   "q": "dark dashboard",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ],
-    "theme": [
-     "dark"
-    ]
-   }
-  },
-  {
-   "q": "dashboard dark mode",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ],
-    "theme": [
-     "dark"
-    ]
-   }
-  },
-  {
-   "q": "dark settings",
-   "relevant": {
-    "screen_type": [
-     "settings"
-    ],
-    "theme": [
-     "dark"
-    ]
-   }
-  },
-  {
-   "q": "settings dark mode",
-   "relevant": {
-    "screen_type": [
-     "settings"
-    ],
-    "theme": [
-     "dark"
-    ]
-   }
-  },
-  {
-   "q": "dark onboarding",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ],
-    "theme": [
-     "dark"
-    ]
-   }
-  },
-  {
-   "q": "onboarding dark mode",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ],
-    "theme": [
-     "dark"
-    ]
-   }
-  },
-  {
-   "q": "dark login",
-   "relevant": {
-    "screen_type": [
-     "sign-in"
-    ],
-    "theme": [
-     "dark"
-    ]
-   }
-  },
-  {
-   "q": "login dark mode",
-   "relevant": {
-    "screen_type": [
-     "sign-in"
-    ],
-    "theme": [
-     "dark"
-    ]
-   }
-  },
-  {
-   "q": "dark chat",
-   "relevant": {
-    "screen_type": [
-     "chat"
-    ],
-    "theme": [
-     "dark"
-    ]
-   }
-  },
-  {
-   "q": "chat dark mode",
-   "relevant": {
-    "screen_type": [
-     "chat"
-    ],
-    "theme": [
-     "dark"
-    ]
-   }
-  },
-  {
-   "q": "light pricing page",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ],
-    "theme": [
-     "light"
-    ]
-   }
-  },
-  {
-   "q": "clean light pricing page",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ],
-    "theme": [
-     "light"
-    ]
-   }
-  },
-  {
-   "q": "light dashboard",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ],
-    "theme": [
-     "light"
-    ]
-   }
-  },
-  {
-   "q": "clean light dashboard",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ],
-    "theme": [
-     "light"
-    ]
-   }
-  },
-  {
-   "q": "light onboarding",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ],
-    "theme": [
-     "light"
-    ]
-   }
-  },
-  {
-   "q": "clean light onboarding",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ],
-    "theme": [
-     "light"
-    ]
-   }
-  },
-  {
-   "q": "light checkout",
-   "relevant": {
-    "screen_type": [
-     "checkout"
-    ],
-    "theme": [
-     "light"
-    ]
-   }
-  },
-  {
-   "q": "clean light checkout",
-   "relevant": {
-    "screen_type": [
-     "checkout"
-    ],
-    "theme": [
-     "light"
-    ]
-   }
-  },
-  {
-   "q": "pricing page with yearly toggle",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ],
-    "ui_elements": [
-     "toggle"
-    ]
-   }
-  },
-  {
-   "q": "dark pricing page with yearly toggle",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ],
-    "ui_elements": [
-     "toggle"
-    ]
-   }
-  },
-  {
-   "q": "pricing monthly yearly switch",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ],
-    "ui_elements": [
-     "toggle"
-    ]
-   }
-  },
-  {
-   "q": "onboarding with progress bar",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ],
-    "ui_elements": [
-     "progress-bar"
-    ]
-   }
-  },
-  {
-   "q": "onboarding progress indicator",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ],
-    "ui_elements": [
-     "progress-bar"
-    ]
-   }
-  },
-  {
-   "q": "dashboard with chart",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ],
-    "ui_elements": [
-     "chart"
-    ]
-   }
-  },
-  {
-   "q": "dashboard with table",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ],
-    "ui_elements": [
-     "table"
-    ]
-   }
-  },
-  {
-   "q": "dashboard sidebar navigation",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ],
-    "ui_elements": [
-     "sidebar"
-    ]
-   }
-  },
-  {
-   "q": "settings with toggle list",
-   "relevant": {
-    "screen_type": [
-     "settings"
-    ],
-    "ui_elements": [
-     "toggle"
-    ]
-   }
-  },
-  {
-   "q": "settings sidebar sections",
-   "relevant": {
-    "screen_type": [
-     "settings"
-    ],
-    "ui_elements": [
-     "sidebar"
-    ]
-   }
-  },
-  {
-   "q": "paywall with plan cards",
-   "relevant": {
-    "screen_type": [
-     "paywall"
-    ],
-    "ui_elements": [
-     "plan-card"
-    ]
-   }
-  },
-  {
-   "q": "paywall yearly toggle",
-   "relevant": {
-    "screen_type": [
-     "paywall"
-    ],
-    "ui_elements": [
-     "toggle"
-    ]
-   }
-  },
-  {
-   "q": "sign up stepper",
-   "relevant": {
-    "screen_type": [
-     "sign-up"
-    ],
-    "ui_elements": [
-     "stepper"
-    ]
-   }
-  },
-  {
-   "q": "chat with composer",
-   "relevant": {
-    "screen_type": [
-     "chat"
-    ],
-    "ui_elements": [
-     "chat-input"
-    ]
-   }
-  },
-  {
-   "q": "onboarding illustration",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ],
-    "ui_elements": [
-     "illustration"
-    ]
-   }
-  },
-  {
-   "q": "home with tab bar",
-   "relevant": {
-    "screen_type": [
-     "home"
-    ],
-    "ui_elements": [
-     "tab-bar"
-    ]
-   }
-  },
-  {
-   "q": "empty state with button",
-   "relevant": {
-    "screen_type": [
-     "empty-state"
-    ],
-    "ui_elements": [
-     "button"
-    ]
-   }
-  },
-  {
-   "q": "pricing faq",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ],
-    "ui_elements": [
-     "faq"
-    ]
-   }
-  },
-  {
-   "q": "checkout card form",
-   "relevant": {
-    "screen_type": [
-     "checkout"
-    ],
-    "ui_elements": [
-     "form"
-    ]
-   }
-  },
-  {
-   "q": "search page with search field",
-   "relevant": {
-    "screen_type": [
-     "search"
-    ],
-    "ui_elements": [
-     "search-field"
-    ]
-   }
-  },
-  {
-   "q": "yearly toggle",
-   "relevant": {
-    "ui_elements": [
-     "toggle"
-    ]
-   }
-  },
-  {
-   "q": "progress bar",
-   "relevant": {
-    "ui_elements": [
-     "progress-bar"
-    ]
-   }
-  },
-  {
-   "q": "plan cards",
-   "relevant": {
-    "ui_elements": [
-     "plan-card"
-    ]
-   }
-  },
-  {
-   "q": "sidebar navigation",
-   "relevant": {
-    "ui_elements": [
-     "sidebar"
-    ]
-   }
-  },
-  {
-   "q": "bottom tab bar",
-   "relevant": {
-    "ui_elements": [
-     "tab-bar"
-    ]
-   }
-  },
-  {
-   "q": "command palette",
-   "relevant": {
-    "ui_elements": [
-     "command-palette"
-    ]
-   }
-  },
-  {
-   "q": "keypad",
-   "relevant": {
-    "ui_elements": [
-     "keypad"
-    ]
-   }
-  },
-  {
-   "q": "checkbox list",
-   "relevant": {
-    "ui_elements": [
-     "checkbox"
-    ]
-   }
-  },
-  {
-   "q": "data table",
-   "relevant": {
-    "ui_elements": [
-     "table"
-    ]
-   }
-  },
-  {
-   "q": "chart",
-   "relevant": {
-    "ui_elements": [
-     "chart"
-    ]
-   }
-  },
-  {
-   "q": "chat composer",
-   "relevant": {
-    "ui_elements": [
-     "chat-input"
-    ]
-   }
-  },
-  {
-   "q": "stepper",
-   "relevant": {
-    "ui_elements": [
-     "stepper"
-    ]
-   }
-  },
-  {
-   "q": "modal settings",
-   "relevant": {
-    "ui_elements": [
-     "modal"
-    ]
-   }
-  },
-  {
-   "q": "code sample tabs",
-   "relevant": {
-    "ui_elements": [
-     "code-block"
-    ]
-   }
-  },
-  {
-   "q": "segmented control",
-   "relevant": {
-    "ui_elements": [
-     "segmented-control"
-    ]
-   }
-  },
-  {
-   "q": "progress ring",
-   "relevant": {
-    "ui_elements": [
-     "progress-ring"
-    ]
-   }
-  },
-  {
-   "q": "map card",
-   "relevant": {
-    "ui_elements": [
-     "map"
-    ]
-   }
-  },
-  {
-   "q": "search bar",
-   "relevant": {
-    "ui_elements": [
-     "search-field"
-    ]
-   }
-  },
-  {
-   "q": "avatars",
-   "relevant": {
-    "ui_elements": [
-     "avatar"
-    ]
-   }
-  },
-  {
-   "q": "mascot illustration",
-   "relevant": {
-    "ui_elements": [
-     "illustration"
-    ]
-   }
-  },
-  {
-   "q": "Linear UI",
-   "relevant": {
-    "app": [
-     "linear"
-    ]
-   }
-  },
-  {
-   "q": "linear design",
-   "relevant": {
-    "app": [
-     "linear"
-    ]
-   }
-  },
-  {
-   "q": "Stripe UI",
-   "relevant": {
-    "app": [
-     "stripe"
-    ]
-   }
-  },
-  {
-   "q": "stripe design",
-   "relevant": {
-    "app": [
-     "stripe"
-    ]
-   }
-  },
-  {
-   "q": "Mercury UI",
-   "relevant": {
-    "app": [
-     "mercury"
-    ]
-   }
-  },
-  {
-   "q": "mercury design",
-   "relevant": {
-    "app": [
-     "mercury"
-    ]
-   }
-  },
-  {
-   "q": "Notion UI",
-   "relevant": {
-    "app": [
-     "notion"
-    ]
-   }
-  },
-  {
-   "q": "notion design",
-   "relevant": {
-    "app": [
-     "notion"
-    ]
-   }
-  },
-  {
-   "q": "Vercel UI",
-   "relevant": {
-    "app": [
-     "vercel"
-    ]
-   }
-  },
-  {
-   "q": "vercel design",
-   "relevant": {
-    "app": [
-     "vercel"
-    ]
-   }
-  },
-  {
-   "q": "Raycast UI",
-   "relevant": {
-    "app": [
-     "raycast"
-    ]
-   }
-  },
-  {
-   "q": "raycast design",
-   "relevant": {
-    "app": [
-     "raycast"
-    ]
-   }
-  },
-  {
-   "q": "Things UI",
-   "relevant": {
-    "app": [
-     "things"
-    ]
-   }
-  },
-  {
-   "q": "things design",
-   "relevant": {
-    "app": [
-     "things"
-    ]
-   }
-  },
-  {
-   "q": "Arc UI",
-   "relevant": {
-    "app": [
-     "arc"
-    ]
-   }
-  },
-  {
-   "q": "arc design",
-   "relevant": {
-    "app": [
-     "arc"
-    ]
-   }
-  },
-  {
-   "q": "Revolut UI",
-   "relevant": {
-    "app": [
-     "revolut"
-    ]
-   }
-  },
-  {
-   "q": "revolut design",
-   "relevant": {
-    "app": [
-     "revolut"
-    ]
-   }
-  },
-  {
-   "q": "Duolingo UI",
-   "relevant": {
-    "app": [
-     "duolingo"
-    ]
-   }
-  },
-  {
-   "q": "duolingo design",
-   "relevant": {
-    "app": [
-     "duolingo"
-    ]
-   }
-  },
-  {
-   "q": "Headspace UI",
-   "relevant": {
-    "app": [
-     "headspace"
-    ]
-   }
-  },
-  {
-   "q": "headspace design",
-   "relevant": {
-    "app": [
-     "headspace"
-    ]
-   }
-  },
-  {
-   "q": "Supabase UI",
-   "relevant": {
-    "app": [
-     "supabase"
-    ]
-   }
-  },
-  {
-   "q": "supabase design",
-   "relevant": {
-    "app": [
-     "supabase"
-    ]
-   }
-  },
-  {
-   "q": "GitHub UI",
-   "relevant": {
-    "app": [
-     "github"
-    ]
-   }
-  },
-  {
-   "q": "github design",
-   "relevant": {
-    "app": [
-     "github"
-    ]
-   }
-  },
-  {
-   "q": "Perplexity UI",
-   "relevant": {
-    "app": [
-     "perplexity"
-    ]
-   }
-  },
-  {
-   "q": "perplexity design",
-   "relevant": {
-    "app": [
-     "perplexity"
-    ]
-   }
-  },
-  {
-   "q": "Claude UI",
-   "relevant": {
-    "app": [
-     "claude"
-    ]
-   }
-  },
-  {
-   "q": "claude design",
-   "relevant": {
-    "app": [
-     "claude"
-    ]
-   }
-  },
-  {
-   "q": "Strava UI",
-   "relevant": {
-    "app": [
-     "strava"
-    ]
-   }
-  },
-  {
-   "q": "strava design",
-   "relevant": {
-    "app": [
-     "strava"
-    ]
-   }
-  },
-  {
-   "q": "Linear pricing",
-   "relevant": {
-    "app": [
-     "linear"
-    ],
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "Stripe checkout",
-   "relevant": {
-    "app": [
-     "stripe"
-    ],
-    "screen_type": [
-     "checkout"
-    ]
-   }
-  },
-  {
-   "q": "Mercury dashboard",
-   "relevant": {
-    "app": [
-     "mercury"
-    ],
-    "screen_type": [
-     "dashboard"
-    ]
-   }
-  },
-  {
-   "q": "Notion onboarding",
-   "relevant": {
-    "app": [
-     "notion"
-    ],
-    "screen_type": [
-     "onboarding"
-    ]
-   }
-  },
-  {
-   "q": "Vercel dashboard",
-   "relevant": {
-    "app": [
-     "vercel"
-    ],
-    "screen_type": [
-     "dashboard"
-    ]
-   }
-  },
-  {
-   "q": "Duolingo paywall",
-   "relevant": {
-    "app": [
-     "duolingo"
-    ],
-    "screen_type": [
-     "paywall"
-    ]
-   }
-  },
-  {
-   "q": "Headspace onboarding",
-   "relevant": {
-    "app": [
-     "headspace"
-    ],
-    "screen_type": [
-     "onboarding"
-    ]
-   }
-  },
-  {
-   "q": "Supabase pricing",
-   "relevant": {
-    "app": [
-     "supabase"
-    ],
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "GitHub settings",
-   "relevant": {
-    "app": [
-     "github"
-    ],
-    "screen_type": [
-     "settings"
-    ]
-   }
-  },
-  {
-   "q": "Claude chat",
-   "relevant": {
-    "app": [
-     "claude"
-    ],
-    "screen_type": [
-     "chat"
-    ]
-   }
-  },
-  {
-   "q": "Revolut home",
-   "relevant": {
-    "app": [
-     "revolut"
-    ],
-    "screen_type": [
-     "home"
-    ]
-   }
-  },
-  {
-   "q": "Raycast settings",
-   "relevant": {
-    "app": [
-     "raycast"
-    ],
-    "screen_type": [
-     "settings"
-    ]
-   }
-  },
-  {
-   "q": "Linear settings",
-   "relevant": {
-    "app": [
-     "linear"
-    ],
-    "screen_type": [
-     "settings"
-    ]
-   }
-  },
-  {
-   "q": "Stripe dashboard",
-   "relevant": {
-    "app": [
-     "stripe"
-    ],
-    "screen_type": [
-     "dashboard"
-    ]
-   }
-  },
-  {
-   "q": "Strava sign up",
-   "relevant": {
-    "app": [
-     "strava"
-    ],
-    "screen_type": [
-     "sign-up"
-    ]
-   }
-  },
-  {
-   "q": "fintech dashboard like Mercury",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ],
-    "category": [
-     "fintech"
-    ]
-   }
-  },
-  {
-   "q": "banking app home",
-   "relevant": {
-    "category": [
-     "fintech"
-    ]
-   }
-  },
-  {
-   "q": "fintech pricing",
-   "relevant": {
-    "category": [
-     "fintech"
-    ],
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "developer tools pricing",
-   "relevant": {
-    "category": [
-     "developer-tools"
-    ],
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "productivity app onboarding",
-   "relevant": {
-    "category": [
-     "productivity"
-    ],
-    "screen_type": [
-     "onboarding"
-    ]
-   }
-  },
-  {
-   "q": "education app lesson",
-   "relevant": {
-    "category": [
-     "education"
-    ]
-   }
-  },
-  {
-   "q": "meditation app",
-   "relevant": {
-    "category": [
-     "health"
-    ]
-   }
-  },
-  {
-   "q": "fitness app feed",
-   "relevant": {
-    "category": [
-     "health"
-    ]
-   }
-  },
-  {
-   "q": "ai chat app",
-   "relevant": {
-    "category": [
-     "ai"
-    ]
-   }
-  },
-  {
-   "q": "dashboard like Linear",
-   "relevant": {
-    "screen_type": [
-     "dashboard"
-    ]
-   }
-  },
-  {
-   "q": "pricing like Stripe",
-   "relevant": {
-    "screen_type": [
-     "pricing-page"
-    ]
-   }
-  },
-  {
-   "q": "onboarding like Duolingo",
-   "relevant": {
-    "screen_type": [
-     "onboarding"
-    ]
-   }
-  },
-  {
-   "q": "ios onboarding",
-   "relevant": {
-    "platform": [
-     "ios"
-    ],
-    "screen_type": [
-     "onboarding"
-    ]
-   }
-  },
-  {
-   "q": "iphone paywall",
-   "relevant": {
-    "platform": [
-     "ios"
-    ],
-    "screen_type": [
-     "paywall"
-    ]
-   }
-  },
-  {
-   "q": "mobile login",
-   "relevant": {
-    "platform": [
-     "ios",
-     "android"
-    ],
-    "screen_type": [
-     "sign-in",
-     "sign-up"
-    ]
-   }
-  },
-  {
-   "q": "mobile home screen",
-   "relevant": {
-    "platform": [
-     "ios",
-     "android"
-    ],
-    "screen_type": [
-     "home"
-    ]
-   }
-  },
-  {
-   "q": "web dashboard",
-   "relevant": {
-    "platform": [
-     "web"
-    ],
-    "screen_type": [
-     "dashboard"
-    ]
-   }
-  }
- ]
+  "version": 1,
+  "k": 10,
+  "thresholds": {
+    "precision_at_10": 0.6,
+    "zero_result_rate": 0.05
+  },
+  "queries": [
+    {
+      "q": "pricing page",
+      "relevant": {
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "pricing page examples",
+      "relevant": {
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "saas pricing",
+      "relevant": {
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "pricing plans",
+      "relevant": {
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "plans page",
+      "relevant": {
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "pricing table design",
+      "relevant": {
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "pricing with faq",
+      "relevant": {
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "pricing tiers",
+      "relevant": {
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "onboarding",
+      "relevant": {
+        "screen_type": ["onboarding"]
+      }
+    },
+    {
+      "q": "onboarding flow",
+      "relevant": {
+        "screen_type": ["onboarding"]
+      }
+    },
+    {
+      "q": "welcome screens",
+      "relevant": {
+        "screen_type": ["onboarding"]
+      }
+    },
+    {
+      "q": "onboarding screens mobile",
+      "relevant": {
+        "screen_type": ["onboarding"]
+      }
+    },
+    {
+      "q": "user onboarding examples",
+      "relevant": {
+        "screen_type": ["onboarding"]
+      }
+    },
+    {
+      "q": "first run experience",
+      "relevant": {
+        "screen_type": ["onboarding"]
+      }
+    },
+    {
+      "q": "getting started screen",
+      "relevant": {
+        "screen_type": ["onboarding"]
+      }
+    },
+    {
+      "q": "sign up page",
+      "relevant": {
+        "screen_type": ["sign-up"]
+      }
+    },
+    {
+      "q": "signup form",
+      "relevant": {
+        "screen_type": ["sign-up"]
+      }
+    },
+    {
+      "q": "create account screen",
+      "relevant": {
+        "screen_type": ["sign-up"]
+      }
+    },
+    {
+      "q": "registration page",
+      "relevant": {
+        "screen_type": ["sign-up"]
+      }
+    },
+    {
+      "q": "open account flow",
+      "relevant": {
+        "screen_type": ["sign-up"]
+      }
+    },
+    {
+      "q": "login page",
+      "relevant": {
+        "screen_type": ["sign-in"]
+      }
+    },
+    {
+      "q": "sign in screen",
+      "relevant": {
+        "screen_type": ["sign-in"]
+      }
+    },
+    {
+      "q": "log in with google",
+      "relevant": {
+        "screen_type": ["sign-in"]
+      }
+    },
+    {
+      "q": "auth page",
+      "relevant": {
+        "screen_type": ["sign-in"]
+      }
+    },
+    {
+      "q": "login form design",
+      "relevant": {
+        "screen_type": ["sign-in"]
+      }
+    },
+    {
+      "q": "dashboard",
+      "relevant": {
+        "screen_type": ["dashboard"]
+      }
+    },
+    {
+      "q": "admin dashboard",
+      "relevant": {
+        "screen_type": ["dashboard"]
+      }
+    },
+    {
+      "q": "analytics dashboard",
+      "relevant": {
+        "screen_type": ["dashboard"]
+      }
+    },
+    {
+      "q": "saas dashboard",
+      "relevant": {
+        "screen_type": ["dashboard"]
+      }
+    },
+    {
+      "q": "dashboard with sidebar",
+      "relevant": {
+        "screen_type": ["dashboard"]
+      }
+    },
+    {
+      "q": "dashboard with chart",
+      "relevant": {
+        "screen_type": ["dashboard"]
+      }
+    },
+    {
+      "q": "settings page",
+      "relevant": {
+        "screen_type": ["settings"]
+      }
+    },
+    {
+      "q": "account settings",
+      "relevant": {
+        "screen_type": ["settings"]
+      }
+    },
+    {
+      "q": "preferences window",
+      "relevant": {
+        "screen_type": ["settings"]
+      }
+    },
+    {
+      "q": "settings with toggles",
+      "relevant": {
+        "screen_type": ["settings"]
+      }
+    },
+    {
+      "q": "settings sidebar",
+      "relevant": {
+        "screen_type": ["settings"]
+      }
+    },
+    {
+      "q": "checkout",
+      "relevant": {
+        "screen_type": ["checkout"]
+      }
+    },
+    {
+      "q": "checkout page",
+      "relevant": {
+        "screen_type": ["checkout"]
+      }
+    },
+    {
+      "q": "payment form",
+      "relevant": {
+        "screen_type": ["checkout"]
+      }
+    },
+    {
+      "q": "card checkout",
+      "relevant": {
+        "screen_type": ["checkout"]
+      }
+    },
+    {
+      "q": "empty state",
+      "relevant": {
+        "screen_type": ["empty-state"]
+      }
+    },
+    {
+      "q": "empty state illustration",
+      "relevant": {
+        "screen_type": ["empty-state"]
+      }
+    },
+    {
+      "q": "blank state",
+      "relevant": {
+        "screen_type": ["empty-state"]
+      }
+    },
+    {
+      "q": "no data screen",
+      "relevant": {
+        "screen_type": ["empty-state"]
+      }
+    },
+    {
+      "q": "landing page",
+      "relevant": {
+        "screen_type": ["landing-page"]
+      }
+    },
+    {
+      "q": "saas landing page",
+      "relevant": {
+        "screen_type": ["landing-page"]
+      }
+    },
+    {
+      "q": "homepage hero",
+      "relevant": {
+        "screen_type": ["landing-page"]
+      }
+    },
+    {
+      "q": "marketing page",
+      "relevant": {
+        "screen_type": ["landing-page"]
+      }
+    },
+    {
+      "q": "paywall",
+      "relevant": {
+        "screen_type": ["paywall"]
+      }
+    },
+    {
+      "q": "subscription paywall",
+      "relevant": {
+        "screen_type": ["paywall"]
+      }
+    },
+    {
+      "q": "upgrade screen",
+      "relevant": {
+        "screen_type": ["paywall"]
+      }
+    },
+    {
+      "q": "premium plan screen",
+      "relevant": {
+        "screen_type": ["paywall"]
+      }
+    },
+    {
+      "q": "free trial paywall",
+      "relevant": {
+        "screen_type": ["paywall"]
+      }
+    },
+    {
+      "q": "chat ui",
+      "relevant": {
+        "screen_type": ["chat"]
+      }
+    },
+    {
+      "q": "ai chat interface",
+      "relevant": {
+        "screen_type": ["chat"]
+      }
+    },
+    {
+      "q": "chat conversation screen",
+      "relevant": {
+        "screen_type": ["chat"]
+      }
+    },
+    {
+      "q": "assistant chat",
+      "relevant": {
+        "screen_type": ["chat"]
+      }
+    },
+    {
+      "q": "home screen",
+      "relevant": {
+        "screen_type": ["home"]
+      }
+    },
+    {
+      "q": "mobile home screen",
+      "relevant": {
+        "screen_type": ["home"]
+      }
+    },
+    {
+      "q": "today screen",
+      "relevant": {
+        "screen_type": ["home"]
+      }
+    },
+    {
+      "q": "documentation page",
+      "relevant": {
+        "screen_type": ["docs"]
+      }
+    },
+    {
+      "q": "api docs",
+      "relevant": {
+        "screen_type": ["docs"]
+      }
+    },
+    {
+      "q": "changelog",
+      "relevant": {
+        "screen_type": ["changelog"]
+      }
+    },
+    {
+      "q": "release notes page",
+      "relevant": {
+        "screen_type": ["changelog"]
+      }
+    },
+    {
+      "q": "search results",
+      "relevant": {
+        "screen_type": ["search-results"]
+      }
+    },
+    {
+      "q": "extension store",
+      "relevant": {
+        "screen_type": ["search-results"]
+      }
+    },
+    {
+      "q": "lesson screen",
+      "relevant": {
+        "screen_type": ["lesson"]
+      }
+    },
+    {
+      "q": "quiz question",
+      "relevant": {
+        "screen_type": ["lesson"]
+      }
+    },
+    {
+      "q": "leaderboard",
+      "relevant": {
+        "screen_type": ["leaderboard"]
+      }
+    },
+    {
+      "q": "league ranking",
+      "relevant": {
+        "screen_type": ["leaderboard"]
+      }
+    },
+    {
+      "q": "send money",
+      "relevant": {
+        "screen_type": ["payment"]
+      }
+    },
+    {
+      "q": "currency exchange screen",
+      "relevant": {
+        "screen_type": ["payment"]
+      }
+    },
+    {
+      "q": "money transfer",
+      "relevant": {
+        "screen_type": ["payment"]
+      }
+    },
+    {
+      "q": "activity feed",
+      "relevant": {
+        "screen_type": ["feed"]
+      }
+    },
+    {
+      "q": "meditation player",
+      "relevant": {
+        "screen_type": ["player"]
+      }
+    },
+    {
+      "q": "audio player",
+      "relevant": {
+        "screen_type": ["player"]
+      }
+    },
+    {
+      "q": "dark pricing",
+      "relevant": {
+        "screen_type": ["pricing-page"],
+        "theme": ["dark"]
+      }
+    },
+    {
+      "q": "pricing dark mode",
+      "relevant": {
+        "screen_type": ["pricing-page"],
+        "theme": ["dark"]
+      }
+    },
+    {
+      "q": "dark dashboard",
+      "relevant": {
+        "screen_type": ["dashboard"],
+        "theme": ["dark"]
+      }
+    },
+    {
+      "q": "dashboard dark mode",
+      "relevant": {
+        "screen_type": ["dashboard"],
+        "theme": ["dark"]
+      }
+    },
+    {
+      "q": "dark settings",
+      "relevant": {
+        "screen_type": ["settings"],
+        "theme": ["dark"]
+      }
+    },
+    {
+      "q": "settings dark mode",
+      "relevant": {
+        "screen_type": ["settings"],
+        "theme": ["dark"]
+      }
+    },
+    {
+      "q": "dark onboarding",
+      "relevant": {
+        "screen_type": ["onboarding"],
+        "theme": ["dark"]
+      }
+    },
+    {
+      "q": "onboarding dark mode",
+      "relevant": {
+        "screen_type": ["onboarding"],
+        "theme": ["dark"]
+      }
+    },
+    {
+      "q": "dark login",
+      "relevant": {
+        "screen_type": ["sign-in"],
+        "theme": ["dark"]
+      }
+    },
+    {
+      "q": "login dark mode",
+      "relevant": {
+        "screen_type": ["sign-in"],
+        "theme": ["dark"]
+      }
+    },
+    {
+      "q": "dark chat",
+      "relevant": {
+        "screen_type": ["chat"],
+        "theme": ["dark"]
+      }
+    },
+    {
+      "q": "chat dark mode",
+      "relevant": {
+        "screen_type": ["chat"],
+        "theme": ["dark"]
+      }
+    },
+    {
+      "q": "light pricing page",
+      "relevant": {
+        "screen_type": ["pricing-page"],
+        "theme": ["light"]
+      }
+    },
+    {
+      "q": "clean light pricing page",
+      "relevant": {
+        "screen_type": ["pricing-page"],
+        "theme": ["light"]
+      }
+    },
+    {
+      "q": "light dashboard",
+      "relevant": {
+        "screen_type": ["dashboard"],
+        "theme": ["light"]
+      }
+    },
+    {
+      "q": "clean light dashboard",
+      "relevant": {
+        "screen_type": ["dashboard"],
+        "theme": ["light"]
+      }
+    },
+    {
+      "q": "light onboarding",
+      "relevant": {
+        "screen_type": ["onboarding"],
+        "theme": ["light"]
+      }
+    },
+    {
+      "q": "clean light onboarding",
+      "relevant": {
+        "screen_type": ["onboarding"],
+        "theme": ["light"]
+      }
+    },
+    {
+      "q": "light checkout",
+      "relevant": {
+        "screen_type": ["checkout"],
+        "theme": ["light"]
+      }
+    },
+    {
+      "q": "clean light checkout",
+      "relevant": {
+        "screen_type": ["checkout"],
+        "theme": ["light"]
+      }
+    },
+    {
+      "q": "pricing page with yearly toggle",
+      "relevant": {
+        "screen_type": ["pricing-page"],
+        "ui_elements": ["toggle"]
+      }
+    },
+    {
+      "q": "dark pricing page with yearly toggle",
+      "relevant": {
+        "screen_type": ["pricing-page"],
+        "ui_elements": ["toggle"]
+      }
+    },
+    {
+      "q": "pricing monthly yearly switch",
+      "relevant": {
+        "screen_type": ["pricing-page"],
+        "ui_elements": ["toggle"]
+      }
+    },
+    {
+      "q": "onboarding with progress bar",
+      "relevant": {
+        "screen_type": ["onboarding"],
+        "ui_elements": ["progress-bar"]
+      }
+    },
+    {
+      "q": "onboarding progress indicator",
+      "relevant": {
+        "screen_type": ["onboarding"],
+        "ui_elements": ["progress-bar"]
+      }
+    },
+    {
+      "q": "dashboard with chart",
+      "relevant": {
+        "screen_type": ["dashboard"],
+        "ui_elements": ["chart"]
+      }
+    },
+    {
+      "q": "dashboard with table",
+      "relevant": {
+        "screen_type": ["dashboard"],
+        "ui_elements": ["table"]
+      }
+    },
+    {
+      "q": "dashboard sidebar navigation",
+      "relevant": {
+        "screen_type": ["dashboard"],
+        "ui_elements": ["sidebar"]
+      }
+    },
+    {
+      "q": "settings with toggle list",
+      "relevant": {
+        "screen_type": ["settings"],
+        "ui_elements": ["toggle"]
+      }
+    },
+    {
+      "q": "settings sidebar sections",
+      "relevant": {
+        "screen_type": ["settings"],
+        "ui_elements": ["sidebar"]
+      }
+    },
+    {
+      "q": "paywall with plan cards",
+      "relevant": {
+        "screen_type": ["paywall"],
+        "ui_elements": ["plan-card"]
+      }
+    },
+    {
+      "q": "paywall yearly toggle",
+      "relevant": {
+        "screen_type": ["paywall"],
+        "ui_elements": ["toggle"]
+      }
+    },
+    {
+      "q": "sign up stepper",
+      "relevant": {
+        "screen_type": ["sign-up"],
+        "ui_elements": ["stepper"]
+      }
+    },
+    {
+      "q": "chat with composer",
+      "relevant": {
+        "screen_type": ["chat"],
+        "ui_elements": ["chat-input"]
+      }
+    },
+    {
+      "q": "onboarding illustration",
+      "relevant": {
+        "screen_type": ["onboarding"],
+        "ui_elements": ["illustration"]
+      }
+    },
+    {
+      "q": "home with tab bar",
+      "relevant": {
+        "screen_type": ["home"],
+        "ui_elements": ["tab-bar"]
+      }
+    },
+    {
+      "q": "empty state with button",
+      "relevant": {
+        "screen_type": ["empty-state"],
+        "ui_elements": ["button"]
+      }
+    },
+    {
+      "q": "pricing faq",
+      "relevant": {
+        "screen_type": ["pricing-page"],
+        "ui_elements": ["faq"]
+      }
+    },
+    {
+      "q": "checkout card form",
+      "relevant": {
+        "screen_type": ["checkout"],
+        "ui_elements": ["form"]
+      }
+    },
+    {
+      "q": "search page with search field",
+      "relevant": {
+        "screen_type": ["search"],
+        "ui_elements": ["search-field"]
+      }
+    },
+    {
+      "q": "yearly toggle",
+      "relevant": {
+        "ui_elements": ["toggle"]
+      }
+    },
+    {
+      "q": "progress bar",
+      "relevant": {
+        "ui_elements": ["progress-bar"]
+      }
+    },
+    {
+      "q": "plan cards",
+      "relevant": {
+        "ui_elements": ["plan-card"]
+      }
+    },
+    {
+      "q": "sidebar navigation",
+      "relevant": {
+        "ui_elements": ["sidebar"]
+      }
+    },
+    {
+      "q": "bottom tab bar",
+      "relevant": {
+        "ui_elements": ["tab-bar"]
+      }
+    },
+    {
+      "q": "command palette",
+      "relevant": {
+        "ui_elements": ["command-palette"]
+      }
+    },
+    {
+      "q": "keypad",
+      "relevant": {
+        "ui_elements": ["keypad"]
+      }
+    },
+    {
+      "q": "checkbox list",
+      "relevant": {
+        "ui_elements": ["checkbox"]
+      }
+    },
+    {
+      "q": "data table",
+      "relevant": {
+        "ui_elements": ["table"]
+      }
+    },
+    {
+      "q": "chart",
+      "relevant": {
+        "ui_elements": ["chart"]
+      }
+    },
+    {
+      "q": "chat composer",
+      "relevant": {
+        "ui_elements": ["chat-input"]
+      }
+    },
+    {
+      "q": "stepper",
+      "relevant": {
+        "ui_elements": ["stepper"]
+      }
+    },
+    {
+      "q": "modal settings",
+      "relevant": {
+        "ui_elements": ["modal"]
+      }
+    },
+    {
+      "q": "code sample tabs",
+      "relevant": {
+        "ui_elements": ["code-block"]
+      }
+    },
+    {
+      "q": "segmented control",
+      "relevant": {
+        "ui_elements": ["segmented-control"]
+      }
+    },
+    {
+      "q": "progress ring",
+      "relevant": {
+        "ui_elements": ["progress-ring"]
+      }
+    },
+    {
+      "q": "map card",
+      "relevant": {
+        "ui_elements": ["map"]
+      }
+    },
+    {
+      "q": "search bar",
+      "relevant": {
+        "ui_elements": ["search-field"]
+      }
+    },
+    {
+      "q": "avatars",
+      "relevant": {
+        "ui_elements": ["avatar"]
+      }
+    },
+    {
+      "q": "mascot illustration",
+      "relevant": {
+        "ui_elements": ["illustration"]
+      }
+    },
+    {
+      "q": "Linear UI",
+      "relevant": {
+        "app": ["linear"]
+      }
+    },
+    {
+      "q": "linear design",
+      "relevant": {
+        "app": ["linear"]
+      }
+    },
+    {
+      "q": "Stripe UI",
+      "relevant": {
+        "app": ["stripe"]
+      }
+    },
+    {
+      "q": "stripe design",
+      "relevant": {
+        "app": ["stripe"]
+      }
+    },
+    {
+      "q": "Mercury UI",
+      "relevant": {
+        "app": ["mercury"]
+      }
+    },
+    {
+      "q": "mercury design",
+      "relevant": {
+        "app": ["mercury"]
+      }
+    },
+    {
+      "q": "Notion UI",
+      "relevant": {
+        "app": ["notion"]
+      }
+    },
+    {
+      "q": "notion design",
+      "relevant": {
+        "app": ["notion"]
+      }
+    },
+    {
+      "q": "Vercel UI",
+      "relevant": {
+        "app": ["vercel"]
+      }
+    },
+    {
+      "q": "vercel design",
+      "relevant": {
+        "app": ["vercel"]
+      }
+    },
+    {
+      "q": "Raycast UI",
+      "relevant": {
+        "app": ["raycast"]
+      }
+    },
+    {
+      "q": "raycast design",
+      "relevant": {
+        "app": ["raycast"]
+      }
+    },
+    {
+      "q": "Things UI",
+      "relevant": {
+        "app": ["things"]
+      }
+    },
+    {
+      "q": "things design",
+      "relevant": {
+        "app": ["things"]
+      }
+    },
+    {
+      "q": "Arc UI",
+      "relevant": {
+        "app": ["arc"]
+      }
+    },
+    {
+      "q": "arc design",
+      "relevant": {
+        "app": ["arc"]
+      }
+    },
+    {
+      "q": "Revolut UI",
+      "relevant": {
+        "app": ["revolut"]
+      }
+    },
+    {
+      "q": "revolut design",
+      "relevant": {
+        "app": ["revolut"]
+      }
+    },
+    {
+      "q": "Duolingo UI",
+      "relevant": {
+        "app": ["duolingo"]
+      }
+    },
+    {
+      "q": "duolingo design",
+      "relevant": {
+        "app": ["duolingo"]
+      }
+    },
+    {
+      "q": "Headspace UI",
+      "relevant": {
+        "app": ["headspace"]
+      }
+    },
+    {
+      "q": "headspace design",
+      "relevant": {
+        "app": ["headspace"]
+      }
+    },
+    {
+      "q": "Supabase UI",
+      "relevant": {
+        "app": ["supabase"]
+      }
+    },
+    {
+      "q": "supabase design",
+      "relevant": {
+        "app": ["supabase"]
+      }
+    },
+    {
+      "q": "GitHub UI",
+      "relevant": {
+        "app": ["github"]
+      }
+    },
+    {
+      "q": "github design",
+      "relevant": {
+        "app": ["github"]
+      }
+    },
+    {
+      "q": "Perplexity UI",
+      "relevant": {
+        "app": ["perplexity"]
+      }
+    },
+    {
+      "q": "perplexity design",
+      "relevant": {
+        "app": ["perplexity"]
+      }
+    },
+    {
+      "q": "Claude UI",
+      "relevant": {
+        "app": ["claude"]
+      }
+    },
+    {
+      "q": "claude design",
+      "relevant": {
+        "app": ["claude"]
+      }
+    },
+    {
+      "q": "Strava UI",
+      "relevant": {
+        "app": ["strava"]
+      }
+    },
+    {
+      "q": "strava design",
+      "relevant": {
+        "app": ["strava"]
+      }
+    },
+    {
+      "q": "Linear pricing",
+      "relevant": {
+        "app": ["linear"],
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "Stripe checkout",
+      "relevant": {
+        "app": ["stripe"],
+        "screen_type": ["checkout"]
+      }
+    },
+    {
+      "q": "Mercury dashboard",
+      "relevant": {
+        "app": ["mercury"],
+        "screen_type": ["dashboard"]
+      }
+    },
+    {
+      "q": "Notion onboarding",
+      "relevant": {
+        "app": ["notion"],
+        "screen_type": ["onboarding"]
+      }
+    },
+    {
+      "q": "Vercel dashboard",
+      "relevant": {
+        "app": ["vercel"],
+        "screen_type": ["dashboard"]
+      }
+    },
+    {
+      "q": "Duolingo paywall",
+      "relevant": {
+        "app": ["duolingo"],
+        "screen_type": ["paywall"]
+      }
+    },
+    {
+      "q": "Headspace onboarding",
+      "relevant": {
+        "app": ["headspace"],
+        "screen_type": ["onboarding"]
+      }
+    },
+    {
+      "q": "Supabase pricing",
+      "relevant": {
+        "app": ["supabase"],
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "GitHub settings",
+      "relevant": {
+        "app": ["github"],
+        "screen_type": ["settings"]
+      }
+    },
+    {
+      "q": "Claude chat",
+      "relevant": {
+        "app": ["claude"],
+        "screen_type": ["chat"]
+      }
+    },
+    {
+      "q": "Revolut home",
+      "relevant": {
+        "app": ["revolut"],
+        "screen_type": ["home"]
+      }
+    },
+    {
+      "q": "Raycast settings",
+      "relevant": {
+        "app": ["raycast"],
+        "screen_type": ["settings"]
+      }
+    },
+    {
+      "q": "Linear settings",
+      "relevant": {
+        "app": ["linear"],
+        "screen_type": ["settings"]
+      }
+    },
+    {
+      "q": "Stripe dashboard",
+      "relevant": {
+        "app": ["stripe"],
+        "screen_type": ["dashboard"]
+      }
+    },
+    {
+      "q": "Strava sign up",
+      "relevant": {
+        "app": ["strava"],
+        "screen_type": ["sign-up"]
+      }
+    },
+    {
+      "q": "fintech dashboard like Mercury",
+      "relevant": {
+        "screen_type": ["dashboard"],
+        "category": ["fintech"]
+      }
+    },
+    {
+      "q": "banking app home",
+      "relevant": {
+        "category": ["fintech"]
+      }
+    },
+    {
+      "q": "fintech pricing",
+      "relevant": {
+        "category": ["fintech"],
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "developer tools pricing",
+      "relevant": {
+        "category": ["developer-tools"],
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "productivity app onboarding",
+      "relevant": {
+        "category": ["productivity"],
+        "screen_type": ["onboarding"]
+      }
+    },
+    {
+      "q": "education app lesson",
+      "relevant": {
+        "category": ["education"]
+      }
+    },
+    {
+      "q": "meditation app",
+      "relevant": {
+        "category": ["health"]
+      }
+    },
+    {
+      "q": "fitness app feed",
+      "relevant": {
+        "category": ["health"]
+      }
+    },
+    {
+      "q": "ai chat app",
+      "relevant": {
+        "category": ["ai"]
+      }
+    },
+    {
+      "q": "dashboard like Linear",
+      "relevant": {
+        "screen_type": ["dashboard"]
+      }
+    },
+    {
+      "q": "pricing like Stripe",
+      "relevant": {
+        "screen_type": ["pricing-page"]
+      }
+    },
+    {
+      "q": "onboarding like Duolingo",
+      "relevant": {
+        "screen_type": ["onboarding"]
+      }
+    },
+    {
+      "q": "ios onboarding",
+      "relevant": {
+        "platform": ["ios"],
+        "screen_type": ["onboarding"]
+      }
+    },
+    {
+      "q": "iphone paywall",
+      "relevant": {
+        "platform": ["ios"],
+        "screen_type": ["paywall"]
+      }
+    },
+    {
+      "q": "mobile login",
+      "relevant": {
+        "platform": ["ios", "android"],
+        "screen_type": ["sign-in", "sign-up"]
+      }
+    },
+    {
+      "q": "mobile home screen",
+      "relevant": {
+        "platform": ["ios", "android"],
+        "screen_type": ["home"]
+      }
+    },
+    {
+      "q": "web dashboard",
+      "relevant": {
+        "platform": ["web"],
+        "screen_type": ["dashboard"]
+      }
+    }
+  ]
 }

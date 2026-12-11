@@ -11,7 +11,9 @@ use rmcp::{
     model::{CallToolResult, ContentBlock, Implementation, ServerCapabilities, ServerConfig},
     service::{RequestContext, RoleServer},
     tool, tool_handler, tool_router,
-    transport::streamable_http_server::{StreamableHttpServerConfig, StreamableHttpService, session::local::LocalSessionManager},
+    transport::streamable_http_server::{
+        StreamableHttpServerConfig, StreamableHttpService, session::local::LocalSessionManager,
+    },
 };
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
@@ -101,20 +103,29 @@ fn tool_error(e: AppError) -> Result<CallToolResult, ErrorData> {
         AppError::Unauthorized => Ok(CallToolResult::error(vec![ContentBlock::text(
             "This tool needs a signed-in 1press account. Connect with OAuth or add an API key (https://1press.com/me/keys).",
         )])),
-        AppError::RateLimited { retry_after_secs } => Ok(CallToolResult::error(vec![ContentBlock::text(format!(
-            "Rate limited. Try again in {retry_after_secs} seconds, or add a free API key for higher limits."
+        AppError::RateLimited { retry_after_secs } => {
+            Ok(CallToolResult::error(vec![ContentBlock::text(format!(
+                "Rate limited. Try again in {retry_after_secs} seconds, or add a free API key for higher limits."
+            ))]))
+        }
+        AppError::Upstream(m) => Ok(CallToolResult::error(vec![ContentBlock::text(format!(
+            "1press could not finish this: {m}"
         ))])),
-        AppError::Upstream(m) => Ok(CallToolResult::error(vec![ContentBlock::text(format!("1press could not finish this: {m}"))])),
         other => {
             tracing::error!(error = %other, "mcp tool failed");
-            Err(ErrorData::internal_error("1press had an internal error", None))
+            Err(ErrorData::internal_error(
+                "1press had an internal error",
+                None,
+            ))
         }
     }
 }
 
 fn ok_result<T: Serialize>(text: String, data: &T) -> Result<CallToolResult, ErrorData> {
     let mut r = CallToolResult::success(vec![ContentBlock::text(text)]);
-    r.structured_content = Some(serde_json::to_value(data).map_err(|e| ErrorData::internal_error(e.to_string(), None))?);
+    r.structured_content = Some(
+        serde_json::to_value(data).map_err(|e| ErrorData::internal_error(e.to_string(), None))?,
+    );
     Ok(r)
 }
 
@@ -127,7 +138,10 @@ fn screen_line(i: usize, h: &ScreenHit) -> String {
         h.screen_type.as_deref().unwrap_or("screen"),
         h.platform,
         h.theme,
-        h.pattern.as_ref().map(|p| format!(" · pattern: {}", p.slug)).unwrap_or_default(),
+        h.pattern
+            .as_ref()
+            .map(|p| format!(" · pattern: {}", p.slug))
+            .unwrap_or_default(),
         h.summary.as_deref().unwrap_or(""),
         h.thumbnail_url,
         h.credit.text
@@ -149,15 +163,24 @@ fn pattern_line(i: usize, p: &PatternHit) -> String {
 
 impl OnePressMcp {
     pub fn new(state: AppState) -> Self {
-        Self { state, tool_router: Self::tool_router() }
+        Self {
+            state,
+            tool_router: Self::tool_router(),
+        }
     }
 
     async fn caller(&self, ctx: &RequestContext<RoleServer>) -> Result<Caller, AppError> {
         let hint = ctx.peer.peer_info().map(|i| i.client_info.name.clone());
         let Some(parts) = ctx.extensions.get::<Parts>() else {
-            return Ok(Caller { client: hint.as_deref().and_then(crate::pulls::client_id), ..Default::default() });
+            return Ok(Caller {
+                client: hint.as_deref().and_then(crate::pulls::client_id),
+                ..Default::default()
+            });
         };
-        let peer = parts.extensions.get::<axum::extract::ConnectInfo<std::net::SocketAddr>>().map(|c| c.0.ip());
+        let peer = parts
+            .extensions
+            .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+            .map(|c| c.0.ip());
         let caller = auth::resolve(&self.state, &parts.headers, peer, hint.as_deref()).await?;
         crate::ratelimit::check(&self.state, &caller)?;
         Ok(caller)
@@ -179,27 +202,60 @@ impl OnePressMcp {
     #[tool(
         name = "search_screens",
         description = "Search real app screens by plain description, e.g. \"onboarding with progress bar\" or \"fintech dashboard like Mercury\". Returns screens with app, type, thumbnail and credit. Use filters for exact platform, screen_type, ui_element, flow_type, category, style, color (#rrggbb), app, creator or theme.",
-        annotations(title = "Search screens", read_only_hint = true, open_world_hint = false)
+        annotations(
+            title = "Search screens",
+            read_only_hint = true,
+            open_world_hint = false
+        )
     )]
-    async fn search_screens(&self, Parameters(args): Parameters<SearchArgs>, ctx: RequestContext<RoleServer>) -> Result<CallToolResult, ErrorData> {
+    async fn search_screens(
+        &self,
+        Parameters(args): Parameters<SearchArgs>,
+        ctx: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, ErrorData> {
         let caller = match self.caller(&ctx).await {
             Ok(c) => c,
             Err(e) => return tool_error(e),
         };
         let req = Self::search_req(&args);
         let st = &self.state;
-        let page = match st.search.search_screens(&st.db, &st.config.site_url, &req).await {
+        let page = match st
+            .search
+            .search_screens(&st.db, &st.config.site_url, &req)
+            .await
+        {
             Ok(p) => p,
             Err(e) => return tool_error(e),
         };
-        search::log_query(st.db.clone(), req.q.clone(), req.filters.clone(), page.total, "mcp");
+        search::log_query(
+            st.db.clone(),
+            req.q.clone(),
+            req.filters.clone(),
+            page.total,
+            "mcp",
+        );
         let _ = &caller;
         let mut text = if page.items.is_empty() {
-            format!("No screens matched \"{}\". Try fewer words or remove filters.", req.q)
+            format!(
+                "No screens matched \"{}\". Try fewer words or remove filters.",
+                req.q
+            )
         } else {
-            format!("{} screens for \"{}\" on 1press:\n\n", page.items.len(), req.q)
+            format!(
+                "{} screens for \"{}\" on 1press:\n\n",
+                page.items.len(),
+                req.q
+            )
         };
-        text.push_str(&page.items.iter().enumerate().map(|(i, h)| screen_line(i, h)).collect::<Vec<_>>().join("\n\n"));
+        text.push_str(
+            &page
+                .items
+                .iter()
+                .enumerate()
+                .map(|(i, h)| screen_line(i, h))
+                .collect::<Vec<_>>()
+                .join("\n\n"),
+        );
         ok_result(text, &*page)
     }
 
@@ -207,25 +263,58 @@ impl OnePressMcp {
     #[tool(
         name = "search_patterns",
         description = "Search curated 1press patterns (great screens explained: why it works, tokens, prompt), e.g. \"pricing page with yearly toggle\". Then call get_pattern with a slug for the full tokens and prompt.",
-        annotations(title = "Search patterns", read_only_hint = true, open_world_hint = false)
+        annotations(
+            title = "Search patterns",
+            read_only_hint = true,
+            open_world_hint = false
+        )
     )]
-    async fn search_patterns(&self, Parameters(args): Parameters<SearchArgs>, ctx: RequestContext<RoleServer>) -> Result<CallToolResult, ErrorData> {
+    async fn search_patterns(
+        &self,
+        Parameters(args): Parameters<SearchArgs>,
+        ctx: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, ErrorData> {
         if let Err(e) = self.caller(&ctx).await {
             return tool_error(e);
         }
         let req = Self::search_req(&args);
         let st = &self.state;
-        let page = match st.search.search_patterns(&st.db, &st.config.site_url, &req).await {
+        let page = match st
+            .search
+            .search_patterns(&st.db, &st.config.site_url, &req)
+            .await
+        {
             Ok(p) => p,
             Err(e) => return tool_error(e),
         };
-        search::log_query(st.db.clone(), req.q.clone(), req.filters.clone(), page.total, "mcp");
+        search::log_query(
+            st.db.clone(),
+            req.q.clone(),
+            req.filters.clone(),
+            page.total,
+            "mcp",
+        );
         let mut text = if page.items.is_empty() {
-            format!("No patterns matched \"{}\". Try search_screens for the wider library.", req.q)
+            format!(
+                "No patterns matched \"{}\". Try search_screens for the wider library.",
+                req.q
+            )
         } else {
-            format!("{} patterns for \"{}\" on 1press:\n\n", page.items.len(), req.q)
+            format!(
+                "{} patterns for \"{}\" on 1press:\n\n",
+                page.items.len(),
+                req.q
+            )
         };
-        text.push_str(&page.items.iter().enumerate().map(|(i, p)| pattern_line(i, p)).collect::<Vec<_>>().join("\n\n"));
+        text.push_str(
+            &page
+                .items
+                .iter()
+                .enumerate()
+                .map(|(i, p)| pattern_line(i, p))
+                .collect::<Vec<_>>()
+                .join("\n\n"),
+        );
         ok_result(text, &*page)
     }
 
@@ -235,13 +324,18 @@ impl OnePressMcp {
         description = "Get one pattern by id or slug: design tokens, why it works (linked to lessons), a ready-to-use prompt (optionally tuned for claude-code, cursor, lovable, v0, bolt or replit), image URL and credit. Keep the credit line when you use it.",
         annotations(title = "Get pattern", read_only_hint = true, open_world_hint = false)
     )]
-    async fn get_pattern(&self, Parameters(args): Parameters<GetPatternArgs>, ctx: RequestContext<RoleServer>) -> Result<CallToolResult, ErrorData> {
+    async fn get_pattern(
+        &self,
+        Parameters(args): Parameters<GetPatternArgs>,
+        ctx: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, ErrorData> {
         let caller = match self.caller(&ctx).await {
             Ok(c) => c,
             Err(e) => return tool_error(e),
         };
         let st = &self.state;
-        let (mut p, creator) = match repo::get_pattern(&st.db, &st.config.site_url, &args.id).await {
+        let (mut p, creator) = match repo::get_pattern(&st.db, &st.config.site_url, &args.id).await
+        {
             Ok(x) => x,
             Err(e) => return tool_error(e),
         };
@@ -250,8 +344,14 @@ impl OnePressMcp {
         {
             p.prompt = repo::with_credit(v, &p.credit);
         }
-        st.pulls.log(caller.pull("pattern", p.id, None, creator, "mcp"));
-        let why = p.why.iter().map(|w| format!("- {}", w.point)).collect::<Vec<_>>().join("\n");
+        st.pulls
+            .log(caller.pull("pattern", p.id, None, creator, "mcp"));
+        let why = p
+            .why
+            .iter()
+            .map(|w| format!("- {}", w.point))
+            .collect::<Vec<_>>()
+            .join("\n");
         let text = format!(
             "# {} ({} {})\n\n{}\n\n## Why it works\n{}\n\n## Prompt\n{}\n\n## Tokens\n```json\n{}\n```\n\nImage: {}\n{}",
             p.title,
@@ -271,14 +371,29 @@ impl OnePressMcp {
     #[tool(
         name = "search_systems",
         description = "Search design systems on 1press (extracted from real apps or published by creators), e.g. \"dark minimal\" or \"Stripe\". Then call get_system with an id or slug and a format.",
-        annotations(title = "Search design systems", read_only_hint = true, open_world_hint = false)
+        annotations(
+            title = "Search design systems",
+            read_only_hint = true,
+            open_world_hint = false
+        )
     )]
-    async fn search_systems(&self, Parameters(args): Parameters<SearchSystemsArgs>, ctx: RequestContext<RoleServer>) -> Result<CallToolResult, ErrorData> {
+    async fn search_systems(
+        &self,
+        Parameters(args): Parameters<SearchSystemsArgs>,
+        ctx: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, ErrorData> {
         if let Err(e) = self.caller(&ctx).await {
             return tool_error(e);
         }
         let st = &self.state;
-        let items = match repo::search_systems(&st.db, &st.config.site_url, &args.query, args.limit.unwrap_or(8).clamp(1, 20)).await {
+        let items = match repo::search_systems(
+            &st.db,
+            &st.config.site_url,
+            &args.query,
+            args.limit.unwrap_or(8).clamp(1, 20),
+        )
+        .await
+        {
             Ok(x) => x,
             Err(e) => return tool_error(e),
         };
@@ -288,7 +403,17 @@ impl OnePressMcp {
             items
                 .iter()
                 .enumerate()
-                .map(|(i, s)| format!("{}. {} [{}] v{} — {}\n   {}", i + 1, s.name, s.slug, s.version.unwrap_or(1), s.description.as_deref().unwrap_or(""), s.credit.text))
+                .map(|(i, s)| {
+                    format!(
+                        "{}. {} [{}] v{} — {}\n   {}",
+                        i + 1,
+                        s.name,
+                        s.slug,
+                        s.version.unwrap_or(1),
+                        s.description.as_deref().unwrap_or(""),
+                        s.credit.text
+                    )
+                })
                 .collect::<Vec<_>>()
                 .join("\n\n")
         };
@@ -299,21 +424,34 @@ impl OnePressMcp {
     #[tool(
         name = "get_system",
         description = "Get a design system by id or slug as a ready file: css (tokens.css), json (W3C tokens), tailwind, shadcn, react-native, figma, claude-md (CLAUDE.md section) or cursorrules. Write the content to the suggested filename and follow its rules.",
-        annotations(title = "Get design system", read_only_hint = true, open_world_hint = false)
+        annotations(
+            title = "Get design system",
+            read_only_hint = true,
+            open_world_hint = false
+        )
     )]
-    async fn get_system(&self, Parameters(args): Parameters<GetSystemArgs>, ctx: RequestContext<RoleServer>) -> Result<CallToolResult, ErrorData> {
+    async fn get_system(
+        &self,
+        Parameters(args): Parameters<GetSystemArgs>,
+        ctx: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, ErrorData> {
         let caller = match self.caller(&ctx).await {
             Ok(c) => c,
             Err(e) => return tool_error(e),
         };
         let st = &self.state;
         let format = args.format.unwrap_or_default();
-        let (sys, creator) = match repo::get_system(&st.db, &st.config.site_url, &args.id, format, &caller).await {
-            Ok(x) => x,
-            Err(e) => return tool_error(e),
-        };
-        st.pulls.log(caller.pull("system", sys.id, Some(sys.version_id), creator, "mcp"));
-        let text = format!("{} v{} as {} — save as `{}`:\n\n{}\n\n{}", sys.name, sys.version, sys.format, sys.filename, sys.content, sys.credit.text);
+        let (sys, creator) =
+            match repo::get_system(&st.db, &st.config.site_url, &args.id, format, &caller).await {
+                Ok(x) => x,
+                Err(e) => return tool_error(e),
+            };
+        st.pulls
+            .log(caller.pull("system", sys.id, Some(sys.version_id), creator, "mcp"));
+        let text = format!(
+            "{} v{} as {} — save as `{}`:\n\n{}\n\n{}",
+            sys.name, sys.version, sys.format, sys.filename, sys.content, sys.credit.text
+        );
         ok_result(text, &sys)
     }
 
@@ -321,9 +459,17 @@ impl OnePressMcp {
     #[tool(
         name = "get_principle",
         description = "Get a short lesson on a design principle (e.g. visual-hierarchy, hicks-law, one-primary-action, spacing, contrast) with example patterns from the library.",
-        annotations(title = "Get principle", read_only_hint = true, open_world_hint = false)
+        annotations(
+            title = "Get principle",
+            read_only_hint = true,
+            open_world_hint = false
+        )
     )]
-    async fn get_principle(&self, Parameters(args): Parameters<GetPrincipleArgs>, ctx: RequestContext<RoleServer>) -> Result<CallToolResult, ErrorData> {
+    async fn get_principle(
+        &self,
+        Parameters(args): Parameters<GetPrincipleArgs>,
+        ctx: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, ErrorData> {
         if let Err(e) = self.caller(&ctx).await {
             return tool_error(e);
         }
@@ -332,8 +478,20 @@ impl OnePressMcp {
             Ok(x) => x,
             Err(e) => return tool_error(e),
         };
-        let ex = p.examples.iter().map(|e| format!("- {} ({})", e.title, e.url)).collect::<Vec<_>>().join("\n");
-        let text = format!("# {}\n\n{}\n\n{}\n\nExamples:\n{}\n\nLesson: {}", p.title, p.summary, p.body, if ex.is_empty() { "-".into() } else { ex }, p.url);
+        let ex = p
+            .examples
+            .iter()
+            .map(|e| format!("- {} ({})", e.title, e.url))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let text = format!(
+            "# {}\n\n{}\n\n{}\n\nExamples:\n{}\n\nLesson: {}",
+            p.title,
+            p.summary,
+            p.body,
+            if ex.is_empty() { "-".into() } else { ex },
+            p.url
+        );
         ok_result(text, &p)
     }
 
@@ -341,9 +499,17 @@ impl OnePressMcp {
     #[tool(
         name = "get_my_system",
         description = "Get your own active 1press workspace design system in a chosen format (needs a signed-in account via OAuth or API key). Use it so every new screen follows your system.",
-        annotations(title = "Get my system", read_only_hint = true, open_world_hint = false)
+        annotations(
+            title = "Get my system",
+            read_only_hint = true,
+            open_world_hint = false
+        )
     )]
-    async fn get_my_system(&self, Parameters(args): Parameters<GetMySystemArgs>, ctx: RequestContext<RoleServer>) -> Result<CallToolResult, ErrorData> {
+    async fn get_my_system(
+        &self,
+        Parameters(args): Parameters<GetMySystemArgs>,
+        ctx: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, ErrorData> {
         let caller = match self.caller(&ctx).await {
             Ok(c) => c,
             Err(e) => return tool_error(e),
@@ -355,8 +521,12 @@ impl OnePressMcp {
         let format = args.format.unwrap_or_default();
         match repo::get_my_system(&st.db, &st.config.site_url, user, format).await {
             Ok(Some((sys, creator))) => {
-                st.pulls.log(caller.pull("system", sys.id, Some(sys.version_id), creator, "mcp"));
-                let text = format!("Your active system: {} v{} as {} — save as `{}`:\n\n{}\n\n{}", sys.name, sys.version, sys.format, sys.filename, sys.content, sys.credit.text);
+                st.pulls
+                    .log(caller.pull("system", sys.id, Some(sys.version_id), creator, "mcp"));
+                let text = format!(
+                    "Your active system: {} v{} as {} — save as `{}`:\n\n{}\n\n{}",
+                    sys.name, sys.version, sys.format, sys.filename, sys.content, sys.credit.text
+                );
                 ok_result(text, &sys)
             }
             Ok(None) => Ok(CallToolResult::error(vec![ContentBlock::text(format!(
@@ -382,7 +552,11 @@ impl ServerHandler for OnePressMcp {
 
 /// Hosts allowed in the Host header (DNS-rebinding protection), from PUBLIC_URL plus loopback.
 pub fn allowed_hosts(public_url: &str) -> Vec<String> {
-    let mut v = vec!["localhost".to_string(), "127.0.0.1".to_string(), "[::1]".to_string()];
+    let mut v = vec![
+        "localhost".to_string(),
+        "127.0.0.1".to_string(),
+        "[::1]".to_string(),
+    ];
     if let Ok(u) = url::Url::parse(public_url)
         && let Some(h) = u.host_str()
     {
@@ -392,7 +566,12 @@ pub fn allowed_hosts(public_url: &str) -> Vec<String> {
         }
     }
     if let Ok(extra) = std::env::var("MCP_ALLOWED_HOSTS") {
-        v.extend(extra.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()));
+        v.extend(
+            extra
+                .split(',')
+                .map(|s| s.trim().to_string())
+                .filter(|s| !s.is_empty()),
+        );
     }
     v
 }
@@ -404,5 +583,9 @@ pub fn service(state: AppState) -> StreamableHttpService<OnePressMcp, LocalSessi
     cfg.sse_keep_alive = None;
     cfg.allowed_hosts = allowed_hosts(&state.config.public_url);
     let s = state.clone();
-    StreamableHttpService::new(move || Ok(OnePressMcp::new(s.clone())), Arc::new(LocalSessionManager::default()), cfg)
+    StreamableHttpService::new(
+        move || Ok(OnePressMcp::new(s.clone())),
+        Arc::new(LocalSessionManager::default()),
+        cfg,
+    )
 }

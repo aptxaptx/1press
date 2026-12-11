@@ -297,9 +297,10 @@ async function load(page: Page, url: string, deadline: number) {
     .catch(() => undefined);
   await page.waitForTimeout(Math.min(300, remaining()));
   const finalUrl = page.url();
-  if (finalUrl !== 'about:blank') await assertSafeUrl(finalUrl).catch((err) => {
-    throw new CaptureError(String(err), 'That page redirected somewhere we cannot press.');
-  });
+  if (finalUrl !== 'about:blank')
+    await assertSafeUrl(finalUrl).catch((err) => {
+      throw new CaptureError(String(err), 'That page redirected somewhere we cannot press.');
+    });
 }
 
 export interface CaptureResult {
@@ -339,12 +340,21 @@ export async function captureUrl(
     const snapshot = (await page.evaluate(SNAPSHOT_SCRIPT)) as DomSnapshot;
     await page.keyboard.press('Tab').catch(() => undefined);
     sample.focusVisible = (await page.evaluate(FOCUS_SCRIPT).catch(() => null)) as boolean | null;
-    await page.evaluate('document.activeElement && document.activeElement.blur && document.activeElement.blur()');
+    await page.evaluate(
+      'document.activeElement && document.activeElement.blur && document.activeElement.blur()',
+    );
     timings.sample = Date.now() - started;
     const desktop = await screenshotWebp(page, desk.width, desk.maxHeight);
     const thumb = await thumbJpeg(desktop);
     timings.desktop = Date.now() - started;
-    result = { sample, snapshot, desktop, thumb, finalUrl: page.url(), blockedRequests: stats.blocked };
+    result = {
+      sample,
+      snapshot,
+      desktop,
+      thumb,
+      finalUrl: page.url(),
+      blockedRequests: stats.blocked,
+    };
   } finally {
     await context.close().catch(() => undefined);
   }

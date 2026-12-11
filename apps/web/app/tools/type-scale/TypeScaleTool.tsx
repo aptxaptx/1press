@@ -1,7 +1,13 @@
 'use client';
 
 import { useEffect, useId, useMemo, useState, type CSSProperties } from 'react';
-import { FONT_PAIRS, RATIOS, generateTypeScale, typeAdvice, typePrompt } from '@1press/tools/typescale';
+import {
+  FONT_PAIRS,
+  RATIOS,
+  generateTypeScale,
+  typeAdvice,
+  typePrompt,
+} from '@1press/tools/typescale';
 import type { ToolOutput, TypeStep } from '@1press/tools/types';
 import { ExportPanel } from '../_components/ExportPanel';
 import s from '../_components/tools.module.css';
@@ -40,7 +46,11 @@ export function TypeScaleTool() {
   }, [pair]);
 
   const output: ToolOutput = useMemo(
-    () => ({ tool: 'type-scale', tokens: { name: 'Type scale', type: tokens }, prompt: typePrompt(tokens) }),
+    () => ({
+      tool: 'type-scale',
+      tokens: { name: 'Type scale', type: tokens },
+      prompt: typePrompt(tokens),
+    }),
     [tokens],
   );
 
@@ -66,12 +76,21 @@ export function TypeScaleTool() {
 
   return (
     <div className={s.workspace}>
-      <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Type scale settings">
+      <form
+        className={s.controls}
+        onSubmit={(e) => e.preventDefault()}
+        aria-label="Type scale settings"
+      >
         <div className={s.field}>
           <label className={s.fieldLabel} htmlFor={ids.pair}>
             Font pair
           </label>
-          <select id={ids.pair} className={s.select} value={pairId} onChange={(e) => setPairId(e.target.value)}>
+          <select
+            id={ids.pair}
+            className={s.select}
+            value={pairId}
+            onChange={(e) => setPairId(e.target.value)}
+          >
             {FONT_PAIRS.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.head === p.body ? p.head : `${p.head} and ${p.body}`}
@@ -84,7 +103,12 @@ export function TypeScaleTool() {
           <label className={s.fieldLabel} htmlFor={ids.base}>
             Body size
           </label>
-          <select id={ids.base} className={s.select} value={base} onChange={(e) => setBase(Number(e.target.value))}>
+          <select
+            id={ids.base}
+            className={s.select}
+            value={base}
+            onChange={(e) => setBase(Number(e.target.value))}
+          >
             {BASES.map((b) => (
               <option key={b} value={b}>
                 {b}px
@@ -96,7 +120,12 @@ export function TypeScaleTool() {
           <label className={s.fieldLabel} htmlFor={ids.ratio}>
             Ratio
           </label>
-          <select id={ids.ratio} className={s.select} value={ratio} onChange={(e) => setRatio(Number(e.target.value))}>
+          <select
+            id={ids.ratio}
+            className={s.select}
+            value={ratio}
+            onChange={(e) => setRatio(Number(e.target.value))}
+          >
             {RATIOS.map((r) => (
               <option key={r.id} value={r.value}>
                 {r.label} ({r.value})
@@ -108,7 +137,12 @@ export function TypeScaleTool() {
           <label className={s.fieldLabel} htmlFor={ids.steps}>
             Sizes
           </label>
-          <select id={ids.steps} className={s.select} value={count} onChange={(e) => setCount(Number(e.target.value))}>
+          <select
+            id={ids.steps}
+            className={s.select}
+            value={count}
+            onChange={(e) => setCount(Number(e.target.value))}
+          >
             {STEP_COUNTS.map((n) => (
               <option key={n} value={n}>
                 {n}
@@ -137,7 +171,8 @@ export function TypeScaleTool() {
             The scale
           </h2>
           <p className={s.help}>
-            {tokens.headFamily} {tokens.headWeight} for headings, {tokens.bodyFamily} {tokens.bodyWeight} for text.
+            {tokens.headFamily} {tokens.headWeight} for headings, {tokens.bodyFamily}{' '}
+            {tokens.bodyWeight} for text.
           </p>
           <ol className={t.rows} data-testid="type-rows">
             {[...steps].reverse().map((step) => (
@@ -163,7 +198,11 @@ export function TypeScaleTool() {
           <h2 id="ui-title" className={s.sectionTitle}>
             On real UI
           </h2>
-          <div className={t.stage} role="group" aria-label="Preview of the scale on a settings page and an article">
+          <div
+            className={t.stage}
+            role="group"
+            aria-label="Preview of the scale on a settings page and an article"
+          >
             <article className={t.article}>
               <h3 className={t.uiHead} style={fit(title)}>
                 Why restraint wins
@@ -175,8 +214,8 @@ export function TypeScaleTool() {
                 The best interfaces use fewer sizes than you think.
               </p>
               <p className={t.uiText} style={fit(body)}>
-                Four sizes and two weights carry most screens. Hierarchy comes from contrast between them, not from
-                adding more. Pick a ratio, keep to it, and let the words do the rest.
+                Four sizes and two weights carry most screens. Hierarchy comes from contrast between
+                them, not from adding more. Pick a ratio, keep to it, and let the words do the rest.
               </p>
               <pre className={t.uiCode} style={fit(caption)}>
                 <code>font-size: var(--{body?.name ?? 'text-2'});</code>

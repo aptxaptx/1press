@@ -33,7 +33,8 @@ export function safeHref(raw: string): string | null {
   if (href.startsWith('#')) return href;
   try {
     const u = new URL(href);
-    if (u.protocol === 'https:' || u.protocol === 'http:' || u.protocol === 'mailto:') return u.href;
+    if (u.protocol === 'https:' || u.protocol === 'http:' || u.protocol === 'mailto:')
+      return u.href;
   } catch {
     return null;
   }
@@ -46,7 +47,8 @@ function imageSource(raw: string): ImageSource | null {
     const id = src.slice('screen:'.length);
     return UUID.test(id) ? { kind: 'screen', id: id.toLowerCase() } : null;
   }
-  if (/^\/media\/[A-Za-z0-9._\-/]+$/.test(src) && !src.includes('..')) return { kind: 'path', path: src };
+  if (/^\/media\/[A-Za-z0-9._\-/]+$/.test(src) && !src.includes('..'))
+    return { kind: 'path', path: src };
   return null;
 }
 
@@ -169,7 +171,13 @@ export function embeddedScreenIds(blocks: readonly Block[]): string[] {
   return [...ids];
 }
 
-const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const ESC: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
 export function esc(v: string): string {
   return v.replace(/[&<>"']/g, (c) => ESC[c]!);
 }

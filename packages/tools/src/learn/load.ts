@@ -8,7 +8,9 @@ import { fileURLToPath } from 'node:url';
 import { parseLesson, sortLessons, type Lesson } from './lessons';
 
 /** packages/tools/content/lessons, resolved relative to this file. */
-export const DEFAULT_LESSONS_DIR = fileURLToPath(new URL('../../content/lessons/', import.meta.url));
+export const DEFAULT_LESSONS_DIR = fileURLToPath(
+  new URL('../../content/lessons/', import.meta.url),
+);
 
 function walk(dir: string): string[] {
   const out: string[] = [];

@@ -32,11 +32,15 @@ export const ROAST_BANNED = [
   'hate',
 ];
 
-const BANNED_RE = new RegExp(`\\b(${ROAST_BANNED.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`, 'i');
+const BANNED_RE = new RegExp(
+  `\\b(${ROAST_BANNED.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})\\b`,
+  'i',
+);
 /** Second person in any form: roasts talk about "this page", never "you". */
 const SECOND_PERSON_RE = /\b(you|your|yours|yourself|you're|youre|ya|u)\b|\byou['’](re|ve|ll|d)\b/i;
 /** Lines that drift from the design to the maker. */
-const PERSON_RE = /\b(designer|developer|founder|whoever|the person|the author|they clearly|their taste)\b/i;
+const PERSON_RE =
+  /\b(designer|developer|founder|whoever|the person|the author|they clearly|their taste)\b/i;
 
 /** True when a line is about the design: no banned words, no second person, no maker. */
 export function isAboutDesign(line: string): boolean {
@@ -132,11 +136,41 @@ export interface RoastBand {
 }
 
 export const ROAST_HEADLINES: RoastBand[] = [
-  { min: 90, headlines: ['Hard to roast. This is restrained work.', 'Not much to roast here; the basics are all in place.'] },
-  { min: 75, headlines: ['Solid bones, a few loose screws.', 'Close to great. A handful of details are letting it down.'] },
-  { min: 60, headlines: ['Decent, with some habits worth breaking.', 'The structure is fine; the details are noisy.'] },
-  { min: 40, headlines: ['This page is trying very hard, and it shows.', 'Plenty here to work with, and plenty to remove.'] },
-  { min: 0, headlines: ['This page has every trend and none of the restraint.', 'Everything is turned up to eleven, including the problems.'] },
+  {
+    min: 90,
+    headlines: [
+      'Hard to roast. This is restrained work.',
+      'Not much to roast here; the basics are all in place.',
+    ],
+  },
+  {
+    min: 75,
+    headlines: [
+      'Solid bones, a few loose screws.',
+      'Close to great. A handful of details are letting it down.',
+    ],
+  },
+  {
+    min: 60,
+    headlines: [
+      'Decent, with some habits worth breaking.',
+      'The structure is fine; the details are noisy.',
+    ],
+  },
+  {
+    min: 40,
+    headlines: [
+      'This page is trying very hard, and it shows.',
+      'Plenty here to work with, and plenty to remove.',
+    ],
+  },
+  {
+    min: 0,
+    headlines: [
+      'This page has every trend and none of the restraint.',
+      'Everything is turned up to eleven, including the problems.',
+    ],
+  },
 ];
 
 function hash(s: string): number {
@@ -162,7 +196,9 @@ export interface Roast {
 
 /** Roast a taste result. Deterministic for a given seed. */
 export function roast(result: TasteResult, seed = 0): Roast {
-  const band = ROAST_HEADLINES.find((b) => result.score >= b.min) ?? ROAST_HEADLINES[ROAST_HEADLINES.length - 1];
+  const band =
+    ROAST_HEADLINES.find((b) => result.score >= b.min) ??
+    ROAST_HEADLINES[ROAST_HEADLINES.length - 1];
   const headline = pick(band?.headlines ?? [], seed, 'headline') ?? 'Here is the honest read.';
   const lines: string[] = [];
   const fixes: string[] = [];

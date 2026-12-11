@@ -7,7 +7,15 @@ import {
   renderLessonHtml,
   frontmatterList,
 } from '../src/learn/markdown';
-import { parseLesson, lintLesson, wordCount, readingMinutes, findHypeWords, hasEmoji, LessonParseError } from '../src/learn/lessons';
+import {
+  parseLesson,
+  lintLesson,
+  wordCount,
+  readingMinutes,
+  findHypeWords,
+  hasEmoji,
+  LessonParseError,
+} from '../src/learn/lessons';
 import { gradeQuiz, isComplete } from '../src/learn/quiz';
 
 const SAMPLE = `---
@@ -86,7 +94,9 @@ describe('parseMarkdown', () => {
     expect(ul).toMatchObject({ type: 'list', ordered: false });
     expect(ol).toMatchObject({ type: 'list', ordered: true });
     expect(ul?.type === 'list' && ul.items.length).toBe(2);
-    expect(quote?.type === 'quote' && renderInlineText(quote.children)).toBe('A quote over two lines.');
+    expect(quote?.type === 'quote' && renderInlineText(quote.children)).toBe(
+      'A quote over two lines.',
+    );
     expect(d).toEqual({ type: 'do', caption: 'Good', text: 'Do this and keep going.' });
     expect(dont).toEqual({ type: 'dont', caption: 'Bad', text: 'Not this.' });
     expect(quiz).toEqual({
@@ -118,7 +128,10 @@ describe('parseMarkdown', () => {
       {
         type: 'link',
         href: '/h',
-        children: [{ type: 'text', value: 'f ' }, { type: 'strong', children: [{ type: 'text', value: 'g' }] }],
+        children: [
+          { type: 'text', value: 'f ' },
+          { type: 'strong', children: [{ type: 'text', value: 'g' }] },
+        ],
       },
       { type: 'text', value: ' ' },
       { type: 'em', children: [{ type: 'text', value: 'i' }] },
@@ -126,7 +139,9 @@ describe('parseMarkdown', () => {
   });
 
   it('keeps unmatched markers and escapes as text', () => {
-    expect(renderInlineText(parseInline('2 * 3 = 6, a ** b, \\*not em\\*, [no link'))).toBe('2 * 3 = 6, a ** b, *not em*, [no link');
+    expect(renderInlineText(parseInline('2 * 3 = 6, a ** b, \\*not em\\*, [no link'))).toBe(
+      '2 * 3 = 6, a ** b, *not em*, [no link',
+    );
   });
 
   it('escapes HTML everywhere and never passes it through', () => {
@@ -153,12 +168,16 @@ text: "quotes" & 'apostrophes'
   });
 
   it('reports errors with line numbers', () => {
-    const doc = parseMarkdown('---\ntitle: x\n---\n# H1\n\n```html\n<p>x</p>\n```\n\n```quiz\nq: only one option\n- [x] a\n```\n');
+    const doc = parseMarkdown(
+      '---\ntitle: x\n---\n# H1\n\n```html\n<p>x</p>\n```\n\n```quiz\nq: only one option\n- [x] a\n```\n',
+    );
     expect(doc.errors.some((e) => e.includes('line 4') && e.includes('##'))).toBe(true);
     expect(doc.errors.some((e) => e.includes('unknown fenced block "html"'))).toBe(true);
     expect(doc.errors.some((e) => e.includes('at least two options'))).toBe(true);
     expect(parseMarkdown('---\ntitle: x\n').errors).toContain('frontmatter is not closed with ---');
-    expect(parseMarkdown('```do\ntext: x\n').errors.some((e) => e.includes('not closed'))).toBe(true);
+    expect(parseMarkdown('```do\ntext: x\n').errors.some((e) => e.includes('not closed'))).toBe(
+      true,
+    );
   });
 
   it('handles CRLF line endings', () => {
@@ -179,7 +198,9 @@ describe('parseLesson and lint', () => {
 
   it('throws on missing title or unknown track', () => {
     expect(() => parseLesson('---\ntrack: foundations\n---\n', 'a.md')).toThrow(LessonParseError);
-    expect(() => parseLesson('---\ntitle: x\ntrack: cooking\n---\n', 'a.md')).toThrow(/unknown track/);
+    expect(() => parseLesson('---\ntitle: x\ntrack: cooking\n---\n', 'a.md')).toThrow(
+      /unknown track/,
+    );
   });
 
   it('flags a track folder mismatch', () => {
@@ -209,7 +230,17 @@ q: Two right?
 \`\`\`
 `;
     const rules = lintLesson(parseLesson(src, 'foundations/bad.md')).map((p) => p.rule);
-    expect(rules).toEqual(expect.arrayContaining(['reading-time', 'quiz', 'examples', 'summary', 'emoji', 'hype', 'glossary']));
+    expect(rules).toEqual(
+      expect.arrayContaining([
+        'reading-time',
+        'quiz',
+        'examples',
+        'summary',
+        'emoji',
+        'hype',
+        'glossary',
+      ]),
+    );
   });
 
   it('counts words including do, dont and quiz text', () => {
@@ -228,8 +259,15 @@ q: Two right?
   });
 
   it('finds hype word inflections but not unrelated words', () => {
-    expect(findHypeWords('It unlocks and empowers; seamlessly elevated.').sort()).toEqual(['elevated', 'empowers', 'seamlessly', 'unlocks']);
-    expect(findHypeWords('Use elevation and shadows. A cutting edge case.')).toEqual(['cutting edge']);
+    expect(findHypeWords('It unlocks and empowers; seamlessly elevated.').sort()).toEqual([
+      'elevated',
+      'empowers',
+      'seamlessly',
+      'unlocks',
+    ]);
+    expect(findHypeWords('Use elevation and shadows. A cutting edge case.')).toEqual([
+      'cutting edge',
+    ]);
     expect(findHypeWords('Elevation, powerful, lock screen.')).toEqual([]);
     expect(hasEmoji('plain text, 4.5:1 contrast')).toBe(false);
     expect(hasEmoji('done ✅')).toBe(true);
@@ -237,13 +275,20 @@ q: Two right?
 });
 
 describe('quiz grading', () => {
-  const q = (correct: number, n = 3) => ({ options: Array.from({ length: n }, (_, i) => ({ text: String(i), correct: i === correct })) });
+  const q = (correct: number, n = 3) => ({
+    options: Array.from({ length: n }, (_, i) => ({ text: String(i), correct: i === correct })),
+  });
 
   it('grades answers and reports per question', () => {
     const r = gradeQuiz([q(1), q(0), q(2)], [1, 2, 2]);
     expect(r).toMatchObject({ correct: 2, total: 3, answered: 3, score: 67 });
     expect(r.perQuestion.map((p) => p.correct)).toEqual([true, false, true]);
-    expect(r.perQuestion[1]).toEqual({ answered: true, correct: false, correctIndex: 0, answer: 2 });
+    expect(r.perQuestion[1]).toEqual({
+      answered: true,
+      correct: false,
+      correctIndex: 0,
+      answer: 2,
+    });
   });
 
   it('treats missing and out-of-range answers as unanswered', () => {

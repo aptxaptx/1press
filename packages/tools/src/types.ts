@@ -6,8 +6,21 @@
 
 /** A 50..950 ramp keyed by step, values are lowercase #rrggbb. */
 export type Ramp = Record<RampStep, string>;
-export type RampStep = '50' | '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900' | '950';
-export const RAMP_STEPS: RampStep[] = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
+export type RampStep =
+  '50' | '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900' | '950';
+export const RAMP_STEPS: RampStep[] = [
+  '50',
+  '100',
+  '200',
+  '300',
+  '400',
+  '500',
+  '600',
+  '700',
+  '800',
+  '900',
+  '950',
+];
 
 /** Semantic roles for one theme (light or dark). Values are #rrggbb. */
 export interface ThemeColors {

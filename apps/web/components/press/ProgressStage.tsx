@@ -12,7 +12,10 @@ export function ProgressStage(props: { id: string; status: PressStatus; retryHre
   return (
     <div className={styles.stage}>
       <div className={styles.art}>
-        <Roller working={working} label={working ? 'The press roller reprinting your page' : undefined} />
+        <Roller
+          working={working}
+          label={working ? 'The press roller reprinting your page' : undefined}
+        />
       </div>
       <PressProgress
         id={props.id}

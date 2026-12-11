@@ -7,7 +7,18 @@
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, schemars::JsonSchema, utoipa::ToSchema, Default)]
+#[derive(
+    Debug,
+    Clone,
+    Copy,
+    PartialEq,
+    Eq,
+    Serialize,
+    Deserialize,
+    schemars::JsonSchema,
+    utoipa::ToSchema,
+    Default,
+)]
 #[serde(rename_all = "kebab-case")]
 pub enum Format {
     /// CSS custom properties.
@@ -55,7 +66,9 @@ impl Format {
     }
 
     pub fn parse(s: &str) -> Option<Self> {
-        Self::ALL.into_iter().find(|f| f.as_str() == s.trim().to_ascii_lowercase())
+        Self::ALL
+            .into_iter()
+            .find(|f| f.as_str() == s.trim().to_ascii_lowercase())
     }
 
     pub fn filename(&self) -> &'static str {
@@ -96,7 +109,10 @@ pub fn export(f: Format, s: &SystemInput) -> String {
 }
 
 fn credit_line(s: &SystemInput) -> String {
-    format!("{} v{} from 1press: {} ({})", s.name, s.version, s.url, s.credit_text)
+    format!(
+        "{} v{} from 1press: {} ({})",
+        s.name, s.version, s.url, s.credit_text
+    )
 }
 
 /// Lowercase kebab-case for a token key.
@@ -131,7 +147,11 @@ fn flatten(prefix: &str, v: &Value, out: &mut Vec<(String, String)>) {
     match v {
         Value::Object(m) => {
             for (k, child) in m {
-                let p = if prefix.is_empty() { key(k) } else { format!("{prefix}-{}", key(k)) };
+                let p = if prefix.is_empty() {
+                    key(k)
+                } else {
+                    format!("{prefix}-{}", key(k))
+                };
                 flatten(&p, child, out);
             }
         }
@@ -157,12 +177,18 @@ fn group<'a>(t: &'a Value, path: &[&str]) -> Option<&'a Map<String, Value>> {
 }
 
 fn px(v: &str) -> String {
-    if v.chars().all(|c| c.is_ascii_digit() || c == '.') { format!("{v}px") } else { v.to_string() }
+    if v.chars().all(|c| c.is_ascii_digit() || c == '.') {
+        format!("{v}px")
+    } else {
+        v.to_string()
+    }
 }
 
 fn num(v: &str) -> Value {
     let t = v.trim_end_matches("px").trim_end_matches("ms");
-    t.parse::<f64>().map(|n| json!(n)).unwrap_or_else(|_| json!(v))
+    t.parse::<f64>()
+        .map(|n| json!(n))
+        .unwrap_or_else(|_| json!(v))
 }
 
 fn css(s: &SystemInput) -> String {
@@ -194,7 +220,11 @@ fn css(s: &SystemInput) -> String {
     let mut flat = Vec::new();
     flatten("", &rest, &mut flat);
     for (k, v) in flat {
-        let v = if k.starts_with("space") || k.starts_with("radius") { px(&v) } else { v };
+        let v = if k.starts_with("space") || k.starts_with("radius") {
+            px(&v)
+        } else {
+            v
+        };
         out.push_str(&format!("  --{k}: {v};\n"));
     }
     out.push_str("}\n");
@@ -214,7 +244,8 @@ fn css(s: &SystemInput) -> String {
 }
 
 fn w3c_type(path: &str, v: &str) -> &'static str {
-    if v.starts_with('#') || v.starts_with("rgb") || v.starts_with("oklch") || v.starts_with("hsl") {
+    if v.starts_with('#') || v.starts_with("rgb") || v.starts_with("oklch") || v.starts_with("hsl")
+    {
         "color"
     } else if path.contains("family") {
         "fontFamily"
@@ -224,7 +255,12 @@ fn w3c_type(path: &str, v: &str) -> &'static str {
         "duration"
     } else if path.starts_with("shadow") {
         "shadow"
-    } else if v.ends_with("px") || v.ends_with("rem") || path.starts_with("space") || path.starts_with("radius") || path.contains("scale") {
+    } else if v.ends_with("px")
+        || v.ends_with("rem")
+        || path.starts_with("space")
+        || path.starts_with("radius")
+        || path.contains("scale")
+    {
         "dimension"
     } else {
         "string"
@@ -243,7 +279,10 @@ fn w3c_node(path: &str, v: &Value) -> Value {
         Value::Array(a) => {
             let mut o = Map::new();
             for (i, c) in a.iter().enumerate() {
-                o.insert((i + 1).to_string(), w3c_node(&format!("{path}.{}", i + 1), c));
+                o.insert(
+                    (i + 1).to_string(),
+                    w3c_node(&format!("{path}.{}", i + 1), c),
+                );
             }
             Value::Object(o)
         }
@@ -251,7 +290,13 @@ fn w3c_node(path: &str, v: &Value) -> Value {
             let s = scalar(other).unwrap_or_default();
             let p = path.trim_start_matches('.');
             let ty = w3c_type(p, &s);
-            let value = if ty == "dimension" { json!(px(&s)) } else if ty == "fontWeight" { num(&s) } else { json!(s) };
+            let value = if ty == "dimension" {
+                json!(px(&s))
+            } else if ty == "fontWeight" {
+                num(&s)
+            } else {
+                json!(s)
+            };
             json!({ "$value": value, "$type": ty })
         }
     }
@@ -269,8 +314,17 @@ fn w3c(s: &SystemInput) -> Value {
 fn figma(s: &SystemInput) -> Value {
     fn conv(path: &str, v: &Value) -> Value {
         match v {
-            Value::Object(m) => Value::Object(m.iter().map(|(k, c)| (k.clone(), conv(&format!("{path}.{k}"), c))).collect()),
-            Value::Array(a) => Value::Object(a.iter().enumerate().map(|(i, c)| ((i + 1).to_string(), conv(&format!("{path}.{}", i + 1), c))).collect()),
+            Value::Object(m) => Value::Object(
+                m.iter()
+                    .map(|(k, c)| (k.clone(), conv(&format!("{path}.{k}"), c)))
+                    .collect(),
+            ),
+            Value::Array(a) => Value::Object(
+                a.iter()
+                    .enumerate()
+                    .map(|(i, c)| ((i + 1).to_string(), conv(&format!("{path}.{}", i + 1), c)))
+                    .collect(),
+            ),
             other => {
                 let s = scalar(other).unwrap_or_default();
                 let p = path.trim_start_matches('.');
@@ -293,14 +347,20 @@ fn figma(s: &SystemInput) -> Value {
 
 fn obj_of(m: Option<&Map<String, Value>>, f: impl Fn(&str) -> Value) -> Value {
     Value::Object(
-        m.map(|m| m.iter().filter_map(|(k, v)| scalar(v).map(|s| (key(k), f(&s)))).collect())
-            .unwrap_or_default(),
+        m.map(|m| {
+            m.iter()
+                .filter_map(|(k, v)| scalar(v).map(|s| (key(k), f(&s))))
+                .collect()
+        })
+        .unwrap_or_default(),
     )
 }
 
 fn tailwind(s: &SystemInput) -> String {
     let t = s.tokens;
-    let font_family = obj_of(group(t, &["type", "family"]), |v| json!([v, "system-ui", "sans-serif"]));
+    let font_family = obj_of(group(t, &["type", "family"]), |v| {
+        json!([v, "system-ui", "sans-serif"])
+    });
     let font_size: Value = t
         .pointer("/type/scale")
         .and_then(|v| v.as_array())
@@ -309,7 +369,17 @@ fn tailwind(s: &SystemInput) -> String {
             Value::Object(
                 a.iter()
                     .enumerate()
-                    .filter_map(|(i, v)| scalar(v).map(|s| (names.get(i).map(|n| n.to_string()).unwrap_or(format!("{}", i + 1)), json!(px(&s)))))
+                    .filter_map(|(i, v)| {
+                        scalar(v).map(|s| {
+                            (
+                                names
+                                    .get(i)
+                                    .map(|n| n.to_string())
+                                    .unwrap_or(format!("{}", i + 1)),
+                                json!(px(&s)),
+                            )
+                        })
+                    })
                     .collect(),
             )
         })
@@ -327,7 +397,9 @@ fn tailwind(s: &SystemInput) -> String {
     format!(
         "// {}\n/** @type {{import('tailwindcss').Config}} */\nmodule.exports = {{\n  theme: {{\n    extend: {}\n  }}\n}};\n",
         credit_line(s),
-        serde_json::to_string_pretty(&theme).unwrap_or_default().replace('\n', "\n    ")
+        serde_json::to_string_pretty(&theme)
+            .unwrap_or_default()
+            .replace('\n', "\n    ")
     )
 }
 
@@ -390,7 +462,9 @@ fn shadcn(s: &SystemInput) -> String {
 
 fn rn_value(v: &Value) -> Value {
     match v {
-        Value::Object(m) => Value::Object(m.iter().map(|(k, c)| (k.clone(), rn_value(c))).collect()),
+        Value::Object(m) => {
+            Value::Object(m.iter().map(|(k, c)| (k.clone(), rn_value(c))).collect())
+        }
         Value::Array(a) => Value::Array(a.iter().map(rn_value).collect()),
         Value::String(s) if s.ends_with("px") => num(s),
         other => other.clone(),
@@ -408,14 +482,24 @@ fn react_native(s: &SystemInput) -> String {
 fn rules_list(s: &SystemInput) -> Vec<String> {
     s.rules
         .as_array()
-        .map(|a| a.iter().filter_map(|r| r.as_str().map(String::from).or_else(|| r.get("rule").and_then(|x| x.as_str()).map(String::from))).collect())
+        .map(|a| {
+            a.iter()
+                .filter_map(|r| {
+                    r.as_str()
+                        .map(String::from)
+                        .or_else(|| r.get("rule").and_then(|x| x.as_str()).map(String::from))
+                })
+                .collect()
+        })
         .unwrap_or_default()
 }
 
 fn token_lines(s: &SystemInput) -> Vec<String> {
     let mut flat = Vec::new();
     flatten("", s.tokens, &mut flat);
-    flat.into_iter().map(|(k, v)| format!("- `{k}`: {v}")).collect()
+    flat.into_iter()
+        .map(|(k, v)| format!("- `{k}`: {v}"))
+        .collect()
 }
 
 fn claude_md(s: &SystemInput) -> String {
@@ -444,7 +528,12 @@ fn claude_md(s: &SystemInput) -> String {
 }
 
 fn cursorrules(s: &SystemInput) -> String {
-    let mut out = format!("# {}\n# Design system {} v{}. Follow it for all UI work.\n\n", credit_line(s), s.name, s.version);
+    let mut out = format!(
+        "# {}\n# Design system {} v{}. Follow it for all UI work.\n\n",
+        credit_line(s),
+        s.name,
+        s.version
+    );
     if !s.prompt.trim().is_empty() {
         out.push_str(&format!("{}\n\n", s.prompt.trim()));
     }
@@ -476,7 +565,15 @@ mod tests {
     }
 
     fn input<'a>(t: &'a Value, rules: &'a Value) -> SystemInput<'a> {
-        SystemInput { name: "Test", version: 3, url: "https://1press.com/s/test", tokens: t, rules, prompt: "Be calm.", credit_text: "Design by Test" }
+        SystemInput {
+            name: "Test",
+            version: 3,
+            url: "https://1press.com/s/test",
+            tokens: t,
+            rules,
+            prompt: "Be calm.",
+            credit_text: "Design by Test",
+        }
     }
 
     #[test]
@@ -485,7 +582,10 @@ mod tests {
         let r = json!(["One accent"]);
         for f in Format::ALL {
             let out = export(f, &input(&t, &r));
-            assert!(out.contains("https://1press.com/s/test"), "{f:?} lacks credit link");
+            assert!(
+                out.contains("https://1press.com/s/test"),
+                "{f:?} lacks credit link"
+            );
             assert!(!out.is_empty());
         }
     }

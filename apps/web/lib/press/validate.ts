@@ -54,8 +54,7 @@ export function checkPressUrl(raw: string, allow: string[] = allowedHosts()): Ur
   const host = u.hostname.toLowerCase();
   const allowed = allow.includes(host);
   if (!allowed) {
-    if (isPrivateLiteral(host))
-      return { ok: false, error: 'Only public websites can be pressed.' };
+    if (isPrivateLiteral(host)) return { ok: false, error: 'Only public websites can be pressed.' };
     if (!host.includes('.') || IPV4.test(host))
       return { ok: false, error: 'Use the public address of your app, like your-app.com.' };
   }

@@ -13,7 +13,8 @@ function secret(): string {
 }
 
 export async function currentUserId(): Promise<string | null> {
-  if (process.env.NODE_ENV === 'production' && process.env.ONEPRESS_ALLOW_MOCK_AUTH !== '1') return null;
+  if (process.env.NODE_ENV === 'production' && process.env.ONEPRESS_ALLOW_MOCK_AUTH !== '1')
+    return null;
   const value = (await cookies()).get(COOKIE)?.value;
   if (!value) return null;
   const [id, mac] = value.split('.');

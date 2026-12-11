@@ -44,7 +44,9 @@ export function PressForm(props: Props) {
     props.initialError ? { field: 'url', message: props.initialError } : null,
   );
   const [limit, setLimit] = useState<{ message: string; reason: string } | null>(
-    props.limitMessage ? { message: props.limitMessage, reason: props.limitReason ?? 'signup' } : null,
+    props.limitMessage
+      ? { message: props.limitMessage, reason: props.limitReason ?? 'signup' }
+      : null,
   );
   const [file, setFile] = useState<File | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -207,7 +209,8 @@ export function PressForm(props: Props) {
                 ) : (
                   <label htmlFor="press-file" className={styles.dropLabel}>
                     <span>
-                      Or drop a screenshot here, or <span className={styles.link}>choose a file</span>
+                      Or drop a screenshot here, or{' '}
+                      <span className={styles.link}>choose a file</span>
                     </span>
                     <span className={styles.hint}>PNG, JPEG or WebP, up to 8 MB</span>
                   </label>

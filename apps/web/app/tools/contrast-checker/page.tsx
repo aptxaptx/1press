@@ -7,7 +7,8 @@ const tool = findTool('contrast-checker')!;
 
 export const metadata: Metadata = {
   title: 'Contrast checker',
-  description: 'Check WCAG AA and AAA contrast for any text and background pair and get the nearest passing color.',
+  description:
+    'Check WCAG AA and AAA contrast for any text and background pair and get the nearest passing color.',
   alternates: { canonical: tool.href },
 };
 

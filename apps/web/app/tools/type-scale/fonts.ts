@@ -52,10 +52,7 @@ export function googleFontHrefs(pair: FontPair): string[] {
     byFamily.set(family, set);
   }
   return [...byFamily].map(([family, set]) =>
-    googleHref(
-      family,
-      [...set].sort((a, b) => Number(a) - Number(b)).join(';'),
-    ),
+    googleHref(family, [...set].sort((a, b) => Number(a) - Number(b)).join(';')),
   );
 }
 

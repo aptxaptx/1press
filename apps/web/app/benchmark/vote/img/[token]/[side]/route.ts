@@ -17,7 +17,11 @@ export async function GET(
   const rel = mediaUrlToRelative(url);
   const data = await readMedia(rel);
   if (!data) return new Response('Not found', { status: 404 });
-  const type = rel?.endsWith('.png') ? 'image/png' : rel?.endsWith('.jpg') ? 'image/jpeg' : 'image/webp';
+  const type = rel?.endsWith('.png')
+    ? 'image/png'
+    : rel?.endsWith('.jpg')
+      ? 'image/jpeg'
+      : 'image/webp';
   return new Response(new Uint8Array(data), {
     headers: {
       'content-type': type,

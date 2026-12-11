@@ -27,7 +27,11 @@ export function ContrastTool() {
 
   const output: ToolOutput | null = useMemo(() => {
     if (!result) return null;
-    return { tool: 'contrast-checker', tokens: { name: 'Contrast pair' }, prompt: contrastPrompt(result, fg, bg) };
+    return {
+      tool: 'contrast-checker',
+      tokens: { name: 'Contrast pair' },
+      prompt: contrastPrompt(result, fg, bg),
+    };
   }, [result, fg, bg]);
 
   return (
@@ -50,7 +54,11 @@ export function ContrastTool() {
       <div className={s.preview}>
         {result ? (
           <>
-            <section className={c.sample} style={{ color: result.fg, background: result.bg }} aria-label="Preview">
+            <section
+              className={c.sample}
+              style={{ color: result.fg, background: result.bg }}
+              aria-label="Preview"
+            >
               <p className={c.ratio} data-testid="ratio">
                 {result.ratioText}:1
               </p>
@@ -76,7 +84,9 @@ export function ContrastTool() {
               <h2 id="nearest-title" className={s.sectionTitle}>
                 Nearest passing text color
               </h2>
-              <p className={s.help}>Same hue, lightness moved as little as possible. Press one to use it.</p>
+              <p className={s.help}>
+                Same hue, lightness moved as little as possible. Press one to use it.
+              </p>
               <div className={c.fixes}>
                 {(
                   [
@@ -101,7 +111,12 @@ export function ContrastTool() {
                 name="Contrast pair"
                 formats={false}
                 extra={[
-                  { value: 'pair', label: 'Pair JSON', code: JSON.stringify(contrastExport(fg, bg), null, 2), language: 'json' },
+                  {
+                    value: 'pair',
+                    label: 'Pair JSON',
+                    code: JSON.stringify(contrastExport(fg, bg), null, 2),
+                    language: 'json',
+                  },
                 ]}
               />
             ) : null}

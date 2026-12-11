@@ -4,8 +4,21 @@
  * per domain.
  */
 import { db, type Sql } from '@1press/db';
-import { isNeutral, parseColor, rgbDistance, rgbToHsl, toHex, type RGBA } from '@1press/taste/color';
-import { BUILTIN_TASTES, isSerifFamily, sampleToFeatures, surpriseMe, type StyleFeatures } from '@1press/taste/press/index';
+import {
+  isNeutral,
+  parseColor,
+  rgbDistance,
+  rgbToHsl,
+  toHex,
+  type RGBA,
+} from '@1press/taste/color';
+import {
+  BUILTIN_TASTES,
+  isSerifFamily,
+  sampleToFeatures,
+  surpriseMe,
+  type StyleFeatures,
+} from '@1press/taste/press/index';
 import { scorePage } from '@1press/taste/press/score';
 import type { PageSample } from '@1press/taste/sample';
 import { callClaude, isAiLive, MODELS } from './ai';
@@ -38,7 +51,8 @@ export interface DnaRhythm {
   density: 'compact' | 'regular' | 'airy';
 }
 
-const firstFamily = (f: string) => (f.split(',')[0] ?? '').replace(/["']/g, '').trim() || 'system-ui';
+const firstFamily = (f: string) =>
+  (f.split(',')[0] ?? '').replace(/["']/g, '').trim() || 'system-ui';
 
 interface Swatch {
   c: RGBA;
@@ -47,7 +61,13 @@ interface Swatch {
   interactive: number;
 }
 
-function addSwatch(list: Swatch[], c: RGBA, area: number, kind: Swatch['kind'], interactive: boolean) {
+function addSwatch(
+  list: Swatch[],
+  c: RGBA,
+  area: number,
+  kind: Swatch['kind'],
+  interactive: boolean,
+) {
   const hit = list.find((s) => s.kind === kind && rgbDistance(s.c, c) < 14);
   if (hit) {
     hit.area += area;
@@ -64,7 +84,14 @@ export function dnaPalette(sample: PageSample, max = 6): DnaColor[] {
     if (bg && bg.a >= 0.9) addSwatch(swatches, bg, area(e), 'bg', e.interactive);
     if (e.text) {
       const fg = parseColor(e.color);
-      if (fg && fg.a >= 0.5) addSwatch(swatches, fg, e.text.length * e.fontSize * e.fontSize * 0.6, 'text', e.interactive);
+      if (fg && fg.a >= 0.5)
+        addSwatch(
+          swatches,
+          fg,
+          e.text.length * e.fontSize * e.fontSize * 0.6,
+          'text',
+          e.interactive,
+        );
     }
   }
   if (swatches.length === 0) return [{ hex: '#ffffff', role: 'canvas', share: 1 }];
@@ -92,7 +119,11 @@ export function dnaPalette(sample: PageSample, max = 6): DnaColor[] {
   }
   const chosen = picked.slice(0, max);
   const total = chosen.reduce((sum, p) => sum + p.s.area, 0) || 1;
-  return chosen.map((p) => ({ hex: toHex(p.s.c), role: p.role, share: Number((p.s.area / total).toFixed(3)) }));
+  return chosen.map((p) => ({
+    hex: toHex(p.s.c),
+    role: p.role,
+    share: Number((p.s.area / total).toFixed(3)),
+  }));
 }
 
 function mostCommon<T>(values: [T, number][]): T | undefined {
@@ -107,8 +138,14 @@ export function dnaType(sample: PageSample): DnaType {
   const bodies = textEls.filter((e) => /^(p|li|span|a|td|dd|label)$/.test(e.tag));
   const pick = (els: typeof textEls, fallback: typeof textEls) => {
     const list = els.length ? els : fallback;
-    const fam = mostCommon(list.map((e) => [e.fontFamily, e.text.length] as [string, number])) ?? 'system-ui';
-    const weight = mostCommon(list.filter((e) => e.fontFamily === fam).map((e) => [e.fontWeight, e.text.length] as [number, number])) ?? 400;
+    const fam =
+      mostCommon(list.map((e) => [e.fontFamily, e.text.length] as [string, number])) ?? 'system-ui';
+    const weight =
+      mostCommon(
+        list
+          .filter((e) => e.fontFamily === fam)
+          .map((e) => [e.fontWeight, e.text.length] as [number, number]),
+      ) ?? 400;
     return { family: firstFamily(fam), weight, serif: isSerifFamily(fam) };
   };
   const sizeCount = new Map<number, number>();
@@ -121,7 +158,10 @@ export function dnaType(sample: PageSample): DnaType {
   return {
     head: pick(heads, textEls),
     body: pick(bodies, textEls),
-    sizes: [...sizeCount.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([s]) => s),
+    sizes: [...sizeCount.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 8)
+      .map(([s]) => s),
     weights: [...weights].sort((a, b) => a - b),
   };
 }
@@ -129,15 +169,18 @@ export function dnaType(sample: PageSample): DnaType {
 export function dnaRhythm(sample: PageSample, features: StyleFeatures): DnaRhythm {
   const values: number[] = [];
   for (const e of sample.elements) {
-    for (const v of [...e.margin, ...e.padding, e.gap ?? 0]) if (v > 0 && v < 400) values.push(Math.round(v));
+    for (const v of [...e.margin, ...e.padding, e.gap ?? 0])
+      if (v > 0 && v < 400) values.push(Math.round(v));
   }
-  const share = (n: number) => (values.length ? values.filter((v) => v % n === 0).length / values.length : 0);
+  const share = (n: number) =>
+    values.length ? values.filter((v) => v % n === 0).length / values.length : 0;
   const grid = share(8) >= 0.6 ? 8 : share(4) >= 0.6 ? 4 : null;
   const radii = sample.elements.map((e) => e.borderRadius).filter((r) => r > 0);
   const pill = radii.filter((r) => r >= 100).length > radii.length / 3 && radii.length > 0;
   const normal = radii.filter((r) => r < 100).sort((a, b) => a - b);
   const radius = normal.length ? Math.round(normal[Math.floor(normal.length / 2)]!) : 0;
-  const density = features.density >= 0.6 ? 'compact' : features.density <= 0.3 ? 'airy' : 'regular';
+  const density =
+    features.density >= 0.6 ? 'compact' : features.density <= 0.3 ? 'airy' : 'regular';
   return { grid, radius, pill, density };
 }
 
@@ -161,14 +204,26 @@ export function hueName(hex: string): string {
 }
 
 /** Deterministic one-line summary, e.g. "Light and airy, a serif voice with one green accent and soft 12px corners." */
-export function dnaSummary(input: { palette: DnaColor[]; type: DnaType; rhythm: DnaRhythm; theme: 'light' | 'dark' }): string {
+export function dnaSummary(input: {
+  palette: DnaColor[];
+  type: DnaType;
+  rhythm: DnaRhythm;
+  theme: 'light' | 'dark';
+}): string {
   const { palette, type, rhythm } = input;
   const canvas = palette.find((p) => p.role === 'canvas');
   const c = canvas ? parseColor(canvas.hex) : null;
-  const dark = c ? (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255 < 0.4 : input.theme === 'dark';
+  const dark = c
+    ? (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b) / 255 < 0.4
+    : input.theme === 'dark';
   const tone = dark ? 'Dark' : 'Light';
-  const feel = rhythm.density === 'airy' ? 'airy' : rhythm.density === 'compact' ? 'dense' : 'balanced';
-  const voice = type.head.serif ? 'a serif voice' : type.head.weight >= 700 ? 'a bold sans voice' : 'a clean sans voice';
+  const feel =
+    rhythm.density === 'airy' ? 'airy' : rhythm.density === 'compact' ? 'dense' : 'balanced';
+  const voice = type.head.serif
+    ? 'a serif voice'
+    : type.head.weight >= 700
+      ? 'a bold sans voice'
+      : 'a clean sans voice';
   const accents = palette.filter((p) => p.role === 'accent' || p.role === 'accent-2');
   const accent =
     accents.length === 0
@@ -204,12 +259,18 @@ export function dnaUrl(domain: string, baseUrl?: string): string {
   return `https://${domain}/`;
 }
 
-export async function runDna(row: DnaRow, opts: DnaOptions = {}): Promise<{ domain: string; status: 'done' | 'queued' | 'failed'; error?: string; ms: number }> {
+export async function runDna(
+  row: DnaRow,
+  opts: DnaOptions = {},
+): Promise<{ domain: string; status: 'done' | 'queued' | 'failed'; error?: string; ms: number }> {
   const sql = opts.sql ?? db();
   const t0 = Date.now();
   try {
     await sql`update public.taste_dna set status = 'capturing' where domain = ${row.domain}`;
-    const cap = await captureUrl(dnaUrl(row.domain, opts.baseUrl), { lookup: opts.lookup, mobile: false });
+    const cap = await captureUrl(dnaUrl(row.domain, opts.baseUrl), {
+      lookup: opts.lookup,
+      mobile: false,
+    });
     const paths = dnaPaths(row.domain);
     const imageUrl = await putFile(paths.home, cap.desktop);
     await putFile(paths.homeThumb, cap.thumb);
@@ -229,7 +290,10 @@ export async function runDna(row: DnaRow, opts: DnaOptions = {}): Promise<{ doma
           sql,
           content: `Write one plain sentence (max 18 words, no hype, no emoji, no brand names) describing this website's visual taste. Facts: ${JSON.stringify({ palette, type, rhythm })}. Draft: "${summary}"`,
         });
-        const line = reply.text.replace(/\s+/g, ' ').trim().replace(/^["']|["']$/g, '');
+        const line = reply.text
+          .replace(/\s+/g, ' ')
+          .trim()
+          .replace(/^["']|["']$/g, '');
         if (line && line.length <= 200) summary = line;
       } catch (err) {
         console.warn('[dna] summary fell back to template', String(err));

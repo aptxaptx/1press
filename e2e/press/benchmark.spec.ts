@@ -19,7 +19,11 @@ const CLOSED_MONTH = '2031-04';
 
 let sql: Sql;
 
-async function seedMonth(month: string, status: 'voting' | 'closed', browserShot: (html: string) => Promise<Buffer>) {
+async function seedMonth(
+  month: string,
+  status: 'voting' | 'closed',
+  browserShot: (html: string) => Promise<Buffer>,
+) {
   await sql`delete from benchmark_votes where run_a in (select id from benchmark_runs where month = ${month})`;
   await sql`delete from benchmark_runs where month = ${month}`;
   await sql`delete from benchmark_months where month = ${month}`;
@@ -32,8 +36,15 @@ async function seedMonth(month: string, status: 'voting' | 'closed', browserShot
         const rel = `benchmark/${month}/e2e-${brief.slug}-${MODELS.indexOf(model)}-${w ? 1 : 0}.png`;
         const file = path.join(STORAGE, rel);
         await mkdir(path.dirname(file), { recursive: true });
-        await writeFile(file, await browserShot(`<body style="font:24px system-ui;padding:40px"><h1>${brief.title}</h1><p>Fixture screen</p></body>`));
-        const [r] = await sql<{ id: string }[]>`insert into benchmark_runs (month, model, brief_slug, with_1press, image_url, provider)
+        await writeFile(
+          file,
+          await browserShot(
+            `<body style="font:24px system-ui;padding:40px"><h1>${brief.title}</h1><p>Fixture screen</p></body>`,
+          ),
+        );
+        const [r] = await sql<
+          { id: string }[]
+        >`insert into benchmark_runs (month, model, brief_slug, with_1press, image_url, provider)
           values (${month}, ${model}, ${brief.slug}, ${w}, ${'/press/media/' + rel}, 'fixture') returning id`;
         ids[`${brief.slug}|${model}|${w}`] = r!.id;
       }
@@ -45,7 +56,8 @@ async function seedMonth(month: string, status: 'voting' | 'closed', browserShot
 test.describe('benchmark', () => {
   test.beforeAll(async ({ browser }) => {
     const url = process.env.DATABASE_URL ?? '';
-    if (!/127\.0\.0\.1|localhost/.test(url)) throw new Error('benchmark e2e seeds fixture runs: local DATABASE_URL only');
+    if (!/127\.0\.0\.1|localhost/.test(url))
+      throw new Error('benchmark e2e seeds fixture runs: local DATABASE_URL only');
     sql = createDb(url, 2);
     const page = await browser.newPage({ viewport: { width: 640, height: 400 } });
     const shot = async (html: string) => {
@@ -71,7 +83,9 @@ test.describe('benchmark', () => {
     await sql.end();
   });
 
-  test('blind vote never exposes model labels before voting, then reveals them', async ({ page }) => {
+  test('blind vote never exposes model labels before voting, then reveals them', async ({
+    page,
+  }) => {
     const bodies: string[] = [];
     page.on('response', async (res) => {
       const type = res.headers()['content-type'] ?? '';
@@ -84,7 +98,9 @@ test.describe('benchmark', () => {
     const html = await page.content();
     for (const m of MODELS) expect(html).not.toContain(m);
     expect(bodies.join('\n')).not.toMatch(/Fixture model|with_1press|"model"/);
-    const runIds = await sql<{ id: string }[]>`select id from benchmark_runs where month = ${VOTE_MONTH}`;
+    const runIds = await sql<
+      { id: string }[]
+    >`select id from benchmark_runs where month = ${VOTE_MONTH}`;
     for (const r of runIds) expect(html).not.toContain(r.id);
     await expect(page.locator('img').first()).toHaveJSProperty('complete', true);
 
@@ -92,7 +108,9 @@ test.describe('benchmark', () => {
     await left.click();
     await expect(page.getByText(/Vote saved/)).toBeVisible();
     await expect(page.getByText(/Fixture model (A|B) (with 1press|alone)/).first()).toBeVisible();
-    const [{ n }] = await sql<{ n: number }[]>`select count(*)::int as n from benchmark_votes v join benchmark_runs r on r.id = v.run_a where r.month = ${VOTE_MONTH}`;
+    const [{ n }] = await sql<
+      { n: number }[]
+    >`select count(*)::int as n from benchmark_votes v join benchmark_runs r on r.id = v.run_a where r.month = ${VOTE_MONTH}`;
     expect(n).toBe(1);
     await page.getByRole('button', { name: 'Next pair' }).click();
     await expect(page.getByRole('button', { name: /Left is better/ })).toBeEnabled();
@@ -106,9 +124,13 @@ test.describe('benchmark', () => {
     const first = await page.request.post('/api/benchmark/vote', { data: { token, pick: 'left' } });
     expect(first.ok()).toBe(true);
     expect((await first.json()).counted).toBe(true);
-    const again = await page.request.post('/api/benchmark/vote', { data: { token, pick: 'right' } });
+    const again = await page.request.post('/api/benchmark/vote', {
+      data: { token, pick: 'right' },
+    });
     expect((await again.json()).counted).toBe(false);
-    const forged = await request.post('/api/benchmark/vote', { data: { token: token.slice(0, -4) + 'AAAA', pick: 'left' } });
+    const forged = await request.post('/api/benchmark/vote', {
+      data: { token: token.slice(0, -4) + 'AAAA', pick: 'left' },
+    });
     expect(forged.status()).toBe(410);
   });
 
