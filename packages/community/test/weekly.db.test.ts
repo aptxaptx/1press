@@ -54,10 +54,8 @@ describe('sendWeekly and account deletion', () => {
       ok: false,
       error: 'This issue was already sent.',
     });
-    const [{ c }] = (await t.sql<{ c: string }[]>`select count(*) as c from email_outbox`) as [
-      { c: string },
-    ];
-    expect(Number(c)).toBe(3);
+    const counted = await t.sql<{ c: string }[]>`select count(*) as c from email_outbox`;
+    expect(Number(counted[0]?.c)).toBe(3);
   });
 
   it('lets creators and authors delete their account; their work stays uncredited', async () => {

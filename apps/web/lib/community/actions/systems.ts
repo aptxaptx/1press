@@ -5,14 +5,7 @@ import { redirect } from 'next/navigation';
 import { validateSystem, type DesignSystem } from '@1press/community';
 import { asViewer } from '../db';
 import { currentUser, isCreator, isCurator, type SessionUser } from '../session';
-import {
-  UUID,
-  freeSlug,
-  slugify,
-  systemById,
-  type SystemDraft,
-  type SystemRow,
-} from '../systems';
+import { UUID, freeSlug, slugify, systemById, type SystemDraft, type SystemRow } from '../systems';
 
 export type PullResult = { ok: true; versionId: string } | { ok: false; error: string };
 
@@ -29,7 +22,9 @@ export async function pullSystem(
     const [r] = await asViewer(
       user,
       (sql) =>
-        sql<{ v: string }[]>`select log_system_pull(${systemId}, ${source}, 'web', ${versionId}) as v`,
+        sql<
+          { v: string }[]
+        >`select log_system_pull(${systemId}, ${source}, 'web', ${versionId}) as v`,
     );
     return { ok: true, versionId: r!.v };
   } catch {
@@ -49,7 +44,9 @@ export async function forkSystem(form: FormData): Promise<void> {
     const base = slugify(`${src.slug}-${user.handle ?? 'fork'}`);
     for (let attempt = 0; attempt < 3; attempt++) {
       const candidate =
-        attempt === 0 ? await freeSlug(sql, base) : `${base}-${Math.random().toString(36).slice(2, 6)}`;
+        attempt === 0
+          ? await freeSlug(sql, base)
+          : `${base}-${Math.random().toString(36).slice(2, 6)}`;
       try {
         await sql`select fork_system(${systemId}, ${candidate}, ${src.name})`;
         return candidate;
@@ -74,8 +71,7 @@ export interface EditorPayload {
 }
 
 export type EditorResult =
-  | { ok: true; message: string; id?: string; version?: number }
-  | { ok: false; errors: string[] };
+  { ok: true; message: string; id?: string; version?: number } | { ok: false; errors: string[] };
 
 function check(p: EditorPayload, slug = 'draft'): string[] {
   if (!p || typeof p !== 'object' || !p.draft) return ['Nothing to save.'];
@@ -106,14 +102,17 @@ export async function createSystem(p: EditorPayload): Promise<EditorResult> {
   const user = await currentUser();
   if (!user) return { ok: false, errors: ['Sign in to create a design system.'] };
   if (!isCreator(user)) return { ok: false, errors: ['Only creators can publish design systems.'] };
-  if (typeof p?.name !== 'string' || !p.name.trim()) return { ok: false, errors: ['name is required'] };
+  if (typeof p?.name !== 'string' || !p.name.trim())
+    return { ok: false, errors: ['name is required'] };
   const errors = check(p);
   if (errors.length) return { ok: false, errors };
   const id = await asViewer(user, async (sql) => {
     const base = slugify(p.name);
     for (let attempt = 0; attempt < 3; attempt++) {
       const slug =
-        attempt === 0 ? await freeSlug(sql, base) : `${base}-${Math.random().toString(36).slice(2, 6)}`;
+        attempt === 0
+          ? await freeSlug(sql, base)
+          : `${base}-${Math.random().toString(36).slice(2, 6)}`;
       try {
         const [r] = await sql<{ id: string }[]>`
           insert into systems (slug, name, description, owner_id, creator_id, source, visibility, status, draft)
@@ -157,7 +156,8 @@ export async function publishSystem(id: string, p: EditorPayload): Promise<Edito
   if (!UUID.test(id)) return { ok: false, errors: ['Unknown system.'] };
   const res = await asViewer(user, async (sql) => {
     const row = await systemById(sql, id);
-    if (!row || !canEdit(user, row)) return { ok: false, errors: ['You cannot publish this system.'] } as const;
+    if (!row || !canEdit(user, row))
+      return { ok: false, errors: ['You cannot publish this system.'] } as const;
     const errors = check(p, row.slug);
     if (errors.length) return { ok: false, errors } as const;
     const d = draftJson(p.draft);
@@ -165,7 +165,9 @@ export async function publishSystem(id: string, p: EditorPayload): Promise<Edito
     const [v] = await sql<{ vid: string }[]>`
       select publish_system_version(${id}, ${sql.json(d.tokens as never)}, ${sql.json(d.components as never)},
         ${sql.json(d.rules as never)}, ${d.prompt}) as vid`;
-    const [ver] = await sql<{ version: number }[]>`select version from system_versions where id = ${v!.vid}`;
+    const [ver] = await sql<
+      { version: number }[]
+    >`select version from system_versions where id = ${v!.vid}`;
     let message = `Version ${ver!.version} published.`;
     if (row.status === 'draft' || row.status === 'rejected') {
       if (row.visibility === 'private') {

@@ -81,7 +81,10 @@ export default function UiKit() {
 
         <section className={s.section} aria-labelledby="code">
           <h2 id="code">Code block</h2>
-          <CodeBlock label="tokens.css" code={`:root {\n  --accent: #5b45e0;\n  --radius-card: 16px;\n}`} />
+          <CodeBlock
+            label="tokens.css"
+            code={`:root {\n  --accent: #5b45e0;\n  --radius-card: 16px;\n}`}
+          />
         </section>
 
         <section className={s.section} aria-labelledby="table">

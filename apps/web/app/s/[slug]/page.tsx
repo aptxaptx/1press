@@ -35,7 +35,11 @@ const SOURCE_LABEL: Record<SystemRow['source'], string> = {
   tool: 'Made with tools',
 };
 
-const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+const dateFmt = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+});
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
@@ -145,13 +149,24 @@ export default async function SystemPage({ params, searchParams }: Props) {
     version: String(version.version),
     ...(row.description ? { description: row.description } : {}),
     ...(row.creator?.handle
-      ? { creator: { '@type': 'Person', name: row.creator.name, url: `https://1press.com${profileHref(row.creator.handle)}` } }
+      ? {
+          creator: {
+            '@type': 'Person',
+            name: row.creator.name,
+            url: `https://1press.com${profileHref(row.creator.handle)}`,
+          },
+        }
       : {}),
     ...(row.original ? { isBasedOn: `https://1press.com/s/${row.original.slug}` } : {}),
   };
 
   return (
-    <PullProvider systemId={row.id} versionId={version.id} prompt={version.prompt} initial={row.pulls}>
+    <PullProvider
+      systemId={row.id}
+      versionId={version.id}
+      prompt={version.prompt}
+      initial={row.pulls}
+    >
       <div className={k.page}>
         {row.visibility === 'public' && row.status === 'published' ? (
           <script
@@ -342,7 +357,8 @@ export default async function SystemPage({ params, searchParams }: Props) {
             ) : null}
             {!mine.length && !publicForks.length ? (
               <p className={k.muted}>
-                No public forks yet. Fork it to make it yours; the fork keeps a credit link back here.
+                No public forks yet. Fork it to make it yours; the fork keeps a credit link back
+                here.
               </p>
             ) : null}
           </section>

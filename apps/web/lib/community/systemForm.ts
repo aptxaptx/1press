@@ -239,7 +239,10 @@ export const FORM_SECTIONS = [
   { id: 'prompt', label: 'Master prompt', match: (e: string) => e.startsWith('prompt') },
 ] as const;
 
-export function errorsFor(section: (typeof FORM_SECTIONS)[number]['id'], errors: string[]): string[] {
+export function errorsFor(
+  section: (typeof FORM_SECTIONS)[number]['id'],
+  errors: string[],
+): string[] {
   const s = FORM_SECTIONS.find((x) => x.id === section);
   return s ? errors.filter((e) => s.match(e)) : [];
 }

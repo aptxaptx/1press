@@ -23,7 +23,7 @@ describe('preview vars', () => {
   it('uses the dark set and picks a readable color on a light accent', () => {
     const v = previewVars(sampleTokens(), 'dark');
     expect(v['--sys-canvas']).toBe('#14132a');
-    expect(contrastRatio(v['--sys-accent'], v['--sys-on-accent'])).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(v['--sys-accent']!, v['--sys-on-accent']!)).toBeGreaterThanOrEqual(4.5);
   });
 
   it('applies font aliases for self-hosted faces', () => {
@@ -42,7 +42,16 @@ describe('preview vars', () => {
   it('picks radii and type steps from unnamed scales', () => {
     expect(pickRadii({ sm: 4, lg: 12 })).toEqual({ control: 4, card: 12, pill: 4 });
     expect(pickRadii({ a: 2, b: 20, round: 9999 })).toEqual({ control: 2, card: 20, pill: 2 });
-    expect(pickStep({ a: { size: 12, lineHeight: 1.4, weight: 400 }, b: { size: 18, lineHeight: 1.4, weight: 400 } }, [], 16)?.size).toBe(18);
+    expect(
+      pickStep(
+        {
+          a: { size: 12, lineHeight: 1.4, weight: 400 },
+          b: { size: 18, lineHeight: 1.4, weight: 400 },
+        },
+        [],
+        16,
+      )?.size,
+    ).toBe(18);
     expect(pickStep({}, ['body'], 16)).toBeNull();
   });
 
@@ -56,15 +65,37 @@ describe('seed systems', () => {
   it('every seeded version is a valid system with readable accents', () => {
     for (const s of SEED_SYSTEMS) {
       s.versions.forEach((v, i) => {
-        const sys = { ...sampleSystem(), slug: s.slug, name: s.name, description: s.description, version: i + 1, tokens: v.tokens, rules: v.rules, prompt: v.prompt, components: s.components, credit: {} };
+        const sys = {
+          ...sampleSystem(),
+          slug: s.slug,
+          name: s.name,
+          description: s.description,
+          version: i + 1,
+          tokens: v.tokens,
+          rules: v.rules,
+          prompt: v.prompt,
+          components: s.components,
+          credit: {},
+        };
         expect(validateSystem(sys).errors).toEqual([]);
         for (const mode of ['light', 'dark'] as const) {
           const c = v.tokens.color[mode];
-          expect(contrastRatio(c.ink!, c.canvas!), `${s.slug} ${mode} ink`).toBeGreaterThanOrEqual(4.5);
-          expect(contrastRatio(c.muted!, c.surface!), `${s.slug} ${mode} muted`).toBeGreaterThanOrEqual(4.5);
-          expect(contrastRatio(c.accent!, c.surface!), `${s.slug} ${mode} link`).toBeGreaterThanOrEqual(4.5);
+          expect(contrastRatio(c.ink!, c.canvas!), `${s.slug} ${mode} ink`).toBeGreaterThanOrEqual(
+            4.5,
+          );
+          expect(
+            contrastRatio(c.muted!, c.surface!),
+            `${s.slug} ${mode} muted`,
+          ).toBeGreaterThanOrEqual(4.5);
+          expect(
+            contrastRatio(c.accent!, c.surface!),
+            `${s.slug} ${mode} link`,
+          ).toBeGreaterThanOrEqual(4.5);
           const pv = previewVars(v.tokens, mode);
-          expect(contrastRatio(pv['--sys-accent'], pv['--sys-on-accent']), `${s.slug} ${mode} accent`).toBeGreaterThanOrEqual(4.5);
+          expect(
+            contrastRatio(pv['--sys-accent']!, pv['--sys-on-accent']!),
+            `${s.slug} ${mode} accent`,
+          ).toBeGreaterThanOrEqual(4.5);
         }
       });
     }

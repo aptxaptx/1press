@@ -100,7 +100,12 @@ export default async function ExportPage({ params }: Props) {
                     filename={file.filename}
                     href={`/s/${row.slug}/export/${format.id}`}
                   />
-                  <pre className={s.code} tabIndex={0} role="region" aria-label={`${file.filename} preview`}>
+                  <pre
+                    className={s.code}
+                    tabIndex={0}
+                    role="region"
+                    aria-label={`${file.filename} preview`}
+                  >
                     <code>{file.body}</code>
                   </pre>
                 </>
