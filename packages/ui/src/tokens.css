@@ -26,7 +26,8 @@
   --scrim: rgb(0 0 0 / 0.5);
 
   /* Type: one neutral sans */
-  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans:
+    var(--font-inter), 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-head: var(--font-sans);
   --font-body: var(--font-sans);
   --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, monospace;
