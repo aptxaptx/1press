@@ -71,3 +71,13 @@ State at planning time: every key in .env is empty; Docker, the Supabase CLI, fl
 **D-29 pnpm installed into `./.bin/pnpm`** (supersedes D-02's `npx pnpm@9`), npm and pnpm caches in `./.cache`. Scripts prepend `./.bin/pnpm/bin` to PATH.
 
 **D-30 Aggregate views (item_stats, creator_stats) run with owner rights** so pull counts are public while raw pull rows stay private to admins and the credited creator.
+
+## Engine lane (2026-12-11)
+
+**D-engine-01 Lane dev data in `onepress_engine`.** The engine lane shares main's Postgres cluster (port 54322) but seeds into its own database so crawls never collide with main's dev data. The seed is rerunnable against any database through DATABASE_URL, so main runs it after merging.
+
+**D-engine-02 One screen row per rendered variant.** Each captured page yields rows at 390, 768 and 1440px; dark rows are stored only when the page honours prefers-color-scheme (dark render differs from light). Variants of one page share page_url and app_version_id, so the library can group them.
+
+**D-engine-03 Interim score stage.** Until `@1press/taste` exports `scoreSample` (P1-12, main), `apps/workers/src/score` computes the rule subset that needs no judgement (type sizes, weights, accents on actions, contrast, touch targets, emoji icons, hype words). It switches automatically when the export exists. Screens under 70 are never featured.
+
+**D-engine-04 Seed pattern prompts use a local stub** (`apps/workers/src/seed/prompt-stub.ts`) with the planned API of P1-13; every prompt and variant carries a credit line linking to /p/<slug>.
