@@ -96,3 +96,16 @@
   gap: var(--space-2);
   padding: var(--space-2) var(--space-5) var(--space-4);
 }
+
+/* Phones: keep Save, Upvote and Collect on one row; targets stay 44px tall. */
+@media (max-width: 480px) {
+  .actions {
+    gap: var(--space-1);
+    padding-inline: var(--space-4);
+  }
+
+  .actions > :is(button, a),
+  .actions > * > :is(button, a):first-child {
+    padding-inline: var(--space-2);
+  }
+}

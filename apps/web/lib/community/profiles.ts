@@ -28,9 +28,14 @@ export interface WorkItem {
   title: string;
   summary: string | null;
   imageUrl: string | null;
+  /** Light-mode canvas, surface, ink, accent and accent-soft of a system's current version. */
+  swatches: string[];
   pulls: number;
   featured: boolean;
 }
+
+const SWATCH_ROLES = ['canvas', 'surface', 'ink', 'accent', 'accent-soft'];
+const HEX = /^#[0-9a-f]{3,8}$/i;
 
 export async function profileByHandle(sql: Sql, handle: string): Promise<PublicProfile | null> {
   const rows = await sql<Record<string, unknown>[]>`
@@ -67,13 +72,15 @@ export async function profileByHandle(sql: Sql, handle: string): Promise<PublicP
 export async function publishedWork(sql: Sql, creatorId: string): Promise<WorkItem[]> {
   const rows = await sql<Record<string, unknown>[]>`
     select 'pattern' as kind, pt.id, pt.slug, pt.title, pt.summary, coalesce(sc.thumb_url, sc.image_url) as image_url,
-      coalesce(st.pulls, 0) as pulls, pt.featured_at is not null as featured, pt.created_at
+      null::jsonb as light, coalesce(st.pulls, 0) as pulls, pt.featured_at is not null as featured, pt.created_at
     from patterns pt join screens sc on sc.id = pt.screen_id
     left join item_stats st on st.item_type = 'pattern' and st.item_id = pt.id
     where pt.creator_id = ${creatorId} and pt.status = 'published'
     union all
-    select 'system', s.id, s.slug, s.name, s.description, null, coalesce(st.pulls, 0), false, s.created_at
-    from systems s left join item_stats st on st.item_type = 'system' and st.item_id = s.id
+    select 'system', s.id, s.slug, s.name, s.description, null, sv.tokens -> 'color' -> 'light',
+      coalesce(st.pulls, 0), false, s.created_at
+    from systems s left join system_versions sv on sv.id = s.current_version_id
+    left join item_stats st on st.item_type = 'system' and st.item_id = s.id
     where coalesce(s.creator_id, s.owner_id) = ${creatorId} and s.status = 'published' and s.visibility = 'public'
     order by pulls desc, created_at desc
     limit 60`;
@@ -84,9 +91,18 @@ export async function publishedWork(sql: Sql, creatorId: string): Promise<WorkIt
     title: String(r.title),
     summary: (r.summary as string | null) ?? null,
     imageUrl: (r.image_url as string | null) ?? null,
+    swatches: swatchesOf(r.light),
     pulls: num(r.pulls),
     featured: Boolean(r.featured),
   }));
+}
+
+function swatchesOf(light: unknown): string[] {
+  if (!light || typeof light !== 'object') return [];
+  const colors = light as Record<string, unknown>;
+  return SWATCH_ROLES.map((k) => colors[k]).filter(
+    (c): c is string => typeof c === 'string' && HEX.test(c),
+  );
 }
 
 export async function isFollowing(sql: Sql, userId: string, creatorId: string): Promise<boolean> {

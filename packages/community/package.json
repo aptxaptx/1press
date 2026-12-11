@@ -13,7 +13,8 @@
     "lint": "eslint src test",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "outbox": "tsx src/outbox-cli.ts"
+    "outbox": "tsx src/outbox-cli.ts",
+    "seed": "tsx src/seed.ts"
   },
   "dependencies": {
     "@1press/db": "workspace:*"

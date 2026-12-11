@@ -165,6 +165,12 @@ export default async function ProfilePage({ params }: Props) {
                   <span className={s.thumb}>
                     {w.imageUrl ? (
                       <img src={w.imageUrl} alt="" loading="lazy" />
+                    ) : w.swatches.length > 0 ? (
+                      <span className={s.palette} aria-hidden="true">
+                        {w.swatches.map((c, i) => (
+                          <span key={i} style={{ background: c }} />
+                        ))}
+                      </span>
                     ) : (
                       <span className={s.sysMark}>Design system</span>
                     )}

@@ -9,3 +9,7 @@ None yet.
 - [engine] Tagger: use the site root URL as a strong "home" signal; about 5 of 103 root pages are tagged pricing, sign-up or other (flows already treat the root as home, D-engine-23).
 - [engine] Instagram and Threads (section 21 seed list) are not captured: robots.txt disallows all agents and Meta's notice forbids automated collection. Get them in through a claim, a manual curator upload or written permission.
 - [engine] Explore logs (per-page capture and skip lines) only go to the worker's stdout; keep the last run's page list with reasons on the job row so /admin can show per-app detail.
+- [community] /s/[slug]: the master prompt box is narrower than its section and its Copy prompt button floats far right; align both to the section grid.
+- [community] Weekly issue figures: Save shows an icon but Collect does not; give the collection control the same icon treatment everywhere.
+- [community] Auth: the lane still uses the signed dev cookie in apps/web/lib/community/session.ts (`currentUser`). Swap it for main's session helper when P1-30 lands; e2e `signInAs` will need the same change.
+- [community] Token previews on /s/[slug] show light-mode colors in dark mode too; consider following the Light/Dark toggle of the component preview.

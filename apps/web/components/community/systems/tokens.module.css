@@ -126,8 +126,8 @@
 .bar {
   height: 12px;
   border-radius: 4px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent);
+  background: var(--sys-soft, var(--accent-soft));
+  border: 1px solid var(--sys-accent, var(--accent));
 }
 
 .shapes {
@@ -149,14 +149,13 @@
 .shape {
   width: 64px;
   height: 48px;
-  background: var(--accent-soft);
-  border: 1px solid var(--accent);
+  background: var(--sys-soft, var(--accent-soft));
+  border: 1px solid var(--sys-accent, var(--accent));
 }
 
 .shadowShape {
-  background: var(--surface);
-  border-color: var(--line);
-  border-radius: 10px;
+  background: var(--sys-surface, var(--surface));
+  border-color: var(--sys-line, var(--line));
 }
 
 .swatchCell .code {
