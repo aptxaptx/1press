@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Crumbs, type Crumb } from '@/components/library/Crumbs';
+import { Crumbs, JsonLd, type Crumb } from '@/components/library/Crumbs';
+import { site } from '@/lib/site';
 import { Grid } from '@/components/library/Grid';
 import type { ScreenCard } from '@/lib/library/queries';
 import type { HubLink } from '@/lib/seo/hubs';
@@ -17,6 +18,7 @@ export function HubPage({
   total,
   groups,
   children,
+  listUrls,
 }: {
   crumbs: Crumb[];
   title: string;
@@ -27,9 +29,27 @@ export function HubPage({
   total?: number;
   groups: { title: string; links: HubLink[] }[];
   children?: ReactNode;
+  /** Paths of the listed items when they are not screens (flow hub). */
+  listUrls?: string[];
 }) {
+  const urls = (listUrls ?? items?.map((c) => `/screens/${c.id}`) ?? []).map(
+    (p) => `${site.url}${p}`,
+  );
   return (
     <div className={s.page}>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          name: title,
+          url: `${site.url}${crumbs.at(-1)?.href ?? ''}`,
+          mainEntity: {
+            '@type': 'ItemList',
+            numberOfItems: urls.length,
+            itemListElement: urls.map((url, i) => ({ '@type': 'ListItem', position: i + 1, url })),
+          },
+        }}
+      />
       <div className={s.head}>
         <Crumbs items={crumbs} />
         <h1 className={s.title}>{title}</h1>

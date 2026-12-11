@@ -96,7 +96,7 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 
 - [x] P5-01 Hub routes
 - [x] P5-02 Titles and descriptions
-- [ ] P5-03 Structured data
+- [x] P5-03 Structured data
 - [x] P5-04 Sitemaps
 - [ ] P5-05 Alt text and OG images
 - [x] P5-06 Canonicals, noindex and robots

@@ -42,6 +42,7 @@ export default async function FlowTypeHub({ params }: Props) {
       lede={`${hub.flows.length} ${phrase}${hub.flows.length === 1 ? '' : 's'} captured step by step${hub.topApps.length ? ` from ${hub.topApps.slice(0, 3).join(', ')}` : ''}.`}
       intro={<HubIntro kind="flows" slug={flowType} />}
       groups={[{ title: 'Other flow types', links: hub.related }]}
+      listUrls={hub.flows.map((fl) => `/flows/${fl.slug}`)}
     >
       <ul className={`${s.narrow} ${f.list}`}>
         {hub.flows.map((fl) => (
