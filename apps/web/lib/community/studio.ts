@@ -19,7 +19,8 @@ import { mediaUrl } from '@/lib/media';
 
 /** Same root as lib/media.ts, so /media/<key> serves what the studio writes. */
 const STORAGE_ROOT = path.resolve(
-  /*turbopackIgnore: true*/ process.env.STORAGE_DIR ?? path.join(process.cwd(), '..', '..', 'storage'),
+  /*turbopackIgnore: true*/ process.env.STORAGE_DIR ??
+    path.join(process.cwd(), '..', '..', 'storage'),
 );
 
 export interface StoredImage {

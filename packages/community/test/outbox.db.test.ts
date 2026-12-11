@@ -170,8 +170,10 @@ describe('email outbox', () => {
       { id: string }[]
     >`insert into benchmark_runs (month, model, brief_slug, with_1press, image_url)
       values ('2026-12', 'claude', 'pricing', false, '/b.png') returning id`;
-    for (const choice of [a!.id, a!.id, a!.id, b!.id])
-      await t.sql`insert into benchmark_votes (run_a, run_b, choice) values (${a!.id}, ${b!.id}, ${choice})`;
+    const choices = [a!.id, a!.id, a!.id, b!.id];
+    for (const [i, choice] of choices.entries())
+      await t.sql`insert into benchmark_votes (run_a, run_b, choice, visitor_hash)
+        values (${a!.id}, ${b!.id}, ${choice}, ${`visitor-${i}`})`;
     const r = await queueEmails(t.sql, { ...opts, now, lifecycle: ['benchmark'] });
     expect(r.benchmark).toEqual({ queued: 3, skipped: 2, month: '2026-12' });
     const [mail] = (await outbox(fan)).filter((x) => x.kind === 'benchmark');
