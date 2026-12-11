@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xml:lang="en-US" xmlns="http://www.w3.org/2005/Atom">
+  <id>tag:www.producthunt.com,2005:/feed?category=undefined</id>
+  <link rel="alternate" type="text/html" href="https://www.producthunt.com"/>
+  <link rel="self" type="application/atom+xml" href="https://www.producthunt.com/feed?category=undefined"/>
+  <title>Product Hunt — The best new products, every day</title>
+  <updated>2026-12-11T00:01:00-08:00</updated>
+  <entry>
+    <id>tag:www.producthunt.com,2005:Post/1338060</id>
+    <published>2026-11-30T21:08:15-08:00</published>
+    <updated>2026-12-11T02:22:16-08:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.producthunt.com/products/solar-mini-4-5-by-upstage"/>
+    <title>Solar Mini 4.5 by Upstage</title>
+    <content type="html">          &lt;p&gt;
+            A compact AI model for coding and document agents
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;a href="https://www.producthunt.com/products/solar-mini-4-5-by-upstage?utm_campaign=producthunt-atom-posts-feed&amp;amp;utm_medium=rss-feed&amp;amp;utm_source=producthunt-atom-posts-feed"&gt;Discussion&lt;/a&gt;
+            |
+            &lt;a href="https://www.producthunt.com/r/p/1338060?app_id=339"&gt;Link&lt;/a&gt;
+          &lt;/p&gt;
+</content>
+    <author>
+      <name>Minjee Kang</name>
+    </author>
+  </entry>
+<entry>
+    <id>tag:www.producthunt.com,2005:Post/1353187</id>
+    <published>2026-12-09T18:30:25-08:00</published>
+    <updated>2026-12-11T02:24:05-08:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.producthunt.com/products/nitrobase-2"/>
+    <title>Nitrobase</title>
+    <content type="html">          &lt;p&gt;
+            Self-host Supabase, n8n and your apps on your own VPS
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;a href="https://www.producthunt.com/products/nitrobase-2?utm_campaign=producthunt-atom-posts-feed&amp;amp;utm_medium=rss-feed&amp;amp;utm_source=producthunt-atom-posts-feed"&gt;Discussion&lt;/a&gt;
+            |
+            &lt;a href="https://www.producthunt.com/r/p/1353187?app_id=339"&gt;Link&lt;/a&gt;
+          &lt;/p&gt;
+</content>
+    <author>
+      <name>Jimmy Wang</name>
+    </author>
+  </entry>
+<entry>
+    <id>tag:www.producthunt.com,2005:Post/1338920</id>
+    <published>2026-12-01T09:04:55-08:00</published>
+    <updated>2026-12-11T02:04:55-08:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.producthunt.com/products/tacit-headphones"/>
+    <title>Tacit Headphones</title>
+    <content type="html">          &lt;p&gt;
+            Headphones that turn silently mouthed words into AI prompts
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;a href="https://www.producthunt.com/products/tacit-headphones?utm_campaign=producthunt-atom-posts-feed&amp;amp;utm_medium=rss-feed&amp;amp;utm_source=producthunt-atom-posts-feed"&gt;Discussion&lt;/a&gt;
+            |
+            &lt;a href="https://www.producthunt.com/r/p/1338920?app_id=339"&gt;Link&lt;/a&gt;
+          &lt;/p&gt;
+</content>
+    <author>
+      <name>Rohan Chaubey</name>
+    </author>
+  </entry>
+<entry>
+    <id>tag:www.producthunt.com,2005:Post/1355434</id>
+    <published>2026-12-10T23:10:11-08:00</published>
+    <updated>2026-12-11T02:15:06-08:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.producthunt.com/products/proton-2"/>
+    <title>Lumo Code</title>
+    <content type="html">          &lt;p&gt;
+            Private AI coding for your terminal
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;a href="https://www.producthunt.com/products/proton-2?utm_campaign=producthunt-atom-posts-feed&amp;amp;utm_medium=rss-feed&amp;amp;utm_source=producthunt-atom-posts-feed"&gt;Discussion&lt;/a&gt;
+            |
+            &lt;a href="https://www.producthunt.com/r/p/1355434?app_id=339"&gt;Link&lt;/a&gt;
+          &lt;/p&gt;
+</content>
+    <author>
+      <name>Zac Zuo</name>
+    </author>
+  </entry>
+<entry>
+    <id>tag:www.producthunt.com,2005:Post/1354505</id>
+    <published>2026-12-10T08:45:30-08:00</published>
+    <updated>2026-12-11T02:28:27-08:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.producthunt.com/products/texthyper"/>
+    <title>Texthyper</title>
+    <content type="html">          &lt;p&gt;
+            Open source read-it-later app built around highlights
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;a href="https://www.producthunt.com/products/texthyper?utm_campaign=producthunt-atom-posts-feed&amp;amp;utm_medium=rss-feed&amp;amp;utm_source=producthunt-atom-posts-feed"&gt;Discussion&lt;/a&gt;
+            |
+            &lt;a href="https://www.producthunt.com/r/p/1354505?app_id=339"&gt;Link&lt;/a&gt;
+          &lt;/p&gt;
+</content>
+    <author>
+      <name>Marc Köhlbrugge</name>
+    </author>
+  </entry>
+</feed>

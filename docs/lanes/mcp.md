@@ -1,0 +1,31 @@
+# Lane: mcp
+
+Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rules: CLAUDE.md section 41. Task detail: docs/PLAN.md.
+
+## Tasks
+
+- [x] P1-19 Rust service scaffold
+- [ ] P1-20 Hybrid search
+- [ ] P1-21 Golden search set
+- [ ] P1-22 MCP server
+- [ ] P1-23 REST API, keys and rate limits
+- [ ] P2-10 press and check_taste MCP tools
+- [ ] P7-01 OAuth 2.1
+- [ ] P7-02 Workspace and get_my_system
+- [ ] P7-03 Claude skill
+- [ ] P7-04 Claude Code plugin
+- [ ] P7-05 ChatGPT app
+- [ ] P7-06 Editor and agent installs
+- [ ] P7-07 npm CLI
+- [ ] P7-08 Browser extension
+- [ ] P7-09 Prompt variants for app builders
+- [ ] P7-10 Phase 7 gate
+
+## Notes
+
+- Local Postgres (scripts/pg.sh, port 54322) is started by main; the sandbox blocks local TCP, so DB and cargo commands run unsandboxed.
+- Rust tests create their own database per test binary (`onepress_mcp_t_<rand>`), apply packages/db/local/supabase_shim.sql + packages/db/migrations/*.sql, then services/mcp/tests/fixtures/seed.sql. Admin URL from TEST_DATABASE_ADMIN_URL (default postgres://postgres@127.0.0.1:54322/postgres).
+
+## Decisions (lane-local; mirrored to docs/DECISIONS.md as D-mcp-NN)
+
+## Next steps

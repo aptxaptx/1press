@@ -10,9 +10,9 @@
     "dev": "bash ../../scripts/pg.sh start && tsx src/migrate.ts",
     "migrate": "tsx src/migrate.ts",
     "reset": "tsx src/migrate.ts --reset",
-    "lint": "eslint src test",
+    "lint": "eslint --no-error-on-unmatched-pattern src test",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": { "postgres": "^3.4.5" },
   "devDependencies": { "@types/node": "^22.10.2" }

@@ -15,8 +15,9 @@ export async function migrate(url = databaseUrl(), opts: { reset?: boolean; log?
     if (opts.reset) {
       await sql.unsafe('drop schema if exists public cascade; create schema public; drop schema if exists auth cascade;');
     }
-    const [{ has_auth }] = await sql<{ has_auth: boolean }[]>`
+    const [row] = await sql<{ has_auth: boolean }[]>`
       select exists (select 1 from pg_namespace where nspname = 'auth') as has_auth`;
+    const has_auth = row?.has_auth ?? false;
     const isSupabase = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL) && has_auth;
     if (!isSupabase) await sql.unsafe(readFileSync(SHIM, 'utf8'));
     await sql`create table if not exists public._migrations (name text primary key, applied_at timestamptz not null default now())`;
