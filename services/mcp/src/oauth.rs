@@ -171,7 +171,40 @@ pub fn valid_redirect_uri(raw: &str) -> bool {
     }
 }
 
-pub async fn register(State(st): State<AppState>, body: Option<Json<RegisterBody>>) -> Response {
+/// Per-IP limit for the open OAuth endpoints; a 429 with Retry-After in OAuth error form.
+fn limited(
+    st: &AppState,
+    headers: &HeaderMap,
+    peer: Option<std::net::IpAddr>,
+    bucket: &str,
+    cost: u32,
+) -> Option<Response> {
+    let ip = crate::auth::client_ip(headers, peer, st.config.trusted_ip_header.as_deref())
+        .unwrap_or_else(|| "unknown".into());
+    st.limits.check_open(bucket, &ip, cost).err().map(|secs| {
+        let mut r = oauth_error(
+            StatusCode::TOO_MANY_REQUESTS,
+            "slow_down",
+            "Too many requests. Try again shortly.",
+        );
+        if let Ok(v) = HeaderValue::from_str(&secs.to_string()) {
+            r.headers_mut().insert(header::RETRY_AFTER, v);
+        }
+        r
+    })
+}
+
+type Peer = Option<axum::Extension<axum::extract::ConnectInfo<std::net::SocketAddr>>>;
+
+pub async fn register(
+    State(st): State<AppState>,
+    headers: HeaderMap,
+    peer: Peer,
+    body: Option<Json<RegisterBody>>,
+) -> Response {
+    if let Some(r) = limited(&st, &headers, peer.map(|p| (p.0).0.ip()), "oauth-register", 20) {
+        return r;
+    }
     let Some(Json(b)) = body else {
         return oauth_error(
             StatusCode::BAD_REQUEST,
@@ -682,8 +715,12 @@ async fn issue(
 pub async fn token(
     State(st): State<AppState>,
     headers: HeaderMap,
+    peer: Peer,
     Form(f): Form<TokenForm>,
 ) -> Response {
+    if let Some(r) = limited(&st, &headers, peer.map(|p| (p.0).0.ip()), "oauth-token", 4) {
+        return r;
+    }
     let client_id = match authenticate_client(&st, &headers, &f).await {
         Ok(c) => c,
         Err(r) => return r,
