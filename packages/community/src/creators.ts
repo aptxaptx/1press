@@ -86,3 +86,8 @@ export function cleanLinks(input: unknown): ProfileLink[] {
   }
   return out;
 }
+
+/** "1 follower", "2 followers", "1,200 pulls". */
+export function countLabel(n: number, singular: string, plural = `${singular}s`): string {
+  return `${n.toLocaleString('en-US')} ${n === 1 ? singular : plural}`;
+}
