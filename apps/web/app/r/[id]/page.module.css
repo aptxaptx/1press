@@ -3,6 +3,7 @@
   margin: 0 auto;
   padding: var(--space-8) var(--gutter) var(--space-24);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-16);
 }
 
@@ -168,13 +169,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 var(--space-4);
+  gap: 0 var(--space-2);
   color: var(--muted);
   font-size: var(--text-1);
 }
 
 .downloads a {
   min-width: var(--target);
+  justify-content: center;
 }
 
 .shareList a:focus-visible,
@@ -249,6 +251,7 @@
 
 .next {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   padding: var(--space-8);
   border-radius: var(--radius-card);
@@ -280,6 +283,7 @@
 }
 
 .snippet code {
+  min-width: 0;
   overflow-x: auto;
   white-space: nowrap;
   padding: var(--space-2) 0;
