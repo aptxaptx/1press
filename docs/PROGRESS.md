@@ -7,10 +7,12 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 ## Next steps
 
 0. PARALLEL BUILD: read CLAUDE.md section 41 first. Main owns untagged tasks only; merge lane/* branches after every task.
-1. Shared shell is done (P1-04 to P1-07): tokens, packages/ui primitives and illustrations, header, footer, theme, 404, error, /dev/ui. Lanes can build pages on it now.
-2. Next for main: P1-02 (self-check runner), P1-03 (time machine recorder), then P1-08 to P1-13. Migrations 0001_core and 0002_rls already exist with passing schema and RLS tests; verify them against the P1-08 and P1-10 acceptance before ticking.
-3. Environment: the dev server and local Postgres need local port binding, which the default sandbox blocks (see D-32). e2e screenshots: `cd e2e && node shots.mjs ../.cache/shots / /dev/ui`.
-
+1. Main is done with phases 1 and 5 (tags phase-1, phase-5) and tagged phase-8 after re-running its gate on main. press, tools and community lanes are DONE and merged.
+2. Blocked, needs a human:
+   - lane/mcp (P7-03, P7-04, P7-06 and /docs/mcp, /docs/api, /docs/cli) cannot merge in main's sandbox: it refuses to write plugins/1press/.mcp.json. Run `git merge --no-edit lane/mcp` once without that restriction, then typecheck, test and remove PENDING_MERGE from e2e/tests/info.spec.ts.
+   - P1-36 Deploy: no VERCEL_TOKEN or FLY_API_TOKEN. With tokens: `bash scripts/deploy.sh`. Without: `ONEPRESS_TUNNEL=1 bash scripts/deploy.sh` on a build VM only (it publishes the local server).
+3. Waiting on lanes: engine P4-12 scale run and P4-13 gate; mcp P7-10 gate. When engine.DONE and mcp.DONE are on main and every gate passes after merge: F-01 time-lapse, F-02 REPORT.md.
+4. Environment: dev server on :3000 (`cd apps/web && npx next dev -p 3000`), production build on :3100 (`NEXT_DIST_DIR=.next-build npx next build && npx next start -p 3100`), Rust service on :8787 for the gate and auth e2e. Checks: `pnpm lighthouse`, `pnpm seo:audit` (production), `cd e2e && npx playwright test` (dev), `npx playwright test -c gates/phase1.config.ts`.
 
 ## Phase 1. Wedge
 
