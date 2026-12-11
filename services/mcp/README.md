@@ -39,3 +39,12 @@ PORT=3002 DATABASE_URL=postgres://postgres@127.0.0.1:54322/onepress cargo run
 cargo test                       # unit + integration (needs local Postgres on 54322)
 cd ../../e2e && npx playwright test -c mcp/playwright.config.ts   # official MCP TypeScript client
 ```
+
+## REST API
+
+Mirror of the tools under `/v1`, documented at `/v1/openapi.json` (OpenAPI 3.1 via utoipa):
+`GET /v1/search`, `/v1/patterns`, `/v1/patterns/{id}?tool=`, `/v1/systems`, `/v1/systems/{id}?format=`, `/v1/me/system?format=`, `/v1/principles/{slug}`.
+
+Auth is optional: send `Authorization: Bearer 1p_<prefix>_<secret>` (or `x-api-key`) for the keyed limit and attribution. A present but invalid key is a 401, never silently anonymous. Anonymous callers get RATE_ANON_PER_MIN (30) per visitor, keys and accounts get RATE_KEYED_PER_MIN (600); over the limit is a 429 with `Retry-After`.
+
+API keys: `1p_` + 8 char alphanumeric prefix + `_` + secret. Stored as `prefix` and `secret_hash = hex(sha256(API_KEY_PEPPER + ":" + secret))` in `public.api_keys`; the full key is shown once. Measured on the local seed (debug build): p95 get_pattern 1 ms, uncached search 4 ms.

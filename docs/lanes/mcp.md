@@ -8,7 +8,7 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 - [x] P1-20 Hybrid search
 - [x] P1-21 Golden search set
 - [x] P1-22 MCP server
-- [ ] P1-23 REST API, keys and rate limits
+- [x] P1-23 REST API, keys and rate limits
 - [ ] P2-10 press and check_taste MCP tools
 - [ ] P7-01 OAuth 2.1
 - [ ] P7-02 Workspace and get_my_system
@@ -29,5 +29,6 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 ## Decisions (lane-local; mirrored to docs/DECISIONS.md as D-mcp-NN)
 
 - D-mcp-07 MCP sessions on for older protocol clients (pull attribution needs clientInfo).
+- D-mcp-08 API key format and per-machine rate limits.
 
 ## Next steps
