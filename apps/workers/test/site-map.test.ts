@@ -62,6 +62,21 @@ describe('site mapper', () => {
     expect(paths.filter((p) => p.startsWith('/blog/')).length).toBeLessThanOrEqual(1);
     expect(plan.length).toBeLessThanOrEqual(6);
   });
+  it('lets real navigation links win page-type slots over guessed seed paths', () => {
+    const plan = planPages({
+      appUrl: 'https://acme.com',
+      seedPaths: ['/pricing', '/features'],
+      navLinks: [
+        { href: '/plans', inNav: true },
+        { href: '/product/tour', inNav: true },
+      ],
+      cap: 10,
+    });
+    const paths = plan.map((p) => new URL(p.url).pathname);
+    expect(paths).toContain('/plans');
+    expect(paths).not.toContain('/pricing');
+    expect(paths).toContain('/product/tour');
+  });
   it('follows sitemap indexes within limits, pages before posts', async () => {
     const files: Record<string, string> = {
       'https://acme.com/sitemap.xml': INDEX,
