@@ -258,10 +258,20 @@ async fn api_key_unlocks_my_system_and_attributes_pulls() {
 async fn bad_api_key_is_refused_not_anonymous() {
     let st = common::state(&[]).await;
     let base = common::serve(st).await;
-    let c = client(&base, Some("1p_abcdefgh_notarealsecretvalue00")).await;
-    let r = call(&c, "search_patterns", json!({"query": "pricing"})).await;
-    assert_eq!(r.is_error, Some(true));
-    c.cancel().await.ok();
+    let cfg = StreamableHttpClientTransportConfig::with_uri(format!("{base}/mcp"))
+        .auth_header("1p_abcdefgh_notarealsecretvalue00".to_string());
+    let err = match ClientConfig::default()
+        .serve(StreamableHttpClientTransport::from_config(cfg))
+        .await
+    {
+        Ok(_) => panic!("initialize must fail with a bad key"),
+        Err(e) => e,
+    };
+    let msg = format!("{err:?}");
+    assert!(
+        msg.contains("AuthRequired") && msg.contains("invalid_token"),
+        "{msg}"
+    );
 }
 
 #[tokio::test]
@@ -276,5 +286,43 @@ async fn anonymous_rate_limit_applies_to_tools() {
     let r = call(&c, "search_screens", json!({"query": "pricing"})).await;
     assert_eq!(r.is_error, Some(true));
     assert!(text(&r).contains("Rate limited"));
+    c.cancel().await.ok();
+}
+
+#[tokio::test]
+async fn card_widget_for_chatgpt_and_mcp_apps_hosts() {
+    let st = common::state(&[]).await;
+    let base = common::serve(st).await;
+    let c = client(&base, None).await;
+    let tools = c.list_all_tools().await.unwrap();
+    for name in ["search_screens", "search_patterns", "get_pattern"] {
+        let t = tools.iter().find(|t| t.name == name).unwrap();
+        let meta = serde_json::to_value(t.meta.as_ref().unwrap()).unwrap();
+        assert_eq!(
+            meta["ui"]["resourceUri"], "ui://1press/cards-v1.html",
+            "{name}"
+        );
+        assert_eq!(meta["openai/outputTemplate"], "ui://1press/cards-v1.html");
+    }
+    let listed = c.list_all_resources().await.unwrap();
+    assert_eq!(listed[0].uri, "ui://1press/cards-v1.html");
+    let r = c
+        .read_resource(rmcp::model::ReadResourceRequestParams::new(
+            "ui://1press/cards-v1.html",
+        ))
+        .await
+        .unwrap();
+    let v = serde_json::to_value(&r).unwrap();
+    assert_eq!(v["contents"][0]["mimeType"], "text/html;profile=mcp-app");
+    assert!(
+        v["contents"][0]["text"]
+            .as_str()
+            .unwrap()
+            .contains("Copy prompt")
+    );
+    assert_eq!(
+        v["contents"][0]["_meta"]["ui"]["csp"]["resourceDomains"][0],
+        "https://1press.test"
+    );
     c.cancel().await.ok();
 }

@@ -27,12 +27,15 @@ use crate::{
     repo::{self, Caller},
     search::{self, Filters, SearchRequest},
     state::AppState,
+    widget,
 };
 
 pub const INSTRUCTIONS: &str = "1press is a free library of great real-world UI. Use it when building or restyling an interface: \
 search_patterns for curated, explained examples; search_screens for the wider library; get_pattern for tokens, why it works and a ready prompt; \
 search_systems and get_system for a whole design system in CSS, Tailwind, shadcn, W3C JSON, React Native, Figma, CLAUDE.md or .cursorrules; \
-get_principle to explain a design principle. Follow the taste standard: one primary action per screen, about 4 type sizes and 2 weights, \
+get_my_system for the signed-in member's own system; get_principle to explain a design principle; check_taste to score UI code and get a fix prompt; \
+press to score a live page and reprint it in a chosen taste (it publishes a result and uses a free daily press, so confirm with the user first). \
+Follow the taste standard: one primary action per screen, about 4 type sizes and 2 weights, \
 one accent color, a 4px spacing grid, real copy, 4.5:1 contrast, 44px targets. Always keep the credit line from results when you use them.";
 
 #[derive(Debug, Deserialize, JsonSchema)]
@@ -232,6 +235,7 @@ impl OnePressMcp {
     /// Search the 1press library of real app screens (web, iOS, Android) in plain design language.
     #[tool(
         name = "search_screens",
+        meta = widget::tool_meta(),
         description = "Search real app screens by plain description, e.g. \"onboarding with progress bar\" or \"fintech dashboard like Mercury\". Returns screens with app, type, thumbnail and credit. Use filters for exact platform, screen_type, ui_element, flow_type, category, style, color (#rrggbb), app, creator or theme.",
         annotations(
             title = "Search screens",
@@ -293,6 +297,7 @@ impl OnePressMcp {
     /// Search curated patterns: screens with why points, tokens and a ready prompt.
     #[tool(
         name = "search_patterns",
+        meta = widget::tool_meta(),
         description = "Search curated 1press patterns (great screens explained: why it works, tokens, prompt), e.g. \"pricing page with yearly toggle\". Then call get_pattern with a slug for the full tokens and prompt.",
         annotations(
             title = "Search patterns",
@@ -352,6 +357,7 @@ impl OnePressMcp {
     /// Full pattern: tokens, why points, prompt and credit.
     #[tool(
         name = "get_pattern",
+        meta = widget::tool_meta(),
         description = "Get one pattern by id or slug: design tokens, why it works (linked to lessons), a ready-to-use prompt (optionally tuned for claude-code, cursor, lovable, v0, bolt or replit), image URL and credit. Keep the credit line when you use it.",
         annotations(title = "Get pattern", read_only_hint = true, open_world_hint = false)
     )]
@@ -805,12 +811,37 @@ fn press_reply(
 #[tool_handler(router = self.tool_router)]
 impl ServerHandler for OnePressMcp {
     fn get_info(&self) -> ServerConfig {
-        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
-            .with_server_info(
-                Implementation::new("1press", env!("CARGO_PKG_VERSION"))
-                    .with_title("1press: taste, in one press"),
-            )
-            .with_instructions(INSTRUCTIONS)
+        ServerConfig::new(
+            ServerCapabilities::builder()
+                .enable_tools()
+                .enable_resources()
+                .build(),
+        )
+        .with_server_info(
+            Implementation::new("1press", env!("CARGO_PKG_VERSION"))
+                .with_title("1press: taste, in one press"),
+        )
+        .with_instructions(INSTRUCTIONS)
+    }
+
+    async fn list_resources(
+        &self,
+        _request: Option<rmcp::model::PaginatedRequestParams>,
+        _ctx: RequestContext<RoleServer>,
+    ) -> Result<rmcp::model::ListResourcesResult, ErrorData> {
+        Ok(widget::list(&self.state.config.site_url))
+    }
+
+    async fn read_resource(
+        &self,
+        request: rmcp::model::ReadResourceRequestParams,
+        _ctx: RequestContext<RoleServer>,
+    ) -> Result<rmcp::model::ReadResourceResponse, ErrorData> {
+        widget::read(&request.uri, &self.state.config.site_url)
+            .map(Into::into)
+            .ok_or_else(|| {
+                ErrorData::resource_not_found(format!("No resource {}", request.uri), None)
+            })
     }
 }
 
@@ -852,4 +883,41 @@ pub fn service(state: AppState) -> StreamableHttpService<OnePressMcp, LocalSessi
         Arc::new(LocalSessionManager::default()),
         cfg,
     )
+}
+
+/// Resolve the caller once per HTTP request. Invalid or expired tokens get an HTTP 401 with
+/// `WWW-Authenticate` pointing at the protected resource metadata, so clients refresh or start
+/// OAuth. With `required` (the /account/mcp endpoint) anonymous requests get the same 401.
+pub async fn auth_layer(
+    axum::extract::State((state, required)): axum::extract::State<(AppState, bool)>,
+    mut req: axum::extract::Request,
+    next: axum::middleware::Next,
+) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    let path = if required { "/account/mcp" } else { "/mcp" };
+    let peer = req
+        .extensions()
+        .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+        .map(|c| c.0.ip());
+    let unauthorized = |error: Option<&str>| {
+        let mut r = (
+            axum::http::StatusCode::UNAUTHORIZED,
+            axum::Json(serde_json::json!({ "error": error.unwrap_or("unauthorized"), "error_description": "Sign in to 1press: connect with OAuth or send an API key." })),
+        )
+            .into_response();
+        r.headers_mut().insert(
+            axum::http::header::WWW_AUTHENTICATE,
+            crate::oauth::www_authenticate(&state.config.public_url, path, error),
+        );
+        r
+    };
+    match auth::resolve(&state, req.headers(), peer, None).await {
+        Ok(c) if required && c.user_id.is_none() => unauthorized(None),
+        Ok(c) => {
+            req.extensions_mut().insert(c);
+            next.run(req).await
+        }
+        Err(AppError::Unauthorized) => unauthorized(Some("invalid_token")),
+        Err(e) => e.into_response(),
+    }
 }

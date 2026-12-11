@@ -14,9 +14,14 @@ async fn main() -> anyhow::Result<()> {
     let sweeper = state.clone();
     tokio::spawn(async move {
         let mut tick = tokio::time::interval(std::time::Duration::from_secs(60));
+        let mut n: u64 = 0;
         loop {
             tick.tick().await;
             sweeper.limits.sweep();
+            n += 1;
+            if n % 60 == 1 {
+                onepress_mcp::oauth::prune(&sweeper.db).await;
+            }
         }
     });
     let app = router(state.clone());

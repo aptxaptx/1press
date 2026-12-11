@@ -42,7 +42,7 @@ test('lists tools, searches patterns, gets one and logs an mcp pull', async ({ b
   expect(got.isError).toBeFalsy();
   const body = textOf(got);
   expect(body).toContain('## Why it works');
-  expect(body).toContain(`https://1press.test/p/${slug}`);
+  expect(body).toContain(`http://127.0.0.1:3002/p/${slug}`);
 
   const sys = await client.callTool({
     name: 'get_system',
