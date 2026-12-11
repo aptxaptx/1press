@@ -171,7 +171,8 @@ export function generateTypeScale(opts: TypeScaleOptions = {}): TypeTokens {
   const roundTo = opts.roundTo && opts.roundTo > 0 ? opts.roundTo : 1;
   if (!(base > 0) || !(ratio > 1)) throw new Error('base must be positive and ratio above 1');
 
-  const pair = FONT_PAIRS.find((p) => p.id === (opts.pair ?? 'fraunces-bricolage')) ?? FONT_PAIRS[0]!;
+  const pair =
+    FONT_PAIRS.find((p) => p.id === (opts.pair ?? 'fraunces-bricolage')) ?? FONT_PAIRS[0]!;
   const fam = opts.families;
   const labels = useLabels(count);
 
@@ -179,7 +180,12 @@ export function generateTypeScale(opts: TypeScaleOptions = {}): TypeTokens {
   for (let i = 0; i < count; i++) {
     const exact = base * ratio ** (i - 1);
     const size = Math.max(roundTo, Math.round(exact / roundTo) * roundTo);
-    steps.push({ name: `text-${i + 1}`, size, lineHeight: lineHeightFor(size), use: labels[i] ?? `h${count - i}` });
+    steps.push({
+      name: `text-${i + 1}`,
+      size,
+      lineHeight: lineHeightFor(size),
+      use: labels[i] ?? `h${count - i}`,
+    });
   }
 
   return {
@@ -199,10 +205,14 @@ export function generateTypeScale(opts: TypeScaleOptions = {}): TypeTokens {
 export function typeAdvice(tokens: TypeTokens): string[] {
   const out: string[] = [];
   if (tokens.steps.length > 6) {
-    out.push(`${tokens.steps.length} sizes is a lot. Most good screens use about 4; keep 6 at most.`);
+    out.push(
+      `${tokens.steps.length} sizes is a lot. Most good screens use about 4; keep 6 at most.`,
+    );
   }
   if (tokens.ratio < 1.1) {
-    out.push(`A ratio of ${tokens.ratio} is too flat. Headings will barely stand out from body text; try 1.2 or more.`);
+    out.push(
+      `A ratio of ${tokens.ratio} is too flat. Headings will barely stand out from body text; try 1.2 or more.`,
+    );
   }
   if (tokens.ratio > 1.6) {
     out.push(
@@ -214,7 +224,9 @@ export function typeAdvice(tokens: TypeTokens): string[] {
   }
   const smallest = tokens.steps[0];
   if (smallest && smallest.size < 12) {
-    out.push(`The smallest size is ${smallest.size}px. Captions under 12px are hard to read; raise the base or the ratio.`);
+    out.push(
+      `The smallest size is ${smallest.size}px. Captions under 12px are hard to read; raise the base or the ratio.`,
+    );
   }
   if (tokens.headFamily === tokens.bodyFamily) {
     const weights = new Set([tokens.headWeight, tokens.bodyWeight, tokens.strongWeight]);
@@ -229,9 +241,7 @@ export function typeAdvice(tokens: TypeTokens): string[] {
 
 /** A prompt a builder pastes into an AI coding tool. */
 export function typePrompt(tokens: TypeTokens): string {
-  const lines = tokens.steps.map(
-    (s) => `- --${s.name}: ${s.size}px / ${s.lineHeight} (${s.use})`,
-  );
+  const lines = tokens.steps.map((s) => `- --${s.name}: ${s.size}px / ${s.lineHeight} (${s.use})`);
   return [
     `Use this type system everywhere.`,
     `Headlines: ${tokens.headFamily} at weight ${tokens.headWeight}. Body: ${tokens.bodyFamily} at ${tokens.bodyWeight}, ${tokens.strongWeight} for emphasis. Code: ${tokens.monoFamily}.`,

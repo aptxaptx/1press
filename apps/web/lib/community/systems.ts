@@ -249,7 +249,9 @@ export interface ForkInfo {
 }
 
 export async function forksOf(sql: Sql, systemId: string): Promise<ForkInfo[]> {
-  const rows = await sql<{ slug: string; name: string; owner_handle: string | null; created_at: Date }[]>`
+  const rows = await sql<
+    { slug: string; name: string; owner_handle: string | null; created_at: Date }[]
+  >`
     select slug, name, owner_handle, created_at from system_forks
     where original_id = ${systemId} order by created_at desc limit 24`;
   return rows.map((r) => ({

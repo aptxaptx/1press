@@ -167,7 +167,10 @@ export function blockText(block: MdBlock): string {
   }
 }
 
-function parseFrontmatter(lines: string[], errors: string[]): { data: Record<string, string>; bodyStart: number } {
+function parseFrontmatter(
+  lines: string[],
+  errors: string[],
+): { data: Record<string, string>; bodyStart: number } {
   const data: Record<string, string> = {};
   if (lines[0]?.trim() !== '---') return { data, bodyStart: 0 };
   for (let i = 1; i < lines.length; i++) {
@@ -185,7 +188,12 @@ function parseFrontmatter(lines: string[], errors: string[]): { data: Record<str
   return { data, bodyStart: lines.length };
 }
 
-function parseExample(kind: 'do' | 'dont', body: string[], startLine: number, errors: string[]): ExampleBlock {
+function parseExample(
+  kind: 'do' | 'dont',
+  body: string[],
+  startLine: number,
+  errors: string[],
+): ExampleBlock {
   const fields: Record<string, string> = {};
   let current: string | null = null;
   body.forEach((raw, idx) => {
@@ -198,7 +206,9 @@ function parseExample(kind: 'do' | 'dont', body: string[], startLine: number, er
     } else if (current) {
       fields[current] = `${fields[current] ?? ''} ${line}`.trim();
     } else {
-      errors.push(`line ${startLine + idx + 1}: ${kind} block lines must start with "caption:" or "text:"`);
+      errors.push(
+        `line ${startLine + idx + 1}: ${kind} block lines must start with "caption:" or "text:"`,
+      );
     }
   });
   if (!fields.text) errors.push(`line ${startLine}: ${kind} block needs "text:"`);
@@ -233,7 +243,9 @@ function parseQuiz(body: string[], startLine: number, errors: string[]): QuizBlo
       const last = options[options.length - 1];
       if (last) last.text = `${last.text} ${line}`;
     } else {
-      errors.push(`line ${startLine + idx + 1}: quiz lines must be "q:", "- [ ]", "- [x]" or "why:"`);
+      errors.push(
+        `line ${startLine + idx + 1}: quiz lines must be "q:", "- [ ]", "- [x]" or "why:"`,
+      );
     }
   });
   if (!question) errors.push(`line ${startLine}: quiz needs "q:"`);
@@ -247,7 +259,10 @@ const OL = /^\d+[.)]\s+(.*)$/;
 /** Parse a whole lesson source (frontmatter plus body). Never throws; problems go to `errors`. */
 export function parseMarkdown(source: string): MdDocument {
   const errors: string[] = [];
-  const lines = source.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
+  const lines = source
+    .replace(/^\uFEFF/, '')
+    .replace(/\r\n?/g, '\n')
+    .split('\n');
   const { data, bodyStart } = parseFrontmatter(lines, errors);
   const blocks: MdBlock[] = [];
 
@@ -258,7 +273,12 @@ export function parseMarkdown(source: string): MdDocument {
   const flush = (): void => {
     if (para.length) blocks.push({ type: 'paragraph', children: parseInline(para.join(' ')) });
     if (quote.length) blocks.push({ type: 'quote', children: parseInline(quote.join(' ')) });
-    if (list) blocks.push({ type: 'list', ordered: list.ordered, items: list.items.map((t) => parseInline(t)) });
+    if (list)
+      blocks.push({
+        type: 'list',
+        ordered: list.ordered,
+        items: list.items.map((t) => parseInline(t)),
+      });
     para = [];
     quote = [];
     list = null;
@@ -284,7 +304,10 @@ export function parseMarkdown(source: string): MdDocument {
       i++;
       if (lang === 'do' || lang === 'dont') blocks.push(parseExample(lang, body, lineNo, errors));
       else if (lang === 'quiz') blocks.push(parseQuiz(body, lineNo, errors));
-      else errors.push(`line ${lineNo}: unknown fenced block "${lang || '(none)'}"; use do, dont or quiz`);
+      else
+        errors.push(
+          `line ${lineNo}: unknown fenced block "${lang || '(none)'}"; use do, dont or quiz`,
+        );
       continue;
     }
 
@@ -299,10 +322,20 @@ export function parseMarkdown(source: string): MdDocument {
       flush();
       const level = (heading[1] as string).length;
       if (level === 2 || level === 3) {
-        blocks.push({ type: 'heading', level, children: parseInline((heading[2] as string).trim()) });
+        blocks.push({
+          type: 'heading',
+          level,
+          children: parseInline((heading[2] as string).trim()),
+        });
       } else {
-        errors.push(`line ${lineNo}: only ## and ### headings are allowed (the title comes from frontmatter)`);
-        blocks.push({ type: 'heading', level: level < 2 ? 2 : 3, children: parseInline((heading[2] as string).trim()) });
+        errors.push(
+          `line ${lineNo}: only ## and ### headings are allowed (the title comes from frontmatter)`,
+        );
+        blocks.push({
+          type: 'heading',
+          level: level < 2 ? 2 : 3,
+          children: parseInline((heading[2] as string).trim()),
+        });
       }
       i++;
       continue;
@@ -324,7 +357,9 @@ export function parseMarkdown(source: string): MdDocument {
         flush();
         list = { ordered, items: [] };
       }
-      (list as unknown as { items: string[] }).items.push(((ul ?? ol) as RegExpExecArray)[1] as string);
+      (list as unknown as { items: string[] }).items.push(
+        ((ul ?? ol) as RegExpExecArray)[1] as string,
+      );
       i++;
       continue;
     }
@@ -356,7 +391,13 @@ export function frontmatterList(value: string | undefined): string[] {
     .filter(Boolean);
 }
 
-const HTML_ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const HTML_ESCAPES: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
 
 /** Escape text for HTML. Lessons never pass raw HTML through. */
 export function escapeLessonHtml(s: string): string {

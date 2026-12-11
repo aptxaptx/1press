@@ -17,8 +17,8 @@ export default function ToolsIndex() {
       <header className={s.head}>
         <h1 className={s.title}>Free tools</h1>
         <p className={s.lede}>
-          Small tools that each make one part of a design system. Every tool exports tokens and a prompt your AI can follow, and
-          the system exporter combines them into one system.
+          Small tools that each make one part of a design system. Every tool exports tokens and a
+          prompt your AI can follow, and the system exporter combines them into one system.
         </p>
       </header>
       <ul className={s.grid}>

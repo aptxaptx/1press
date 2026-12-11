@@ -28,7 +28,12 @@ export function allowedDevHosts(): Set<string> {
   return new Set(
     (process.env.PRESS_ALLOW_HOSTS ?? '')
       .split(',')
-      .map((h) => h.trim().toLowerCase().replace(/^\[|\]$/g, ''))
+      .map((h) =>
+        h
+          .trim()
+          .toLowerCase()
+          .replace(/^\[|\]$/g, ''),
+      )
       .filter(Boolean),
   );
 }
@@ -88,8 +93,7 @@ export function expandIPv6(ip: string): number[] {
 
 export function isBlockedIPv6(ip: string): boolean {
   const g = expandIPv6(ip);
-  const embedded = (hi: number, lo: number) =>
-    `${hi >> 8}.${hi & 0xff}.${lo >> 8}.${lo & 0xff}`;
+  const embedded = (hi: number, lo: number) => `${hi >> 8}.${hi & 0xff}.${lo >> 8}.${lo & 0xff}`;
   const allZero = (from: number, to: number) => g.slice(from, to).every((x) => x === 0);
   if (allZero(0, 8)) return true; // ::
   if (allZero(0, 7) && g[7] === 1) return true; // ::1
@@ -132,7 +136,10 @@ export function parsePressUrl(raw: string): URL {
     throw new UnsafeUrlError('Only http and https pages can be pressed.', 'protocol');
   }
   if (u.username || u.password) {
-    throw new UnsafeUrlError('Addresses with a username or password cannot be pressed.', 'credentials');
+    throw new UnsafeUrlError(
+      'Addresses with a username or password cannot be pressed.',
+      'credentials',
+    );
   }
   const host = bareHost(u);
   const dev = allowedDevHosts();

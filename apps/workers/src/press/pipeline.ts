@@ -65,7 +65,12 @@ export interface PressOutcome {
 const defaultLog = (msg: string, data?: Record<string, unknown>) =>
   console.log(`[press] ${msg}`, data ? JSON.stringify(data) : '');
 
-export async function setPressStatus(sql: Sql, id: string, status: PressStatus, extra?: { error?: string | null }) {
+export async function setPressStatus(
+  sql: Sql,
+  id: string,
+  status: PressStatus,
+  extra?: { error?: string | null },
+) {
   await sql`update public.presses set status = ${status},
       error = ${extra?.error ?? null},
       progress = progress || jsonb_build_array(jsonb_build_object('status', ${status}::text, 'at', now()))
@@ -88,19 +93,31 @@ export async function checkBudget(sql: Sql, feature = 'press'): Promise<{ live: 
     await sql`insert into public.budget_alerts (day, feature, spent_cents, budget_cents)
       values (${startOfUtcDay().toISOString().slice(0, 10)}, ${feature}, ${spent}, ${state.budgetCents})
       on conflict do nothing`;
-    console.warn(`[press] AI budget alert: ${spent.toFixed(1)} of ${state.budgetCents} cents spent today`);
+    console.warn(
+      `[press] AI budget alert: ${spent.toFixed(1)} of ${state.budgetCents} cents spent today`,
+    );
   }
   return { live: state.mode === 'live' };
 }
 
 /** Resolve a taste id: builtin slug, system:<slug>, or surprise (best match for the page). */
-export async function resolveTaste(sql: Sql, tasteId: string, features: StyleFeatures): Promise<Taste> {
+export async function resolveTaste(
+  sql: Sql,
+  tasteId: string,
+  features: StyleFeatures,
+): Promise<Taste> {
   const builtin = getBuiltinTaste(tasteId);
   if (builtin) return builtin;
   if (tasteId.startsWith('system:')) {
     const slug = tasteId.slice('system:'.length);
     const [row] = await sql<
-      { slug: string; name: string; description: string | null; tokens: unknown; credit_name: string | null }[]
+      {
+        slug: string;
+        name: string;
+        description: string | null;
+        tokens: unknown;
+        credit_name: string | null;
+      }[]
     >`select s.slug, s.name, s.description, v.tokens, p.name as credit_name
       from public.systems s
       join public.system_versions v on v.id = s.current_version_id
@@ -136,7 +153,10 @@ async function reviewHierarchy(
     refId: opts.refId,
     sql: opts.sql,
     content: [
-      { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: image.toString('base64') } },
+      {
+        type: 'image',
+        source: { type: 'base64', media_type: 'image/jpeg', data: image.toString('base64') },
+      },
       {
         type: 'text',
         text: `Review this page's hierarchy and composition only (the rule checker already covers type scale, color count, contrast and targets: ${result.marks.map((m) => m.rule).join(', ') || 'none'}). Reply with JSON only: {"marks": [{"rule": "hierarchy"|"composition", "severity": "high"|"medium"|"low", "title", "detail", "fix", "learn": "foundations/hierarchy"|"foundations/grids"}]}, at most 2 marks, empty if it works well.`,
@@ -155,11 +175,16 @@ async function reviewHierarchy(
 }
 
 function friendlyError(err: unknown): { message: string; retryable: boolean } {
-  if (err instanceof CaptureError) return { message: err.friendly, retryable: !/redirected|press/i.test(err.friendly) };
+  if (err instanceof CaptureError)
+    return { message: err.friendly, retryable: !/redirected|press/i.test(err.friendly) };
   if (err instanceof UnsafeUrlError) return { message: err.message, retryable: false };
   if (err instanceof UploadError) return { message: err.message, retryable: false };
-  if (err instanceof AiError) return { message: 'The press ran into a problem. Try again in a minute.', retryable: true };
-  return { message: 'Something went wrong while pressing. Try again in a minute.', retryable: true };
+  if (err instanceof AiError)
+    return { message: 'The press ran into a problem. Try again in a minute.', retryable: true };
+  return {
+    message: 'Something went wrong while pressing. Try again in a minute.',
+    retryable: true,
+  };
 }
 
 /** Run one press job end to end. Never throws; writes the outcome to the row. */
@@ -209,11 +234,10 @@ export async function runPress(row: PressRow, opts: RunOptions = {}): Promise<Pr
       result = scorePage(cap.sample);
       if (live) {
         try {
-          const reviewed = await reviewHierarchy(
-            await thumbForReview(cap.desktop),
-            result,
-            { refId: row.id, sql },
-          );
+          const reviewed = await reviewHierarchy(await thumbForReview(cap.desktop), result, {
+            refId: row.id,
+            sql,
+          });
           result = reviewed.result;
           costCents += reviewed.costCents;
           mode = 'ai';
@@ -232,7 +256,8 @@ export async function runPress(row: PressRow, opts: RunOptions = {}): Promise<Pr
     const reprint = await generateReprint(outline, taste, { live, refId: row.id, sql });
     costCents += reprint.costCents;
     if (reprint.mode === 'ai') mode = 'ai';
-    if (reprint.error) log('ai reprint fell back to template', { id: row.id, error: reprint.error });
+    if (reprint.error)
+      log('ai reprint fell back to template', { id: row.id, error: reprint.error });
     const rendered = await renderHtml(reprint.html, taste.tokens.scheme);
     const afterUrl = await putFile(paths.after, rendered.image);
     const afterThumbUrl = await putFile(paths.afterThumb, rendered.thumb);
@@ -267,17 +292,30 @@ export async function runPress(row: PressRow, opts: RunOptions = {}): Promise<Pr
         progress = progress || jsonb_build_array(jsonb_build_object('status', 'done', 'at', now()))
       where id = ${row.id}`;
     lap('total');
-    log('done', { id: row.id, score: result.score, marks: marks.length, mode, taste: taste.id, ...timings });
+    log('done', {
+      id: row.id,
+      ms: timings,
+      score: result.score,
+      marks: marks.length,
+      mode,
+      taste: taste.id,
+    });
     return { id: row.id, status: 'done', timings };
   } catch (err) {
     const { message, retryable } = friendlyError(err);
     const retry = retryable && row.attempts < MAX_ATTEMPTS;
-    log(retry ? 'failed, will retry' : 'failed', { id: row.id, attempt: row.attempts, error: String(err) });
+    log(retry ? 'failed, will retry' : 'failed', {
+      id: row.id,
+      attempt: row.attempts,
+      error: String(err),
+    });
     const status: PressStatus = retry ? 'queued' : 'failed';
     await sql`update public.presses set status = ${status}, error = ${retry ? null : message},
         finished_at = ${retry ? null : new Date()}, duration_ms = ${Date.now() - t0},
         progress = progress || jsonb_build_array(jsonb_build_object('status', ${status}::text, 'at', now()))
-      where id = ${row.id}`.catch((e) => log('could not record failure', { id: row.id, error: String(e) }));
+      where id = ${row.id}`.catch((e) =>
+      log('could not record failure', { id: row.id, error: String(e) }),
+    );
     lap('total');
     return { id: row.id, status, error: message, timings };
   }

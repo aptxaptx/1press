@@ -3,7 +3,14 @@
  * returns marks with specific evidence, a fix and a /learn slug.
  */
 import type { Mark, Severity } from '@1press/taste';
-import { contrastRatio, formatRatio, hue, hueDistance, isNeutral, requiredRatio } from '@1press/taste/color';
+import {
+  contrastRatio,
+  formatRatio,
+  hue,
+  hueDistance,
+  isNeutral,
+  requiredRatio,
+} from '@1press/taste/color';
 import type { CodeFacts } from './parse';
 import { hex } from './parse';
 
@@ -51,7 +58,14 @@ export const RULES: RuleMeta[] = [
 
 const META: Record<string, RuleMeta> = Object.fromEntries(RULES.map((r) => [r.id, r]));
 
-function mark(rule: string, severity: Severity, title: string, detail: string, fix: string, evidence?: string[]): Mark {
+function mark(
+  rule: string,
+  severity: Severity,
+  title: string,
+  detail: string,
+  fix: string,
+  evidence?: string[],
+): Mark {
   const learn = META[rule]?.learn ?? 'foundations/visual-hierarchy';
   const m: Mark = { rule, severity, title, detail, fix, learn };
   if (evidence && evidence.length) m.evidence = evidence.slice(0, 8);
@@ -192,7 +206,9 @@ function weights(f: CodeFacts): Mark[] {
 }
 
 function colorCount(f: CodeFacts): Mark[] {
-  const accents = f.colors.filter((c) => !c.semantic && c.color.a >= 0.3 && !isNeutral(c.color, 0.15));
+  const accents = f.colors.filter(
+    (c) => !c.semantic && c.color.a >= 0.3 && !isNeutral(c.color, 0.15),
+  );
   const clusters: { hue: number; count: number; sample: string }[] = [];
   for (const c of accents) {
     const h = hue(c.color);
@@ -238,7 +254,11 @@ function aiDefault(f: CodeFacts): Mark[] {
   if (a.gradientText) points += 2;
   if (a.roundedShadowCards >= 2) points += 1;
   if (a.centeredHero) points += 1;
-  if (a.defaultFontOnly && a.signals.some((s) => s.startsWith('default') || s.startsWith('no typeface'))) points += 1;
+  if (
+    a.defaultFontOnly &&
+    a.signals.some((s) => s.startsWith('default') || s.startsWith('no typeface'))
+  )
+    points += 1;
   if (points < 3) return [];
   const sev: Severity = points >= 4 ? 'high' : 'medium';
   return [
@@ -421,7 +441,10 @@ function contrast(f: CodeFacts): Mark[] {
     const key = `${hex(p.fg)}/${hex(p.bg)}/${need}`;
     if (ratio + 1e-9 >= need || seen.has(key)) continue;
     seen.add(key);
-    fails.push({ ratio, text: `${hex(p.fg)} on ${hex(p.bg)} is ${formatRatio(ratio)}:1, needs ${need}:1 (${p.where})` });
+    fails.push({
+      ratio,
+      text: `${hex(p.fg)} on ${hex(p.bg)} is ${formatRatio(ratio)}:1, needs ${need}:1 (${p.where})`,
+    });
   }
   if (!fails.length) return [];
   fails.sort((a, b) => a.ratio - b.ratio);

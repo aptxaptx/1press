@@ -2,7 +2,12 @@
 
 import { useMemo, useRef, useState, type DragEvent } from 'react';
 import { Button } from '@1press/ui';
-import { screenshotPrompt, screenshotToTokens, type ColorRoles, type ScreenshotResult } from '@1press/tools/quantize';
+import {
+  screenshotPrompt,
+  screenshotToTokens,
+  type ColorRoles,
+  type ScreenshotResult,
+} from '@1press/tools/quantize';
 import type { ToolOutput } from '@1press/tools/types';
 import { ExportPanel } from '../_components/ExportPanel';
 import s from '../_components/tools.module.css';
@@ -31,10 +36,22 @@ function analyze(source: CanvasImageSource, width: number, height: number, label
   if (!ctx) throw new Error('no-canvas');
   ctx.drawImage(source, 0, 0, w, h);
   const data = ctx.getImageData(0, 0, w, h);
-  return { result: screenshotToTokens(data.data, w, h), thumb: canvas.toDataURL('image/png'), label };
+  return {
+    result: screenshotToTokens(data.data, w, h),
+    thumb: canvas.toDataURL('image/png'),
+    label,
+  };
 }
 
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number, fill: string) {
+function roundRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number,
+  fill: string,
+) {
   ctx.fillStyle = fill;
   ctx.beginPath();
   ctx.roundRect(x, y, w, h, r);
@@ -94,7 +111,13 @@ export function ScreenshotTool() {
 
   const output: ToolOutput | null = useMemo(
     () =>
-      loaded ? { tool: 'screenshot-to-tokens', tokens: loaded.result.tokens, prompt: screenshotPrompt(loaded.result) } : null,
+      loaded
+        ? {
+            tool: 'screenshot-to-tokens',
+            tokens: loaded.result.tokens,
+            prompt: screenshotPrompt(loaded.result),
+          }
+        : null,
     [loaded],
   );
 
@@ -184,8 +207,8 @@ export function ScreenshotTool() {
           <section className={c.empty} aria-live="polite">
             <h2 className={s.sectionTitle}>{busy ? 'Reading colors' : 'No image yet'}</h2>
             <p className={s.help}>
-              Add a screenshot of any app or site. You get its main colors, a guess at which color does which job, and a
-              full palette built from them.
+              Add a screenshot of any app or site. You get its main colors, a guess at which color
+              does which job, and a full palette built from them.
             </p>
           </section>
         ) : (
@@ -239,7 +262,9 @@ export function ScreenshotTool() {
               <h2 id="ramps-title" className={s.sectionTitle}>
                 Palette
               </h2>
-              <p className={s.help}>Ramps and themes built from the accent, adjusted so every text pair passes contrast.</p>
+              <p className={s.help}>
+                Ramps and themes built from the accent, adjusted so every text pair passes contrast.
+              </p>
               <RampRows tokens={color} />
               <ThemePreviews tokens={color} />
             </section>

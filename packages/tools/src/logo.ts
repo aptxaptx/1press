@@ -17,7 +17,8 @@ export const LOGO_FONTS = {
   serif: "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif",
   grotesque: "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
   mono: "ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace",
-  rounded: "ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Varela Round', system-ui, sans-serif",
+  rounded:
+    "ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', 'Varela Round', system-ui, sans-serif",
 } as const;
 
 type FontKey = keyof typeof LOGO_FONTS;
@@ -36,15 +37,21 @@ export function escapeXml(s: string): string {
 
 /** Trim, collapse whitespace, drop control characters and cap at 32 characters. */
 export function cleanLogoName(name: string): string {
-  // eslint-disable-next-line no-control-regex
-  const flat = name.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+  const flat = name
+    // eslint-disable-next-line no-control-regex
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
   return Array.from(flat).slice(0, MAX_LOGO_NAME).join('').trim();
 }
 
 function initials(name: string): [string, string] {
   const words = name.split(/[\s\-_.]+/).filter((w) => /[\p{L}\p{N}]/u.test(w));
   const first = Array.from(words[0] ?? name)[0] ?? '';
-  const second = words.length > 1 ? (Array.from(words[1] ?? '')[0] ?? '') : (Array.from(words[0] ?? '')[1] ?? '');
+  const second =
+    words.length > 1
+      ? (Array.from(words[1] ?? '')[0] ?? '')
+      : (Array.from(words[0] ?? '')[1] ?? '');
   return [first.toUpperCase(), second.toUpperCase()];
 }
 
@@ -63,12 +70,22 @@ interface WordmarkSpec {
   size?: number;
 }
 
-function wordmark(name: string, spec: WordmarkSpec, suffix = ''): { body: string; w: number; h: number; textW: number } {
-  const text = spec.transform === 'lower' ? name.toLowerCase() : spec.transform === 'upper' ? name.toUpperCase() : name;
+function wordmark(
+  name: string,
+  spec: WordmarkSpec,
+  suffix = '',
+): { body: string; w: number; h: number; textW: number } {
+  const text =
+    spec.transform === 'lower'
+      ? name.toLowerCase()
+      : spec.transform === 'upper'
+        ? name.toUpperCase()
+        : name;
   const size = spec.size ?? 48;
   const chars = Array.from(text).length;
   const caps = spec.transform === 'upper' ? 1.12 : 1;
-  const textW = chars * size * ADVANCE[spec.font] * caps + Math.max(0, chars - 1) * spec.tracking * size;
+  const textW =
+    chars * size * ADVANCE[spec.font] * caps + Math.max(0, chars - 1) * spec.tracking * size;
   const pad = size * 0.25;
   const h = size * 1.5;
   const body =
@@ -97,15 +114,30 @@ const BUILDERS: Record<string, Builder> = {
     return { style: 'Rounded wordmark', svg: svg(m.w, m.h, m.body, name) };
   },
   'wordmark-spaced': (name) => {
-    const m = wordmark(name, { font: 'grotesque', weight: 500, tracking: 0.2, transform: 'upper', size: 36 });
+    const m = wordmark(name, {
+      font: 'grotesque',
+      weight: 500,
+      tracking: 0.2,
+      transform: 'upper',
+      size: 36,
+    });
     return { style: 'Spaced capitals wordmark', svg: svg(m.w, m.h, m.body, name) };
   },
   'wordmark-dot': (name) => {
     const size = 48;
-    const base = wordmark(name, { font: 'grotesque', weight: 600, tracking: -0.02, transform: 'lower', size });
+    const base = wordmark(name, {
+      font: 'grotesque',
+      weight: 600,
+      tracking: -0.02,
+      transform: 'lower',
+      size,
+    });
     const cx = size * 0.25 + base.textW + size * 0.16;
     const dot = `<circle cx="${r1(cx)}" cy="${r1(base.h * 0.68 - size * 0.08)}" r="${r1(size * 0.08)}"/>`;
-    return { style: 'Wordmark with dot accent', svg: svg(base.w + size * 0.3, base.h, base.body + dot, name) };
+    return {
+      style: 'Wordmark with dot accent',
+      svg: svg(base.w + size * 0.3, base.h, base.body + dot, name),
+    };
   },
   'monogram-circle': (name) => {
     const [a] = initials(name);
@@ -121,12 +153,14 @@ const BUILDERS: Record<string, Builder> = {
       `<text x="32" y="32" text-anchor="middle" dominant-baseline="central" font-family="${escapeXml(LOGO_FONTS.grotesque)}" font-size="32" font-weight="700">${escapeXml(a)}</text>`;
     return { style: 'Monogram in a rounded square', svg: svg(64, 64, body, name) };
   },
-  'initial-slashed': (name) => {
+  'initial-tile': (name) => {
     const [a] = initials(name);
+    const id = `op-tile-${a.charCodeAt(0)}`;
     const body =
-      `<text x="32" y="32" text-anchor="middle" dominant-baseline="central" font-family="${escapeXml(LOGO_FONTS.grotesque)}" font-size="44" font-weight="700">${escapeXml(a)}</text>` +
-      `<line x1="14" y1="56" x2="50" y2="8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`;
-    return { style: 'Slashed initial', svg: svg(64, 64, body, name) };
+      `<mask id="${id}"><rect width="64" height="64" fill="white"/>` +
+      `<text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="${escapeXml(LOGO_FONTS.grotesque)}" font-size="36" font-weight="700" fill="black">${escapeXml(a)}</text></mask>` +
+      `<rect x="2" y="2" width="60" height="60" rx="16" mask="url(#${id})"/>`;
+    return { style: 'Knocked-out initial on a tile', svg: svg(64, 64, body, name) };
   },
   'monogram-stacked': (name) => {
     const [a, b] = initials(name);

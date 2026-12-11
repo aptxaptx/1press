@@ -7,7 +7,8 @@ const tool = findTool('spacing-radius')!;
 
 export const metadata: Metadata = {
   title: 'Spacing and radius',
-  description: 'A 4 or 8px spacing grid with matching radius, shadow and motion tokens, ready to export.',
+  description:
+    'A 4 or 8px spacing grid with matching radius, shadow and motion tokens, ready to export.',
   alternates: { canonical: tool.href },
 };
 

@@ -16,7 +16,11 @@ import {
 import { DRILLS, findDrill, drillsForLesson } from '../src/learn/drills';
 
 describe('updateStreak', () => {
-  const s = (current: number, longest: number, lastDay: string | null) => ({ current, longest, lastDay });
+  const s = (current: number, longest: number, lastDay: string | null) => ({
+    current,
+    longest,
+    lastDay,
+  });
 
   it('starts at 1', () => {
     expect(updateStreak(s(0, 0, null), '2026-03-01')).toEqual(s(1, 1, '2026-03-01'));
@@ -68,7 +72,8 @@ describe('dailyDrillIndex', () => {
   });
   it('cycles through every drill before repeating', () => {
     const seen = new Set<number>();
-    for (let d = 0; d < 12; d++) seen.add(dailyDrillIndex(utcDay(new Date(Date.UTC(2026, 0, 1 + d))), 12));
+    for (let d = 0; d < 12; d++)
+      seen.add(dailyDrillIndex(utcDay(new Date(Date.UTC(2026, 0, 1 + d))), 12));
     expect(seen.size).toBe(12);
   });
   it('rejects a bad count', () => {
@@ -90,16 +95,29 @@ describe('badges', () => {
     let p = recordLesson(emptyProgress(), 'foundations/a', 100, '2026-03-01T10:00:00Z');
     expect(earnedBadges(p, catalog).map((b) => b.id)).toEqual(['first-lesson']);
     p = recordLesson(p, 'foundations/b', 50, '2026-03-02T10:00:00Z');
-    expect(earnedBadges(p, catalog).map((b) => b.id)).toEqual(['first-lesson', 'track-complete-foundations']);
+    expect(earnedBadges(p, catalog).map((b) => b.id)).toEqual([
+      'first-lesson',
+      'track-complete-foundations',
+    ]);
     p = recordLesson(p, 'foundations/b', 100, '2026-03-03T10:00:00Z');
-    expect(p.completed['foundations/b']).toEqual({ completedAt: '2026-03-02T10:00:00Z', quizScore: 100 });
+    expect(p.completed['foundations/b']).toEqual({
+      completedAt: '2026-03-02T10:00:00Z',
+      quizScore: 100,
+    });
     expect(earnedBadges(p, catalog).map((b) => b.id)).toContain('all-foundations');
     expect(earnedBadges(p, catalog).map((b) => b.id)).not.toContain('track-complete-principles');
   });
   it('awards streak and drill badges', () => {
-    const p: LocalProgress = { ...emptyProgress(), streak: { current: 2, longest: 30, lastDay: '2026-03-01' } };
+    const p: LocalProgress = {
+      ...emptyProgress(),
+      streak: { current: 2, longest: 30, lastDay: '2026-03-01' },
+    };
     for (let i = 0; i < 50; i++) p.drills[`d${i}`] = { correct: true, day: '2026-03-01' };
-    expect(earnedBadges(p, catalog).map((b) => b.id)).toEqual(['streak-7', 'streak-30', 'drills-50']);
+    expect(earnedBadges(p, catalog).map((b) => b.id)).toEqual([
+      'streak-7',
+      'streak-30',
+      'drills-50',
+    ]);
   });
   it('has unique badge ids including one per track', () => {
     const ids = BADGES.map((b) => b.id);
@@ -118,15 +136,25 @@ describe('mergeProgress', () => {
     streak: { current: 3, longest: 3, lastDay: '2026-03-06' },
   };
   const remote: LocalProgress = {
-    completed: { 'foundations/a': { completedAt: '2026-03-01T00:00:00Z', quizScore: 50 }, 'foundations/b': { completedAt: '2026-03-02T00:00:00Z', quizScore: 100 } },
+    completed: {
+      'foundations/a': { completedAt: '2026-03-01T00:00:00Z', quizScore: 50 },
+      'foundations/b': { completedAt: '2026-03-02T00:00:00Z', quizScore: 100 },
+    },
     drills: { y: { correct: true, day: '2026-03-04' }, z: { correct: true, day: '2026-03-01' } },
     streak: { current: 1, longest: 12, lastDay: '2026-03-04' },
   };
 
   it('unions lessons keeping the best score and earliest completion', () => {
     const m = mergeProgress(local, remote);
-    expect(Object.keys(m.completed).sort()).toEqual(['foundations/a', 'foundations/b', 'history/c']);
-    expect(m.completed['foundations/a']).toEqual({ completedAt: '2026-03-01T00:00:00Z', quizScore: 100 });
+    expect(Object.keys(m.completed).sort()).toEqual([
+      'foundations/a',
+      'foundations/b',
+      'history/c',
+    ]);
+    expect(m.completed['foundations/a']).toEqual({
+      completedAt: '2026-03-01T00:00:00Z',
+      quizScore: 100,
+    });
   });
   it('unions drills keeping the first answer', () => {
     const m = mergeProgress(local, remote);
@@ -134,8 +162,16 @@ describe('mergeProgress', () => {
     expect(m.drills.y).toEqual({ correct: false, day: '2026-03-02' });
   });
   it('takes current from the most recent side and the max longest', () => {
-    expect(mergeProgress(local, remote).streak).toEqual({ current: 3, longest: 12, lastDay: '2026-03-06' });
-    expect(mergeProgress(remote, local).streak).toEqual({ current: 3, longest: 12, lastDay: '2026-03-06' });
+    expect(mergeProgress(local, remote).streak).toEqual({
+      current: 3,
+      longest: 12,
+      lastDay: '2026-03-06',
+    });
+    expect(mergeProgress(remote, local).streak).toEqual({
+      current: 3,
+      longest: 12,
+      lastDay: '2026-03-06',
+    });
     expect(mergeProgress(emptyProgress(), remote).streak).toEqual(remote.streak);
     expect(mergeProgress(local, emptyProgress()).streak).toEqual(local.streak);
   });
@@ -153,7 +189,9 @@ describe('mergeProgress', () => {
 });
 
 function luminance(hex: string): number {
-  const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const c = [1, 3, 5]
+    .map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
   return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
 }
 function ratio(a: string, b: string): number {
@@ -178,7 +216,9 @@ describe('drills', () => {
   });
   it('uses token-like values', () => {
     const json = JSON.stringify(DRILLS);
-    for (const m of json.matchAll(/"(?:color|foreground|background|border|metaColor)":"([^"]*)"/g)) {
+    for (const m of json.matchAll(
+      /"(?:color|foreground|background|border|metaColor)":"([^"]*)"/g,
+    )) {
       expect(m[1]).toMatch(/^#[0-9a-f]{6}$/);
     }
   });

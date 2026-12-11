@@ -1,8 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { GLOSSARY, findTerm, glossaryTermJsonLd, linkGlossary, type GlossarySegment } from '../src/learn/glossary';
+import {
+  GLOSSARY,
+  findTerm,
+  glossaryTermJsonLd,
+  linkGlossary,
+  type GlossarySegment,
+} from '../src/learn/glossary';
 import { findHypeWords, hasEmoji } from '../src/learn/lessons';
 
-const linked = (segs: GlossarySegment[]) => segs.filter((s): s is { text: string; slug: string } => 'slug' in s);
+const linked = (segs: GlossarySegment[]) =>
+  segs.filter((s): s is { text: string; slug: string } => 'slug' in s);
 const join = (segs: GlossarySegment[]) => segs.map((s) => s.text).join('');
 
 describe('glossary data', () => {
@@ -34,7 +41,18 @@ describe('glossary data', () => {
   });
 
   it('covers the required terms', () => {
-    for (const slug of ['hierarchy', 'contrast', 'focal-point', 'x-height', 'fitts-law', 'hicks-law', 'jakobs-law', 'design-tokens', 'wcag', 'skeleton']) {
+    for (const slug of [
+      'hierarchy',
+      'contrast',
+      'focal-point',
+      'x-height',
+      'fitts-law',
+      'hicks-law',
+      'jakobs-law',
+      'design-tokens',
+      'wcag',
+      'skeleton',
+    ]) {
       expect(findTerm(slug), slug).toBeDefined();
     }
     expect(findTerm('nope')).toBeUndefined();
@@ -70,10 +88,12 @@ describe('linkGlossary', () => {
   });
 
   it('matches whole words only', () => {
-    expect(linked(linkGlossary('A contrastive analysis of modals.', { alreadyLinked: new Set() }))).toEqual([
-      { text: 'modals', slug: 'modal' },
-    ]);
-    expect(linked(linkGlossary('Subgrid and gridlines.', { alreadyLinked: new Set() }))).toEqual([]);
+    expect(
+      linked(linkGlossary('A contrastive analysis of modals.', { alreadyLinked: new Set() })),
+    ).toEqual([{ text: 'modals', slug: 'modal' }]);
+    expect(linked(linkGlossary('Subgrid and gridlines.', { alreadyLinked: new Set() }))).toEqual(
+      [],
+    );
   });
 
   it('is case-insensitive and keeps the original casing', () => {
@@ -83,7 +103,9 @@ describe('linkGlossary', () => {
   });
 
   it('prefers the longest alias', () => {
-    const segs = linkGlossary('Check the contrast ratio, then the contrast.', { alreadyLinked: new Set() });
+    const segs = linkGlossary('Check the contrast ratio, then the contrast.', {
+      alreadyLinked: new Set(),
+    });
     expect(linked(segs)).toEqual([
       { text: 'contrast ratio', slug: 'contrast-ratio' },
       { text: 'contrast', slug: 'contrast' },
@@ -95,7 +117,9 @@ describe('linkGlossary', () => {
   });
 
   it('links aliases, apostrophe variants and skips common bare words', () => {
-    const segs = linkGlossary('Set the line height and follow Fitts’s law. Leading the way.', { alreadyLinked: new Set() });
+    const segs = linkGlossary('Set the line height and follow Fitts’s law. Leading the way.', {
+      alreadyLinked: new Set(),
+    });
     expect(linked(segs)).toEqual([
       { text: 'line height', slug: 'leading' },
       { text: 'Fitts’s law', slug: 'fitts-law' },
@@ -104,13 +128,18 @@ describe('linkGlossary', () => {
 
   it('respects exclude', () => {
     const page = new Set<string>();
-    const segs = linkGlossary('Hierarchy uses contrast.', { exclude: ['hierarchy'], alreadyLinked: page });
+    const segs = linkGlossary('Hierarchy uses contrast.', {
+      exclude: ['hierarchy'],
+      alreadyLinked: page,
+    });
     expect(linked(segs).map((s) => s.slug)).toEqual(['contrast']);
     expect(page.has('hierarchy')).toBe(false);
   });
 
   it('returns one plain segment when nothing matches', () => {
-    expect(linkGlossary('Nothing to see.', { alreadyLinked: new Set() })).toEqual([{ text: 'Nothing to see.' }]);
+    expect(linkGlossary('Nothing to see.', { alreadyLinked: new Set() })).toEqual([
+      { text: 'Nothing to see.' },
+    ]);
     expect(linkGlossary('', { alreadyLinked: new Set() })).toEqual([]);
   });
 });

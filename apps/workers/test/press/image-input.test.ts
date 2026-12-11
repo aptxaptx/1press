@@ -11,13 +11,22 @@ import {
   validateUpload,
 } from '../../src/press/image-input';
 
-const solid = (w: number, h: number, fmt: 'png' | 'jpeg' | 'webp', color = { r: 250, g: 250, b: 250 }) =>
-  sharp({ create: { width: w, height: h, channels: 3, background: color } })[fmt]().toBuffer();
+const solid = (
+  w: number,
+  h: number,
+  fmt: 'png' | 'jpeg' | 'webp',
+  color = { r: 250, g: 250, b: 250 },
+) =>
+  sharp({ create: { width: w, height: h, channels: 3, background: color } })
+    .toFormat(fmt)
+    .toBuffer();
 
 /** A tiny "screenshot": white page, dark heading bar, three loud accents. */
 export async function fixtureScreenshot(): Promise<Buffer> {
   const block = (color: string, w: number, h: number) =>
-    sharp({ create: { width: w, height: h, channels: 3, background: color } }).png().toBuffer();
+    sharp({ create: { width: w, height: h, channels: 3, background: color } })
+      .png()
+      .toBuffer();
   return sharp({ create: { width: 800, height: 600, channels: 3, background: '#ffffff' } })
     .composite([
       { input: await block('#222222', 500, 40), left: 60, top: 80 },
@@ -57,10 +66,17 @@ describe('upload validation', () => {
   });
 
   it('checks dimensions and readability', async () => {
-    expect(await validateUpload(await solid(1200, 800, 'png'))).toEqual({ type: 'png', width: 1200, height: 800 });
+    expect(await validateUpload(await solid(1200, 800, 'png'))).toEqual({
+      type: 'png',
+      width: 1200,
+      height: 800,
+    });
     expect(await reason(validateUpload(await solid(8001, 100, 'png')))).toBe('dimensions');
     expect(await reason(validateUpload(await solid(40, 40, 'png')))).toBe('dimensions');
-    const broken = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(64)]);
+    const broken = Buffer.concat([
+      Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+      Buffer.alloc(64),
+    ]);
     expect(await reason(validateUpload(broken))).toBe('corrupt');
   });
 });
@@ -86,8 +102,24 @@ describe('pixel analysis (no model key)', () => {
   });
 
   it('normalizes model outlines to safe text', () => {
-    const o = normalizeOutline({ name: 'Acme https://x.png', sections: [{ kind: 'weird', heading: '🚀 Hi', items: [{ title: 'A', body: 'b', meta: '$5' }], actions: [{ label: 'Go', primary: true }] }] });
+    const o = normalizeOutline({
+      name: 'Acme https://x.png',
+      sections: [
+        {
+          kind: 'weird',
+          heading: '🚀 Hi',
+          items: [{ title: 'A', body: 'b', meta: '$5' }],
+          actions: [{ label: 'Go', primary: true }],
+        },
+      ],
+    });
     expect(o.name).toBe('Acme');
-    expect(o.sections[0]).toEqual({ kind: 'content', heading: 'Hi', body: [], items: [{ title: 'A', body: 'b', meta: '$5' }], actions: [{ label: 'Go', primary: true }] });
+    expect(o.sections[0]).toEqual({
+      kind: 'content',
+      heading: 'Hi',
+      body: [],
+      items: [{ title: 'A', body: 'b', meta: '$5' }],
+      actions: [{ label: 'Go', primary: true }],
+    });
   });
 });

@@ -16,7 +16,10 @@ export function ToolPage({ tool, children }: { tool: ToolMeta; children: ReactNo
   };
   return (
     <Container>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <header className={s.head}>
         <nav aria-label="Breadcrumb" className={s.crumbs}>
           <Link href="/tools">Tools</Link>

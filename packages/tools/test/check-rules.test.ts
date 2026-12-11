@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { LEARN_SLUGS, RULES, findHype, fixPrompt, parseCode, runCodeRules, scoreCode, scoreMarks } from '../src/check';
+import {
+  LEARN_SLUGS,
+  RULES,
+  findHype,
+  fixPrompt,
+  parseCode,
+  runCodeRules,
+  scoreCode,
+  scoreMarks,
+} from '../src/check';
 import type { Mark } from '@1press/taste';
 import { AI_LANDING, LOW_CONTRAST_CSS, PLAIN_HTML, RESTRAINED_CSS } from './check-fixtures';
 
@@ -12,7 +21,13 @@ describe('AI default landing page', () => {
   });
   it('flags the expected rules', () => {
     expect(rulesOf(r.marks)).toEqual(
-      expect.arrayContaining(['ai-default-look', 'emoji-icons', 'hype-copy', 'type-scale', 'effects']),
+      expect.arrayContaining([
+        'ai-default-look',
+        'emoji-icons',
+        'hype-copy',
+        'type-scale',
+        'effects',
+      ]),
     );
   });
   it('sorts marks by severity', () => {
@@ -80,12 +95,16 @@ describe('individual rules', () => {
     expect(rulesOf(r.marks)).toContain('spacing-grid');
   });
   it('typefaces over two', () => {
-    const r = scoreCode('.a{font-family:Inter} .b{font-family:"Playfair Display"} .c{font-family:Lato} .d{font-family:"JetBrains Mono"}');
+    const r = scoreCode(
+      '.a{font-family:Inter} .b{font-family:"Playfair Display"} .c{font-family:Lato} .d{font-family:"JetBrains Mono"}',
+    );
     const m = r.marks.find((x) => x.rule === 'typefaces');
     expect(m?.title).toBe('3 typefaces');
   });
   it('several accent hues, ignoring status colors', () => {
-    const r = scoreCode(':root{--danger:#dc2626;--success:#16a34a} .a{color:#2563eb} .b{color:#db2777} .c{color:#ea580c}');
+    const r = scoreCode(
+      ':root{--danger:#dc2626;--success:#16a34a} .a{color:#2563eb} .b{color:#db2777} .c{color:#ea580c}',
+    );
     const m = r.marks.find((x) => x.rule === 'color-count');
     expect(m?.title).toBe('3 accent hues');
   });
@@ -98,19 +117,30 @@ describe('individual rules', () => {
     expect(rulesOf(r.marks)).toContain('touch-targets');
   });
   it('outline none with focus-visible replacement passes', () => {
-    const r = scoreCode('button:focus { outline: none; } button:focus-visible { box-shadow: 0 0 0 2px #5b45e0; }');
+    const r = scoreCode(
+      'button:focus { outline: none; } button:focus-visible { box-shadow: 0 0 0 2px #5b45e0; }',
+    );
     expect(rulesOf(r.marks)).not.toContain('focus');
   });
   it('Tailwind outline-none with focus ring passes', () => {
-    const r = scoreCode('<button className="outline-none focus-visible:ring-2 hover:bg-gray-100 h-11">Save</button>', 'a.tsx');
+    const r = scoreCode(
+      '<button className="outline-none focus-visible:ring-2 hover:bg-gray-100 h-11">Save</button>',
+      'a.tsx',
+    );
     expect(rulesOf(r.marks)).not.toContain('focus');
   });
   it('hype words', () => {
-    expect(findHype('A revolutionary, seamless way to unlock growth')).toEqual(['revolutionary', 'seamless', 'unlock']);
+    expect(findHype('A revolutionary, seamless way to unlock growth')).toEqual([
+      'revolutionary',
+      'seamless',
+      'unlock',
+    ]);
     expect(findHype('Send invoices and get paid in two days')).toEqual([]);
   });
   it('radius sprawl', () => {
-    const r = scoreCode('.a{border-radius:3px}.b{border-radius:7px}.c{border-radius:11px}.d{border-radius:18px}');
+    const r = scoreCode(
+      '.a{border-radius:3px}.b{border-radius:7px}.c{border-radius:11px}.d{border-radius:18px}',
+    );
     expect(rulesOf(r.marks)).toContain('radius');
   });
   it('missing states for a form', () => {
@@ -152,7 +182,9 @@ describe('fixPrompt', () => {
     expect(p).toContain('Follow this design system:');
     expect(p).toContain('Linear taste: canvas #f7f8f8');
     expect(p.indexOf('Fix these')).toBeLessThan(p.indexOf('Follow this design system'));
-    expect(p.indexOf('Follow this design system')).toBeLessThan(p.indexOf('taste-standard baseline'));
+    expect(p.indexOf('Follow this design system')).toBeLessThan(
+      p.indexOf('taste-standard baseline'),
+    );
     expect(p).toContain('4.5:1 text contrast');
     expect(p).not.toMatch(/\p{Extended_Pictographic}/u);
   });

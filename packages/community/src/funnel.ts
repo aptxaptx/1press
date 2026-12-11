@@ -63,7 +63,10 @@ export function isFunnelEvent(e: string): e is FunnelEvent {
 const MAX_STRING = 200;
 
 /** Validate an event against the schema. Strings are capped and may not look like an email. */
-export function validateFunnelEvent(event: string, props: Record<string, unknown> = {}): Validation {
+export function validateFunnelEvent(
+  event: string,
+  props: Record<string, unknown> = {},
+): Validation {
   if (!isFunnelEvent(event)) return { ok: false, error: `unknown event: ${event}` };
   const spec = FUNNEL_EVENTS[event] as Record<string, PropSpec>;
   const out: Record<string, string | number | boolean> = {};

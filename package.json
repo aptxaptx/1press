@@ -17,7 +17,7 @@
     "db:dev": "pnpm --filter @1press/db dev",
     "db:reset": "pnpm --filter @1press/db reset",
     "seed": "pnpm --filter @1press/workers seed",
-    "timemachine:record": "tsx scripts/timemachine/record.ts"
+    "timemachine:record": "pnpm --filter @1press/timemachine record"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

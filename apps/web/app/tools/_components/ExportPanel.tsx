@@ -37,12 +37,25 @@ export function ExportPanel({
   async function save() {
     setSaving(true);
     try {
-      const res = await saveToolOutput(output.tool, name, { tokens: output.tokens, prompt: output.prompt });
+      const res = await saveToolOutput(output.tool, name, {
+        tokens: output.tokens,
+        prompt: output.prompt,
+      });
       if (res.ok) toast({ title: 'Saved to your workspace', tone: 'success' });
-      else if (res.reason === 'signed-out') {
+      else if (res.reason === 'signed-out' && output.tool === 'system-exporter') {
+        // The combined system is made of parts already kept in this browser; do not add it as a part of itself.
+        toast({
+          title: 'Sign in to save your system',
+          description: 'Your parts stay in this browser until then.',
+        });
+      } else if (res.reason === 'signed-out') {
         addPart(output.tool, output.tokens);
-        toast({ title: 'Saved in this browser', description: 'Sign in to keep it in your workspace.' });
-      } else toast({ title: 'Could not save', description: 'Try again in a moment.', tone: 'danger' });
+        toast({
+          title: 'Saved in this browser',
+          description: 'Sign in to keep it in your workspace.',
+        });
+      } else
+        toast({ title: 'Could not save', description: 'Try again in a moment.', tone: 'danger' });
     } finally {
       setSaving(false);
     }
@@ -50,7 +63,10 @@ export function ExportPanel({
 
   function addToSystem() {
     addPart(output.tool, output.tokens);
-    toast({ title: 'Added to your system', description: 'Open the system exporter to combine it with other tools.' });
+    toast({
+      title: 'Added to your system',
+      description: 'Open the system exporter to combine it with other tools.',
+    });
   }
 
   function download() {

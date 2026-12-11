@@ -20,7 +20,14 @@ export interface DrillTypeLine {
 }
 
 export type DrillSpec =
-  | { kind: 'button-row'; buttons: DrillButton[]; gap: number; align: 'start' | 'end' | 'space-between'; height: number; radius: number }
+  | {
+      kind: 'button-row';
+      buttons: DrillButton[];
+      gap: number;
+      align: 'start' | 'end' | 'space-between';
+      height: number;
+      radius: number;
+    }
   | { kind: 'type-stack'; lines: DrillTypeLine[]; gap: number; maxWidth?: number }
   | {
       kind: 'card';
@@ -55,7 +62,14 @@ export type DrillSpec =
       metaColor: string;
       iconSize: number;
     }
-  | { kind: 'color-pair'; text: string; foreground: string; background: string; size: number; weight: number };
+  | {
+      kind: 'color-pair';
+      text: string;
+      foreground: string;
+      background: string;
+      size: number;
+      weight: number;
+    };
 
 export type DrillKind = DrillSpec['kind'];
 
@@ -128,7 +142,12 @@ export const DRILLS: Drill[] = [
         gap: 4,
         lines: [
           { text: 'Billing', size: 20, weight: 600, color: INK },
-          { text: 'Manage your plan, invoices and payment method.', size: 14, weight: 400, color: MUTED },
+          {
+            text: 'Manage your plan, invoices and payment method.',
+            size: 14,
+            weight: 400,
+            color: MUTED,
+          },
         ],
       },
     },
@@ -139,7 +158,12 @@ export const DRILLS: Drill[] = [
         gap: 4,
         lines: [
           { text: 'Billing', size: 16, weight: 500, color: INK },
-          { text: 'Manage your plan, invoices and payment method.', size: 15, weight: 500, color: INK },
+          {
+            text: 'Manage your plan, invoices and payment method.',
+            size: 15,
+            weight: 500,
+            color: INK,
+          },
         ],
       },
     },
@@ -169,8 +193,20 @@ export const DRILLS: Drill[] = [
         kind: 'type-stack',
         gap: 8,
         lines: [
-          { text: 'Faster search across every screen', size: 28, weight: 600, color: INK, lineHeight: 1.1 },
-          { text: 'Results now load in under 100 ms.', size: 16, weight: 400, color: INK, lineHeight: 1.6 },
+          {
+            text: 'Faster search across every screen',
+            size: 28,
+            weight: 600,
+            color: INK,
+            lineHeight: 1.1,
+          },
+          {
+            text: 'Results now load in under 100 ms.',
+            size: 16,
+            weight: 400,
+            color: INK,
+            lineHeight: 1.6,
+          },
           { text: 'March 4 · 3 min read', size: 14, weight: 400, color: MUTED },
         ],
       },
@@ -225,11 +261,25 @@ export const DRILLS: Drill[] = [
     prompt: 'Which helper text can more people read?',
     a: {
       label: 'Light gray',
-      spec: { kind: 'color-pair', text: 'Last edited 2 hours ago', foreground: '#b4b2c8', background: SURFACE, size: 14, weight: 400 },
+      spec: {
+        kind: 'color-pair',
+        text: 'Last edited 2 hours ago',
+        foreground: '#b4b2c8',
+        background: SURFACE,
+        size: 14,
+        weight: 400,
+      },
     },
     b: {
       label: 'Muted ink',
-      spec: { kind: 'color-pair', text: 'Last edited 2 hours ago', foreground: MUTED, background: SURFACE, size: 14, weight: 400 },
+      spec: {
+        kind: 'color-pair',
+        text: 'Last edited 2 hours ago',
+        foreground: MUTED,
+        background: SURFACE,
+        size: 14,
+        weight: 400,
+      },
     },
     better: 'b',
     why: 'Secondary text still has to pass 4.5:1. The light gray is about 2:1 on white; the muted ink is above 6:1 and still reads as secondary.',
@@ -240,11 +290,25 @@ export const DRILLS: Drill[] = [
     prompt: 'Which link color works on the dark surface?',
     a: {
       label: 'Light theme violet',
-      spec: { kind: 'color-pair', text: 'View all screens', foreground: ACCENT, background: '#1d1c38', size: 16, weight: 500 },
+      spec: {
+        kind: 'color-pair',
+        text: 'View all screens',
+        foreground: ACCENT,
+        background: '#1d1c38',
+        size: 16,
+        weight: 500,
+      },
     },
     b: {
       label: 'Lifted violet',
-      spec: { kind: 'color-pair', text: 'View all screens', foreground: '#8f7dff', background: '#1d1c38', size: 16, weight: 500 },
+      spec: {
+        kind: 'color-pair',
+        text: 'View all screens',
+        foreground: '#8f7dff',
+        background: '#1d1c38',
+        size: 16,
+        weight: 500,
+      },
     },
     better: 'b',
     why: 'An accent tuned for a light canvas is too dark on a dark one. Each theme needs its own step of the ramp, chosen for contrast.',
@@ -255,7 +319,15 @@ export const DRILLS: Drill[] = [
     prompt: 'Which email field holds up better once someone starts typing?',
     a: {
       label: 'Placeholder as label',
-      spec: { kind: 'form-field', label: 'Work email', placeholder: 'Work email', labelPosition: 'inside-only', labelGap: 0, height: 44, border: LINE },
+      spec: {
+        kind: 'form-field',
+        label: 'Work email',
+        placeholder: 'Work email',
+        labelPosition: 'inside-only',
+        labelGap: 0,
+        height: 44,
+        border: LINE,
+      },
     },
     b: {
       label: 'Label above',
@@ -431,7 +503,12 @@ export const DRILLS: Drill[] = [
         lines: [
           { text: 'NEW · AI-POWERED', size: 12, weight: 700, color: '#a855f7' },
           { text: 'The future of invoicing is here', size: 56, weight: 800, color: '#7c3aed' },
-          { text: 'Invoices, reimagined for the modern team.', size: 20, weight: 400, color: '#6b7280' },
+          {
+            text: 'Invoices, reimagined for the modern team.',
+            size: 20,
+            weight: 400,
+            color: '#6b7280',
+          },
         ],
       },
     },
@@ -441,8 +518,20 @@ export const DRILLS: Drill[] = [
         kind: 'type-stack',
         gap: 12,
         lines: [
-          { text: 'Send an invoice in two minutes', size: 40, weight: 500, color: INK, lineHeight: 1.1 },
-          { text: 'Create, send and track invoices. Clients pay by card or bank transfer.', size: 16, weight: 400, color: MUTED, lineHeight: 1.6 },
+          {
+            text: 'Send an invoice in two minutes',
+            size: 40,
+            weight: 500,
+            color: INK,
+            lineHeight: 1.1,
+          },
+          {
+            text: 'Create, send and track invoices. Clients pay by card or bank transfer.',
+            size: 16,
+            weight: 400,
+            color: MUTED,
+            lineHeight: 1.6,
+          },
         ],
       },
     },

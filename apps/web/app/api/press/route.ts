@@ -51,12 +51,22 @@ export async function POST(req: NextRequest) {
     bytes = new Uint8Array(await (file as File).arrayBuffer());
     const check = checkUpload(bytes);
     if (!check.ok)
-      return reply(req, 400, { error: 'file', field: 'file', message: check.error }, back(check.error));
+      return reply(
+        req,
+        400,
+        { error: 'file', field: 'file', message: check.error },
+        back(check.error),
+      );
     ext = check.kind.ext;
   } else {
     const check = checkPressUrl(rawUrl);
     if (!check.ok)
-      return reply(req, 400, { error: 'url', field: 'url', message: check.error }, back(check.error));
+      return reply(
+        req,
+        400,
+        { error: 'url', field: 'url', message: check.error },
+        back(check.error),
+      );
     inputUrl = check.url;
   }
 

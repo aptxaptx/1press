@@ -41,7 +41,10 @@ export const SHADOW_PRESETS: Record<ShadowStyle, { sm: string; md: string; lg: s
   },
 };
 
-export const MOTION_PRESETS: Record<MotionStyle, { durations: Record<string, number>; easing: Record<string, string> }> = {
+export const MOTION_PRESETS: Record<
+  MotionStyle,
+  { durations: Record<string, number>; easing: Record<string, string> }
+> = {
   calm: {
     durations: { fast: 150, base: 200, slow: 250 },
     easing: { out: 'cubic-bezier(0.22, 1, 0.36, 1)', 'in-out': 'cubic-bezier(0.65, 0, 0.35, 1)' },
@@ -91,14 +94,18 @@ export function spacingPrompt(tokens: SpaceTokens): string {
     list(tokens.space, 'px'),
     `Radius: ${Object.entries(tokens.radius)
       .map(([k, v]) => `--radius-${k}: ${v}px`)
-      .join('; ')}. Small radius on tags and inputs, medium on buttons and controls, large on cards; pill only for the one primary action.`,
+      .join(
+        '; ',
+      )}. Small radius on tags and inputs, medium on buttons and controls, large on cards; pill only for the one primary action.`,
     `Shadows, only on floating elements (menus, dialogs, toasts):`,
     ...shadowLines,
     `Motion: ${Object.entries(tokens.motion.durations)
       .map(([k, v]) => `--duration-${k}: ${v}ms`)
       .join('; ')}; ${Object.entries(tokens.motion.easing)
       .map(([k, v]) => `--ease-${k}: ${v}`)
-      .join('; ')}. Ease-out for things entering, one purposeful animation per moment, and respect prefers-reduced-motion.`,
+      .join(
+        '; ',
+      )}. Ease-out for things entering, one purposeful animation per moment, and respect prefers-reduced-motion.`,
     `Never use values off the grid.`,
   ].join('\n');
 }

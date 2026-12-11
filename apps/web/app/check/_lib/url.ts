@@ -8,7 +8,15 @@ import { isIP } from 'node:net';
 export const ALLOWED_PORTS = new Set(['', '80', '443']);
 
 /** Hostnames that must never be fetched, whatever they resolve to. */
-const BLOCKED_HOSTS = [/^localhost$/, /\.localhost$/, /\.local$/, /\.internal$/, /\.home\.arpa$/, /^metadata$/, /^metadata\.google\.internal$/];
+const BLOCKED_HOSTS = [
+  /^localhost$/,
+  /\.localhost$/,
+  /\.local$/,
+  /\.internal$/,
+  /\.home\.arpa$/,
+  /^metadata$/,
+  /^metadata\.google\.internal$/,
+];
 
 export type UrlCheck = { ok: true; url: URL } | { ok: false; reason: string };
 
@@ -17,27 +25,37 @@ export function parsePublicUrl(raw: string): UrlCheck {
   const text = String(raw ?? '').trim();
   if (!text) return { ok: false, reason: 'Enter a URL.' };
   if (text.length > 2048) return { ok: false, reason: 'That URL is too long.' };
-  const withScheme = /^[a-z][a-z0-9+.-]*:/i.test(text) && !/^[^/:]+:\d+(\/|$)/.test(text) ? text : `https://${text}`;
+  const withScheme =
+    /^[a-z][a-z0-9+.-]*:/i.test(text) && !/^[^/:]+:\d+(\/|$)/.test(text) ? text : `https://${text}`;
   let url: URL;
   try {
     url = new URL(withScheme);
   } catch {
     return { ok: false, reason: 'That does not look like a URL.' };
   }
-  if (url.protocol !== 'http:' && url.protocol !== 'https:') return { ok: false, reason: 'Only http and https URLs can be checked.' };
-  if (url.username || url.password) return { ok: false, reason: 'URLs with a username or password cannot be checked.' };
-  if (!ALLOWED_PORTS.has(url.port)) return { ok: false, reason: 'Only the standard ports 80 and 443 can be checked.' };
+  if (url.protocol !== 'http:' && url.protocol !== 'https:')
+    return { ok: false, reason: 'Only http and https URLs can be checked.' };
+  if (url.username || url.password)
+    return { ok: false, reason: 'URLs with a username or password cannot be checked.' };
+  if (!ALLOWED_PORTS.has(url.port))
+    return { ok: false, reason: 'Only the standard ports 80 and 443 can be checked.' };
   const host = hostOf(url);
-  if (!host || !host.includes('.') && isIP(host) === 0) return { ok: false, reason: 'Enter a public website address.' };
-  if (BLOCKED_HOSTS.some((re) => re.test(host))) return { ok: false, reason: 'Private and local addresses cannot be checked.' };
-  if (isIP(host) !== 0 && isPrivateIp(host)) return { ok: false, reason: 'Private and local addresses cannot be checked.' };
+  if (!host || (!host.includes('.') && isIP(host) === 0))
+    return { ok: false, reason: 'Enter a public website address.' };
+  if (BLOCKED_HOSTS.some((re) => re.test(host)))
+    return { ok: false, reason: 'Private and local addresses cannot be checked.' };
+  if (isIP(host) !== 0 && isPrivateIp(host))
+    return { ok: false, reason: 'Private and local addresses cannot be checked.' };
   url.hash = '';
   return { ok: true, url };
 }
 
 /** Lowercase hostname without IPv6 brackets or a trailing dot. */
 export function hostOf(url: URL): string {
-  return url.hostname.replace(/^\[|\]$/g, '').replace(/\.$/, '').toLowerCase();
+  return url.hostname
+    .replace(/^\[|\]$/g, '')
+    .replace(/\.$/, '')
+    .toLowerCase();
 }
 
 function v4ToInt(ip: string): number | null {
@@ -85,11 +103,14 @@ function v6Groups(ip: string): number[] | null {
   if (tail?.[1]) {
     const n = v4ToInt(tail[1]);
     if (n === null) return null;
-    s = s.slice(0, -tail[1].length) + `${((n >>> 16) & 0xffff).toString(16)}:${(n & 0xffff).toString(16)}`;
+    s =
+      s.slice(0, -tail[1].length) +
+      `${((n >>> 16) & 0xffff).toString(16)}:${(n & 0xffff).toString(16)}`;
   }
   const halves = s.split('::');
   if (halves.length > 2) return null;
-  const parse = (h: string) => (h ? h.split(':').map((g) => (/^[0-9a-f]{1,4}$/.test(g) ? parseInt(g, 16) : NaN)) : []);
+  const parse = (h: string) =>
+    h ? h.split(':').map((g) => (/^[0-9a-f]{1,4}$/.test(g) ? parseInt(g, 16) : NaN)) : [];
   const head = parse(halves[0] ?? '');
   const rest = halves.length === 2 ? parse(halves[1] ?? '') : [];
   const fill = 8 - head.length - rest.length;
@@ -115,7 +136,8 @@ export function isPrivateIp(ip: string): boolean {
     if (g.every((x) => x === 0)) return true; // ::
     if (g.slice(0, 7).every((x) => x === 0) && g[7] === 1) return true; // ::1
     // IPv4-mapped ::ffff:a.b.c.d and IPv4-compatible ::a.b.c.d
-    if (g.slice(0, 5).every((x) => x === 0) && (g[5] === 0xffff || g[5] === 0)) return isPrivateIp(v4());
+    if (g.slice(0, 5).every((x) => x === 0) && (g[5] === 0xffff || g[5] === 0))
+      return isPrivateIp(v4());
     if (a === 0x64 && b === 0xff9b) return isPrivateIp(v4()); // NAT64 64:ff9b::/96
     if (a === 0x2002) return isPrivateIp(`${b >>> 8}.${b & 0xff}.${g[2]! >>> 8}.${g[2]! & 0xff}`); // 6to4
     if ((a & 0xfe00) === 0xfc00) return true; // unique local fc00::/7

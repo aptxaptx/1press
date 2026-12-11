@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { RULES, ROAST_BANNED, ROAST_HEADLINES, ROAST_TEMPLATES, isAboutDesign, roast, scoreCode } from '../src/check';
+import {
+  RULES,
+  ROAST_BANNED,
+  ROAST_HEADLINES,
+  ROAST_TEMPLATES,
+  isAboutDesign,
+  roast,
+  scoreCode,
+} from '../src/check';
 import { AI_LANDING, RESTRAINED_CSS } from './check-fixtures';
 
 describe('roast templates', () => {
@@ -12,7 +20,10 @@ describe('roast templates', () => {
     }
   });
   it('every template and headline is about the design', () => {
-    const all = [...Object.values(ROAST_TEMPLATES).flat(), ...ROAST_HEADLINES.flatMap((b) => b.headlines)];
+    const all = [
+      ...Object.values(ROAST_TEMPLATES).flat(),
+      ...ROAST_HEADLINES.flatMap((b) => b.headlines),
+    ];
     for (const line of all) {
       expect(isAboutDesign(line), line).toBe(true);
       expect(line).not.toMatch(/\p{Extended_Pictographic}/u);

@@ -74,7 +74,11 @@ export function SpacingTool() {
     [grid, radiusStyle, shadowStyle, motion],
   );
   const output: ToolOutput = useMemo(
-    () => ({ tool: 'spacing-radius', tokens: { name: 'Spacing and radius', space: tokens }, prompt: spacingPrompt(tokens) }),
+    () => ({
+      tool: 'spacing-radius',
+      tokens: { name: 'Spacing and radius', space: tokens },
+      prompt: spacingPrompt(tokens),
+    }),
     [tokens],
   );
 
@@ -83,7 +87,11 @@ export function SpacingTool() {
 
   return (
     <div className={s.workspace}>
-      <form className={s.controls} onSubmit={(e) => e.preventDefault()} aria-label="Spacing settings">
+      <form
+        className={s.controls}
+        onSubmit={(e) => e.preventDefault()}
+        aria-label="Spacing settings"
+      >
         <Segmented
           legend="Grid"
           name="grid"
@@ -156,13 +164,20 @@ export function SpacingTool() {
           <ul className={c.samples}>
             {Object.entries(tokens.radius).map(([name, px]) => (
               <li key={name} className={c.sample}>
-                <span className={c.radiusBox} style={{ borderRadius: `${px}px` }} aria-hidden="true" />
+                <span
+                  className={c.radiusBox}
+                  style={{ borderRadius: `${px}px` }}
+                  aria-hidden="true"
+                />
                 <code className={c.token}>--radius-{name}</code>
                 <span className={c.px}>{name === 'pill' ? 'pill' : `${px}px`}</span>
               </li>
             ))}
           </ul>
-          <p className={s.help}>Small on tags and inputs, medium on buttons, large on cards, pill for the one primary action.</p>
+          <p className={s.help}>
+            Small on tags and inputs, medium on buttons, large on cards, pill for the one primary
+            action.
+          </p>
         </section>
 
         <section className={s.section} aria-labelledby="shadow-title">
@@ -177,12 +192,16 @@ export function SpacingTool() {
                 style={{ boxShadow: value, borderRadius: `${tokens.radius.lg}px` }}
               >
                 <code className={c.token}>--shadow-{name}</code>
-                <span className={c.px}>{name === 'sm' ? 'Menus, tags' : name === 'md' ? 'Popovers, toasts' : 'Dialogs'}</span>
+                <span className={c.px}>
+                  {name === 'sm' ? 'Menus, tags' : name === 'md' ? 'Popovers, toasts' : 'Dialogs'}
+                </span>
               </li>
             ))}
           </ul>
           {shadowStyle === 'none' ? (
-            <p className={s.help}>No shadows. Floating elements separate with a border and the surface color instead.</p>
+            <p className={s.help}>
+              No shadows. Floating elements separate with a border and the surface color instead.
+            </p>
           ) : (
             <p className={s.help}>Use shadows only on things that float above the page.</p>
           )}
@@ -221,7 +240,8 @@ export function SpacingTool() {
             </div>
             {reduced ? (
               <p className={s.help} role="status">
-                Your system asks for reduced motion, so the dots jump instead of sliding. Your product should do the same.
+                Your system asks for reduced motion, so the dots jump instead of sliding. Your
+                product should do the same.
               </p>
             ) : null}
           </div>

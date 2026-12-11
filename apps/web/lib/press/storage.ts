@@ -36,8 +36,8 @@ export function safeRelative(rel: string): string | null {
 export function storagePath(rel: string): string | null {
   const safe = safeRelative(rel);
   if (!safe) return null;
-  const root = path.resolve(storageDir());
-  const full = path.resolve(root, safe);
+  const root = path.resolve(/*turbopackIgnore: true*/ storageDir());
+  const full = path.resolve(/*turbopackIgnore: true*/ root, safe);
   return full.startsWith(root + path.sep) ? full : null;
 }
 
@@ -54,7 +54,7 @@ export async function readMedia(rel: string | null): Promise<Buffer | null> {
   const file = storagePath(rel);
   if (!file) return null;
   try {
-    return await readFile(file);
+    return await readFile(/*turbopackIgnore: true*/ file);
   } catch {
     return null;
   }

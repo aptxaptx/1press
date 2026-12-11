@@ -3,7 +3,7 @@
  * taste. The template renderer is deterministic and needs no model; when ANTHROPIC_API_KEY is
  * set and the budget allows, Claude writes the HTML instead and we sanitize it, falling back to
  * the template on any error. Either way: no images, no logos (the name is a text wordmark), no
- * external assets, and a fixed "inspired by" label.
+ * external assets, and an "inspired by" label after the footer.
  */
 import type { Sql } from '@1press/db';
 import type { OutlineAction, OutlineSection, PressOutline, Taste } from '@1press/taste/press/index';
@@ -119,13 +119,12 @@ section + section { border-top: 1px solid var(--line); }
 .foot ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .foot .wordmark { font-size: var(--fs-body); color: var(--ink); }
-.label { position: fixed; right: 16px; bottom: 16px; margin: 0; padding: 6px 12px; font-size: 12px; line-height: 1.4; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+.label { display: block; width: fit-content; margin: 24px auto; padding: 6px 12px; font-size: 12px; line-height: 1.4; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
   section { padding: calc(var(--section) * 0.6) 0; }
   .hero { padding: calc(var(--section) * 0.7) 0 calc(var(--section) * 0.6); }
   .top nav { display: none; }
-  .label { left: 12px; right: 12px; bottom: 12px; border-radius: 12px; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 `.trim();
@@ -136,12 +135,19 @@ interface RenderState {
   lastCtaIndex: number;
 }
 
-function renderActions(actions: OutlineAction[], allowPrimary: boolean, state: RenderState): string {
+function renderActions(
+  actions: OutlineAction[],
+  allowPrimary: boolean,
+  state: RenderState,
+): string {
   if (actions.length === 0) return '';
   let primaryIdx = allowPrimary ? actions.findIndex((a) => a.primary) : -1;
   if (allowPrimary && primaryIdx < 0 && !state.primaryUsed) primaryIdx = 0;
   if (primaryIdx >= 0) state.primaryUsed = true;
-  const ordered = primaryIdx > 0 ? [actions[primaryIdx]!, ...actions.filter((_, i) => i !== primaryIdx)] : actions;
+  const ordered =
+    primaryIdx > 0
+      ? [actions[primaryIdx]!, ...actions.filter((_, i) => i !== primaryIdx)]
+      : actions;
   const btns = ordered
     .map(
       (a, i) =>
@@ -214,7 +220,11 @@ export interface ReprintOptions {
 }
 
 /** Deterministic template reprint: a complete standalone HTML document. */
-export function renderReprint(outline: PressOutline, taste: Taste, opts: ReprintOptions = {}): string {
+export function renderReprint(
+  outline: PressOutline,
+  taste: Taste,
+  opts: ReprintOptions = {},
+): string {
   const state: RenderState = {
     primaryUsed: false,
     lastCtaIndex: outline.sections.map((s) => s.kind).lastIndexOf('cta'),
@@ -225,7 +235,9 @@ export function renderReprint(outline: PressOutline, taste: Taste, opts: Reprint
         .map((n) => `<li><a href="#">${e(n)}</a></li>`)
         .join('')}</ul></nav>`
     : '';
-  const sections = outline.sections.map((s, i) => renderSection(s, i, state, outline.name)).join('\n');
+  const sections = outline.sections
+    .map((s, i) => renderSection(s, i, state, outline.name))
+    .join('\n');
   return `<!doctype html>
 <html lang="${e(opts.lang ?? 'en')}">
 <head>
@@ -258,15 +270,22 @@ export function sanitizeHtml(html: string): string {
   let out = html;
   out = out.replace(/<script\b[\s\S]*?<\/script\s*>/gi, '');
   out = out.replace(/<script\b[^>]*>/gi, '');
-  out = out.replace(/<(svg|iframe|object|video|audio|picture|canvas|noscript|template)\b[\s\S]*?<\/\1\s*>/gi, '');
-  out = out.replace(/<(img|iframe|object|embed|source|link|base|input type="image"|svg|video|audio|picture|track)\b[^>]*>/gi, '');
+  out = out.replace(
+    /<(svg|iframe|object|video|audio|picture|canvas|noscript|template)\b[\s\S]*?<\/\1\s*>/gi,
+    '',
+  );
+  out = out.replace(
+    /<(img|iframe|object|embed|source|link|base|input type="image"|svg|video|audio|picture|track)\b[^>]*>/gi,
+    '',
+  );
   out = out.replace(/<meta\b[^>]*http-equiv[^>]*>/gi, '');
   out = out.replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
   out = out.replace(
     /\s(href|src|srcset|action|formaction|poster|background|xlink:href)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,
     (_m, attr: string, val: string) => {
       const v = val.replace(/^["']|["']$/g, '').trim();
-      if (attr.toLowerCase() === 'href' && (v.startsWith('#') || v === '')) return ` href="${v || '#'}"`;
+      if (attr.toLowerCase() === 'href' && (v.startsWith('#') || v === ''))
+        return ` href="${v || '#'}"`;
       return attr.toLowerCase() === 'href' ? ' href="#"' : '';
     },
   );
@@ -279,7 +298,7 @@ export function sanitizeHtml(html: string): string {
 /** Ensure the inspired-by label is present in model-written HTML. */
 export function ensureLabel(html: string, taste: Taste): string {
   if (html.includes(reprintLabel(taste))) return html;
-  const label = `<p style="position:fixed;right:16px;bottom:16px;margin:0;padding:6px 12px;font-size:12px;border-radius:999px;background:${taste.tokens.color[taste.tokens.scheme].surface};color:${taste.tokens.color[taste.tokens.scheme].muted};border:1px solid ${taste.tokens.color[taste.tokens.scheme].line}">${e(reprintLabel(taste))}</p>`;
+  const label = `<p style="display:block;width:fit-content;margin:24px auto;padding:6px 12px;font-size:12px;border-radius:999px;background:${taste.tokens.color[taste.tokens.scheme].surface};color:${taste.tokens.color[taste.tokens.scheme].muted};border:1px solid ${taste.tokens.color[taste.tokens.scheme].line}">${e(reprintLabel(taste))}</p>`;
   return /<\/body>/i.test(html) ? html.replace(/<\/body>/i, `${label}</body>`) : html + label;
 }
 
@@ -318,9 +337,11 @@ export async function generateReprint(
       content: `Taste: ${taste.label} (${taste.summary})
 Tokens (scheme ${taste.tokens.scheme}): ${JSON.stringify(taste.tokens)}
 Outline: ${JSON.stringify(outline)}
-Add this exact line as a small fixed label at the bottom right: "${reprintLabel(taste)}"`,
+Add this exact line as a small label in the page flow after the footer (never position: fixed): "${reprintLabel(taste)}"`,
     });
-    const match = reply.text.match(/<!doctype html[\s\S]*<\/html>/i) ?? reply.text.match(/<html[\s\S]*<\/html>/i);
+    const match =
+      reply.text.match(/<!doctype html[\s\S]*<\/html>/i) ??
+      reply.text.match(/<html[\s\S]*<\/html>/i);
     if (!match) throw new Error('no HTML document in reply');
     const html = ensureLabel(sanitizeHtml(match[0]), taste);
     return { html, mode: 'ai', costCents: reply.costCents };
