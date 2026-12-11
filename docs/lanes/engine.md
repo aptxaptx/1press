@@ -5,9 +5,9 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 ## Checklist
 
 ### Phase 1
-- [ ] P1-14 Safe fetch and capture worker
+- [x] P1-14 Safe fetch and capture worker
 - [x] P1-15 Job queue
-- [ ] P1-16 Analyze and tag
+- [x] P1-16 Analyze and tag
 - [ ] P1-17 First 20 apps
 - [ ] P1-18 First patterns
 
@@ -15,11 +15,11 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 - [x] P4-01 Discover sources
 - [ ] P4-02 Site mapper
 - [ ] P4-03 Interaction videos
-- [ ] P4-04 Flow detection
+- [x] P4-04 Flow detection
 - [ ] P4-05 Element crops
 - [ ] P4-06 Score stage
 - [ ] P4-07 Recrawl and redesign watch
-- [ ] P4-08 Mobile capture
+- [x] P4-08 Mobile capture
 - [ ] P4-09 Worker scaling
 - [ ] P4-10 Admin dashboard
 - [ ] P4-11 Gold set tooling

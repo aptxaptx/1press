@@ -54,7 +54,11 @@ export interface CaptureResult {
 
 /** Design system extracted from computed styles (stored in app_versions.design_system). */
 export interface DesignSystem {
-  palette: { hex: string; role: 'background' | 'surface' | 'text' | 'muted' | 'accent' | 'border' | 'other'; share: number }[];
+  palette: {
+    hex: string;
+    role: 'background' | 'surface' | 'text' | 'muted' | 'accent' | 'border' | 'other';
+    share: number;
+  }[];
   fonts: { family: string; role: 'heading' | 'body' | 'mono'; share: number }[];
   typeScale: { size: number; count: number }[];
   weights: number[];
