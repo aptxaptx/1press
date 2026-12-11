@@ -139,6 +139,7 @@ export function planPages(input: PlanInput): PlannedPage[] {
   const seenPath = new Set<string>();
   const perTemplate = new Map<string, number>();
   const perType = new Map<string, number>();
+  const hasLinks = (input.navLinks ?? []).length + (input.sitemapUrls ?? []).length > 0;
 
   const consider = (raw: string, from: PlannedPage['from'], order: number) => {
     let u: URL;
@@ -170,7 +171,12 @@ export function planPages(input: PlanInput): PlannedPage[] {
       url: u.href,
       pageType,
       from,
-      rank: typeRank * 1000 + sourceRank * 100 + Math.min(order, 99),
+      // Guessed paths go after every real link when the home page gave us links (D-engine-25).
+      rank:
+        (from === 'seed' && hasLinks ? 1_000_000 : 0) +
+        typeRank * 1000 +
+        sourceRank * 100 +
+        Math.min(order, 99),
     });
   };
 
