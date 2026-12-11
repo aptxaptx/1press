@@ -21,6 +21,6 @@
     "lucide-static": "^1.90.0"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2"
+    "@types/node": "^24.0.0"
   }
 }

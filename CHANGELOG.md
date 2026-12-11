@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Live stack pin: Node 24 + pnpm 10.34, Next 16.5 / React 19.3, Rust 1.100, Postgres 16 — see `docs/STACK.md`.
 - Skill EVAL scored (1press 2.0 vs baseline 0.5); `docs/lanes/skill.DONE`. Engine P4-12 scale crawl on `onepress_engine` at concurrency 5 / pages 14.
 - Open source docs: user-facing README / CONTRIBUTING / `/docs/*` focus on Skill, MCP and CLI only; system map moved to `docs/internal/`.
 - Open source: Agent Skill (`skills/1press`), Claude Code plugin + marketplace, `/docs/mcp` `/docs/api` `/docs/cli` `/docs/skills`, CONTRIBUTING.md, `@1press/install` client snippets, downloadable `1press.zip`. P7-03/04/06 ticked.

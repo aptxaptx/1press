@@ -1,6 +1,6 @@
 # Setup (maintainers)
 
-Env keys for running the full product locally. **End users of the open-source Skill/MCP do not need this** — they connect to `https://mcp.1press.com/mcp` and install the Skill (see the root README).
+Env keys for running the full product locally. **End users of the open-source Skill/MCP do not need this** — they connect to `https://mcp.1press.com/mcp` and install the Skill (see the root README). Live runtime versions: [`docs/STACK.md`](./STACK.md).
 
 What is mocked today, and what each key turns on. All keys go in `.env` (see `.env.example`). Nothing here blocks the build; each part runs on a local mock until its key exists (docs/DECISIONS.md D-01). Internal system map: `docs/internal/BACKEND.md`.
 
@@ -20,7 +20,7 @@ What is mocked today, and what each key turns on. All keys go in `.env` (see `.e
 Machine tools missing at planning time:
 
 - Docker: needed only for `supabase start`; PGlite replaces it locally.
-- pnpm: use `npx pnpm@9`.
+- pnpm: use the `packageManager` pin (`pnpm@10.34.10`) via Corepack, or see `docs/STACK.md`.
 - flyctl, cloudflared, Supabase CLI: installed into `./.bin` by scripts when needed.
 
 Founder to-dos (human-only, section 39):

@@ -20,7 +20,7 @@
     "@1press/db": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2",
+    "@types/node": "^24.0.0",
     "postgres": "^3.4.5"
   }
 }

@@ -2,7 +2,7 @@
 
 Taste, in one press. Search the 1press library of real-world UI, pull a design system into your repo as `tokens.css` and a `CLAUDE.md` section, and check your UI code against the 1press taste standard.
 
-No sign-up needed for public items. Node 20 or newer.
+No sign-up needed for public items. Node 24 or newer (see `docs/STACK.md`).
 
 ```sh
 npx 1press search dark pricing page with yearly toggle

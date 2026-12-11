@@ -14,7 +14,7 @@ Public open-source surface focuses on Skill + MCP + CLI for users (see README). 
 2.0 Lanes DONE on main: press, tools, community, mcp (P7-10 gate 3/3), sources, design (43b Apple tokens). OSS Skill/MCP/CLI docs are user-facing only.
 3. **Only engine remains** before Finish: P4-12 scale crawl running (`tmux 1press-scale`, `logs/scale-p4.log`, `onepress_engine` on `:54322`, concurrency 5 / pages 14). Mid-crawl snapshot ~19 done / ~460 screens / 36 flows / 0 failures. When `explorer:report` is clean → thin-app re-runs + `flows:redetect` → P4-13 → `engine.DONE` → F-01 / F-02.
 3a. **skill.DONE** on main: EVAL table scored (1press 2.0 vs baseline 0.5); see `docs/skill/EVAL.md` and `docs/lanes/skill.DONE`. MCP `:8787` uses `INTERNAL_API_URL=http://127.0.0.1:3000` for full `check_taste`.
-4. Environment: web `:3000` (LIVE_URL), MCP `:8787`, Postgres `127.0.0.1:54322`, frame loop `tmux 1press-frames`.
+4. Environment: **Node 24 + pnpm 10** (see `docs/STACK.md`). web `:3000` (LIVE_URL), MCP `:8787`, Postgres `127.0.0.1:54322`, frame loop `tmux 1press-frames`.
 
 ## Phase 1. Wedge
 
