@@ -77,3 +77,16 @@ State at planning time: every key in .env is empty; Docker, the Supabase CLI, fl
 **D-32 Local servers need port binding outside the sandbox.** The Claude Code sandbox blocks `listen` and local TCP connects, so the dev server, Postgres and e2e runs are started with the sandbox off. Settings option: `sandbox.network.allowLocalBinding: true`.
 
 **D-33 Status tags carry color in a dot, not the text.** Success, warning and danger text on light surfaces fails 4.5:1, so those tags use ink text and an 8px status dot (found by axe on /dev/ui).
+## Engine lane (2026-12-11)
+
+**D-engine-01 Lane dev data in `onepress_engine`.** The engine lane shares main's Postgres cluster (port 54322) but seeds into its own database so crawls never collide with main's dev data. The seed is rerunnable against any database through DATABASE_URL, so main runs it after merging.
+
+**D-engine-02 One screen row per rendered variant.** Each captured page yields rows at 390, 768 and 1440px; dark rows are stored only when the page honours prefers-color-scheme (dark render differs from light). Variants of one page share page_url and app_version_id, so the library can group them.
+
+**D-engine-03 Interim score stage.** Until `@1press/taste` exports `scoreSample` (P1-12, main), `apps/workers/src/score` computes the rule subset that needs no judgement (type sizes, weights, accents on actions, contrast, touch targets, emoji icons, hype words). It switches automatically when the export exists. Screens under 70 are never featured.
+
+**D-engine-04 Seed pattern prompts use a local stub** (`apps/workers/src/seed/prompt-stub.ts`) with the planned API of P1-13; every prompt and variant carries a credit line linking to /p/<slug>.
+
+**D-engine-05 Queue backoff and priority.** A failed attempt n waits min(30s x 4^(n-1), 1h) with 20% jitter; after max_attempts (3) or a NonRetryableError the job is `dead` (status `failed` is unused). Higher `priority` runs first among ready jobs and never makes a job ready earlier. Claims hold a lease (`locked_at`, `locked_by`); `recoverStuck` requeues jobs running longer than 15 minutes.
+
+**D-engine-06 Discover sources.** Product Hunt (Atom feed, site resolved through its redirect link), Show HN (Algolia API, points over 40), YC launches (public JSON), Awwwards sites of the day (site from the detail page's Visit Site link), SiteInspire, App Store top free (Apple marketing RSS), Google Play top charts (store page ids), pending submissions. Priority = 0.55 popularity + 0.3 category gap (thin library categories first) + 0.15 multi-source bonus. Candidates live in `explorer_candidates` (admin-only RLS). App store candidates wait for mobile capture (P4-08). Zero-result queries are surfaced as backlog themes for curators, not URLs.
