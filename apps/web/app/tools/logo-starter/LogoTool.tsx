@@ -3,7 +3,13 @@
 import { useDeferredValue, useMemo, useState } from 'react';
 import { Button } from '@1press/ui';
 import { slugifyName } from '@1press/tools/exporters';
-import { MAX_LOGO_NAME, generateLogos, isValidSvg, logoPrompt, type LogoConcept } from '@1press/tools/logo';
+import {
+  MAX_LOGO_NAME,
+  generateLogos,
+  isValidSvg,
+  logoPrompt,
+  type LogoConcept,
+} from '@1press/tools/logo';
 import type { ToolOutput } from '@1press/tools/types';
 import { ExportPanel } from '../_components/ExportPanel';
 import s from '../_components/tools.module.css';
@@ -113,11 +119,12 @@ export function LogoTool() {
           </p>
         </div>
         <p className={s.help}>
-          Every concept is one color and paints with the text color around it, so it works on light and dark. Start
-          monochrome; add color only once the shape holds up.
+          Every concept is one color and paints with the text color around it, so it works on light
+          and dark. Start monochrome; add color only once the shape holds up.
         </p>
         <p className={s.help}>
-          These use system fonts. Before you ship, open the SVG in a vector editor and convert the text to outlines.
+          These use system fonts. Before you ship, open the SVG in a vector editor and convert the
+          text to outlines.
         </p>
       </form>
 
@@ -125,7 +132,9 @@ export function LogoTool() {
         {concepts.length === 0 ? (
           <section className={c.empty} aria-live="polite">
             <h2 className={s.sectionTitle}>Type a name to start</h2>
-            <p className={s.help}>Use letters or numbers. You get six wordmarks and four simple marks.</p>
+            <p className={s.help}>
+              Use letters or numbers. You get six wordmarks and four simple marks.
+            </p>
           </section>
         ) : (
           <>
@@ -138,7 +147,14 @@ export function LogoTool() {
           <ExportPanel
             output={output}
             name={chosen.name}
-            extra={[{ value: 'svg', label: `${slugifyName(chosen.name)}.svg`, code: chosen.svg, language: 'svg' }]}
+            extra={[
+              {
+                value: 'svg',
+                label: `${slugifyName(chosen.name)}.svg`,
+                code: chosen.svg,
+                language: 'svg',
+              },
+            ]}
           />
         ) : null}
       </div>

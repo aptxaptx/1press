@@ -63,10 +63,18 @@ export function Checker({ tastes }: { tastes: TasteChoice[] }) {
       return;
     }
     const { result, facts } = checkCode(text, filename);
-    const meta = [KIND_LABEL[facts.kind] ?? 'Checked', facts.truncated ? 'only the first 200,000 characters were checked' : '']
+    const meta = [
+      KIND_LABEL[facts.kind] ?? 'Checked',
+      facts.truncated ? 'only the first 200,000 characters were checked' : '',
+    ]
       .filter(Boolean)
       .join('; ');
-    show({ input: { mode: 'code', code: text, filename }, result, roast: makeRoast(result, seedOf(text)), meta: `${meta}.` });
+    show({
+      input: { mode: 'code', code: text, filename },
+      result,
+      roast: makeRoast(result, seedOf(text)),
+      meta: `${meta}.`,
+    });
   }
 
   function runUrl() {
@@ -81,7 +89,12 @@ export function Checker({ tastes }: { tastes: TasteChoice[] }) {
         return;
       }
       const meta = `Checked the HTML and stylesheets of ${res.url}${res.truncated ? ', first 200,000 characters' : ''}.`;
-      show({ input: { mode: 'url', url: res.url }, result: res.result, roast: makeRoast(res.result, seedOf(res.url)), meta });
+      show({
+        input: { mode: 'url', url: res.url },
+        result: res.result,
+        roast: makeRoast(res.result, seedOf(res.url)),
+        meta,
+      });
     });
   }
 
@@ -181,7 +194,9 @@ export function Checker({ tastes }: { tastes: TasteChoice[] }) {
             placeholder="https://example.com/pricing"
             autoComplete="url"
           />
-          <p className={s.help}>Public pages only. We read the HTML and its stylesheets, not a rendered screenshot.</p>
+          <p className={s.help}>
+            Public pages only. We read the HTML and its stylesheets, not a rendered screenshot.
+          </p>
         </div>
       ),
     },
@@ -190,7 +205,15 @@ export function Checker({ tastes }: { tastes: TasteChoice[] }) {
   return (
     <div className={s.checker}>
       <form className={s.inputCard} onSubmit={onSubmit} aria-label="Taste checker" noValidate>
-        <Tabs label="Input" tabs={tabs} value={mode} onValueChange={(v) => { setMode(v as Mode); setError(''); }} />
+        <Tabs
+          label="Input"
+          tabs={tabs}
+          value={mode}
+          onValueChange={(v) => {
+            setMode(v as Mode);
+            setError('');
+          }}
+        />
         <div className={s.actions}>
           <Button type="submit" variant={checked ? 'secondary' : 'primary'} disabled={pending}>
             {pending ? 'Checking' : 'Check'}
@@ -208,7 +231,13 @@ export function Checker({ tastes }: { tastes: TasteChoice[] }) {
         ) : null}
       </form>
 
-      <div ref={resultRef} tabIndex={-1} className={s.resultWrap} role={checked ? "region" : undefined} aria-label={checked ? `Result: ${checked.result.score} out of 100` : undefined}>
+      <div
+        ref={resultRef}
+        tabIndex={-1}
+        className={s.resultWrap}
+        role={checked ? 'region' : undefined}
+        aria-label={checked ? `Result: ${checked.result.score} out of 100` : undefined}
+      >
         {checked ? (
           <CheckResult
             key={checked.run}

@@ -1,6 +1,13 @@
 'use client';
 
-import { useCallback, useDeferredValue, useEffect, useMemo, useState, type CSSProperties } from 'react';
+import {
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useState,
+  type CSSProperties,
+} from 'react';
 import { Button, useToast } from '@1press/ui';
 import {
   ICON_SETS,
@@ -20,7 +27,8 @@ const SET_IDS: IconSetId[] = ['lucide', 'phosphor', 'heroicons'];
 const SIZES = [16, 20, 24, 32] as const;
 const RESULT_LIMIT = 96;
 
-type LoadState = { status: 'loading' } | { status: 'ready'; entries: IconEntry[] } | { status: 'error' };
+type LoadState =
+  { status: 'loading' } | { status: 'ready'; entries: IconEntry[] } | { status: 'error' };
 
 async function copyText(text: string): Promise<void> {
   try {
@@ -45,7 +53,11 @@ export function IconTool() {
   const [query, setQuery] = useState('');
   const [size, setSize] = useState<number>(24);
   const [stroke, setStroke] = useState<number>(defaultStroke('lucide'));
-  const [picked, setPicked] = useState<Record<IconSetId, string[]>>({ lucide: [], phosphor: [], heroicons: [] });
+  const [picked, setPicked] = useState<Record<IconSetId, string[]>>({
+    lucide: [],
+    phosphor: [],
+    heroicons: [],
+  });
   const [cache, setCache] = useState<Partial<Record<IconSetId, IconEntry[]>>>({});
   const [failed, setFailed] = useState<IconSetId | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -76,10 +88,16 @@ export function IconTool() {
       : { status: 'loading' };
 
   const entries = state.status === 'ready' ? state.entries : null;
-  const results = useMemo(() => (entries ? searchIcons(entries, deferredQuery, RESULT_LIMIT) : []), [entries, deferredQuery]);
+  const results = useMemo(
+    () => (entries ? searchIcons(entries, deferredQuery, RESULT_LIMIT) : []),
+    [entries, deferredQuery],
+  );
   const byName = useMemo(() => new Map((entries ?? []).map((e) => [e.n, e])), [entries]);
   const chosen = picked[set];
-  const renderOpts = useMemo(() => ({ size, stroke: meta.strokeBased ? stroke : undefined }), [size, stroke, meta.strokeBased]);
+  const renderOpts = useMemo(
+    () => ({ size, stroke: meta.strokeBased ? stroke : undefined }),
+    [size, stroke, meta.strokeBased],
+  );
 
   function chooseSet(next: IconSetId) {
     setSet(next);
@@ -89,8 +107,13 @@ export function IconTool() {
   const copyIcon = useCallback(
     async (entry: IconEntry) => {
       await copyText(renderIconSvg(entry, set, renderOpts));
-      setPicked((prev) => (prev[set].includes(entry.n) ? prev : { ...prev, [set]: [...prev[set], entry.n] }));
-      toast({ title: `Copied ${entry.n} as SVG`, description: 'It is also added to your picked icons below.' });
+      setPicked((prev) =>
+        prev[set].includes(entry.n) ? prev : { ...prev, [set]: [...prev[set], entry.n] },
+      );
+      toast({
+        title: `Copied ${entry.n} as SVG`,
+        description: 'It is also added to your picked icons below.',
+      });
     },
     [set, renderOpts, toast],
   );
@@ -104,7 +127,11 @@ export function IconTool() {
     [set, size, stroke, meta.strokeBased, chosen],
   );
   const output: ToolOutput = useMemo(
-    () => ({ tool: 'icon-picker', tokens: { name: 'Icons', icons: tokens }, prompt: iconsPrompt(tokens) }),
+    () => ({
+      tool: 'icon-picker',
+      tokens: { name: 'Icons', icons: tokens },
+      prompt: iconsPrompt(tokens),
+    }),
     [tokens],
   );
   const svgBundle = useMemo(
@@ -125,7 +152,13 @@ export function IconTool() {
           <div className={s.segmented}>
             {SET_IDS.map((id) => (
               <label key={id}>
-                <input type="radio" name="icon-set" value={id} checked={set === id} onChange={() => chooseSet(id)} />
+                <input
+                  type="radio"
+                  name="icon-set"
+                  value={id}
+                  checked={set === id}
+                  onChange={() => chooseSet(id)}
+                />
                 {ICON_SETS[id].label}
               </label>
             ))}
@@ -139,7 +172,12 @@ export function IconTool() {
           <label className={s.fieldLabel} htmlFor="icon-size">
             Size
           </label>
-          <select id="icon-size" className={s.select} value={size} onChange={(e) => setSize(Number(e.target.value))}>
+          <select
+            id="icon-size"
+            className={s.select}
+            value={size}
+            onChange={(e) => setSize(Number(e.target.value))}
+          >
             {SIZES.map((px) => (
               <option key={px} value={px}>
                 {px}px
@@ -213,7 +251,11 @@ export function IconTool() {
                     ? `${results.length === RESULT_LIMIT ? `Top ${RESULT_LIMIT}` : results.length} of ${state.entries.length} icons. Press an icon to copy its SVG.`
                     : `${state.entries.length} icons. Press an icon to copy its SVG.`}
               </p>
-              <ul className={c.grid} data-testid="icon-results" style={{ '--icon-size': `${size}px` } as CSSProperties}>
+              <ul
+                className={c.grid}
+                data-testid="icon-results"
+                style={{ '--icon-size': `${size}px` } as CSSProperties}
+              >
                 {results.map((entry) => (
                   <li key={entry.n}>
                     <button
@@ -242,7 +284,9 @@ export function IconTool() {
             Picked icons
           </h2>
           {chosen.length === 0 ? (
-            <p className={s.help}>Icons you copy collect here and go into the prompt, so your AI uses the same ones.</p>
+            <p className={s.help}>
+              Icons you copy collect here and go into the prompt, so your AI uses the same ones.
+            </p>
           ) : (
             <ul className={c.picked}>
               {chosen.map((n) => {
@@ -253,13 +297,25 @@ export function IconTool() {
                       <span
                         className={c.pickGlyph}
                         aria-hidden="true"
-                        dangerouslySetInnerHTML={{ __html: renderIconSvg(entry, set, { ...renderOpts, size: 20 }) }}
+                        dangerouslySetInnerHTML={{
+                          __html: renderIconSvg(entry, set, { ...renderOpts, size: 20 }),
+                        }}
                       />
                     ) : null}
                     <span>{n}</span>
-                    <button type="button" className={c.remove} aria-label={`Remove ${n}`} onClick={() => unpick(n)}>
+                    <button
+                      type="button"
+                      className={c.remove}
+                      aria-label={`Remove ${n}`}
+                      onClick={() => unpick(n)}
+                    >
                       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-                        <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                        <path
+                          d="M4 4l8 8M12 4l-8 8"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                        />
                       </svg>
                     </button>
                   </li>
@@ -272,7 +328,11 @@ export function IconTool() {
         <ExportPanel
           output={output}
           name="Icons"
-          extra={svgBundle ? [{ value: 'svg', label: 'SVG', code: svgBundle, language: 'svg' }] : undefined}
+          extra={
+            svgBundle
+              ? [{ value: 'svg', label: 'SVG', code: svgBundle, language: 'svg' }]
+              : undefined
+          }
         />
       </div>
     </div>

@@ -48,3 +48,4 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 ## main -> engine (2026-12-11)
 - Done on main: root .gitignore now ignores only `/storage/`, so `apps/workers/src/storage/index.ts` is tracked. Main copied your current file in; merge main and commit any later edits to it.
 - [mcp] /me/keys (account pages): create API keys in the format the Rust service verifies: full key `1p_<8 alphanumeric prefix>_<base64url secret, 32 chars>`, store `prefix` and `secret_hash = hex(sha256(API_KEY_PEPPER + ":" + secret))` in public.api_keys, show the key once. The web app needs the same API_KEY_PEPPER env var as the service. Revoke sets revoked_at. Reference: services/mcp/src/auth.rs (`new_api_key`, `hash_secret`).
+- main -> all lanes (2026-12-11): main now runs `prettier --write .` after each merge and check.sh fails on any unformatted file. Run `./node_modules/.bin/prettier --write <your files>` before committing to avoid merge conflicts.

@@ -17,12 +17,22 @@ test('lists tools, searches patterns, gets one and logs an mcp pull', async ({ b
   const client = await connect(baseURL!);
   const { tools } = await client.listTools();
   const names = tools.map((t) => t.name).sort();
-  for (const n of ['search_screens', 'search_patterns', 'get_pattern', 'search_systems', 'get_system', 'get_principle']) {
+  for (const n of [
+    'search_screens',
+    'search_patterns',
+    'get_pattern',
+    'search_systems',
+    'get_system',
+    'get_principle',
+  ]) {
     expect(names).toContain(n);
   }
   for (const t of tools) expect(t.annotations?.readOnlyHint, t.name).toBe(true);
 
-  const search = await client.callTool({ name: 'search_patterns', arguments: { query: 'pricing page with yearly toggle' } });
+  const search = await client.callTool({
+    name: 'search_patterns',
+    arguments: { query: 'pricing page with yearly toggle' },
+  });
   expect(search.isError).toBeFalsy();
   const items = (search.structuredContent as { items: { slug: string }[] }).items;
   expect(items.length).toBeGreaterThan(0);
@@ -34,15 +44,23 @@ test('lists tools, searches patterns, gets one and logs an mcp pull', async ({ b
   expect(body).toContain('## Why it works');
   expect(body).toContain(`https://1press.test/p/${slug}`);
 
-  const sys = await client.callTool({ name: 'get_system', arguments: { id: 'linear-inspired', format: 'claude-md' } });
+  const sys = await client.callTool({
+    name: 'get_system',
+    arguments: { id: 'linear-inspired', format: 'claude-md' },
+  });
   expect(textOf(sys)).toContain('1press');
   await client.close();
 
-  const admin = process.env.TEST_DATABASE_ADMIN_URL || 'postgres://postgres@127.0.0.1:54322/postgres';
+  const admin =
+    process.env.TEST_DATABASE_ADMIN_URL || 'postgres://postgres@127.0.0.1:54322/postgres';
   const url = admin.replace(/\/[^/]*$/, '/onepress_mcp_e2e');
   const count = () =>
     Number(
-      execFileSync('psql', [url, '-Atc', "select count(*) from pulls where source = 'mcp' and client = 'claude-code'"])
+      execFileSync('psql', [
+        url,
+        '-Atc',
+        "select count(*) from pulls where source = 'mcp' and client = 'claude-code'",
+      ])
         .toString()
         .trim(),
     );

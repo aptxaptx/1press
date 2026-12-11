@@ -15,8 +15,10 @@ export async function insertCheck(row: {
   roast: Roast;
 }): Promise<string | null> {
   const claims = row.userId ? userClaims(row.userId) : anonClaims;
-  const rows = await as(claims, (sql) =>
-    sql`insert into public.checks (user_id, input_hash, score, marks, roast, public)
+  const rows = await as(
+    claims,
+    (sql) =>
+      sql`insert into public.checks (user_id, input_hash, score, marks, roast, public)
         values (${row.userId}, ${row.inputHash}, ${row.result.score}, ${sql.json(JSON.parse(JSON.stringify(row.result.marks)))}, ${JSON.stringify(row.roast)}, true)
         returning id`,
   );
@@ -35,13 +37,21 @@ export interface SharedCheck {
 export async function readSharedCheck(id: string): Promise<SharedCheck | null> {
   if (!UUID_RE.test(id)) return null;
   try {
-    const rows = await as(anonClaims, (sql) =>
-      sql`select id, score, marks, roast, created_at from public.checks where id = ${id} and public = true`,
+    const rows = await as(
+      anonClaims,
+      (sql) =>
+        sql`select id, score, marks, roast, created_at from public.checks where id = ${id} and public = true`,
     );
     const r = rows[0];
     if (!r) return null;
-    const created = r.created_at instanceof Date ? r.created_at.toISOString() : String(r.created_at ?? '');
-    return { id: String(r.id), result: storedResult(r.score, r.marks), roast: cleanRoast(r.roast), createdAt: created };
+    const created =
+      r.created_at instanceof Date ? r.created_at.toISOString() : String(r.created_at ?? '');
+    return {
+      id: String(r.id),
+      result: storedResult(r.score, r.marks),
+      roast: cleanRoast(r.roast),
+      createdAt: created,
+    };
   } catch {
     return null;
   }

@@ -9,7 +9,8 @@ const buckets = new Map<string, number[]>();
 
 export async function visitorKey(): Promise<string> {
   const h = await headers();
-  const ip = (h.get('x-forwarded-for') ?? '').split(',')[0]?.trim() || h.get('x-real-ip') || 'local';
+  const ip =
+    (h.get('x-forwarded-for') ?? '').split(',')[0]?.trim() || h.get('x-real-ip') || 'local';
   return createHash('sha256').update(ip).digest('hex').slice(0, 24);
 }
 

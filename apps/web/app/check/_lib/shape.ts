@@ -21,7 +21,9 @@ export function seedOf(text: string): number {
 }
 
 export function groupBySeverity(marks: Mark[]): { id: Severity; label: string; marks: Mark[] }[] {
-  return SEVERITIES.map((s) => ({ ...s, marks: marks.filter((m) => m.severity === s.id) })).filter((g) => g.marks.length);
+  return SEVERITIES.map((s) => ({ ...s, marks: marks.filter((m) => m.severity === s.id) })).filter(
+    (g) => g.marks.length,
+  );
 }
 
 /** A short verdict for the score. */
@@ -55,7 +57,12 @@ export function cleanMarks(raw: unknown): Mark[] {
       detail: str(r.detail, 600),
       fix: str(r.fix, 600),
       learn: /^[a-z0-9-]+\/[a-z0-9-]+$/.test(learn) ? learn : '',
-      evidence: Array.isArray(r.evidence) ? r.evidence.slice(0, 6).map((e) => str(e, 200)).filter(Boolean) : undefined,
+      evidence: Array.isArray(r.evidence)
+        ? r.evidence
+            .slice(0, 6)
+            .map((e) => str(e, 200))
+            .filter(Boolean)
+        : undefined,
     });
   }
   return out;
@@ -77,7 +84,11 @@ export function cleanRoast(raw: unknown): Roast | null {
 /** Rebuild a TasteResult from stored columns. Per-rule sub-scores are not stored. */
 export function storedResult(score: unknown, marks: unknown): TasteResult {
   const n = Math.round(Number(score));
-  return { score: Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 0, marks: cleanMarks(marks), rules: {} };
+  return {
+    score: Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 0,
+    marks: cleanMarks(marks),
+    rules: {},
+  };
 }
 
 /** Where a mark's lesson lives: Mark.learn is a lesson key, else the rule id as a principle slug. */

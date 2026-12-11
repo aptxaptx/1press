@@ -205,7 +205,9 @@ export default async function DnaPage({ params }: Params) {
             {row.score ?? '–'}
             <span>/100</span>
           </p>
-          {row.score !== null ? <p className={styles.muted}>{scoreVerdict(row.score, false)}</p> : null}
+          {row.score !== null ? (
+            <p className={styles.muted}>{scoreVerdict(row.score, false)}</p>
+          ) : null}
           <a href="/standard" className={styles.inline}>
             How we score
           </a>
