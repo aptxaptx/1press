@@ -35,6 +35,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@1press/community':
+        specifier: workspace:*
+        version: link:../../packages/community
       '@1press/db':
         specifier: workspace:*
         version: link:../../packages/db
@@ -145,6 +148,19 @@ importers:
       '@types/node':
         specifier: ^22.10.2
         version: 22.20.8
+
+  packages/community:
+    dependencies:
+      '@1press/db':
+        specifier: workspace:*
+        version: link:../db
+    devDependencies:
+      '@types/node':
+        specifier: ^22.10.2
+        version: 22.20.8
+      postgres:
+        specifier: ^3.4.5
+        version: 3.4.11
 
   packages/db:
     dependencies:
