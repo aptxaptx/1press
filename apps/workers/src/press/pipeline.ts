@@ -267,7 +267,7 @@ export async function runPress(row: PressRow, opts: RunOptions = {}): Promise<Pr
         progress = progress || jsonb_build_array(jsonb_build_object('status', 'done', 'at', now()))
       where id = ${row.id}`;
     lap('total');
-    log('done', { id: row.id, score: result.score, marks: marks.length, mode, taste: taste.id, ...timings });
+    log('done', { id: row.id, ms: timings, score: result.score, marks: marks.length, mode, taste: taste.id });
     return { id: row.id, status: 'done', timings };
   } catch (err) {
     const { message, retryable } = friendlyError(err);

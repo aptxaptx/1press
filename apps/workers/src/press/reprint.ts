@@ -3,7 +3,7 @@
  * taste. The template renderer is deterministic and needs no model; when ANTHROPIC_API_KEY is
  * set and the budget allows, Claude writes the HTML instead and we sanitize it, falling back to
  * the template on any error. Either way: no images, no logos (the name is a text wordmark), no
- * external assets, and a fixed "inspired by" label.
+ * external assets, and an "inspired by" label after the footer.
  */
 import type { Sql } from '@1press/db';
 import type { OutlineAction, OutlineSection, PressOutline, Taste } from '@1press/taste/press/index';
@@ -119,13 +119,12 @@ section + section { border-top: 1px solid var(--line); }
 .foot ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .foot .wordmark { font-size: var(--fs-body); color: var(--ink); }
-.label { position: fixed; right: 16px; bottom: 16px; margin: 0; padding: 6px 12px; font-size: 12px; line-height: 1.4; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+.label { display: block; width: fit-content; margin: 24px auto; padding: 6px 12px; font-size: 12px; line-height: 1.4; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
   section { padding: calc(var(--section) * 0.6) 0; }
   .hero { padding: calc(var(--section) * 0.7) 0 calc(var(--section) * 0.6); }
   .top nav { display: none; }
-  .label { left: 12px; right: 12px; bottom: 12px; border-radius: 12px; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 `.trim();
@@ -279,7 +278,7 @@ export function sanitizeHtml(html: string): string {
 /** Ensure the inspired-by label is present in model-written HTML. */
 export function ensureLabel(html: string, taste: Taste): string {
   if (html.includes(reprintLabel(taste))) return html;
-  const label = `<p style="position:fixed;right:16px;bottom:16px;margin:0;padding:6px 12px;font-size:12px;border-radius:999px;background:${taste.tokens.color[taste.tokens.scheme].surface};color:${taste.tokens.color[taste.tokens.scheme].muted};border:1px solid ${taste.tokens.color[taste.tokens.scheme].line}">${e(reprintLabel(taste))}</p>`;
+  const label = `<p style="display:block;width:fit-content;margin:24px auto;padding:6px 12px;font-size:12px;border-radius:999px;background:${taste.tokens.color[taste.tokens.scheme].surface};color:${taste.tokens.color[taste.tokens.scheme].muted};border:1px solid ${taste.tokens.color[taste.tokens.scheme].line}">${e(reprintLabel(taste))}</p>`;
   return /<\/body>/i.test(html) ? html.replace(/<\/body>/i, `${label}</body>`) : html + label;
 }
 
@@ -318,7 +317,7 @@ export async function generateReprint(
       content: `Taste: ${taste.label} (${taste.summary})
 Tokens (scheme ${taste.tokens.scheme}): ${JSON.stringify(taste.tokens)}
 Outline: ${JSON.stringify(outline)}
-Add this exact line as a small fixed label at the bottom right: "${reprintLabel(taste)}"`,
+Add this exact line as a small label in the page flow after the footer (never position: fixed): "${reprintLabel(taste)}"`,
     });
     const match = reply.text.match(/<!doctype html[\s\S]*<\/html>/i) ?? reply.text.match(/<html[\s\S]*<\/html>/i);
     if (!match) throw new Error('no HTML document in reply');

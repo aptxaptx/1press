@@ -79,13 +79,12 @@ section + section { border-top: 1px solid var(--line); }
 .foot ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .foot .wordmark { font-size: var(--fs-body); color: var(--ink); }
-.label { position: fixed; right: 16px; bottom: 16px; margin: 0; padding: 6px 12px; font-size: 12px; line-height: 1.4; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
+.label { display: block; width: fit-content; margin: 24px auto; padding: 6px 12px; font-size: 12px; line-height: 1.4; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); }
 @media (max-width: 640px) {
   .wrap { padding: 0 20px; }
   section { padding: calc(var(--section) * 0.6) 0; }
   .hero { padding: calc(var(--section) * 0.7) 0 calc(var(--section) * 0.6); }
   .top nav { display: none; }
-  .label { left: 12px; right: 12px; bottom: 12px; border-radius: 12px; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
