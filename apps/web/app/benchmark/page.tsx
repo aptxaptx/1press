@@ -24,7 +24,7 @@ export default async function BenchmarkPage() {
   const votes = voting ? await votesSoFar(voting.month) : 0;
 
   return (
-    <main className={s.page}>
+    <div className={s.page}>
       <header className={s.header}>
         <h1 className={s.title}>AI taste leaderboard</h1>
         <p className={s.lede}>
@@ -119,6 +119,6 @@ export default async function BenchmarkPage() {
           </ul>
         </section>
       ) : null}
-    </main>
+    </div>
   );
 }

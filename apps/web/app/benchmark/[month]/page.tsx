@@ -65,7 +65,7 @@ export default async function MonthReport({ params }: { params: Promise<{ month:
     ],
   };
   return (
-    <main className={s.page}>
+    <div className={s.page}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
@@ -105,6 +105,6 @@ export default async function MonthReport({ params }: { params: Promise<{ month:
           </a>
         </div>
       </article>
-    </main>
+    </div>
   );
 }

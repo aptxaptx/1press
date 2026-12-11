@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { BeforeAfter } from '@/components/press/BeforeAfter';
 import { CopyPrompt, CopyText } from '@/components/press/CopyPrompt';
-import { LaneHeader } from '@/components/press/LaneHeader';
 import { Marks } from '@/components/press/Marks';
 import { ProgressStage } from '@/components/press/ProgressStage';
 import { TasteTokensView } from '@/components/press/TasteTokensView';
@@ -77,13 +76,12 @@ export default async function ResultPage({ params }: Params) {
   if (row.status !== 'done') {
     return (
       <>
-        <LaneHeader />
-        <main className={styles.page}>
+        <div className={styles.page}>
           <header className={styles.header}>
             <h1 className={styles.title}>Pressing {view.subject}</h1>
           </header>
           <ProgressStage id={row.id} status={row.status} retryHref={retryHref} />
-        </main>
+        </div>
       </>
     );
   }
@@ -97,8 +95,7 @@ export default async function ResultPage({ params }: Params) {
 
   return (
     <>
-      <LaneHeader />
-      <main className={styles.page}>
+      <div className={styles.page}>
         <header className={styles.header}>
           <h1 className={styles.title}>{view.title}</h1>
           <p className={styles.meta}>
@@ -239,7 +236,7 @@ export default async function ResultPage({ params }: Params) {
             </p>
           ) : null}
         </section>
-      </main>
+      </div>
     </>
   );
 }

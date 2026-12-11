@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { SURPRISE_ID, getBuiltinTaste, type Taste } from '@1press/taste/press/index';
 import { checkPressLimit } from '@1press/taste/press/limits';
-import { LaneHeader } from '@/components/press/LaneHeader';
 import { PressForm, type TasteOption } from '@/components/press/PressForm';
 import { LIMIT_COPY } from '@/lib/press/copy';
 import { countPressesToday } from '@/lib/press/store';
@@ -65,8 +64,7 @@ export default async function PressPage({
 
   return (
     <>
-      <LaneHeader current="press" />
-      <main className={styles.page}>
+      <div className={styles.page}>
         <div className={styles.intro}>
           <h1 className={styles.title}>Press my app</h1>
           <p className={styles.lede}>
@@ -89,7 +87,7 @@ export default async function PressPage({
           Public sites only. Reprints are inspired by each taste and never reuse logos. Results are
           public and shareable unless you choose otherwise.
         </p>
-      </main>
+      </div>
     </>
   );
 }

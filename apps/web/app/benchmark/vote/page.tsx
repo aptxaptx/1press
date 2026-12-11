@@ -82,7 +82,7 @@ export default async function VotePage() {
     }
   }
   return (
-    <main className={s.page}>
+    <div className={s.page}>
       <header className={s.header}>
         <h1 className={s.title}>Vote blind</h1>
         <p className={s.lede}>
@@ -91,6 +91,6 @@ export default async function VotePage() {
         </p>
       </header>
       {body}
-    </main>
+    </div>
   );
 }

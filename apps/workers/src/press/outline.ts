@@ -52,7 +52,6 @@ const MEDIA_TAGS = new Set([
 ]);
 const SKIP_TAGS = new Set(['script', 'style', 'noscript', 'template', 'head', 'meta', 'link']);
 const BRAND = /logo|brand|wordmark/i;
-const HEADING = /^h[1-6]$/;
 const URL_IN_TEXT = /\b(?:https?:\/\/|www\.)\S+/gi;
 const PRICE = /([$€£¥]\s?\d[\d,.]*|\d[\d,.]*\s?(?:USD|EUR|GBP)|\bfree\b)/i;
 
@@ -77,7 +76,7 @@ export function prune(n: SnapNode): SnapNode | null {
 
 export function stripEmoji(s: string): string {
   return s
-    .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍⃣]/gu, '')
+    .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}]|\u{FE0F}|\u{200D}|\u{20E3}/gu, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
