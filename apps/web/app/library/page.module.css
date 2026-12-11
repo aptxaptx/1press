@@ -1,26 +1,30 @@
 .head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-2) var(--space-6);
-  padding-top: var(--space-10);
+  padding: var(--space-16) 0 var(--space-6);
 }
 
 .title {
-  font-size: var(--text-5);
+  font-size: clamp(36px, 4.4vw, 56px);
+  font-weight: 650;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
 }
 
 .count {
   margin: 0;
   color: var(--muted);
+  font-size: 15px;
 }
 
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin: calc(var(--space-4) * -1) 0 var(--space-8);
+  margin: 0 0 var(--space-6);
   padding: 0;
   list-style: none;
 }
@@ -32,13 +36,16 @@
   min-height: var(--target);
   padding: 0 var(--space-4);
   border-radius: var(--radius-pill);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
+  background: var(--ink);
+  color: var(--canvas);
+  font-size: 15px;
+  font-weight: 500;
   text-decoration: none;
 }
 
 .chip:hover {
-  text-decoration: underline;
+  color: var(--canvas);
+  opacity: 0.86;
 }
 
 .swatch {

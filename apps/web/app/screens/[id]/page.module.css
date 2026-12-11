@@ -12,42 +12,50 @@
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
-  gap: var(--space-10);
+  grid-template-columns: minmax(0, 1.7fr) minmax(340px, 1fr);
+  gap: var(--space-12);
   align-items: start;
 }
 
 .media {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-4));
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   min-width: 0;
 }
 
+/* Grey segmented pill for sizes and themes, like the iOS / Web / Site switch. */
 .variants {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: var(--space-1);
+  justify-self: start;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 24px;
+  background: var(--surface-sunk);
 }
 
 .variant {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  padding: 0 var(--space-3);
+  padding: 0 14px;
   border-radius: var(--radius-pill);
   color: var(--muted);
-  font-size: var(--text-1);
+  font-size: 15px;
+  font-weight: 500;
   text-decoration: none;
 }
 
 .variant:hover {
   color: var(--ink);
-  background: var(--surface-sunk);
 }
 
 .variant[aria-current='page'] {
-  background: var(--accent-soft);
-  color: var(--accent-ink);
+  background: var(--canvas);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
 }
 
 .aside {
@@ -62,13 +70,17 @@
 }
 
 .title {
-  font-size: var(--text-5);
+  font-size: clamp(32px, 3.2vw, 44px);
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
 }
 
 .summary {
   margin: 0;
-  font-size: var(--text-3);
-  line-height: 1.45;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
 }
 
 .credit,
@@ -82,21 +94,32 @@
   font-weight: var(--weight-strong);
 }
 
+/* Metadata pairs: small grey label over the value, as on the reference app page. */
 .facts {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--space-2) var(--space-6);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
   margin: 0;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--line);
+  padding: var(--space-6) 0 0;
+}
+
+.facts > div {
+  display: grid;
+  gap: 2px;
 }
 
 .facts dt {
   color: var(--muted);
+  font-size: 14px;
 }
 
 .facts dd {
   margin: 0;
+  font-weight: 500;
+}
+
+.facts dd a {
+  text-decoration: none;
 }
 
 .block {
@@ -106,8 +129,9 @@
 
 .h {
   font-family: var(--font-body);
-  font-size: var(--text-1);
-  font-weight: var(--weight-strong);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
   color: var(--muted);
 }
 
@@ -131,9 +155,9 @@
   align-items: center;
   gap: var(--space-2);
   min-height: var(--target);
-  padding: 0 var(--space-3) 0 var(--space-2);
-  border: 1px solid var(--line);
+  padding: 0 14px 0 8px;
   border-radius: var(--radius-pill);
+  background: var(--surface-sunk);
   color: var(--ink);
   text-decoration: none;
 }
@@ -141,7 +165,7 @@
 .color span {
   width: 22px;
   height: 22px;
-  border: 1px solid var(--line);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
   border-radius: 50%;
 }
 
@@ -151,7 +175,7 @@
 }
 
 .color:hover {
-  border-color: var(--accent);
+  background: var(--surface-hover);
 }
 
 .muted {
@@ -174,16 +198,22 @@
 }
 
 .related {
-  padding: var(--space-16) 0;
+  padding: var(--space-20) 0 var(--space-8);
 }
 
 .h2 {
   margin-bottom: var(--space-6);
-  font-size: var(--text-4);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 @media (max-width: 960px) {
   .layout {
     grid-template-columns: 1fr;
+  }
+
+  .media {
+    position: static;
   }
 }

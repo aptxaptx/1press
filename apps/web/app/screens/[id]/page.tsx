@@ -182,37 +182,43 @@ export default async function ScreenPage({ params }: Props) {
           />
 
           <dl className={s.facts}>
-            <dt>Platform</dt>
-            <dd>
-              <Link href={`/library?platform=${sc.platform}`}>
-                {sc.platform === 'web' ? 'Web' : sc.platform === 'ios' ? 'iOS' : 'Android'}
-              </Link>
-              {sc.viewport ? ` · ${sc.viewport}px` : ''}
-            </dd>
-            <dt>Theme</dt>
-            <dd>
-              <Link href={`/library?theme=${sc.theme}`}>
-                {sc.theme === 'dark' ? 'Dark' : 'Light'}
-              </Link>
-            </dd>
+            <div>
+              <dt>Platform</dt>
+              <dd>
+                <Link href={`/library?platform=${sc.platform}`}>
+                  {sc.platform === 'web' ? 'Web' : sc.platform === 'ios' ? 'iOS' : 'Android'}
+                </Link>
+                {sc.viewport ? ` · ${sc.viewport}px` : ''}
+              </dd>
+            </div>
+            <div>
+              <dt>Theme</dt>
+              <dd>
+                <Link href={`/library?theme=${sc.theme}`}>
+                  {sc.theme === 'dark' ? 'Dark' : 'Light'}
+                </Link>
+              </dd>
+            </div>
             {sc.tasteScore != null && (
-              <>
+              <div>
                 <dt>Taste score</dt>
                 <dd>
                   {sc.tasteScore} <Link href="/standard">of 100</Link>
                 </dd>
-              </>
+              </div>
             )}
-            <dt>Captured</dt>
-            <dd>
-              <time dateTime={sc.capturedAt}>
-                {new Date(sc.capturedAt).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'short',
-                  day: 'numeric',
-                })}
-              </time>
-            </dd>
+            <div>
+              <dt>Captured</dt>
+              <dd>
+                <time dateTime={sc.capturedAt}>
+                  {new Date(sc.capturedAt).toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                  })}
+                </time>
+              </dd>
+            </div>
           </dl>
 
           {sc.colors.length > 0 && (

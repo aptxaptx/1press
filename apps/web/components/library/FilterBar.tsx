@@ -50,8 +50,58 @@ export function FilterBar({ query, facets }: { query: LibraryQuery; facets: Face
     </label>
   );
 
+  const sorts = (Object.keys(SORT_LABELS) as Sort[]).filter((k) => k !== 'relevance' || query.q);
+
   return (
-    <div className={s.bar} aria-busy={pending}>
+    <div className={s.wrap} aria-busy={pending}>
+      <div className={s.bar}>
+        <div className={s.tabs} role="group" aria-label="Sort">
+          {sorts.map((k) => (
+            <button
+              key={k}
+              type="button"
+              className={s.tab}
+              aria-pressed={query.sort === k}
+              onClick={() => go({ sort: k })}
+            >
+              {SORT_LABELS[k]}
+            </button>
+          ))}
+        </div>
+        <div className={s.view}>
+          <fieldset className={s.segment}>
+            <legend className="visually-hidden">Theme</legend>
+            {([null, 'light', 'dark'] as const).map((t) => (
+              <button
+                key={t ?? 'auto'}
+                type="button"
+                aria-pressed={(query.theme ?? null) === t}
+                title={t === null ? 'Light where captured, otherwise dark' : undefined}
+                onClick={() => go({ theme: t })}
+              >
+                {t === null ? 'Auto' : t === 'light' ? 'Light' : 'Dark'}
+              </button>
+            ))}
+          </fieldset>
+          <fieldset className={s.segment}>
+            <legend className="visually-hidden">Group</legend>
+            <button
+              type="button"
+              aria-pressed={query.group === 'none'}
+              onClick={() => go({ group: 'none' })}
+            >
+              All
+            </button>
+            <button
+              type="button"
+              aria-pressed={query.group === 'app'}
+              onClick={() => go({ group: 'app' })}
+            >
+              By app
+            </button>
+          </fieldset>
+        </div>
+      </div>
       <div className={s.fields}>
         {SELECTS.map((f) => select(f.key, f.label, f.any, facets[f.key]))}
         <label className={`${s.field} ${s.colorField}`} data-active={Boolean(query.color)}>
@@ -69,55 +119,6 @@ export function FilterBar({ query, facets }: { query: LibraryQuery; facets: Face
             aria-label="Filter by color"
           />
         </label>
-      </div>
-      <div className={s.view}>
-        <label className={s.field}>
-          <select
-            aria-label="Sort"
-            className={s.select}
-            value={query.sort}
-            onChange={(e) => go({ sort: e.target.value as Sort })}
-          >
-            {(Object.keys(SORT_LABELS) as Sort[])
-              .filter((k) => k !== 'relevance' || query.q)
-              .map((k) => (
-                <option key={k} value={k}>
-                  {SORT_LABELS[k]}
-                </option>
-              ))}
-          </select>
-        </label>
-        <fieldset className={s.toggle}>
-          <legend className="visually-hidden">Theme</legend>
-          {([null, 'light', 'dark'] as const).map((t) => (
-            <button
-              key={t ?? 'auto'}
-              type="button"
-              aria-pressed={(query.theme ?? null) === t}
-              title={t === null ? 'Light where captured, otherwise dark' : undefined}
-              onClick={() => go({ theme: t })}
-            >
-              {t === null ? 'Auto' : t === 'light' ? 'Light' : 'Dark'}
-            </button>
-          ))}
-        </fieldset>
-        <fieldset className={s.toggle}>
-          <legend className="visually-hidden">Group</legend>
-          <button
-            type="button"
-            aria-pressed={query.group === 'none'}
-            onClick={() => go({ group: 'none' })}
-          >
-            All
-          </button>
-          <button
-            type="button"
-            aria-pressed={query.group === 'app'}
-            onClick={() => go({ group: 'app' })}
-          >
-            By app
-          </button>
-        </fieldset>
       </div>
     </div>
   );

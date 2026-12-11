@@ -1,28 +1,25 @@
+/* Grey tile, no border, no shadow: the same mat the library cards sit on (section 43). */
 .card {
   position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background: var(--surface-sunk);
+  border: 0;
   border-radius: var(--radius-card);
   overflow: hidden;
 }
 
 .padded {
-  padding: var(--space-6);
+  padding: var(--space-8);
 }
 
 .interactive {
-  transition:
-    border-color var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .interactive:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-lift);
-  transform: translateY(-2px);
+  background: var(--surface-hover);
 }
 
 .interactive:focus-within {
-  border-color: var(--ink);
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }

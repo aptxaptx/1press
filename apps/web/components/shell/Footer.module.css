@@ -54,6 +54,7 @@
 }
 
 .base {
+  width: calc(100% - 2 * var(--gutter));
   max-width: calc(var(--max-width) - 2 * var(--gutter));
   margin: 0 auto;
   padding: var(--space-6) 0 var(--space-10);

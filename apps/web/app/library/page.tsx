@@ -57,7 +57,7 @@ export default async function LibraryPage({ searchParams }: Props) {
       <header className={s.head}>
         <h1 className={s.title}>{heading(query, facets)}</h1>
         <p className={s.count} aria-live="polite">
-          {page.total} {page.total === 1 ? 'screen' : 'screens'}
+          Showing {page.total.toLocaleString('en-US')} {page.total === 1 ? 'screen' : 'screens'}
           {filters.length > 0 && (
             <>
               {' · '}
