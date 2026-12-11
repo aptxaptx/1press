@@ -202,7 +202,13 @@ pub async fn register(
     peer: Peer,
     body: Option<Json<RegisterBody>>,
 ) -> Response {
-    if let Some(r) = limited(&st, &headers, peer.map(|p| (p.0).0.ip()), "oauth-register", 20) {
+    if let Some(r) = limited(
+        &st,
+        &headers,
+        peer.map(|p| (p.0).0.ip()),
+        "oauth-register",
+        20,
+    ) {
         return r;
     }
     let Some(Json(b)) = body else {
@@ -888,6 +894,20 @@ pub async fn revoke(
         .await;
     }
     (StatusCode::OK, [(header::CACHE_CONTROL, "no-store")]).into_response()
+}
+
+/// Delete expired codes and tokens (hourly from main). Refresh tokens live 30 days.
+pub async fn prune(db: &sqlx::PgPool) -> u64 {
+    match sqlx::query("delete from public.oauth_tokens where expires_at < now() - interval '1 day'")
+        .execute(db)
+        .await
+    {
+        Ok(r) => r.rows_affected(),
+        Err(e) => {
+            tracing::warn!(error = %e, "oauth prune failed");
+            0
+        }
+    }
 }
 
 #[cfg(test)]

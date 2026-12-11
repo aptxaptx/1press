@@ -33,7 +33,9 @@ use crate::{
 pub const INSTRUCTIONS: &str = "1press is a free library of great real-world UI. Use it when building or restyling an interface: \
 search_patterns for curated, explained examples; search_screens for the wider library; get_pattern for tokens, why it works and a ready prompt; \
 search_systems and get_system for a whole design system in CSS, Tailwind, shadcn, W3C JSON, React Native, Figma, CLAUDE.md or .cursorrules; \
-get_principle to explain a design principle. Follow the taste standard: one primary action per screen, about 4 type sizes and 2 weights, \
+get_my_system for the signed-in member's own system; get_principle to explain a design principle; check_taste to score UI code and get a fix prompt; \
+press to score a live page and reprint it in a chosen taste (it publishes a result and uses a free daily press, so confirm with the user first). \
+Follow the taste standard: one primary action per screen, about 4 type sizes and 2 weights, \
 one accent color, a 4px spacing grid, real copy, 4.5:1 contrast, 44px targets. Always keep the credit line from results when you use them.";
 
 #[derive(Debug, Deserialize, JsonSchema)]
