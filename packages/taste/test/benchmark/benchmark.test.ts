@@ -151,3 +151,28 @@ describe('schedule', () => {
     });
   });
 });
+
+describe('report', () => {
+  it('writes a plain summary from the numbers and labels pilots', async () => {
+    const { buildReport, monthName } = await import('../../src/benchmark/report');
+    const runs: RunRef[] = [
+      { id: 'w', model: 'Claude Opus 5.5', with1press: true, briefSlug: 'pricing' },
+      { id: 'n', model: 'Claude Opus 5.5', with1press: false, briefSlug: 'pricing' },
+    ];
+    const votes: VoteRef[] = [
+      { runA: 'w', runB: 'n', choice: 'w' },
+      { runA: 'n', runB: 'w', choice: 'w' },
+      { runA: 'w', runB: 'n', choice: 'n' },
+      { runA: 'w', runB: 'n', choice: 'w' },
+    ];
+    const r = buildReport('2026-12', leaderboard(runs, votes), { isPilot: true, briefs: 20 });
+    expect(monthName('2026-12')).toBe('December 2026');
+    expect(r.title).toBe('1press benchmark, December 2026 (curator pilot)');
+    expect(r.summary).toContain('won 75% of 4 blind head-to-head votes');
+    expect(r.body).toContain('curator pilot');
+    expect(r.body).not.toMatch(/\p{Extended_Pictographic}|amazing|incredible/iu);
+    expect(
+      buildReport('2026-12', leaderboard(runs, []), { isPilot: false, briefs: 20 }).summary,
+    ).toMatch(/No head-to-head votes/);
+  });
+});
