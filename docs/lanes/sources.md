@@ -12,7 +12,7 @@ Worktree ~/1press-lanes/sources, branch lane/sources, port 3007. Spec: CLAUDE.md
 - [x] S-06 Dedupe (perceptual hash + URL) and ranking
 - [x] S-07 `/sources` and `/sources/[provider]` pages
 - [x] S-08 `/api/sources` JSON for status; request MCP provider field via requests.md
-- [ ] S-09 Vitest + self-check on changed packages
+- [x] S-09 Vitest + self-check on changed packages
 - [ ] S-10 Lane gate notes + `docs/lanes/sources.DONE`
 
 ## Next steps
