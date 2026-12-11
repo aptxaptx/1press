@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  claimDomain,
   checkDnsProof,
   claimToken,
   domainOf,
@@ -79,5 +80,15 @@ describe('claim proofs', () => {
     expect(failed).toMatchObject({ ok: false, records: [], error: 'ENOTFOUND' });
     expect((await checkDnsProof('localhost', token, resolver({}))).error).toBe('invalid domain');
     expect((await checkDnsProof('x.dev', 'nope', resolver({}))).error).toBe('invalid token');
+  });
+});
+
+describe('claimDomain', () => {
+  it('proves the credit domain when the app lives on it, else the app host', () => {
+    expect(claimDomain('https://app.linear.app/inbox', 'https://linear.app')).toBe('linear.app');
+    expect(claimDomain('https://www.stripe.com', 'https://stripe.com')).toBe('stripe.com');
+    expect(claimDomain('https://app.acme.dev', 'https://evil.dev')).toBe('app.acme.dev');
+    expect(claimDomain('https://app.acme.dev', null)).toBe('app.acme.dev');
+    expect(claimDomain('not a url', null)).toBeNull();
   });
 });

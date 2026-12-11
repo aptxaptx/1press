@@ -34,6 +34,16 @@ describe('notification copy', () => {
     expect(notificationLink('new_follower', { handle: 'ann' })).toBe('/@ann');
     expect(notificationLink('pull_milestone')).toBe('/studio');
   });
+
+  it('links system review outcomes to the system or its editor', () => {
+    expect(notificationLink('pattern_approved', { itemType: 'system', slug: 'calm' })).toBe(
+      '/s/calm',
+    );
+    expect(notificationLink('pattern_changes', { itemType: 'system', itemId: 'abc' })).toBe(
+      '/studio/systems/edit/abc',
+    );
+    expect(notificationLink('pattern_changes', { itemId: 'abc' })).toBe('/studio/abc');
+  });
 });
 
 describe('email decisions', () => {

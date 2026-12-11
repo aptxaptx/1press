@@ -59,6 +59,19 @@ export interface ClaimApprovedData {
   domain?: string;
 }
 
+export interface PatternReviewData {
+  decision: 'approved' | 'changes' | 'rejected';
+  itemTitle: string;
+  /** Pattern id, for the studio link when changes are requested or it was rejected. */
+  patternId: string;
+  /** Public slug, for the link once approved. */
+  slug?: string;
+  /** Curator's note. */
+  reason?: string;
+  /** 'system' for design systems; patterns by default. */
+  itemType?: 'pattern' | 'system';
+}
+
 export interface BenchmarkData {
   /** e.g. "November 2026" */
   month: string;
@@ -78,6 +91,7 @@ export interface EmailDataMap {
   creator_approved: ApprovedData;
   featured: FeaturedData;
   claim_approved: ClaimApprovedData;
+  pattern_review: PatternReviewData;
   benchmark: BenchmarkData;
 }
 
@@ -93,6 +107,7 @@ export const EMAIL_TEMPLATE_KINDS: EmailKind[] = [
   'creator_approved',
   'featured',
   'claim_approved',
+  'pattern_review',
   'benchmark',
 ];
 
@@ -237,6 +252,49 @@ const builders: { [K in EmailKind]: Builder<K> } = {
     cta: { label: 'Open the studio', url: link('/studio') },
     reason: 'You get this because you claimed work on 1press.',
   }),
+  pattern_review: (d, link) => {
+    const title = oneLine(d.itemTitle);
+    const reason = d.reason ? truncate(d.reason, 400) : '';
+    const sys = d.itemType === 'system';
+    const noun = sys ? 'design system' : 'pattern';
+    const editUrl = sys
+      ? `/studio/systems/edit/${seg(d.patternId)}`
+      : `/studio/${seg(d.patternId)}`;
+    if (d.decision === 'approved') {
+      return {
+        subject: `${title} is published on 1press`,
+        preheader: `A curator approved your ${noun}.`,
+        headline: `${title} is published`,
+        paragraphs: [
+          `A curator approved ${title}. ${sys ? 'It is now public' : 'It is now in the library'}, and every pull credits you.`,
+        ],
+        cta: {
+          label: `See the ${noun}`,
+          url: link(d.slug ? `${sys ? '/s/' : '/p/'}${seg(d.slug)}` : editUrl),
+        },
+        reason: 'You get this because you submitted work for review on 1press.',
+      };
+    }
+    const changes = d.decision === 'changes';
+    return {
+      subject: changes ? `Changes requested on ${title}` : `${title} was not approved`,
+      preheader: changes
+        ? `A curator left a note on your ${noun}.`
+        : `A curator reviewed your ${noun}.`,
+      headline: changes ? 'A curator asked for changes' : `Your ${noun} was not approved`,
+      paragraphs: [
+        changes
+          ? `A curator reviewed ${title} and asked for a few changes before it can be published.`
+          : `A curator reviewed ${title} against the taste standard and did not approve it this time.`,
+      ],
+      ...(reason ? { quote: reason } : {}),
+      cta: {
+        label: changes ? `Edit the ${noun}` : 'Open the studio',
+        url: link(editUrl),
+      },
+      reason: 'You get this because you submitted work for review on 1press.',
+    };
+  },
   benchmark: (d, link) => {
     const rate = Math.round(Math.min(1, Math.max(0, d.winRate)) * 100);
     return {

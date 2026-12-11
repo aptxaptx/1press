@@ -1,0 +1,8 @@
+.sections {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.danger {
+  border-color: color-mix(in srgb, var(--danger) 40%, var(--line));
+}
