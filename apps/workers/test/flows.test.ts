@@ -28,14 +28,16 @@ describe('flow detection', () => {
       urls: [u('/'), u('/pricing'), u('/signup')],
     });
     for (const f of flows) {
-      expect(f.urls.length).toBeGreaterThanOrEqual(3);
+      // Only fallback flows (no 3-step path of that type) are 2 steps.
+      expect(f.urls.length).toBeGreaterThanOrEqual(f.name.startsWith('Home to') ? 2 : 3);
       expect(f.stepNotes).toHaveLength(f.urls.length);
       expect(new Set(f.urls).size).toBe(f.urls.length);
     }
     const types = flows.map((f) => f.flowType);
-    expect(types).toContain('upgrade');
-    expect(types).toContain('documentation');
+    expect(types).toContain('subscription-upgrade');
+    expect(flows.map((f) => f.name)).toContain('Find the docs');
     expect(types).not.toContain('onboarding');
+    expect(flows.find((f) => f.flowType === 'sign-in')?.urls).toEqual([u('/'), u('/login')]);
   });
   it('requires real links between steps', () => {
     const cut = graph.map((p) => (p.pageType === 'home' ? { ...p, links: [] } : p));

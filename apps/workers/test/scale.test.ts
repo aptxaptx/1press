@@ -5,6 +5,7 @@ import { explorerReport } from '../src/scale/report';
 import { buildPlan } from '../src/scale/run';
 import { SEED_APPS } from '../src/seed/apps';
 import { WAVE2_APPS } from '../src/seed/wave2';
+import { WAVE3_APPS } from '../src/seed/wave3';
 import { freshDb } from './db';
 
 describe('page outcomes', () => {
@@ -26,9 +27,9 @@ describe('page outcomes', () => {
   });
 });
 
-describe('wave 2 list', () => {
-  it('has unique slugs and hosts that do not repeat the seed list', () => {
-    const all = [...SEED_APPS, ...WAVE2_APPS];
+describe('wave 2 and 3 lists', () => {
+  it('have unique slugs and hosts that do not repeat earlier lists', () => {
+    const all = [...SEED_APPS, ...WAVE2_APPS, ...WAVE3_APPS];
     expect(new Set(all.map((a) => a.slug)).size).toBe(all.length);
     expect(new Set(all.map((a) => new URL(a.url).hostname.replace(/^www\./, ''))).size).toBe(
       all.length,
@@ -50,7 +51,7 @@ describe('scale run', () => {
       ('https://figma.com', 'Figma again', 'web', 0.98),
       ('https://acme-studio.com', 'Acme Studio', 'web', 0.5),
       ('https://beta.dev', 'Beta', 'web', 0.4)`;
-    const base = SEED_APPS.length + WAVE2_APPS.length;
+    const base = SEED_APPS.length + WAVE2_APPS.length + WAVE3_APPS.length;
     const plan = await buildPlan(sql, Math.ceil((base + 2) / 1.15), 10);
     const extra = plan.slice(base);
     expect(extra.map((j) => j.app.slug)).toEqual(['acme-studio', 'beta']);

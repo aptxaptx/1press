@@ -21,7 +21,8 @@
     "queue:replay": "tsx src/ops/replay.ts",
     "gold:eval": "tsx src/gold/cli.ts",
     "explorer:run": "tsx src/scale/run.ts",
-    "explorer:report": "tsx src/scale/report-cli.ts"
+    "explorer:report": "tsx src/scale/report-cli.ts",
+    "flows:redetect": "tsx src/flows/redetect-cli.ts"
   },
   "dependencies": {
     "@1press/db": "workspace:*",

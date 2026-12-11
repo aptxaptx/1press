@@ -12,7 +12,7 @@ import { sampleKey } from '../gold/eval';
 import { dHash, isNearDuplicate, type PageFingerprint } from '../discover/near-dup';
 import { collectSitemapUrls, planPages, type PlannedPage } from '../discover/site-map';
 import { cropScreen } from '../crops/crops';
-import { detectFlows, stepNote } from '../flows/detect';
+import { detectFlows, flowPageType, stepNote } from '../flows/detect';
 import { robotsCache, safeFetch } from '../net/safe-fetch';
 import { routeScreen, rubricAvg, rubricFor, scorePage } from '../score';
 import { storage as defaultStorage, type Storage } from '../storage';
@@ -61,7 +61,10 @@ export interface ExploreReport {
   embeddings: boolean;
 }
 
-const norm = (u: string) => {
+/** Flows kept per app; templates are tried in order of preference (D-engine-23). */
+export const MAX_FLOWS_PER_APP = 5;
+
+export const norm = (u: string) => {
   const x = new URL(u);
   x.hash = '';
   x.search = '';
@@ -201,7 +204,9 @@ export async function exploreApp(
     // The tagger's inputs, kept beside the images so the gold-set eval can re-tag (P4-11).
     await store.put(
       sampleKey(primary.full.key),
-      Buffer.from(JSON.stringify({ sample: primary.sample, outline: primary.outline })),
+      Buffer.from(
+        JSON.stringify({ sample: primary.sample, outline: primary.outline, links: primary.links }),
+      ),
       'application/json',
     );
     // Score stage: the page's rubric comes from its desktop light render (P4-06).
@@ -344,13 +349,13 @@ export async function exploreApp(
     );
     return {
       url: norm(result.finalUrl),
-      pageType: page?.screenType ?? page?.pageType ?? 'other',
+      pageType: flowPageType(result.finalUrl, page?.screenType ?? page?.pageType),
       links: [
         ...new Set(primary.links.map((l) => safeNorm(l.href)).filter((x): x is string => !!x)),
       ],
     };
   });
-  let flows = detectFlows(pages, { maxFlows: 4 });
+  let flows = detectFlows(pages, { maxFlows: MAX_FLOWS_PER_APP });
   if (!flows.length && app.seedFlow) {
     const urls = app.seedFlow.paths
       .map((p) => safeNorm(new URL(p, app.url).href))
