@@ -21,8 +21,8 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 - [x] P4-07 Recrawl and redesign watch
 - [x] P4-08 Mobile capture
 - [x] P4-09 Worker scaling
-- [ ] P4-10 Admin dashboard
-- [ ] P4-11 Gold set tooling
+- [x] P4-10 Admin dashboard
+- [x] P4-11 Gold set tooling
 - [ ] P4-12 Scale run
 - [ ] P4-13 Phase 4 gate
 
