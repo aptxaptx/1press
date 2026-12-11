@@ -6,3 +6,5 @@ export * from './claims';
 export * from './trending';
 export * from './systems';
 export * from './exports';
+export * as brand from './brand/index';
+export * from './email/index';
