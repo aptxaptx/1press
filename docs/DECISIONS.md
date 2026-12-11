@@ -164,3 +164,6 @@ State at planning time: every key in .env is empty; Docker, the Supabase CLI, fl
 **D-37 Cards use `content-visibility: auto` instead of a JS virtualizer.** With 36 cards per page and fixed 4:3 frames, the browser skips offscreen rendering without client JavaScript, keeping the library under the 100 KB JS budget. Paging is plain links (shareable, crawlable); revisit infinite scroll if pages grow.
 
 **D-38 Quick search fallback.** `/api/search` asks the Rust service (`SEARCH_API_URL`) with a 350 ms timeout and falls back to Postgres full-text (OR-of-lexemes tsquery plus trigram title similarity). Every query is logged to `search_queries` with its result count for the Explorer backlog.
+
+**D-mcp-13 npm CLI.** Package `1press` (bin `1press`, run as `npx 1press`), zero runtime dependencies, Node 20+, MIT licence for the client code (library content stays credited to its makers under the site terms). It talks only to the /v1 REST API with User-Agent `1press-cli/<version>` so pulls attribute to client `cli`; keys from ONEPRESS_API_KEY or --key; `pull` writes the export file and a CLAUDE.md section between `<!-- 1press:start -->` and `<!-- 1press:end -->`, idempotently, never dropping credit lines.
+

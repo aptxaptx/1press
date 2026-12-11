@@ -16,7 +16,7 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 - [ ] P7-04 Claude Code plugin
 - [x] P7-05 ChatGPT app
 - [ ] P7-06 Editor and agent installs
-- [ ] P7-07 npm CLI
+- [x] P7-07 npm CLI
 - [x] P7-08 Browser extension
 - [x] P7-09 Prompt variants for app builders
 - [ ] P7-10 Phase 7 gate
