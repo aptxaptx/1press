@@ -37,7 +37,7 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 
 See docs/DECISIONS.md entries D-engine-*.
 
-## Capture issues found while curating (fix before P4-12)
+## Capture issues found while curating (fixed in D-engine-20, verify during P4-12)
 
 - Cookie banners still cover content on Mercury, Perplexity, Claude, GitHub, Stripe (CSS hiding misses them). Add selectors or a consent-dialog heuristic that hides fixed bottom overlays with accept/reject buttons.
 - Lazy sections render as empty black on Vercel home and Perplexity Pro: scroll the page in steps before the full-page shot and wait for images.

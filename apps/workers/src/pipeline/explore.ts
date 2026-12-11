@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import type { Sql } from '@1press/db';
 import type { PageSample } from '@1press/taste';
 import { screenColors } from '../analyze/colors';
@@ -241,7 +242,9 @@ export async function exploreApp(
       const route = routeScreen(score.score, isPrimary ? review.rubric : null);
       report.routes[route]++;
       // Without dark mode the single render is labeled by how it actually looks (D-engine-12).
-      const theme = result.hasDarkMode ? s.theme : appearance(s.sample);
+      const theme = result.hasDarkMode
+        ? s.theme
+        : await appearance(s.sample, await store.get(s.full.key));
       const id = await upsertScreen(sql, {
         appId,
         versionId,
@@ -406,8 +409,19 @@ const slugify = (s: string) =>
     .replace(/^-|-$/g, '');
 const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
-/** Light or dark from the page's own background, for pages that ignore prefers-color-scheme. */
-function appearance(sample: PageSample): 'light' | 'dark' {
+/**
+ * Light or dark for pages that ignore prefers-color-scheme: the mean luminance of the whole page
+ * (a dark hero over a light page is light), else the page background (D-engine-12, D-engine-20).
+ */
+export async function appearance(
+  sample: PageSample,
+  full?: Buffer | null,
+): Promise<'light' | 'dark'> {
+  if (full) {
+    const { channels } = await sharp(full).resize({ width: 64 }).greyscale().stats();
+    const mean = (channels[0]?.mean ?? 255) / 255;
+    return mean < 0.45 ? 'dark' : 'light';
+  }
   const ds = extractDesignSystem([sample]);
   const bg = ds.palette.find((p) => p.role === 'background')?.hex;
   return bg && isDarkHex(bg) ? 'dark' : 'light';

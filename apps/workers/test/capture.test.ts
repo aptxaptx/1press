@@ -22,10 +22,12 @@ const limiter = new HostRateLimiter({ gapMs: 0 });
 
 beforeAll(async () => {
   const html = await readFile(fixture);
+  const lazy = await readFile(path.join(import.meta.dirname, 'fixtures', 'lazy.html'));
   server = http.createServer((req, res) => {
     const p = new URL(req.url ?? '/', 'http://x').pathname;
     if (p === '/' || p === '/pricing')
       res.writeHead(200, { 'content-type': 'text/html' }).end(html);
+    else if (p === '/lazy') res.writeHead(200, { 'content-type': 'text/html' }).end(lazy);
     else if (p === '/redirect-private')
       res.writeHead(302, { location: 'http://10.255.255.1/pixel.png' }).end();
     else if (p === '/robots.txt')
@@ -143,4 +145,21 @@ describe('capturePage', () => {
       capturePage(`${base}/private/x`, { appSlug: 'x', browser: cb, storage: store, limiter }),
     ).rejects.toThrow(/robots/);
   });
+});
+
+describe('lazy content and consent overlays', () => {
+  it('reveals scroll-triggered content and hides an unknown cookie banner without clicking it', async () => {
+    const r = await capturePage(`${base}/lazy`, {
+      appSlug: 'fixture',
+      browser: cb,
+      storage: store,
+      limiter,
+      viewports: [1440],
+      themes: ['light'],
+    });
+    const text = r.shots[0]!.sample.text;
+    expect(text).toContain('Revealed when scrolled into view');
+    expect(text).not.toContain('We use cookies');
+    expect(text).toContain('Acme'); // the sticky header stays
+  }, 60_000);
 });
