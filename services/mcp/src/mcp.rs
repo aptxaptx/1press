@@ -27,6 +27,7 @@ use crate::{
     repo::{self, Caller},
     search::{self, Filters, SearchRequest},
     state::AppState,
+    widget,
 };
 
 pub const INSTRUCTIONS: &str = "1press is a free library of great real-world UI. Use it when building or restyling an interface: \
@@ -232,6 +233,7 @@ impl OnePressMcp {
     /// Search the 1press library of real app screens (web, iOS, Android) in plain design language.
     #[tool(
         name = "search_screens",
+        meta = widget::tool_meta(),
         description = "Search real app screens by plain description, e.g. \"onboarding with progress bar\" or \"fintech dashboard like Mercury\". Returns screens with app, type, thumbnail and credit. Use filters for exact platform, screen_type, ui_element, flow_type, category, style, color (#rrggbb), app, creator or theme.",
         annotations(
             title = "Search screens",
@@ -293,6 +295,7 @@ impl OnePressMcp {
     /// Search curated patterns: screens with why points, tokens and a ready prompt.
     #[tool(
         name = "search_patterns",
+        meta = widget::tool_meta(),
         description = "Search curated 1press patterns (great screens explained: why it works, tokens, prompt), e.g. \"pricing page with yearly toggle\". Then call get_pattern with a slug for the full tokens and prompt.",
         annotations(
             title = "Search patterns",
@@ -352,6 +355,7 @@ impl OnePressMcp {
     /// Full pattern: tokens, why points, prompt and credit.
     #[tool(
         name = "get_pattern",
+        meta = widget::tool_meta(),
         description = "Get one pattern by id or slug: design tokens, why it works (linked to lessons), a ready-to-use prompt (optionally tuned for claude-code, cursor, lovable, v0, bolt or replit), image URL and credit. Keep the credit line when you use it.",
         annotations(title = "Get pattern", read_only_hint = true, open_world_hint = false)
     )]
@@ -805,12 +809,37 @@ fn press_reply(
 #[tool_handler(router = self.tool_router)]
 impl ServerHandler for OnePressMcp {
     fn get_info(&self) -> ServerConfig {
-        ServerConfig::new(ServerCapabilities::builder().enable_tools().build())
-            .with_server_info(
-                Implementation::new("1press", env!("CARGO_PKG_VERSION"))
-                    .with_title("1press: taste, in one press"),
-            )
-            .with_instructions(INSTRUCTIONS)
+        ServerConfig::new(
+            ServerCapabilities::builder()
+                .enable_tools()
+                .enable_resources()
+                .build(),
+        )
+        .with_server_info(
+            Implementation::new("1press", env!("CARGO_PKG_VERSION"))
+                .with_title("1press: taste, in one press"),
+        )
+        .with_instructions(INSTRUCTIONS)
+    }
+
+    async fn list_resources(
+        &self,
+        _request: Option<rmcp::model::PaginatedRequestParams>,
+        _ctx: RequestContext<RoleServer>,
+    ) -> Result<rmcp::model::ListResourcesResult, ErrorData> {
+        Ok(widget::list(&self.state.config.site_url))
+    }
+
+    async fn read_resource(
+        &self,
+        request: rmcp::model::ReadResourceRequestParams,
+        _ctx: RequestContext<RoleServer>,
+    ) -> Result<rmcp::model::ReadResourceResponse, ErrorData> {
+        widget::read(&request.uri, &self.state.config.site_url)
+            .map(Into::into)
+            .ok_or_else(|| {
+                ErrorData::resource_not_found(format!("No resource {}", request.uri), None)
+            })
     }
 }
 

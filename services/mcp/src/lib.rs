@@ -16,6 +16,7 @@ pub mod ratelimit;
 pub mod repo;
 pub mod search;
 pub mod state;
+pub mod widget;
 
 use axum::{
     Router,
