@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buttonClass } from '@1press/ui';
 import { HeroInstall } from '@/components/home/HeroInstall';
-import { HeroArt } from '@/components/home/HeroArt';
 import { Container } from '@/components/page/Container';
 import { Grid } from '@/components/library/Grid';
 import { homeData, type HomeData } from '@/lib/library/home';
@@ -58,7 +57,25 @@ export default async function Home() {
             </Link>
           </div>
         </div>
-        <HeroArt className={s.art} />
+        <div className={s.art}>
+          <img
+            src="/illustrations/hero.webp"
+            alt="A smiling hot-air balloon lifts a phone of app screens over floating islands of interface cards, while the little 1press printing press waves"
+            width={1108}
+            height={875}
+            className={`${s.artImg} ${s.artLight}`}
+            fetchPriority="high"
+          />
+          <img
+            src="/illustrations/hero-night.webp"
+            alt=""
+            aria-hidden="true"
+            width={1108}
+            height={875}
+            className={`${s.artImg} ${s.artDark}`}
+            loading="lazy"
+          />
+        </div>
       </section>
 
       <section className={s.agents} aria-labelledby="agents">
