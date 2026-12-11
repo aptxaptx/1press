@@ -35,6 +35,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@1press/community':
+        specifier: workspace:*
+        version: link:../../packages/community
       '@1press/db':
         specifier: workspace:*
         version: link:../../packages/db
