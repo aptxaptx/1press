@@ -27,14 +27,14 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [ ] P1-11 Taxonomy seed
 - [ ] P1-12 Taste rules v1
 - [ ] P1-13 Prompt and token generators
-- [ ] P1-14 Safe fetch and capture worker [lane: engine]
+- [x] P1-14 Safe fetch and capture worker [lane: engine]
 - [x] P1-15 Job queue [lane: engine]
-- [ ] P1-16 Analyze and tag [lane: engine]
+- [x] P1-16 Analyze and tag [lane: engine]
 - [ ] P1-17 First 20 apps [lane: engine]
 - [ ] P1-18 First patterns [lane: engine]
 - [x] P1-19 Rust service scaffold [lane: mcp]
-- [ ] P1-20 Hybrid search [lane: mcp]
-- [ ] P1-21 Golden search set [lane: mcp]
+- [x] P1-20 Hybrid search [lane: mcp]
+- [x] P1-21 Golden search set [lane: mcp]
 - [ ] P1-22 MCP server [lane: mcp]
 - [ ] P1-23 REST API, keys and rate limits [lane: mcp]
 - [ ] P1-24 Search and Cmd+K
@@ -81,11 +81,11 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P4-01 Discover sources [lane: engine]
 - [ ] P4-02 Site mapper [lane: engine]
 - [ ] P4-03 Interaction videos [lane: engine]
-- [ ] P4-04 Flow detection [lane: engine]
+- [x] P4-04 Flow detection [lane: engine]
 - [ ] P4-05 Element crops [lane: engine]
 - [ ] P4-06 Score stage [lane: engine]
 - [ ] P4-07 Recrawl and redesign watch [lane: engine]
-- [ ] P4-08 Mobile capture [lane: engine]
+- [x] P4-08 Mobile capture [lane: engine]
 - [ ] P4-09 Worker scaling [lane: engine]
 - [ ] P4-10 Admin dashboard [lane: engine]
 - [ ] P4-11 Gold set tooling [lane: engine]
@@ -108,8 +108,8 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 ## Phase 6. Creators
 
 - [x] P6-01 Creator schema [lane: community]
-- [ ] P6-02 Profile page [lane: community]
-- [ ] P6-03 Applications and invites [lane: community]
+- [x] P6-02 Profile page [lane: community]
+- [x] P6-03 Applications and invites [lane: community]
 - [ ] P6-04 Studio for patterns [lane: community]
 - [ ] P6-05 Design systems [lane: community]
 - [ ] P6-06 Exports [lane: community]
