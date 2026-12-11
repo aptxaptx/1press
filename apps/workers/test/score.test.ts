@@ -1,12 +1,13 @@
 import type Anthropic from '@anthropic-ai/sdk';
 import { describe, expect, it } from 'vitest';
-import type { TasteResult } from '@1press/taste';
+import { scoreSample, type PageSample, type TasteResult } from '@1press/taste';
 import type { ClaudeClient } from '../src/analyze/tagger-claude';
 import {
   heuristicRubric,
   routeScreen,
   rubricAvg,
   rubricFor,
+  scorePage,
   RUBRIC_KEYS,
   SCORE_ROUTES,
   type Rubric,
@@ -140,5 +141,22 @@ describe('rubricFor', () => {
       { client: fake('', 'refusal').client },
     );
     expect(refused.fallbackReason).toBe('model refused');
+  });
+});
+
+describe('scorePage', () => {
+  it('delegates to the shared scoreSample engine (P1-12)', () => {
+    const sample = {
+      url: 'https://x.test',
+      title: 'x',
+      viewport: { width: 1440, height: 900 },
+      theme: 'light',
+      elements: [],
+      headings: [],
+      text: 'Plan your work',
+      focusVisible: null,
+      rootVars: {},
+    } as PageSample;
+    expect(scorePage(sample)).toEqual(scoreSample(sample));
   });
 });

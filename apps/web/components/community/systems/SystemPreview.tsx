@@ -56,7 +56,12 @@ export function SystemPreview({
           </label>
           <label className={s.field}>
             <span className={s.label}>Role</span>
-            <input className={`${s.input} ${s.focused}`} type="text" defaultValue="Editor" readOnly />
+            <input
+              className={`${s.input} ${s.focused}`}
+              type="text"
+              defaultValue="Editor"
+              readOnly
+            />
           </label>
           <span className={`${s.primary} ${s.block}`}>Send invite</span>
         </div>

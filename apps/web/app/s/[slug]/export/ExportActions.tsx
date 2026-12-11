@@ -51,7 +51,12 @@ export function ExportActions({
       >
         Copy {filename}
       </button>
-      <a className={k.buttonSecondary} href={href} download={filename} data-testid="export-download">
+      <a
+        className={k.buttonSecondary}
+        href={href}
+        download={filename}
+        data-testid="export-download"
+      >
         Download
       </a>
       <span role="status" className={status?.error ? k.error : `${k.small} ${k.muted}`}>

@@ -66,10 +66,17 @@ test('pull logs a pull with the current version id', async ({ page, context }) =
   const rows = await sql<{ version_id: string; source: string; item_id: string }[]>`
     select version_id, source, item_id from pulls where id > ${before} and item_type = 'system'`;
   expect(rows).toHaveLength(1);
-  expect(rows[0]).toMatchObject({ item_id: sys.id, version_id: sys.current_version_id, source: 'copy' });
+  expect(rows[0]).toMatchObject({
+    item_id: sys.id,
+    version_id: sys.current_version_id,
+    source: 'copy',
+  });
 });
 
-test('export a format by copy and by download, each logs an export pull', async ({ page, context }) => {
+test('export a format by copy and by download, each logs an export pull', async ({
+  page,
+  context,
+}) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const sys = await systemId('ledger');
   await page.goto('/s/ledger/export', { waitUntil: 'networkidle' });
@@ -100,7 +107,9 @@ test('export a format by copy and by download, each logs an export pull', async 
     .toBe(2);
 });
 
-test('a member forks a system; the fork credits the original and both show it', async ({ browser }) => {
+test('a member forks a system; the fork credits the original and both show it', async ({
+  browser,
+}) => {
   const handle = await freshMember('fork');
   const ctx = await browser.newContext();
   await signInAs(ctx, handle);
@@ -129,7 +138,9 @@ test('a member forks a system; the fork credits the original and both show it', 
   await expect(ap.locator('#main').getByTestId('my-forks')).toHaveCount(0);
   await expect(ap.locator('#main').getByRole('link', { name: forkSlug })).toHaveCount(0);
   await ap.goto(`/s/${forkSlug}`);
-  await expect(ap.locator('#main').getByRole('heading', { level: 1, name: 'Ledger' })).toHaveCount(0);
+  await expect(ap.locator('#main').getByRole('heading', { level: 1, name: 'Ledger' })).toHaveCount(
+    0,
+  );
   await anon.close();
   await ctx.close();
 });
@@ -155,7 +166,9 @@ test('a creator creates a system, then publishes a new version', async ({ browse
   await main.getByRole('button', { name: 'Publish version 1' }).click();
   await page.waitForURL(/\/studio\/systems\/edit\/.+\?published=1/);
   const id = new URL(page.url()).pathname.split('/').pop()!;
-  const [row] = await sql<{ status: string; slug: string }[]>`select status, slug from systems where id = ${id}`;
+  const [row] = await sql<
+    { status: string; slug: string }[]
+  >`select status, slug from systems where id = ${id}`;
   expect(row?.status).toBe('review');
 
   // A curator approves it (status flip), then the creator publishes version 2 directly.

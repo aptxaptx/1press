@@ -84,7 +84,13 @@ function usePull(): Ctx {
   return ctx;
 }
 
-export function PullButton({ label = 'Pull this system', quiet = false }: { label?: string; quiet?: boolean }) {
+export function PullButton({
+  label = 'Pull this system',
+  quiet = false,
+}: {
+  label?: string;
+  quiet?: boolean;
+}) {
   const { pull, pending } = usePull();
   return (
     <button

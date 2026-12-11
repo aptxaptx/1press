@@ -316,7 +316,9 @@ export function SystemEditor({
                   value={f.key}
                   onChange={(e) =>
                     update({
-                      fonts: form.fonts.map((x) => (x.id === f.id ? { ...x, key: e.target.value } : x)),
+                      fonts: form.fonts.map((x) =>
+                        x.id === f.id ? { ...x, key: e.target.value } : x,
+                      ),
                     })
                   }
                 />
@@ -365,7 +367,10 @@ export function SystemEditor({
             className={`${k.buttonSecondary} ${s.add}`}
             onClick={() =>
               update({
-                fonts: [...form.fonts, { id: rowId(), key: '', value: { stack: '', weight: '400' } }],
+                fonts: [
+                  ...form.fonts,
+                  { id: rowId(), key: '', value: { stack: '', weight: '400' } },
+                ],
               })
             }
           >
@@ -456,7 +461,11 @@ export function SystemEditor({
               update({
                 scale: [
                   ...form.scale,
-                  { id: rowId(), key: '', value: { size: '16', lineHeight: '1.5', weight: '400', font: 'body' } },
+                  {
+                    id: rowId(),
+                    key: '',
+                    value: { size: '16', lineHeight: '1.5', weight: '400', font: 'body' },
+                  },
                 ],
               })
             }
@@ -483,9 +492,19 @@ export function SystemEditor({
             </select>
           </label>
           <h3 className={s.h3}>Spacing scale</h3>
-          <KeyRows label="spacing" unit="px" rows={form.spacing} onChange={(spacing) => update({ spacing })} />
+          <KeyRows
+            label="spacing"
+            unit="px"
+            rows={form.spacing}
+            onChange={(spacing) => update({ spacing })}
+          />
           <h3 className={s.h3}>Radius</h3>
-          <KeyRows label="radius" unit="px" rows={form.radius} onChange={(radius) => update({ radius })} />
+          <KeyRows
+            label="radius"
+            unit="px"
+            rows={form.radius}
+            onChange={(radius) => update({ radius })}
+          />
         </Section>
 
         <Section id="effects" title="Shadow and motion" errors={sectionErrors('effects')}>
@@ -498,7 +517,12 @@ export function SystemEditor({
             onChange={(shadow) => update({ shadow })}
           />
           <h3 className={s.h3}>Durations</h3>
-          <KeyRows label="duration" unit="ms" rows={form.durations} onChange={(durations) => update({ durations })} />
+          <KeyRows
+            label="duration"
+            unit="ms"
+            rows={form.durations}
+            onChange={(durations) => update({ durations })}
+          />
           <h3 className={s.h3}>Easings</h3>
           <KeyRows
             label="easing"
@@ -561,7 +585,10 @@ export function SystemEditor({
             className={`${k.buttonSecondary} ${s.add}`}
             onClick={() =>
               update({
-                components: [...form.components, { id: rowId(), name: '', description: '', variants: '' }],
+                components: [
+                  ...form.components,
+                  { id: rowId(), name: '', description: '', variants: '' },
+                ],
               })
             }
           >
@@ -584,7 +611,9 @@ export function SystemEditor({
                   value={r.text}
                   onChange={(e) =>
                     update({
-                      rules: form.rules.map((x) => (x.id === r.id ? { ...x, text: e.target.value } : x)),
+                      rules: form.rules.map((x) =>
+                        x.id === r.id ? { ...x, text: e.target.value } : x,
+                      ),
                     })
                   }
                 />
@@ -673,7 +702,9 @@ export function SystemEditor({
             <span className={k.small}>Preview</span>
             <ModeToggle mode={mode} onChange={setMode} />
           </div>
-          {vars ? <SystemPreview name={form.name || 'Untitled'} vars={vars} mode={mode} compact /> : null}
+          {vars ? (
+            <SystemPreview name={form.name || 'Untitled'} vars={vars} mode={mode} compact />
+          ) : null}
         </div>
       </aside>
     </div>
