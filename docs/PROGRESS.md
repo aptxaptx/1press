@@ -26,7 +26,7 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P1-10 Row-level security
 - [x] P1-11 Taxonomy seed
 - [x] P1-12 Taste rules v1
-- [ ] P1-13 Prompt and token generators
+- [x] P1-13 Prompt and token generators
 - [x] P1-14 Safe fetch and capture worker [lane: engine]
 - [x] P1-15 Job queue [lane: engine]
 - [x] P1-16 Analyze and tag [lane: engine]

@@ -1,0 +1,245 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`prompt generators > builds the bolt variant 1`] = `
+"Add this screen to my Bolt project as a new page, with these tokens in the global CSS.
+
+Build a pricing page in the spirit of Linear's, adapted to my product's content. Do not copy their logo, name or copy.
+
+Structure, top to bottom:
+1. Headline and yearly toggle
+2. Three plan cards
+3. Comparison table
+4. FAQ
+
+Why it works (keep these qualities):
+- One loud plan: Only the recommended tier uses the accent.
+
+Design tokens:
+\`\`\`css
+:root {
+  --canvas: #f7f8f8;
+  --ink: #08090a;
+  --accent-primary: #5e6ad2;
+  --font-heading: Inter Display, sans-serif;
+  --font-body: Inter, sans-serif;
+  --text-1: 14px;
+  --text-2: 16px;
+  --text-3: 24px;
+  --text-4: 48px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 32px;
+  --radius-1: 6px;
+  --radius-2: 12px;
+  --shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+\`\`\`
+
+Rules: one primary action, about 4 type sizes, 2 weights, 1 accent, a 4px spacing grid, 4.5:1 text contrast, 44px targets, visible focus. No emoji icons, no decorative gradients, no hype copy.
+
+Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing"
+`;
+
+exports[`prompt generators > builds the claude-code variant 1`] = `
+"Work in this repo. Reuse its components and styling approach, add the tokens to the project stylesheet, then build the screen. Run the app and check it at 390 and 1440px.
+
+Build a pricing page in the spirit of Linear's, adapted to my product's content. Do not copy their logo, name or copy.
+
+Structure, top to bottom:
+1. Headline and yearly toggle
+2. Three plan cards
+3. Comparison table
+4. FAQ
+
+Why it works (keep these qualities):
+- One loud plan: Only the recommended tier uses the accent.
+
+Design tokens:
+\`\`\`css
+:root {
+  --canvas: #f7f8f8;
+  --ink: #08090a;
+  --accent-primary: #5e6ad2;
+  --font-heading: Inter Display, sans-serif;
+  --font-body: Inter, sans-serif;
+  --text-1: 14px;
+  --text-2: 16px;
+  --text-3: 24px;
+  --text-4: 48px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 32px;
+  --radius-1: 6px;
+  --radius-2: 12px;
+  --shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+\`\`\`
+
+Rules: one primary action, about 4 type sizes, 2 weights, 1 accent, a 4px spacing grid, 4.5:1 text contrast, 44px targets, visible focus. No emoji icons, no decorative gradients, no hype copy.
+
+Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing"
+`;
+
+exports[`prompt generators > builds the cursor variant 1`] = `
+"Edit the current project. Add the tokens to the global stylesheet and build the screen as a new route with the existing components.
+
+Build a pricing page in the spirit of Linear's, adapted to my product's content. Do not copy their logo, name or copy.
+
+Structure, top to bottom:
+1. Headline and yearly toggle
+2. Three plan cards
+3. Comparison table
+4. FAQ
+
+Why it works (keep these qualities):
+- One loud plan: Only the recommended tier uses the accent.
+
+Design tokens:
+\`\`\`css
+:root {
+  --canvas: #f7f8f8;
+  --ink: #08090a;
+  --accent-primary: #5e6ad2;
+  --font-heading: Inter Display, sans-serif;
+  --font-body: Inter, sans-serif;
+  --text-1: 14px;
+  --text-2: 16px;
+  --text-3: 24px;
+  --text-4: 48px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 32px;
+  --radius-1: 6px;
+  --radius-2: 12px;
+  --shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+\`\`\`
+
+Rules: one primary action, about 4 type sizes, 2 weights, 1 accent, a 4px spacing grid, 4.5:1 text contrast, 44px targets, visible focus. No emoji icons, no decorative gradients, no hype copy.
+
+Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing"
+`;
+
+exports[`prompt generators > builds the lovable variant 1`] = `
+"Add this screen to my Lovable app. Keep my existing pages and data, and apply these tokens app-wide.
+
+Build a pricing page in the spirit of Linear's, adapted to my product's content. Do not copy their logo, name or copy.
+
+Structure, top to bottom:
+1. Headline and yearly toggle
+2. Three plan cards
+3. Comparison table
+4. FAQ
+
+Why it works (keep these qualities):
+- One loud plan: Only the recommended tier uses the accent.
+
+Design tokens:
+\`\`\`css
+:root {
+  --canvas: #f7f8f8;
+  --ink: #08090a;
+  --accent-primary: #5e6ad2;
+  --font-heading: Inter Display, sans-serif;
+  --font-body: Inter, sans-serif;
+  --text-1: 14px;
+  --text-2: 16px;
+  --text-3: 24px;
+  --text-4: 48px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 32px;
+  --radius-1: 6px;
+  --radius-2: 12px;
+  --shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+\`\`\`
+
+Rules: one primary action, about 4 type sizes, 2 weights, 1 accent, a 4px spacing grid, 4.5:1 text contrast, 44px targets, visible focus. No emoji icons, no decorative gradients, no hype copy.
+
+Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing"
+`;
+
+exports[`prompt generators > builds the shared prompt 1`] = `
+"Build a pricing page in the spirit of Linear's, adapted to my product's content. Do not copy their logo, name or copy.
+
+Structure, top to bottom:
+1. Headline and yearly toggle
+2. Three plan cards
+3. Comparison table
+4. FAQ
+
+Why it works (keep these qualities):
+- One loud plan: Only the recommended tier uses the accent.
+
+Design tokens:
+\`\`\`css
+:root {
+  --canvas: #f7f8f8;
+  --ink: #08090a;
+  --accent-primary: #5e6ad2;
+  --font-heading: Inter Display, sans-serif;
+  --font-body: Inter, sans-serif;
+  --text-1: 14px;
+  --text-2: 16px;
+  --text-3: 24px;
+  --text-4: 48px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 32px;
+  --radius-1: 6px;
+  --radius-2: 12px;
+  --shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+\`\`\`
+
+Rules: one primary action, about 4 type sizes, 2 weights, 1 accent, a 4px spacing grid, 4.5:1 text contrast, 44px targets, visible focus. No emoji icons, no decorative gradients, no hype copy.
+
+Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing"
+`;
+
+exports[`prompt generators > builds the v0 variant 1`] = `
+"Generate a React component for this screen with shadcn/ui primitives, themed with these tokens.
+
+Build a pricing page in the spirit of Linear's, adapted to my product's content. Do not copy their logo, name or copy.
+
+Structure, top to bottom:
+1. Headline and yearly toggle
+2. Three plan cards
+3. Comparison table
+4. FAQ
+
+Why it works (keep these qualities):
+- One loud plan: Only the recommended tier uses the accent.
+
+Design tokens:
+\`\`\`css
+:root {
+  --canvas: #f7f8f8;
+  --ink: #08090a;
+  --accent-primary: #5e6ad2;
+  --font-heading: Inter Display, sans-serif;
+  --font-body: Inter, sans-serif;
+  --text-1: 14px;
+  --text-2: 16px;
+  --text-3: 24px;
+  --text-4: 48px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 32px;
+  --radius-1: 6px;
+  --radius-2: 12px;
+  --shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+\`\`\`
+
+Rules: one primary action, about 4 type sizes, 2 weights, 1 accent, a 4px spacing grid, 4.5:1 text contrast, 44px targets, visible focus. No emoji icons, no decorative gradients, no hype copy.
+
+Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing"
+`;
