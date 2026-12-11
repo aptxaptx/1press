@@ -1,8 +1,17 @@
 //! 1press MCP, REST API and search service (CLAUDE.md section 22).
 
+pub mod api;
+pub mod auth;
 pub mod config;
 pub mod error;
+pub mod export;
 pub mod health;
+pub mod mcp;
+pub mod models;
+pub mod pulls;
+pub mod ratelimit;
+pub mod repo;
+pub mod search;
 pub mod state;
 
 use axum::{Router, routing::get};
@@ -14,6 +23,9 @@ pub use state::AppState;
 pub fn router(state: AppState) -> Router {
     Router::new()
         .route("/health", get(health::health))
+        .route("/v1/search", get(api::search_screens))
+        .route("/v1/patterns", get(api::search_patterns))
+        .nest_service("/mcp", mcp::service(state.clone()))
         .layer(CorsLayer::permissive())
         .layer(TraceLayer::new_for_http())
         .with_state(state)

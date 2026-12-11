@@ -5,8 +5,8 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 ## Tasks
 
 - [x] P1-19 Rust service scaffold
-- [ ] P1-20 Hybrid search
-- [ ] P1-21 Golden search set
+- [x] P1-20 Hybrid search
+- [x] P1-21 Golden search set
 - [ ] P1-22 MCP server
 - [ ] P1-23 REST API, keys and rate limits
 - [ ] P2-10 press and check_taste MCP tools
