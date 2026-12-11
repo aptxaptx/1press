@@ -749,3 +749,5 @@ The owner points to https://mobbin.com as the reference for visual style. Take t
 - hover: a subtle lift or zoom on cards, nothing flashy
 
 Every iteration round (section 42) judges pages against this reference and lists the gaps among its 10 weakest things. Don't copy Mobbin's logo, name, copy or images.
+
+Section 43 is carried out by a sixth lane, `design` (port 3006, branch lane/design, run by run-design.sh). Main merges lane/design like the others and writes REPORT.md only after docs/lanes/design.DONE also exists. Reference screenshots of the style are in ~/1press/docs/design-ref/ (local only, not committed).
