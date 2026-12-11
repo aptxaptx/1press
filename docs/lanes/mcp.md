@@ -37,6 +37,8 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 
 ## Next steps
 
+Status: everything done except P7-03/04/06 (agent output under skills/, plugins/, .claude-plugin/, packages/install, apps/web/app/docs; review, run its tests, commit) and the P7-10 tick. Gate: `cd e2e && npx playwright test -c mcp/gate.config.ts` (green 2026-12-11 for OAuth, CLI, extension). Review fixes done: per-IP limits on open endpoints, OAuth prune, instructions. After ticking P7-10: tag phase-7 only if main asks (main tags phases after merge), write docs/lanes/mcp.DONE, commit, stop.
+
 Phase 7 split (2026-12-11): subagents on P7-03/04/06 (skills/, plugins/, packages/install, apps/web/app/docs), P7-07 (packages/cli), P7-08 (apps/extension), P7-09 (packages/taste/src/builders); main lane session does P7-05 (ChatGPT widget in Rust) then P7-10 gate (e2e/gates/phase7.spec.ts). Agents do not commit; review and commit each.
 
 P7-01 OAuth design (done):
