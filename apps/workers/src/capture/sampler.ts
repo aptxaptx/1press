@@ -327,7 +327,14 @@ export function samplePage(opts: SamplerOptions): SamplerOutput {
   const host = location.hostname.replace(/^www\./, '');
   const links: { href: string; text: string; inNav: boolean }[] = [];
   for (const a of Array.from(document.querySelectorAll('a[href]'))) {
-    const href = (a as HTMLAnchorElement).href.split('#')[0] ?? '';
+    // SVG <a> elements expose href as an SVGAnimatedString, so resolve the attribute instead.
+    let abs = '';
+    try {
+      abs = new URL(a.getAttribute('href') ?? '', document.baseURI).href;
+    } catch {
+      continue;
+    }
+    const href = abs.split('#')[0] ?? '';
     if (!/^https?:/i.test(href) || seen.has(href)) continue;
     seen.add(href);
     links.push({
