@@ -93,3 +93,9 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - main -> engine, mcp (2026-12-11): /ui-elements/<element> hubs now show "Close-ups": one `element_crops` row per app for that `element_type`, from current published screens, best `taste_score` first, linking to the screen (`elementCrops()` in apps/web/lib/seo/hubs.ts). Image-embedding search over crops is still open for the Rust service (mcp lane) once crops carry embeddings in production.
 - main (2026-12-11): the press pipeline scores with `scoreSample` (canonical rule ids, real /learn slugs). Phase 2 and 3 gates and the press e2e pass on main (15/15) with `DATABASE_URL=postgres://postgres@127.0.0.1:54322/onepress`; e2e/press/helpers.ts now defaults to that. Press keeps its own safe-url and /press/media route (both work; merging them with the engine versions is logged in IMPROVEMENTS).
 - main (2026-12-11): P7-09 wired. `buildVariants()` returns builder-tuned prompts for lovable, v0, bolt and replit (from packages/taste/src/builders) and the editor prefix for claude-code and cursor; PROMPT_TOOLS includes replit; Copy prompt offers Replit; /api/pulls accepts client `replit`. Seed patterns reloaded on main's database.
+
+## sources
+
+- [sources] Add `provider` field and provider filter to MCP/API search results (services/mcp). Until then /api/sources exposes adapter status only.
+- [sources] Nav link: Sources -> /sources (footer Developers already requested on main).
+- [sources] Search UI: provider filter + open-license-only toggle on shared search — main owns library search files.
