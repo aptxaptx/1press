@@ -6,6 +6,7 @@
  */
 import { createDb, databaseUrl, type Sql } from '@1press/db';
 import { hashInviteCode } from './invites';
+import { seedSystems } from './seed-systems';
 
 export const SEED_PEOPLE = [
   {
@@ -151,6 +152,9 @@ export async function seedCommunity(sql: Sql): Promise<Record<string, string>> {
       i++;
     }
   }
+
+  // Design systems with versions and version-aware pulls (P6-05).
+  await seedSystems(sql, ids);
 
   // A dev invite code: "founding-invite".
   await sql`insert into creator_invites (code_hash, note, created_by, expires_at)
