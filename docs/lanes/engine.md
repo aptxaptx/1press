@@ -37,14 +37,22 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 
 See docs/DECISIONS.md entries D-engine-*.
 
+## Next steps
+
+1. P4-12: wave 3 crawl running (`explorer:run --skip-captured --concurrency 5 --pages 14`, log logs/scale3b.log). When it finishes: re-run thin apps with the new planner (D-engine-25), e.g. `pnpm explorer:run --apps anthropic,allbirds,calm,medium,mastodon,bluesky,runway,airbnb,webflow --pages 14` (also any app with ok <= 2 pages in its latest job), then `pnpm flows:redetect`, then `pnpm explorer:report`. All with DATABASE_URL=postgres://postgres@127.0.0.1:54322/onepress_engine, outside the sandbox. Tick P4-12 when the report has no problems.
+2. P4-13: run `cd e2e && pnpm exec playwright test -c engine/playwright.config.ts` (admin e2e + gates/phase4) with web on 3001 against onepress_engine. Senior review: weaknesses found so far are logged under "Phase 4 review" below. Main tags phase-4 after merge (as press lane, D-press-09). Then write docs/lanes/engine.DONE and stop.
+
+## Phase 4 review (senior designer and engineer)
+
+Weakest five, top three fixed:
+1. Fixed: flows used two flow types outside the taxonomy and too few templates (134 flows); now taxonomy-only, more templates, root as home, fallbacks, flows:redetect (D-engine-23).
+2. Fixed: guessed seed paths took page-type slots before real nav links, so several big sites were captured as one page (D-engine-25).
+3. Fixed: policy skips were invisible (whole apps skipped with no reason) and robots.txt fetches failed on large response headers (Webflow) (D-engine-24).
+4. Logged: about 5 of 103 root pages are tagged as another screen type (pricing, sign-up, other); the tagger could use the root URL as a strong home signal. Flows already treat the root as home. (docs/IMPROVEMENTS.md)
+5. Logged: Instagram and Threads (seed list) are not captured; robots.txt and Meta's notice forbid it. They need a claim or a manual submission. (docs/IMPROVEMENTS.md)
+
 ## Capture issues found while curating (fixed in D-engine-20, verify during P4-12)
 
 - Cookie banners still cover content on Mercury, Perplexity, Claude, GitHub, Stripe (CSS hiding misses them). Add selectors or a consent-dialog heuristic that hides fixed bottom overlays with accept/reject buttons.
 - Lazy sections render as empty black on Vercel home and Perplexity Pro: scroll the page in steps before the full-page shot and wait for images.
 - Revolut /our-pricing-plans is labeled dark by appearance but is mostly light (D-engine-12 uses the first screen background); use the area-weighted background of the full page.
-
-## Next steps
-
-1. P4-10 /admin and P4-11 /admin/gold web pages: built by a subagent in apps/web/app/admin, apps/web/lib/admin, e2e/engine (uncommitted until reviewed). Review, run e2e on port 3001, commit, tick P4-10 and P4-11.
-2. P4-12 scale run in progress: `pnpm --filter @1press/workers explorer:run --concurrency 4 --pages 14` into onepress_engine, log in logs/scale.log. When done: `DATABASE_URL=postgres://postgres@127.0.0.1:54322/onepress_engine pnpm --filter @1press/workers explorer:report`; replay dead jobs or add apps if short; tick P4-12.
-3. P4-13: e2e/gates/phase4.spec.ts (explorer report, /admin coverage, crops, videos, gold eval check), senior review (5 weakest, fix top 3), tag phase-4 on lane branch, write docs/lanes/engine.DONE.
