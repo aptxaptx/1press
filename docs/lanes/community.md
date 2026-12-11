@@ -60,6 +60,11 @@ Worktree ~/1press-lanes/community, branch lane/community, dev port 3005. Owns ph
 
 ## Notes and next steps
 
+### Status (2026-12-11)
+- Done and committed: all lane logic and SQL (creators, systems/exports/forks, analytics, notifications, claims, trending, members guards, GDPR, brand generators, emails), P6-01 to P6-03 UI.
+- In flight (4 subagents, uncommitted until the lead reviews): systems UI (/systems, /s/[slug], export, /studio/systems/*), studio + analytics + notifications + outbox + lifecycle + claims (/studio, /studio/review, /studio/analytics, /me/notifications, /unsubscribe, /claim), community (SaveButton/VoteButton/Comments, /feed, /collections, /me/collections, /weekly, /community/*, /featuring-log, /me/privacy, analytics events), brand builder (/brand, /brand/[id], PDF sheet, gate phase10 spec).
+- Next for the lead: review each agent's diff, run tsc/eslint/vitest/e2e, screenshot and fix, commit per task, tick P6-04..P6-10, P9-01..P9-09, P10-01..P10-04; call seedWeekly from seed.ts; then gates P6-11 (e2e/community/gates/phase6.spec.ts: invite, publish system, pull via copy and MCP (insert pull source mcp through log_system_pull), see pulls in analytics), P9-10 (send first weekly to outbox), P10-05; senior review per phase (5 weakest, fix top 3, log rest in docs/IMPROVEMENTS.md with lane prefix); tag phase-6/9/10 locally; write docs/lanes/community.DONE.
+
 - e2e: `cd e2e && pnpm exec playwright test -c community/playwright.config.ts` (dev server on 3005, seed loaded: `pnpm --filter @1press/community seed`).
 - apps/web/app/layout.tsx is a LOCAL STUB (fonts + tokens) that must never be committed; delete it before `git merge main` once main has a root layout.
 - Screenshots: `WIDTHS=1440,390 node scripts/community/shots.mjs /u/mira` (SESSION_COOKIE env for signed-in pages).
