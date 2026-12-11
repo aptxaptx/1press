@@ -96,7 +96,7 @@ export default async function Home() {
       {data && data.trending.length > 0 && (
         <Container wide>
           <section className={s.section} aria-labelledby="trending">
-            <div className={s.sectionHead}>
+            <div className={`${s.sectionHead} ${s.wideHead}`}>
               <h2 id="trending" className={s.h2}>
                 Trending in the library
               </h2>

@@ -161,9 +161,28 @@ try {
 } finally {
   await chrome.kill();
 }
+// Section 11: search answers in under 100 ms (median of the server-side timings).
+const searchMs = [];
+for (const q of [
+  'pricing page',
+  'onboarding with progress bar',
+  'dark dashboard',
+  'sign in',
+  'settings',
+]) {
+  const r = await (await fetch(`${base}/api/search?q=${encodeURIComponent(q)}`)).json();
+  searchMs.push(r.ms);
+}
+searchMs.sort((a, b) => a - b);
+const searchMedian = searchMs[2];
+const searchOk = searchMedian < 100;
+failed ||= !searchOk;
+console.log(
+  `${searchOk ? 'ok  ' : 'FAIL'} search median ${searchMedian} ms (${searchMs.join(', ')})`,
+);
 mkdirSync('.cache/lighthouse', { recursive: true });
 writeFileSync(
   '.cache/lighthouse/summary.json',
-  JSON.stringify({ base, budget: BUDGET, results }, null, 2),
+  JSON.stringify({ base, budget: BUDGET, results, searchMs }, null, 2),
 );
 process.exit(failed ? 1 : 0);

@@ -16,6 +16,16 @@ export function HeaderSearch() {
   useEffect(() => {
     if (open) setUsed(true);
   }, [open]);
+  // Fetch the palette once the page is idle, so the first Cmd+K opens at once.
+  useEffect(() => {
+    const load = () => void import('./CommandPalette');
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(load, { timeout: 4000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = setTimeout(load, 2000);
+    return () => clearTimeout(id);
+  }, []);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {

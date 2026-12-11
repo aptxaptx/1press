@@ -14,3 +14,8 @@ None yet.
 - [community] Auth: the lane still uses the signed dev cookie in apps/web/lib/community/session.ts (`currentUser`). Swap it for main's session helper when P1-30 lands; e2e `signInAs` will need the same change.
 - [community] Token previews on /s/[slug] show light-mode colors in dark mode too; consider following the Light/Dark toggle of the component preview.
 - [main] JS budget: React DOM and the Next runtime alone are about 125 KB gzip (108 KB brotli) per page, above section 31's 100 KB. Options if the founder wants the literal budget: Preact compat is not supported by the App Router; the realistic lever is keeping app JS near zero on public pages (D-45). Revisit when React or Next ship a smaller client runtime.
+- [main, phase 1 review] Library at 390px: cards are one column with small screenshots and a long scroll (36 per page); try two columns of cropped thumbnails on phones, measure tap accuracy first.
+- [main, phase 1 review] Pattern page "0 pulls" on new or featured patterns reads as a negative signal; hide the count below 5 and show "New" instead.
+- [main, phase 1 review] Home "Captured from N apps" lists every app including thin ones (1 screen); show apps with 6+ pages first and fold the rest behind "and N more".
+- [main, phase 1 review] Dev-mode e2e is load-sensitive (one dev server shared by 7 workers). Run the CI loop's e2e against the production build on :3100 so timings mean something.
+- [main] P1-36: no public preview yet. Needs VERCEL_TOKEN and FLY_API_TOKEN in .env, or approval to run `ONEPRESS_TUNNEL=1 bash scripts/deploy.sh` on a build VM (it publishes the local server).

@@ -6,7 +6,7 @@
  */
 import { contrastRatio, parseColor } from '../color';
 import { tasteVector } from './surprise';
-import type { Taste, TastePalette, TasteTokens } from './types';
+import type { Taste, TasteFont, TastePalette, TasteTokens } from './types';
 
 type TasteSeed = Omit<Taste, 'vector' | 'masterPrompt' | 'kind' | 'label' | 'credit'> & {
   label?: string;
@@ -310,11 +310,7 @@ export function systemToTaste(sys: {
       light: sanitizePalette(light, base.color.light),
       dark: sanitizePalette(dark, base.color.dark),
     },
-    type: {
-      ...base.type,
-      ...(t.type ?? {}),
-      leading: { ...base.type.leading, ...(t.type?.leading ?? {}) },
-    },
+    type: sanitizeType(t.type, base.type),
     space: { ...base.space, ...(t.space ?? {}) },
     radius: { ...base.radius, ...(t.radius ?? {}) },
     shadow: { ...base.shadow, ...(t.shadow ?? {}) },
@@ -334,6 +330,50 @@ export function systemToTaste(sys: {
     },
     'system',
   );
+}
+
+/**
+ * System tokens come in more than one shape: tools write `scale` as px numbers, the studio and
+ * community systems as named steps (`{ body: { size: 16, ... } }`). Anything unusable falls back.
+ */
+export function sanitizeType(raw: unknown, fallback: TasteTokens['type']): TasteTokens['type'] {
+  const t = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null);
+  const sizes = (v: unknown): number[] => {
+    const list = Array.isArray(v)
+      ? v.map(num)
+      : v && typeof v === 'object'
+        ? Object.values(v).map(
+            (x) =>
+              num(x) ?? (x && typeof x === 'object' ? num((x as { size?: unknown }).size) : null),
+          )
+        : [];
+    return [...new Set(list.filter((n): n is number => n !== null))].sort((a, b) => a - b);
+  };
+  const font = (v: unknown, fb: TasteFont): TasteFont => {
+    const f = (v && typeof v === 'object' ? v : {}) as Partial<TasteFont>;
+    return {
+      family: typeof f.family === 'string' && f.family.trim() ? f.family : fb.family,
+      weight: num(f.weight) ?? fb.weight,
+      tracking:
+        typeof f.tracking === 'number' && Number.isFinite(f.tracking) ? f.tracking : fb.tracking,
+    };
+  };
+  const scale = sizes(t.scale);
+  const leading = (t.leading && typeof t.leading === 'object' ? t.leading : {}) as Record<
+    string,
+    unknown
+  >;
+  return {
+    head: font(t.head, fallback.head),
+    body: font(t.body, fallback.body),
+    mono: typeof t.mono === 'string' && t.mono.trim() ? t.mono : fallback.mono,
+    scale: scale.length >= 3 ? scale.slice(0, 7) : fallback.scale,
+    leading: {
+      body: num(leading.body) ?? fallback.leading.body,
+      head: num(leading.head) ?? fallback.leading.head,
+    },
+  };
 }
 
 function sanitizePalette(p: TastePalette, fallback: TastePalette): TastePalette {

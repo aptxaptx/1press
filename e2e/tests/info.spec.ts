@@ -38,7 +38,7 @@ test('takedown form validates and files a request only admins can read', async (
   await expect(page.getByRole('alert').filter({ hasText: 'briefly' })).toBeVisible();
   await page.getByLabel(/What is yours/).fill('These are our screens. Please credit Acme Inc.');
   await page.getByRole('button', { name: 'Send request' }).click();
-  await expect(page.getByRole('status')).toContainText('within 48 hours');
+  await expect(page.getByRole('main').getByRole('status')).toContainText('within 48 hours');
   expect(
     psql(`select count(*) from takedown_requests where contact = 'owner-${stamp}@example.com'`),
   ).toBe('1');
@@ -55,6 +55,8 @@ test('the status page lists each part of the system', async ({ page }) => {
  * sandbox cannot do (docs/lanes/requests.md). Remove once lane/mcp is merged.
  */
 const PENDING_MERGE = new Set(['/docs/mcp', '/docs/api', '/docs/cli']);
+/** Apps the parallel curate test creates and deletes while this crawl runs. */
+const IN_FLIGHT = /\/e2e-[a-z0-9]+-example\b/;
 
 test('internal links from the home page, footer and info pages resolve', async ({
   page,
@@ -69,7 +71,9 @@ test('internal links from the home page, footer and info pages resolve', async (
     for (const h of hrefs) seen.add(h.split('#')[0]!.split('?')[0]!);
   }
   const broken: string[] = [];
-  for (const href of [...seen].filter((h) => h && !PENDING_MERGE.has(h)).sort()) {
+  for (const href of [...seen]
+    .filter((h) => h && !PENDING_MERGE.has(h) && !IN_FLIGHT.test(h))
+    .sort()) {
     const res = await request.get(href, { maxRedirects: 5 });
     if (res.status() >= 400) broken.push(`${href} ${res.status()}`);
   }

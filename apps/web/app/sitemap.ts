@@ -40,7 +40,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           where s.app_id = a.id and s.status = 'published') >= 6
         or exists (select 1 from flows f where f.app_id = a.id))
       union all
-      select '/p/' || slug, updated_at from patterns where status = 'published'
+      select '/p/' || p.slug, p.updated_at from patterns p
+        join screens sc on sc.id = p.screen_id and sc.status = 'published'
+        join apps ap on ap.id = sc.app_id and ap.status = 'published'
+      where p.status = 'published'
       union all
       select '/s/' || slug, updated_at from systems where status = 'published' and visibility = 'public'
       union all

@@ -5,6 +5,15 @@ import { execFileSync } from 'node:child_process';
 const DB = process.env.E2E_DATABASE_URL ?? 'postgres://postgres@127.0.0.1:54322/onepress';
 const psql = (sql: string) => execFileSync('psql', [DB, '-Atc', sql]).toString().trim();
 
+// Approvals create real apps and screens; remove them so test data never reaches public lists.
+test.afterAll(() => {
+  psql(`delete from apps where slug ~ '^e2e-[a-z0-9]+-example$'`);
+  psql(
+    `delete from explorer_candidates where url ~ '^https://(e2e|reject)-[a-z0-9]+\\.example\\.com'`,
+  );
+  psql(`delete from submissions where url ~ '^https://(e2e|reject)-[a-z0-9]+\\.example\\.com'`);
+});
+
 async function signIn(page: Page, email: string, next: string) {
   await page.goto(`/signin?next=${encodeURIComponent(next)}`);
   await page.getByLabel('Email').fill(email);

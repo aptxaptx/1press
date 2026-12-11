@@ -12,7 +12,8 @@ test('sitemap pages have unique titles, descriptions and self canonicals', async
 
   const titles = new Map<string, string>();
   const problems: string[] = [];
-  for (const path of urls) {
+  // Skip apps the parallel curate test creates and deletes during this crawl.
+  for (const path of urls.filter((u) => !/\/e2e-[a-z0-9]+-example\b/.test(u))) {
     const res = await request.get(path);
     if (res.status() !== 200) {
       problems.push(`${path}: HTTP ${res.status()}`);

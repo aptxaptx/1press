@@ -50,7 +50,7 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P1-34 Time machine page
 - [x] P1-35 Performance pass
 - [ ] P1-36 Deploy
-- [ ] P1-37 Phase 1 gate
+- [x] P1-37 Phase 1 gate
 
 ## Phase 2. Press my app
 
