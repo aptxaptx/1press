@@ -20,7 +20,7 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 - [x] P4-06 Score stage
 - [x] P4-07 Recrawl and redesign watch
 - [x] P4-08 Mobile capture
-- [ ] P4-09 Worker scaling
+- [x] P4-09 Worker scaling
 - [ ] P4-10 Admin dashboard
 - [ ] P4-11 Gold set tooling
 - [ ] P4-12 Scale run
@@ -45,7 +45,7 @@ See docs/DECISIONS.md entries D-engine-*.
 
 ## Next steps
 
-1. P4-09 worker scaling: Dockerfile + fly.toml for apps/workers, a queue-depth autoscaler (Fly Machines API, mocked without FLY_API_TOKEN), dead-letter replay CLI.
+
 2. P4-10 /admin dashboard (apps/web/app/admin, lane-owned route): queue, failures, coverage, tagging accuracy, cost and AI spend, budgets, takedowns, users and roles.
 3. P4-11 gold set labeling UI and accuracy eval.
 4. P4-12 scale run to 100 apps (fix the capture issues above first), then P4-13 gate.
