@@ -68,6 +68,8 @@ export interface PatternReviewData {
   slug?: string;
   /** Curator's note. */
   reason?: string;
+  /** 'system' for design systems; patterns by default. */
+  itemType?: 'pattern' | 'system';
 }
 
 export interface BenchmarkData {
@@ -253,17 +255,22 @@ const builders: { [K in EmailKind]: Builder<K> } = {
   pattern_review: (d, link) => {
     const title = oneLine(d.itemTitle);
     const reason = d.reason ? truncate(d.reason, 400) : '';
+    const sys = d.itemType === 'system';
+    const noun = sys ? 'design system' : 'pattern';
+    const editUrl = sys
+      ? `/studio/systems/edit/${seg(d.patternId)}`
+      : `/studio/${seg(d.patternId)}`;
     if (d.decision === 'approved') {
       return {
         subject: `${title} is published on 1press`,
-        preheader: 'A curator approved your pattern.',
+        preheader: `A curator approved your ${noun}.`,
         headline: `${title} is published`,
         paragraphs: [
-          `A curator approved ${title}. It is now in the library, and every pull credits you.`,
+          `A curator approved ${title}. ${sys ? 'It is now public' : 'It is now in the library'}, and every pull credits you.`,
         ],
         cta: {
-          label: 'See the pattern',
-          url: link(d.slug ? `/p/${seg(d.slug)}` : `/studio/${seg(d.patternId)}`),
+          label: `See the ${noun}`,
+          url: link(d.slug ? `${sys ? '/s/' : '/p/'}${seg(d.slug)}` : editUrl),
         },
         reason: 'You get this because you submitted work for review on 1press.',
       };
@@ -272,9 +279,9 @@ const builders: { [K in EmailKind]: Builder<K> } = {
     return {
       subject: changes ? `Changes requested on ${title}` : `${title} was not approved`,
       preheader: changes
-        ? 'A curator left a note on your pattern.'
-        : 'A curator reviewed your pattern.',
-      headline: changes ? 'A curator asked for changes' : 'Your pattern was not approved',
+        ? `A curator left a note on your ${noun}.`
+        : `A curator reviewed your ${noun}.`,
+      headline: changes ? 'A curator asked for changes' : `Your ${noun} was not approved`,
       paragraphs: [
         changes
           ? `A curator reviewed ${title} and asked for a few changes before it can be published.`
@@ -282,8 +289,8 @@ const builders: { [K in EmailKind]: Builder<K> } = {
       ],
       ...(reason ? { quote: reason } : {}),
       cta: {
-        label: changes ? 'Edit the pattern' : 'Open the studio',
-        url: link(`/studio/${seg(d.patternId)}`),
+        label: changes ? `Edit the ${noun}` : 'Open the studio',
+        url: link(editUrl),
       },
       reason: 'You get this because you submitted work for review on 1press.',
     };

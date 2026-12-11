@@ -112,7 +112,9 @@ export async function reviewStudioPattern(
   form: FormData,
 ): Promise<StudioFormState> {
   const user = await currentUser();
-  if (!isCurator(user) || !user) return { error: 'Only curators review patterns.' };
+  const system = str(form, 'kind', 10) === 'system';
+  const noun = system ? 'design system' : 'pattern';
+  if (!isCurator(user) || !user) return { error: `Only curators review a ${noun}.` };
   const id = str(form, 'id', 64);
   const decision = str(form, 'decision', 10);
   const reason = str(form, 'reason', 1000);
@@ -120,14 +122,16 @@ export async function reviewStudioPattern(
   if (decision !== 'approve' && !reason)
     return { error: 'Write a reason. The creator sees it with your decision.' };
   try {
-    await asViewer(
-      user,
-      (sql) => sql`select review_pattern(${id}, ${decision}, ${reason || null})`,
+    await asViewer(user, (sql) =>
+      system
+        ? sql`select review_system(${id}, ${decision}, ${reason || null})`
+        : sql`select review_pattern(${id}, ${decision}, ${reason || null})`,
     );
   } catch {
-    return { error: 'This pattern is no longer in review.' };
+    return { error: `This ${noun} is no longer in review.` };
   }
   revalidatePath('/studio/review');
+  if (system) revalidatePath('/systems');
   return {
     ok:
       decision === 'approve'

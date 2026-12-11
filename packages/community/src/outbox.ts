@@ -114,8 +114,9 @@ export function emailForNotification(
               : kind === 'pattern_changes'
                 ? 'changes'
                 : 'rejected',
-          itemTitle: p.title ?? 'Your pattern',
+          itemTitle: p.title ?? (p.itemType === 'system' ? 'Your design system' : 'Your pattern'),
           patternId: p.itemId,
+          ...(p.itemType === 'system' ? { itemType: 'system' as const } : {}),
           slug: p.slug ?? undefined,
           reason: p.reason ?? undefined,
         },

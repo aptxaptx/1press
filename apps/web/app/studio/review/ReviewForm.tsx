@@ -5,7 +5,15 @@ import k from '@/components/community/kit.module.css';
 import { reviewStudioPattern, type StudioFormState } from '@/lib/community/actions/studio';
 import s from '../patterns.module.css';
 
-export function ReviewForm({ id, title }: { id: string; title: string }) {
+export function ReviewForm({
+  id,
+  title,
+  kind = 'pattern',
+}: {
+  id: string;
+  title: string;
+  kind?: 'pattern' | 'system';
+}) {
   const [state, action, pending] = useActionState<StudioFormState, FormData>(
     reviewStudioPattern,
     {},
@@ -20,6 +28,7 @@ export function ReviewForm({ id, title }: { id: string; title: string }) {
   return (
     <form action={action} className={k.stack}>
       <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="kind" value={kind} />
       <div className={k.field}>
         <label className={k.label} htmlFor={`reason-${id}`}>
           Note to the creator

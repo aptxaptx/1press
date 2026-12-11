@@ -8,7 +8,7 @@ import { claimQueue } from '@/lib/community/claims';
 import { asViewer } from '@/lib/community/db';
 import { profileHref } from '@/lib/community/links';
 import { currentUser, isCurator } from '@/lib/community/session';
-import { reviewQueue } from '@/lib/community/studio';
+import { reviewQueue, systemReviewQueue } from '@/lib/community/studio';
 import s from '../patterns.module.css';
 import { StudioTabs } from '../StudioTabs';
 import { ReviewForm } from './ReviewForm';
@@ -18,8 +18,8 @@ export const metadata: Metadata = { title: 'Review queue', robots: { index: fals
 export default async function ReviewQueuePage() {
   const user = await currentUser();
   if (!isCurator(user) || !user) redirect('/studio');
-  const [patterns, claims] = await asViewer(user, (sql) =>
-    Promise.all([reviewQueue(sql), claimQueue(sql)]),
+  const [patterns, systems, claims] = await asViewer(user, (sql) =>
+    Promise.all([reviewQueue(sql), systemReviewQueue(sql), claimQueue(sql)]),
   );
 
   return (
@@ -107,6 +107,60 @@ export default async function ReviewQueuePage() {
                 </li>
               );
             })}
+          </ul>
+        )}
+      </section>
+
+      <section className={k.section} aria-labelledby="systems-h">
+        <h2 id="systems-h" className={k.h2}>
+          Design systems <span className={k.muted}>({systems.length})</span>
+        </h2>
+        {systems.length === 0 ? (
+          <Empty title="No design systems waiting" />
+        ) : (
+          <ul className={s.list}>
+            {systems.map((sys) => (
+              <li key={sys.id} className={k.card} aria-labelledby={`s-${sys.id}`}>
+                <div className={k.stack}>
+                  <h3
+                    id={`s-${sys.id}`}
+                    className={k.h2}
+                    style={{ marginBottom: 0, fontSize: 'var(--text-3)' }}
+                  >
+                    {sys.name}
+                  </h3>
+                  <span className={`${k.small} ${k.muted}`}>
+                    {sys.ownerHandle ? (
+                      <Link href={profileHref(sys.ownerHandle)}>@{sys.ownerHandle}</Link>
+                    ) : (
+                      'Unknown owner'
+                    )}
+                    {sys.version ? ` · version ${sys.version}` : ' · no version yet'}
+                    {sys.forkedFrom ? ` · forked from ${sys.forkedFrom}` : ''}
+                  </span>
+                  {sys.description ? <p>{sys.description}</p> : null}
+                  <ul className={s.swatches} aria-label="Light colors">
+                    {Object.entries(sys.colors).map(([role, hex]) => (
+                      <li key={role} className={s.swatch}>
+                        <span className={s.chip} style={{ background: hex }} aria-hidden="true" />
+                        {role} {hex}
+                      </li>
+                    ))}
+                  </ul>
+                  {sys.rules.length ? (
+                    <ul className={s.points}>
+                      {sys.rules.map((r, i) => (
+                        <li key={i}>{r}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  <Link href={`/s/${sys.slug}`}>
+                    Open the live preview<span className={k.visuallyHidden}> of {sys.name}</span>
+                  </Link>
+                  <ReviewForm id={sys.id} title={sys.name} kind="system" />
+                </div>
+              </li>
+            ))}
           </ul>
         )}
       </section>

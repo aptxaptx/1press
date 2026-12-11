@@ -202,3 +202,30 @@ export async function screenTypes(sql: Sql): Promise<{ slug: string; name: strin
     name: slug.replace(/-/g, ' ').replace(/^./, (c) => c.toUpperCase()),
   }));
 }
+
+export interface SystemInReview {
+  id: string;
+  slug: string;
+  name: string;
+  description: string | null;
+  ownerHandle: string | null;
+  forkedFrom: string | null;
+  version: number | null;
+  colors: Record<string, string>;
+  rules: string[];
+}
+
+/** Design systems waiting for a curator (section 19), with the colors of their current version. */
+export function systemReviewQueue(sql: Sql): Promise<SystemInReview[]> {
+  return sql<SystemInReview[]>`
+    select s.id, s.slug, s.name, s.description, pr.handle as "ownerHandle",
+      o.name as "forkedFrom", v.version,
+      coalesce(v.tokens -> 'color' -> 'light', '{}'::jsonb) as colors,
+      coalesce(v.rules, '[]'::jsonb) as rules
+    from systems s
+    left join system_versions v on v.id = s.current_version_id
+    left join profiles pr on pr.id = s.owner_id
+    left join systems o on o.id = s.forked_from
+    where s.status = 'review'
+    order by s.updated_at limit 100`;
+}

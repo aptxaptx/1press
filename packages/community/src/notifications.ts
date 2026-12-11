@@ -149,9 +149,13 @@ export function notificationLink(kind: string, payload: NotificationPayload = {}
       if (payload.slug) return `${payload.itemType === 'system' ? '/s/' : '/p/'}${payload.slug}`;
       return '/studio';
     case 'pattern_approved':
+      if (payload.itemType === 'system')
+        return payload.slug ? `/s/${payload.slug}` : '/studio/systems';
       return payload.slug ? `/p/${payload.slug}` : '/studio';
     case 'pattern_changes':
     case 'pattern_rejected':
+      if (payload.itemType === 'system')
+        return payload.itemId ? `/studio/systems/edit/${payload.itemId}` : '/studio/systems';
       return payload.itemId ? `/studio/${payload.itemId}` : '/studio';
     case 'creator_approved':
     case 'pull_milestone':
