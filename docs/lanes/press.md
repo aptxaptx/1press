@@ -5,25 +5,25 @@ Task details: docs/PLAN.md. Tick tasks here, never in docs/PROGRESS.md.
 
 ## Phase 2. Press my app
 
-- [ ] P2-01 Press data and limits
-- [ ] P2-02 Tastes
-- [ ] P2-03 Press pipeline: capture and score
-- [ ] P2-04 Reprint generation
-- [ ] P2-05 Screenshot input
-- [ ] P2-06 Press page and roller animation
-- [ ] P2-07 Result page
-- [ ] P2-08 Share cards
-- [ ] P2-09 Taste DNA
-- [ ] P2-11 Phase 2 gate
+- [x] P2-01 Press data and limits
+- [x] P2-02 Tastes
+- [x] P2-03 Press pipeline: capture and score
+- [x] P2-04 Reprint generation
+- [x] P2-05 Screenshot input
+- [x] P2-06 Press page and roller animation
+- [x] P2-07 Result page
+- [x] P2-08 Share cards
+- [x] P2-09 Taste DNA
+- [x] P2-11 Phase 2 gate
 
 ## Phase 3. Benchmark
 
-- [ ] P3-01 Benchmark schema
-- [ ] P3-02 Twenty briefs
-- [ ] P3-03 Runner
-- [ ] P3-04 Blind voting
-- [ ] P3-05 Leaderboard
-- [ ] P3-06 Monthly schedule and report
+- [x] P3-01 Benchmark schema
+- [x] P3-02 Twenty briefs
+- [x] P3-03 Runner
+- [x] P3-04 Blind voting
+- [x] P3-05 Leaderboard
+- [x] P3-06 Monthly schedule and report
 - [ ] P3-07 Phase 3 gate
 
 ## Where things live
@@ -46,7 +46,14 @@ Task details: docs/PLAN.md. Tick tasks here, never in docs/PROGRESS.md.
 - D-press-03 Cache hits do not count against the daily free press limit (they cost nothing). Anonymous identity is the union of a daily-rotating hashed cookie id and hashed IP: a press counts if either matches.
 - D-press-04 Visitors may only queue presses; scores, images and costs are written by the server role. Hashed visitor ids are not selectable by anon or authenticated roles (column grants).
 - D-press-05 Default global AI budget is 2,000 cents per UTC day (PRESS_AI_BUDGET_CENTS); estimated 12 cents per live press; fallback is the rule-only score plus the template reprint.
+- D-press-06 Press keeps its own media route at /press/media rather than main's /media: it hides private screenshot uploads (press/uploads/) and serves reprint HTML with a sandbox CSP. Requested main to block press/uploads/ in /media too.
+- D-press-07 Share cards render with next/og in Fraunces (woff copy in lib/press/fonts) and Geist for body text, because Bricolage ships here only as woff2, which satori cannot read. Cards are always light so they read in every feed.
+- D-press-08 /dna lookup posts to a route handler (/dna/go) that answers with a real 303. The root loading.tsx makes pages stream, so redirect() inside a page becomes a client-side refresh.
+- D-press-09 The lane does not create the phase-2 or phase-3 git tags or the phase videos; main tags after it merges and re-runs the gate specs (section 41: main re-checks gates).
+- D-press-10 Taste DNA palette roles are chosen for readability: ink and muted must reach 4.5:1 and 2.5:1 on the canvas, and a surface must sit within 1.35:1 of it. White hero text and dark footer bands no longer pose as ink and surface.
 
 ## Notes and next steps
 
-- Waiting on main: web shell (P1-04 to P1-07), taste rules v1 (P1-12). Engine: safe fetch and capture (P1-14). Until they land, the press lane uses local stubs in its own folders (see requests.md).
+- Phase 2 gate green on lane/press: `e2e/gates/phase2.spec.ts` (press about 3.5 s on the fixture site, X card 1200x628 PNG about 200 KB). Run the press e2e with: fixture site on 127.0.0.1:4599, worker running, web on 3003 with PRESS_ALLOW_HOSTS=127.0.0.1 PRESS_DNA_BASE_URL=http://127.0.0.1:4599/, then `cd e2e && npx playwright test -c press/playwright.config.ts`.
+- Not run in this lane: Lighthouse (no local Lighthouse install; main runs it in CI). Logged for main.
+- Still waiting on main: auth helper (viewer.ts stays a dev-cookie stub), shared taste rules, shared safe fetch.
