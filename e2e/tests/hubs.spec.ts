@@ -27,6 +27,7 @@ test('unknown terms are real 404s; reversed compare pairs redirect to one canoni
   request,
 }) => {
   for (const p of [
+    '/examples/other',
     '/examples/not-a-type',
     '/ui-elements/nope',
     '/flows/type/nope',

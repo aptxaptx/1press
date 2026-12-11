@@ -17,6 +17,25 @@ export function ogCard({
   title: string;
   detail?: string;
 }): Promise<Response> {
+  return withCdnCache(render({ kicker, title, detail }));
+}
+
+/** Edge caches (Vercel) honor CDN-Cache-Control; one render per page per day at most. */
+async function withCdnCache(res: Promise<Response>): Promise<Response> {
+  const r = await res;
+  r.headers.set('cdn-cache-control', 'public, s-maxage=86400, stale-while-revalidate=604800');
+  return r;
+}
+
+function render({
+  kicker,
+  title,
+  detail,
+}: {
+  kicker: string;
+  title: string;
+  detail?: string;
+}): Promise<Response> {
   const size = title.length > 70 ? 54 : title.length > 40 ? 64 : 76;
   return cardResponse(
     <div

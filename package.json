@@ -19,6 +19,7 @@
     "seed": "pnpm --filter @1press/workers seed",
     "timemachine:record": "pnpm --filter @1press/timemachine record",
     "lighthouse": "node scripts/lighthouse.mjs",
+    "seo:audit": "cd e2e && E2E_BASE_URL=${PROD_URL:-http://localhost:3100} npx playwright test tests/seo.spec.ts tests/jsonld.spec.ts tests/media-seo.spec.ts tests/linkgraph.spec.ts tests/hubs.spec.ts tests/revalidate.spec.ts",
     "search:eval": "cargo test --manifest-path services/mcp/Cargo.toml --test golden -- --nocapture"
   },
   "devDependencies": {

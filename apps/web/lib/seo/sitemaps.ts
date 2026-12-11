@@ -89,12 +89,12 @@ export async function rows(id: SitemapId): Promise<Row[]> {
     case 'hubs':
       return sql<Row[]>`
         select '/examples/' || l.screen_type as path, max(l.captured_at) as at from library_pages l
-          where l.preferred and l.screen_type is not null
+          where l.preferred and l.screen_type is not null and l.screen_type <> 'other'
           group by l.screen_type having count(*) >= ${MIN_INDEXABLE}
         union all
         select '/examples/' || l.screen_type || '/' || a.category, max(l.captured_at) from library_pages l
           join apps a on a.id = l.app_id
-          where l.preferred and l.screen_type is not null and a.category is not null
+          where l.preferred and l.screen_type is not null and l.screen_type <> 'other' and a.category is not null
           group by l.screen_type, a.category having count(*) >= ${MIN_INDEXABLE}
         union all
         select '/ui-elements/' || e, max(l.captured_at) from library_pages l, unnest(l.ui_elements) e

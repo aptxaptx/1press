@@ -62,6 +62,7 @@ test('internal links from the home page, footer and info pages resolve', async (
   page,
   request,
 }) => {
+  test.setTimeout(120_000);
   const seen = new Set<string>();
   for (const start of ['/', ...PAGES.map(([p]) => p)]) {
     await page.goto(start);

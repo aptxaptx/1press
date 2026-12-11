@@ -49,3 +49,4 @@ Founder to-dos (human-only, section 39):
 
 - `REVALIDATE_SECRET` (random, 32+ characters) on the web app and the workers, same value.
 - `REVALIDATE_URL` on the workers: `https://<site>/api/revalidate`. Without both, pages still refresh on their hourly revalidation.
+- `PRESS_HASH_SECRET` (random, 32+ characters): salts the daily visitor hash for press limits. Required in production; without it /press still renders but pressing refuses.

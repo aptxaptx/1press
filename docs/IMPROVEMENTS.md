@@ -20,3 +20,5 @@ None yet.
 - [main, phase 1 review] Dev-mode e2e is load-sensitive (one dev server shared by 7 workers). Run the CI loop's e2e against the production build on :3100 so timings mean something.
 - [main] P1-36: no public preview yet. Needs VERCEL_TOKEN and FLY_API_TOKEN in .env, or approval to run `ONEPRESS_TUNNEL=1 bash scripts/deploy.sh` on a build VM (it publishes the local server).
 - [main, P5-09 audit] These public dynamic routes have no generateStaticParams, so they render on every request: /u/[handle], /weekly/[issue], /collections/[id], /benchmark/[month], /dna/[domain], /s/[slug]/export. Most read the session for follow/save state; move that state into a client island so the page itself can be static (section 31).
+- [main, phase 5 review] Human-only: submit https://1press.com/sitemap.xml to Search Console and Bing; write intros for /examples/pricing, /examples/sign-in, /flows/type/sign-up first (biggest hubs).
+- [main, phase 5 review] Hubs show 36 items then link to the library; for hubs past 36 items, add a second static page (/examples/pricing/page/2) so all items are crawlable without query strings.

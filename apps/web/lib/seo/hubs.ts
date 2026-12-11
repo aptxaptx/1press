@@ -44,7 +44,8 @@ export function hubHref(kind: HubKind, slug: string, category?: string): string 
 const SLUG = /^[a-z0-9-]{1,60}$/;
 
 async function term(sql: Sql, kind: HubKind, slug: string): Promise<Term | null> {
-  if (!SLUG.test(slug)) return null;
+  // "other" is the tagger's catch-all, not a kind of screen anyone searches for.
+  if (!SLUG.test(slug) || slug === 'other') return null;
   const [row] = await sql<Term[]>`
     select slug, name from taxonomy where kind = ${kind} and slug = ${slug} and slug not like 'group-%'`;
   return row ?? null;
@@ -79,7 +80,7 @@ export async function screenTypeHub(type: string, category?: string): Promise<Sc
     const related = await sql<{ slug: string; name: string; count: unknown }[]>`
       select tx.slug, tx.name, count(*) as count
       from library_pages l join taxonomy tx on tx.kind = 'screen_type' and tx.slug = l.screen_type
-      where l.preferred and l.screen_type <> ${type}
+      where l.preferred and l.screen_type <> ${type} and l.screen_type <> 'other'
       group by tx.slug, tx.name having count(*) >= ${MIN_INDEXABLE}
       order by count(*) desc limit 12`;
     return {
@@ -222,7 +223,7 @@ export async function hubTerms(kind: HubKind): Promise<{ slug: string; category?
     if (kind === 'screen_type')
       return sql<{ slug: string }[]>`
         select l.screen_type as slug from library_pages l
-        where l.preferred and l.screen_type is not null
+        where l.preferred and l.screen_type is not null and l.screen_type <> 'other'
         group by 1 having count(*) >= 1`;
     if (kind === 'ui_element')
       return sql<{ slug: string }[]>`
@@ -234,7 +235,7 @@ export async function hubTerms(kind: HubKind): Promise<{ slug: string; category?
         select flow_type as slug from flows where flow_type is not null group by 1`;
     return sql<{ slug: string; category: string }[]>`
       select l.screen_type as slug, a.category from library_pages l join apps a on a.id = l.app_id
-      where l.preferred and l.screen_type is not null and a.category is not null
+      where l.preferred and l.screen_type is not null and l.screen_type <> 'other' and a.category is not null
       group by 1, 2`;
   }).catch(() => []);
 }
