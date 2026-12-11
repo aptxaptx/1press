@@ -45,7 +45,6 @@ See docs/DECISIONS.md entries D-engine-*.
 
 ## Next steps
 
-
-2. P4-10 /admin dashboard (apps/web/app/admin, lane-owned route): queue, failures, coverage, tagging accuracy, cost and AI spend, budgets, takedowns, users and roles.
-3. P4-11 gold set labeling UI and accuracy eval.
-4. P4-12 scale run to 100 apps (fix the capture issues above first), then P4-13 gate.
+1. P4-10 /admin and P4-11 /admin/gold web pages: built by a subagent in apps/web/app/admin, apps/web/lib/admin, e2e/engine (uncommitted until reviewed). Review, run e2e on port 3001, commit, tick P4-10 and P4-11.
+2. P4-12 scale run in progress: `pnpm --filter @1press/workers explorer:run --concurrency 4 --pages 14` into onepress_engine, log in logs/scale.log. When done: `DATABASE_URL=postgres://postgres@127.0.0.1:54322/onepress_engine pnpm --filter @1press/workers explorer:report`; replay dead jobs or add apps if short; tick P4-12.
+3. P4-13: e2e/gates/phase4.spec.ts (explorer report, /admin coverage, crops, videos, gold eval check), senior review (5 weakest, fix top 3), tag phase-4 on lane branch, write docs/lanes/engine.DONE.
