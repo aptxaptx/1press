@@ -78,17 +78,23 @@ export interface ScreenInput {
   textEmbedding: number[] | null;
   imageEmbedding: number[] | null;
   status?: 'published' | 'draft';
+  /** Pages without dark mode have one render whose theme label can flip on a redesign. */
+  matchAnyTheme?: boolean;
   source?: 'explorer' | 'fixture';
 }
 
 const vec = (v: number[] | null): string | null =>
   v ? `[${v.map((x) => Number(x.toFixed(6))).join(',')}]` : null;
 
-/** Insert a screen, or update it if this version already has the same page, viewport and theme. */
+/**
+ * Insert a screen, or update the app's current screen for the same page, viewport and theme in
+ * place (keeping its id, so patterns, crops and videos stay attached) and move it to this version.
+ */
 export async function upsertScreen(sql: Sql, s: ScreenInput): Promise<string> {
   const [existing] = await sql<{ id: string }[]>`
-    select id from public.screens where app_version_id = ${s.versionId} and page_url = ${s.pageUrl}
-      and viewport = ${s.viewport} and theme = ${s.theme} limit 1`;
+    select id from public.screens where app_id = ${s.appId} and page_url = ${s.pageUrl}
+      and viewport = ${s.viewport} ${s.matchAnyTheme ? sql`` : sql`and theme = ${s.theme}`} and superseded_at is null
+    order by captured_at desc limit 1`;
   const thumb = s.image.thumbs[640] ?? s.image.thumbs[320] ?? s.image.url;
   const values = {
     screen_type: s.tags.screenType,
@@ -123,7 +129,7 @@ export async function upsertScreen(sql: Sql, s: ScreenInput): Promise<string> {
       : {}),
   };
   if (existing) {
-    await sql`update public.screens set ${sql(values)}, text_embedding = ${vec(s.textEmbedding)}::vector,
+    await sql`update public.screens set ${sql(values)}, app_version_id = ${s.versionId}, theme = ${s.theme}, text_embedding = ${vec(s.textEmbedding)}::vector,
       image_embedding = ${vec(s.imageEmbedding)}::vector, captured_at = now(), updated_at = now() where id = ${existing.id}`;
     return existing.id;
   }

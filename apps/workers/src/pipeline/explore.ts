@@ -241,6 +241,7 @@ export async function exploreApp(
         pageUrl: norm(result.finalUrl),
         viewport: s.viewport,
         theme,
+        matchAnyTheme: !result.hasDarkMode,
         image: s.full,
         tags: {
           ...tags,

@@ -23,18 +23,19 @@ async function normalize(img: Buffer, height: number): Promise<Buffer> {
 export async function visualDiff(
   a: Buffer,
   b: Buffer,
-  opts: { threshold?: number } = {},
+  /** maxHeight: compare only this many px from the top, at DIFF_WIDTH (450 = a 1440x900 first screen). */
+  opts: { threshold?: number; maxHeight?: number } = {},
 ): Promise<number> {
   const [ma, mb] = await Promise.all([sharp(a).metadata(), sharp(b).metadata()]);
   const ha = Math.round(((ma.height ?? 1) * DIFF_WIDTH) / (ma.width ?? DIFF_WIDTH));
   const hb = Math.round(((mb.height ?? 1) * DIFF_WIDTH) / (mb.width ?? DIFF_WIDTH));
-  const height = Math.max(1, Math.min(ha, hb, 2400));
+  const height = Math.max(1, Math.min(ha, hb, opts.maxHeight ?? 2400));
   const [ra, rb] = await Promise.all([normalize(a, height), normalize(b, height)]);
   const changed = pixelmatch(ra, rb, undefined, DIFF_WIDTH, height, {
     threshold: opts.threshold ?? 0.15,
   });
   // A big change in page length is itself a layout change.
-  const lengthChange = Math.abs(ha - hb) / Math.max(ha, hb);
+  const lengthChange = opts.maxHeight ? 0 : Math.abs(ha - hb) / Math.max(ha, hb);
   return Math.min(1, changed / (DIFF_WIDTH * height) + lengthChange * 0.5);
 }
 
