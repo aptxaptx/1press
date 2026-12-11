@@ -17,3 +17,9 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - [ ] [press] Safe fetch and capture (P1-14, engine): the press lane has a press-local safe URL check and capture in apps/workers/src/press/. Engine can lift them into the shared worker; press will switch to the shared one after merge.
 - [ ] [press] Media: press files are served by the press lane at /press/media/[...path] from ./storage (D-05). When main builds the shared /media route or R2 driver, press switches its URL builder.
 - [ ] [press] Sitemaps (phase 5): include public /r/[id] results with score and /dna/[domain] cards; robots allows /r and /dna, blocks /api.
+## tools
+
+- [ ] [tools] Add `"@1press/tools": "workspace:*"` to apps/web/package.json dependencies and `'@1press/tools'` to `transpilePackages` in apps/web/next.config.ts. Why: /tools, /check, /learn and /glossary pages import tool logic from packages/tools. Until then the lane imports through a relative path in `apps/web/app/tools/_lib/tools.ts` (stub). Files: apps/web/package.json, apps/web/next.config.ts.
+- [ ] [tools] Global nav: "Learn" -> /learn and "Tools" -> /tools (section 9). Footer or Learn menu link to /glossary terms is optional. Files: global nav component.
+- [ ] [tools] Glossary inline linking across the site (P8-14): pattern why points and lesson bodies can wrap text with `linkGlossary()` from `@1press/tools/learn/glossary`; main decides where to apply it on shared pages. The page-level rule is one link per term per page (pass one `alreadyLinked` Set per request).
+- [ ] [tools] Sitemaps (phase 5): include /tools, /tools/[tool] (10 ids), /learn, /learn/[track]/[slug] (from `loadLessons()`), /glossary/[term] (from `GLOSSARY`).
