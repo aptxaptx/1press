@@ -80,8 +80,10 @@ export function nearestStep(l: number): RampStep {
 export function brandRamp(brandHex: string): { ramp: Ramp; step: RampStep } {
   const hex = requireHex(brandHex);
   const { l, c, h } = hexToOklch(hex);
-  const ramp = buildRamp(h, c);
   const step = nearestStep(l);
+  // Scale the peak so the input's own chroma sits on the curve at its step; gamut mapping
+  // trims whatever sRGB cannot show.
+  const ramp = buildRamp(h, Math.min(0.37, c / STEP_CHROMA[step]));
   ramp[step] = hex;
   return { ramp, step };
 }
@@ -134,7 +136,9 @@ function pickStep(ramp: Ramp, start: RampStep, dir: 1 | -1, bgs: string[], targe
 function pickOnAccent(accent: string, nearBlack: string): string {
   if (contrastRatio('#ffffff', accent) >= THEME_TARGETS.onAccent) return '#ffffff';
   if (contrastRatio(nearBlack, accent) >= THEME_TARGETS.onAccent) return nearBlack;
-  return contrastRatio('#000000', accent) >= contrastRatio('#ffffff', accent) ? '#000000' : '#ffffff';
+  return contrastRatio('#000000', accent) >= contrastRatio('#ffffff', accent)
+    ? '#000000'
+    : '#ffffff';
 }
 
 export interface PaletteOptions {
@@ -161,8 +165,23 @@ export function generatePalette(brandHex: string, opts: PaletteOptions = {}): Co
   const warning = buildRamp(SEMANTIC_HUES.warning.h, SEMANTIC_HUES.warning.c);
   const danger = buildRamp(SEMANTIC_HUES.danger.h, SEMANTIC_HUES.danger.c);
 
-  const light = buildLightTheme(brandR, brandStep, neutral, { success, warning, danger }, brandC, brandH);
-  const dark = buildDarkTheme(brandR, brandStep, neutral, { success, warning, danger }, brandC, brandH, tint);
+  const light = buildLightTheme(
+    brandR,
+    brandStep,
+    neutral,
+    { success, warning, danger },
+    brandC,
+    brandH,
+  );
+  const dark = buildDarkTheme(
+    brandR,
+    brandStep,
+    neutral,
+    { success, warning, danger },
+    brandC,
+    brandH,
+    tint,
+  );
 
   return {
     brand,

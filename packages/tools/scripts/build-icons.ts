@@ -34,12 +34,10 @@ function parseSvg(raw: string): { inner: string; viewBox: string } {
   const end = noComments.lastIndexOf('</svg>');
   const inner = noComments
     .slice(start, end)
-    .replace(/\s+(stroke-linecap|stroke-linejoin|stroke-width|stroke|fill)="[^"]*"/g, (m, attr: string, offset: number, s: string) => {
-      // Keep fill="none" only when the parent paints with fill (rare); drop root-level paint attrs.
-      void offset;
-      void s;
-      return attr === 'fill' && /fill="none"/.test(m) ? m : '';
-    })
+    // Paint lives on the root at render time; keep only fill="none" (it matters inside filled sets).
+    .replace(/\s+(stroke-linecap|stroke-linejoin|stroke-width|stroke|fill)="([^"]*)"/g, (m, attr: string, value: string) =>
+      attr === 'fill' && value === 'none' ? m : '',
+    )
     .replace(/\s*\n\s*/g, '')
     .replace(/\s{2,}/g, ' ')
     .replace(/\s*\/>/g, '/>')
@@ -76,7 +74,7 @@ function lucide(): Entry[] {
 
 async function phosphor(): Promise<Entry[]> {
   const dir = join(nm, '@phosphor-icons', 'core', 'assets', 'regular');
-  const mod = (await import('@phosphor-icons/core')) as { icons: { name: string; tags: string[] }[] };
+  const mod = (await import('@phosphor-icons/core')) as unknown as { icons: readonly { name: string; tags: readonly string[] }[] };
   const meta = new Map(mod.icons.map((i) => [i.name, i.tags.filter((t) => !t.startsWith('*'))]));
   const entries = readdirSync(dir)
     .filter((f) => f.endsWith('.svg'))

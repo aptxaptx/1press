@@ -99,7 +99,12 @@ const EPS = 1e-6;
 
 function inGamut(rgb: LinearRgb): boolean {
   return (
-    rgb.r >= -EPS && rgb.r <= 1 + EPS && rgb.g >= -EPS && rgb.g <= 1 + EPS && rgb.b >= -EPS && rgb.b <= 1 + EPS
+    rgb.r >= -EPS &&
+    rgb.r <= 1 + EPS &&
+    rgb.g >= -EPS &&
+    rgb.g <= 1 + EPS &&
+    rgb.b >= -EPS &&
+    rgb.b <= 1 + EPS
   );
 }
 
@@ -134,7 +139,12 @@ export function oklchToHex(color: Oklch): string {
   const mapped = gamutMap(color);
   const lin = oklabToLinearRgb(oklchToOklab(mapped));
   const clamp01 = (v: number): number => Math.min(1, Math.max(0, v));
-  return toHex({ r: fromLinear(clamp01(lin.r)), g: fromLinear(clamp01(lin.g)), b: fromLinear(clamp01(lin.b)), a: 1 });
+  return toHex({
+    r: fromLinear(clamp01(lin.r)),
+    g: fromLinear(clamp01(lin.g)),
+    b: fromLinear(clamp01(lin.b)),
+    a: 1,
+  });
 }
 
 /** Format as a CSS oklch() string, e.g. "oklch(52.1% 0.214 280.3)". */

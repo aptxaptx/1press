@@ -2,7 +2,13 @@
  * Contrast checker tool (CLAUDE.md section 16): WCAG AA and AAA for any pair, plus the nearest
  * passing text color for each level.
  */
-import { contrastRatio, formatRatio, nearestPassingColor, normalizeHex, toHex } from '@1press/taste/color';
+import {
+  contrastRatio,
+  formatRatio,
+  nearestPassingColor,
+  normalizeHex,
+  toHex,
+} from '@1press/taste/color';
 
 export interface ContrastResult {
   /** Normalized #rrggbb of the inputs. */
