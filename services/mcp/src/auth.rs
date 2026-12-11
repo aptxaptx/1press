@@ -29,8 +29,16 @@ pub fn random_token(bytes: usize) -> String {
 /// New API key: (full key shown once, prefix for lookup, hash to store).
 /// Format: 1p_<8 char prefix>_<secret>.
 pub fn new_api_key(pepper: &str) -> (String, String, String) {
-    let prefix: String = random_token(9).chars().filter(|c| c.is_ascii_alphanumeric()).take(8).collect();
-    let prefix = if prefix.len() < 8 { format!("{prefix:0<8}") } else { prefix };
+    let prefix: String = random_token(9)
+        .chars()
+        .filter(|c| c.is_ascii_alphanumeric())
+        .take(8)
+        .collect();
+    let prefix = if prefix.len() < 8 {
+        format!("{prefix:0<8}")
+    } else {
+        prefix
+    };
     let secret = random_token(24);
     let full = format!("{KEY_PREFIX}{prefix}_{secret}");
     (full, prefix, hash_secret(pepper, &secret))
@@ -41,7 +49,11 @@ pub fn parse_api_key(key: &str) -> Option<(&str, &str)> {
     let rest = key.strip_prefix(KEY_PREFIX)?;
     let (prefix, secret) = rest.split_at_checked(8)?;
     let secret = secret.strip_prefix('_')?;
-    if prefix.chars().all(|c| c.is_ascii_alphanumeric()) && secret.len() >= 16 { Some((prefix, secret)) } else { None }
+    if prefix.chars().all(|c| c.is_ascii_alphanumeric()) && secret.len() >= 16 {
+        Some((prefix, secret))
+    } else {
+        None
+    }
 }
 
 pub fn constant_eq(a: &str, b: &str) -> bool {
@@ -49,13 +61,22 @@ pub fn constant_eq(a: &str, b: &str) -> bool {
 }
 
 fn bearer(headers: &HeaderMap) -> Option<String> {
-    if let Some(v) = headers.get(header::AUTHORIZATION).and_then(|v| v.to_str().ok()) {
+    if let Some(v) = headers
+        .get(header::AUTHORIZATION)
+        .and_then(|v| v.to_str().ok())
+    {
         let v = v.trim();
-        if let Some(t) = v.strip_prefix("Bearer ").or_else(|| v.strip_prefix("bearer ")) {
+        if let Some(t) = v
+            .strip_prefix("Bearer ")
+            .or_else(|| v.strip_prefix("bearer "))
+        {
             return Some(t.trim().to_string());
         }
     }
-    headers.get("x-api-key").and_then(|v| v.to_str().ok()).map(|s| s.trim().to_string())
+    headers
+        .get("x-api-key")
+        .and_then(|v| v.to_str().ok())
+        .map(|s| s.trim().to_string())
 }
 
 /// Client IP as seen behind Fly or another proxy.
@@ -80,13 +101,23 @@ pub fn visitor_hash(pepper: &str, ip: &str) -> String {
 }
 
 /// Resolve the caller. A present but invalid credential is an error, never silently anonymous.
-pub async fn resolve(state: &AppState, headers: &HeaderMap, peer: Option<std::net::IpAddr>, client_hint: Option<&str>) -> Result<Caller, AppError> {
-    let ua = headers.get(header::USER_AGENT).and_then(|v| v.to_str().ok()).unwrap_or("");
+pub async fn resolve(
+    state: &AppState,
+    headers: &HeaderMap,
+    peer: Option<std::net::IpAddr>,
+    client_hint: Option<&str>,
+) -> Result<Caller, AppError> {
+    let ua = headers
+        .get(header::USER_AGENT)
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("");
     let client = client_hint.and_then(client_id).or_else(|| client_id(ua));
     let ip = client_ip(headers, peer);
     let mut caller = Caller {
         client,
-        visitor_hash: ip.as_deref().map(|ip| visitor_hash(&state.config.pepper, ip)),
+        visitor_hash: ip
+            .as_deref()
+            .map(|ip| visitor_hash(&state.config.pepper, ip)),
         ..Default::default()
     };
     let Some(token) = bearer(headers) else {

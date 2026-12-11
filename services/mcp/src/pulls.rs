@@ -184,7 +184,10 @@ mod tests {
 
     #[test]
     fn known_clients() {
-        assert_eq!(client_id("claude-code/2.1.0").as_deref(), Some("claude-code"));
+        assert_eq!(
+            client_id("claude-code/2.1.0").as_deref(),
+            Some("claude-code")
+        );
         assert_eq!(client_id("Claude Desktop").as_deref(), Some("claude"));
         assert_eq!(client_id("openai-mcp/1.0").as_deref(), Some("chatgpt"));
         assert_eq!(client_id("Cursor/1.2").as_deref(), Some("cursor"));

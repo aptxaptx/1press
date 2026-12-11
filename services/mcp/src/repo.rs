@@ -6,7 +6,10 @@ use uuid::Uuid;
 use crate::{
     error::{AppError, AppResult},
     export::{self, Format, SystemInput},
-    models::{AppRef, Credit, PatternDetail, PatternRef, Principle, SystemExport, SystemHit, WhyPoint, abs_url},
+    models::{
+        AppRef, Credit, PatternDetail, PatternRef, Principle, SystemExport, SystemHit, WhyPoint,
+        abs_url,
+    },
     pulls::Pull,
     search::pattern_credit,
 };
@@ -22,14 +25,25 @@ pub struct Caller {
 }
 
 impl Caller {
-    pub fn pull(&self, item_type: &'static str, item_id: Uuid, version_id: Option<Uuid>, creator_id: Option<Uuid>, source: &'static str) -> Pull {
+    pub fn pull(
+        &self,
+        item_type: &'static str,
+        item_id: Uuid,
+        version_id: Option<Uuid>,
+        creator_id: Option<Uuid>,
+        source: &'static str,
+    ) -> Pull {
         Pull {
             item_type,
             item_id: Some(item_id),
             version_id,
             creator_id,
             user_id: self.user_id,
-            visitor_hash: if self.user_id.is_some() { None } else { self.visitor_hash.clone() },
+            visitor_hash: if self.user_id.is_some() {
+                None
+            } else {
+                self.visitor_hash.clone()
+            },
             source,
             client: self.client.clone(),
         }
@@ -70,7 +84,11 @@ struct PatternRow {
 }
 
 /// Published pattern by id or slug. Returns the detail and the creator to credit the pull to.
-pub async fn get_pattern(db: &PgPool, site: &str, id: &str) -> AppResult<(PatternDetail, Option<Uuid>)> {
+pub async fn get_pattern(
+    db: &PgPool,
+    site: &str,
+    id: &str,
+) -> AppResult<(PatternDetail, Option<Uuid>)> {
     let row: Option<PatternRow> = sqlx::query_as(
         "select p.id, p.slug, p.title, p.summary, p.tokens, p.prompt, p.prompt_variants, p.why, p.rubric, p.rubric_avg, p.creator_id,
                 s.screen_type, s.platform, s.image_url, s.thumb_url,
@@ -95,15 +113,33 @@ pub async fn get_pattern(db: &PgPool, site: &str, id: &str) -> AppResult<(Patter
         .map(|a| {
             a.iter()
                 .filter_map(|p| {
-                    let point = p.get("point").and_then(|x| x.as_str()).or_else(|| p.as_str())?.to_string();
-                    let principle = p.get("principle").and_then(|x| x.as_str()).map(String::from);
+                    let point = p
+                        .get("point")
+                        .and_then(|x| x.as_str())
+                        .or_else(|| p.as_str())?
+                        .to_string();
+                    let principle = p
+                        .get("principle")
+                        .and_then(|x| x.as_str())
+                        .map(String::from);
                     let lesson_url = principle.as_ref().map(|s| format!("{site}/glossary/{s}"));
-                    Some(WhyPoint { point, principle, lesson_url })
+                    Some(WhyPoint {
+                        point,
+                        principle,
+                        lesson_url,
+                    })
                 })
                 .collect()
         })
         .unwrap_or_default();
-    let credit = pattern_credit(site, &url, &r.credit_name, &r.credit_url, r.creator_handle.as_deref(), r.creator_name.as_deref());
+    let credit = pattern_credit(
+        site,
+        &url,
+        &r.credit_name,
+        &r.credit_url,
+        r.creator_handle.as_deref(),
+        r.creator_name.as_deref(),
+    );
     let creator = r.creator_id.or(r.claimed_by);
     Ok((
         PatternDetail {
@@ -111,7 +147,12 @@ pub async fn get_pattern(db: &PgPool, site: &str, id: &str) -> AppResult<(Patter
             slug: r.slug.clone(),
             title: r.title,
             summary: r.summary,
-            app: AppRef { url: format!("{site}/a/{}", r.app_slug), slug: r.app_slug, name: r.app_name, category: r.app_category },
+            app: AppRef {
+                url: format!("{site}/a/{}", r.app_slug),
+                slug: r.app_slug,
+                name: r.app_name,
+                category: r.app_category,
+            },
             screen_type: r.screen_type,
             platform: r.platform,
             image_url: abs_url(site, &r.image_url),
@@ -132,7 +173,11 @@ pub async fn get_pattern(db: &PgPool, site: &str, id: &str) -> AppResult<(Patter
 
 /// Prompts handed out carry the credit line so it travels into the user's project.
 pub fn with_credit(prompt: &str, credit: &Credit) -> String {
-    if prompt.contains(&credit.source) { prompt.to_string() } else { format!("{}\n\n{}", prompt.trim_end(), credit.text) }
+    if prompt.contains(&credit.source) {
+        prompt.to_string()
+    } else {
+        format!("{}\n\n{}", prompt.trim_end(), credit.text)
+    }
 }
 
 #[derive(FromRow)]
@@ -166,7 +211,12 @@ const SYSTEM_SELECT: &str = "select sy.id, sy.slug, sy.name, sy.description, sy.
 fn system_credit(site: &str, r: &SystemRow) -> Credit {
     let url = format!("{site}/s/{}", r.slug);
     match (&r.creator_handle, &r.app_credit_name) {
-        (Some(h), _) => Credit::new(r.creator_name.as_deref().unwrap_or(h), &format!("{site}/@{h}"), &url, Some(h)),
+        (Some(h), _) => Credit::new(
+            r.creator_name.as_deref().unwrap_or(h),
+            &format!("{site}/@{h}"),
+            &url,
+            Some(h),
+        ),
         (None, Some(name)) => {
             let mut c = Credit::new(name, r.app_credit_url.as_deref().unwrap_or(""), &url, None);
             c.text = format!("In the spirit of {name}; not affiliated. Found on 1press: {url}");
@@ -186,7 +236,12 @@ fn system_hit(site: &str, r: SystemRow) -> SystemHit {
         description: r.description,
         source: r.source,
         app: match (r.app_slug, r.app_name) {
-            (Some(slug), Some(name)) => Some(AppRef { url: format!("{site}/a/{slug}"), slug, name, category: r.app_category }),
+            (Some(slug), Some(name)) => Some(AppRef {
+                url: format!("{site}/a/{slug}"),
+                slug,
+                name,
+                category: r.app_category,
+            }),
             _ => None,
         },
         version: r.version,
@@ -195,7 +250,12 @@ fn system_hit(site: &str, r: SystemRow) -> SystemHit {
 }
 
 /// Public, published systems matching a query (empty query lists the best known).
-pub async fn search_systems(db: &PgPool, site: &str, q: &str, limit: u32) -> AppResult<Vec<SystemHit>> {
+pub async fn search_systems(
+    db: &PgPool,
+    site: &str,
+    q: &str,
+    limit: u32,
+) -> AppResult<Vec<SystemHit>> {
     let q = crate::search::query::normalize(q);
     let rows: Vec<SystemRow> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "{SYSTEM_SELECT}
@@ -223,7 +283,13 @@ struct VersionRow {
 
 /// A system the caller may read: public or unlisted and published, or owned by the caller.
 /// Returns the export, the creator to credit and the version id.
-pub async fn get_system(db: &PgPool, site: &str, id: &str, format: Format, caller: &Caller) -> AppResult<(SystemExport, Option<Uuid>)> {
+pub async fn get_system(
+    db: &PgPool,
+    site: &str,
+    id: &str,
+    format: Format,
+    caller: &Caller,
+) -> AppResult<(SystemExport, Option<Uuid>)> {
     let row: Option<SystemRow> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "{SYSTEM_SELECT}
          where (sy.id = $1 or sy.slug = $2)
@@ -238,18 +304,32 @@ pub async fn get_system(db: &PgPool, site: &str, id: &str, format: Format, calle
     system_export(db, site, r, format).await
 }
 
-async fn system_export(db: &PgPool, site: &str, r: SystemRow, format: Format) -> AppResult<(SystemExport, Option<Uuid>)> {
+async fn system_export(
+    db: &PgPool,
+    site: &str,
+    r: SystemRow,
+    format: Format,
+) -> AppResult<(SystemExport, Option<Uuid>)> {
     let version_id = r.version_id.ok_or(AppError::NotFound)?;
-    let v: VersionRow = sqlx::query_as("select tokens, rules, prompt from public.system_versions where id = $1")
-        .bind(version_id)
-        .fetch_one(db)
-        .await?;
+    let v: VersionRow =
+        sqlx::query_as("select tokens, rules, prompt from public.system_versions where id = $1")
+            .bind(version_id)
+            .fetch_one(db)
+            .await?;
     let credit = system_credit(site, &r);
     let url = format!("{site}/s/{}", r.slug);
     let version = r.version.unwrap_or(1);
     let content = export::export(
         format,
-        &SystemInput { name: &r.name, version, url: &url, tokens: &v.tokens, rules: &v.rules, prompt: &v.prompt, credit_text: &credit.text },
+        &SystemInput {
+            name: &r.name,
+            version,
+            url: &url,
+            tokens: &v.tokens,
+            rules: &v.rules,
+            prompt: &v.prompt,
+            credit_text: &credit.text,
+        },
     );
     let creator = r.creator_id;
     let _ = r.owner_id;
@@ -273,7 +353,12 @@ async fn system_export(db: &PgPool, site: &str, r: SystemRow, format: Format) ->
 }
 
 /// The member's active workspace system (P7-02). None when no system is active.
-pub async fn get_my_system(db: &PgPool, site: &str, user_id: Uuid, format: Format) -> AppResult<Option<(SystemExport, Option<Uuid>)>> {
+pub async fn get_my_system(
+    db: &PgPool,
+    site: &str,
+    user_id: Uuid,
+    format: Format,
+) -> AppResult<Option<(SystemExport, Option<Uuid>)>> {
     let row: Option<SystemRow> = sqlx::query_as(sqlx::AssertSqlSafe(format!(
         "{SYSTEM_SELECT}
          join public.workspaces w on w.active_system_id = sy.id
@@ -322,7 +407,14 @@ pub async fn get_principle(db: &PgPool, site: &str, slug: &str) -> AppResult<Pri
     let body: String = r.body.chars().take(4000).collect();
     Ok(Principle {
         credit: Credit::new("1press Learn", &format!("{site}/learn"), &url, None),
-        examples: examples.into_iter().map(|(s, t)| PatternRef { url: format!("{site}/p/{s}"), slug: s, title: t }).collect(),
+        examples: examples
+            .into_iter()
+            .map(|(s, t)| PatternRef {
+                url: format!("{site}/p/{s}"),
+                slug: s,
+                title: t,
+            })
+            .collect(),
         slug: r.slug,
         track: r.track,
         title: r.title,
