@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { HubPage } from '@/components/seo/HubPage';
 import { HubIntro } from '@/components/seo/HubIntro';
-import { elementHub, hubTerms, hubTitle, MIN_INDEXABLE } from '@/lib/seo/hubs';
+import { ElementCrops } from '@/components/seo/ElementCrops';
+import { elementCrops, elementHub, hubTerms, hubTitle, MIN_INDEXABLE } from '@/lib/seo/hubs';
 
 export const revalidate = 3600;
 type Props = { params: Promise<{ element: string }> };
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ElementHub({ params }: Props) {
   const { element } = await params;
-  const hub = await elementHub(element);
+  const [hub, crops] = await Promise.all([elementHub(element), elementCrops(element)]);
   if (!hub) notFound();
   return (
     <HubPage
@@ -41,6 +42,8 @@ export default async function ElementHub({ params }: Props) {
       total={hub.total}
       libraryHref={`/library?element=${element}`}
       groups={[{ title: 'Often found with', links: hub.related }]}
-    />
+    >
+      <ElementCrops name={hub.term.name} crops={crops} />
+    </HubPage>
   );
 }

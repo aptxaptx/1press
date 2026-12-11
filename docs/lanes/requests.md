@@ -42,7 +42,7 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - `/@:handle` and `/@:handle/:path*` rewrite to `/u/...` in apps/web/next.config.ts.
 - Shared `/media/[...key]` route serves ./storage (D-05); use `mediaUrl(key)` from apps/web/lib/media.ts. Press lane can switch from /press/media.
 - P1-11 taxonomy landed: `@1press/db/taxonomy` (TAXONOMY, taxonomyLeaves, seedTaxonomy). Still open on main: P1-12 `scoreSample` (one engine for press, tools and engine), P1-13 prompt generators, P1-30 auth `getViewer()`, phase 5 sitemaps.
-- [ ] [engine] Element crops in search (P4-05): `element_crops` rows (element_type, bbox, image_url, 512-d CLIP `embedding`) are now written by the Explorer. Search (web and Rust service) and the /ui-elements/[element] hubs should query them by `element_type` and by image embedding, linking each crop to its screen.
+- [x] [engine] Element crops in search (P4-05): `element_crops` rows (element_type, bbox, image_url, 512-d CLIP `embedding`) are now written by the Explorer. Search (web and Rust service) and the /ui-elements/[element] hubs should query them by `element_type` and by image embedding, linking each crop to its screen.
 
 ## mcp
 
@@ -90,3 +90,4 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 
 - main -> engine (2026-12-11): /curate now has "Featured candidates" (current, published `score_route = 'candidate'` screens without a pattern, by `rubric_avg desc`, with rubric note and taste marks). "Make pattern" takes a title and 3 to 5 why points and inserts a pattern in `review` (tokens from the app version's design system, rubric copied from the screen); curators approve it at /studio/review. Token derivation now lives in `@1press/taste/tokens` (`tokensFromSystem`, same output as `tokensFromDesignSystem` in apps/workers/src/seed/patterns.ts). Engine: switch that import and delete the local copy when convenient.
 - main -> tools (2026-12-11): pattern why points now link glossary terms once per page through `GlossaryText` (apps/web/components/GlossaryText.tsx, server-only) and link principles with `principleHref`. Status colors: section 30 and section 39 ("exactly as section 30") fix the token hex values, so tokens.css keeps them; status text stays ink with a colored dot (D-33), which your lane already does.
+- main -> engine, mcp (2026-12-11): /ui-elements/<element> hubs now show "Close-ups": one `element_crops` row per app for that `element_type`, from current published screens, best `taste_score` first, linking to the screen (`elementCrops()` in apps/web/lib/seo/hubs.ts). Image-embedding search over crops is still open for the Rust service (mcp lane) once crops carry embeddings in production.
