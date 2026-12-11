@@ -71,3 +71,15 @@ State at planning time: every key in .env is empty; Docker, the Supabase CLI, fl
 **D-29 pnpm installed into `./.bin/pnpm`** (supersedes D-02's `npx pnpm@9`), npm and pnpm caches in `./.cache`. Scripts prepend `./.bin/pnpm/bin` to PATH.
 
 **D-30 Aggregate views (item_stats, creator_stats) run with owner rights** so pull counts are public while raw pull rows stay private to admins and the credited creator.
+
+## Lane: tools
+
+**D-tools-01 Lessons are Markdown with three custom fenced blocks, not MDX.** Files in packages/tools/content/lessons/<track>/<slug>.md with frontmatter, plus ```do, ```dont and ```quiz blocks, parsed by our own small parser into a typed AST and rendered by our components. No HTML passthrough. Why: no next.config change (shared file), content is lintable (reading time 3 to 5 minutes, quiz present, glossary terms exist) and safe. Revisit if creators need components inside lessons.
+
+**D-tools-02 Tool logic lives in a lane-owned package, @1press/tools.** Pure TypeScript with vitest; the web routes stay thin. Until main adds the dependency to apps/web (requests.md), routes import it through one relative-path stub file.
+
+**D-tools-03 Lane exporters until P6-06 lands.** The system exporter needs CSS variables, W3C tokens, Tailwind config, shadcn theme, React Native, Figma tokens, CLAUDE.md and .cursorrules now. The tools lane ships its own format-id based `exportSystem()` in packages/tools/src/exporters.ts; when the community lane's P6-06 exporters land, one of the two is folded into the other at merge time. Every export carries a credit line back to 1press.
+
+**D-tools-04 Icon sets are prebuilt JSON catalogues.** Lucide (ISC), Phosphor regular (MIT) and Heroicons outline (MIT) are converted at build time into packages/tools/data/icons-<set>.json and fetched only by the icon picker page, so no other page ships icon data.
+
+**D-tools-05 The pasted-code checker reads source, not a render.** /check scores pasted CSS, HTML, JSX/TSX (Tailwind classes included) from the text itself; URL checks reuse the main lane's page rules (P1-12) through the worker capture once available, and fall back to fetching the HTML and scoring it as code. Pasted code is only held in memory for the request and stored only when the user shares the result.
