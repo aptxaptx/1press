@@ -1,0 +1,58 @@
+# Lane: community
+
+Worktree ~/1press-lanes/community, branch lane/community, dev port 3005. Owns phases 6 (Creators), 9 (Community) and 10 (Brand builder). Task details are in docs/PLAN.md.
+
+## Checklist
+
+### Phase 6. Creators
+- [ ] P6-01 Creator schema
+- [ ] P6-02 Profile page
+- [ ] P6-03 Applications and invites
+- [ ] P6-04 Studio for patterns
+- [ ] P6-05 Design systems
+- [ ] P6-06 Exports
+- [ ] P6-07 Fork and remix
+- [ ] P6-08 Creator analytics
+- [ ] P6-09 Notifications
+- [ ] P6-10 Claiming
+- [ ] P6-11 Phase 6 gate
+
+### Phase 9. Community
+- [ ] P9-01 Votes and saves everywhere
+- [ ] P9-02 Trending
+- [ ] P9-03 Comments and reports
+- [ ] P9-04 Follows and feed
+- [ ] P9-05 Collections
+- [ ] P9-06 Weekly breakdowns
+- [ ] P9-07 Lifecycle emails
+- [ ] P9-08 Community policy
+- [ ] P9-09 Analytics and privacy
+- [ ] P9-10 Phase 9 gate
+
+### Phase 10. Brand builder
+- [ ] P10-01 Brief and taste picks
+- [ ] P10-02 Generation
+- [ ] P10-03 Refine
+- [ ] P10-04 Ship
+- [ ] P10-05 Phase 10 gate
+
+## Local environment
+
+- Install: `PATH=/Users/den/1press/.bin/pnpm/bin:$PATH pnpm install` (needs to run outside the sandbox: a dependency ships a `.idea` folder).
+- Postgres for this lane: `ln -sfn /Users/den/1press/.bin/pgext .bin/pgext && PGPORT_LOCAL=54335 bash scripts/pg.sh start`.
+- Tests: `DATABASE_URL=postgres://postgres@127.0.0.1:54335/onepress TEST_DATABASE_ADMIN_URL=$DATABASE_URL pnpm test`.
+
+## Layout of lane code
+
+- `packages/community/src/*`: pure logic (badges, exports, token schema, analytics, notifications, claims, trending, emails, brand generators) with vitest tests in `packages/community/test`.
+- `packages/db/migrations/<UTC>_community_*.sql`: new migrations only.
+- `apps/web/app/<route>/` for routes this lane owns: creators, u (profiles, see D-community-01), studio, systems, s, collections, weekly, me/... subroutes owned by this lane, brand, guidelines/conduct.
+- `apps/web/components/community/*` and `apps/web/lib/community/*` for lane-only UI and server helpers.
+
+## Decisions (lane)
+
+- D-community-01 Profiles live at `/u/[handle]`; Next.js reserves `@` folder names for parallel routes. A rewrite `/@:handle -> /u/:handle` is requested from main (docs/lanes/requests.md). Links render as `/@handle`.
+
+## Notes and next steps
+
+- Main has not landed the web shell (root layout, nav) yet. Build logic and migrations first; pages use tokens.css variables and wait for the shell.
