@@ -205,3 +205,12 @@ export function dnaCard(
     captured_at: new Date(row.captured_at).toISOString(),
   };
 }
+
+/** The latest finished Taste DNA cards, for "Recent cards" on /dna. */
+export async function recentDna(limit = 12): Promise<Pick<DnaRow, 'domain' | 'summary'>[]> {
+  return (await db()`
+    select domain, summary from public.taste_dna
+    where status = 'done' or captured_at is not null
+    order by coalesce(captured_at, updated_at) desc limit ${limit}
+  `) as unknown as Pick<DnaRow, 'domain' | 'summary'>[];
+}

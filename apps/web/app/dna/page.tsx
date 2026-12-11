@@ -1,5 +1,7 @@
 /** /dna: look up the Taste DNA of any public website. A plain GET form, so it works without JavaScript. */
 import type { Metadata } from 'next';
+import { RecentList } from '@/components/press/RecentList';
+import { recentDna } from '@/lib/press/dna';
 import { normalizeDomain } from '@/lib/press/validate';
 import styles from './page.module.css';
 
@@ -18,6 +20,7 @@ export default async function DnaLookup({
   searchParams: Promise<{ site?: string | string[] }>;
 }) {
   const sp = await searchParams;
+  const recent = await recentDna().catch(() => []);
   const raw = (Array.isArray(sp.site) ? sp.site[0] : sp.site)?.trim() ?? '';
   let error: string | null = null;
   if (raw) {
@@ -71,6 +74,10 @@ export default async function DnaLookup({
           </span>
         ))}
       </p>
+      <RecentList
+        title="Recent cards"
+        items={recent.map((r) => ({ href: `/dna/${r.domain}`, label: r.domain, meta: r.summary }))}
+      />
     </div>
   );
 }

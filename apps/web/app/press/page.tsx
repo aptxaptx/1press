@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { SURPRISE_ID, getBuiltinTaste, type Taste } from '@1press/taste/press/index';
 import { checkPressLimit } from '@1press/taste/press/limits';
 import { PressForm, type TasteOption } from '@/components/press/PressForm';
+import { RecentList } from '@/components/press/RecentList';
 import { LIMIT_COPY } from '@/lib/press/copy';
-import { countPressesToday } from '@/lib/press/store';
+import { countPressesToday, recentPublicPresses } from '@/lib/press/store';
 import { listTastes } from '@/lib/press/tastes';
 import { getViewer } from '@/lib/press/viewer';
 import { getVisitor } from '@/lib/press/visitor';
@@ -27,6 +28,15 @@ const option = (t: Taste): TasteOption => {
   };
 };
 
+function hostOf(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return null;
+  }
+}
+
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? '';
 
 export default async function PressPage({
@@ -44,6 +54,7 @@ export default async function PressPage({
     }),
     listTastes(),
   ]);
+  const recent = await recentPublicPresses().catch(() => []);
   const used = visitor ? await countPressesToday(viewer, visitor) : 0;
   const decision = checkPressLimit({ isMember: viewer.isMember, usedToday: used });
 
@@ -95,6 +106,19 @@ export default async function PressPage({
           Public sites only. Reprints are inspired by each taste and never reuse logos. Results are
           public and shareable unless you choose otherwise.
         </p>
+        <RecentList
+          title="Recent presses"
+          items={recent.map((r) => ({
+            href: `/r/${r.id}`,
+            label: hostOf(r.input_url) ?? 'Screenshot',
+            meta: [
+              getBuiltinTaste(r.taste_id)?.name ?? null,
+              r.score != null ? `score ${Math.round(r.score)}` : null,
+            ]
+              .filter(Boolean)
+              .join(' · '),
+          }))}
+        />
       </div>
     </>
   );

@@ -360,7 +360,12 @@
   }
 
   .hero {
-    padding: 72px 0 64px;
+    padding: 48px 0 40px;
+  }
+
+  /* On phones the press strip matters more than the index; the nav and library cover it. */
+  .index {
+    display: none;
   }
 
   .lede {

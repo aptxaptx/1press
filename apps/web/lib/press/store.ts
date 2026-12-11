@@ -150,3 +150,19 @@ export async function createPress(p: NewPress): Promise<string> {
   `;
   return row!.id as string;
 }
+
+export interface RecentPress {
+  id: string;
+  input_url: string | null;
+  taste_id: string;
+  score: number | null;
+}
+
+/** The latest public, finished presses, for "Recent presses" on /press. */
+export async function recentPublicPresses(limit = 12): Promise<RecentPress[]> {
+  return (await db()`
+    select id, input_url, taste_id, score from public.presses
+    where public and status = 'done'
+    order by coalesce(finished_at, created_at) desc limit ${limit}
+  `) as unknown as RecentPress[];
+}

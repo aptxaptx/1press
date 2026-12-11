@@ -335,3 +335,27 @@ export async function elementCrops(element: string, limit = 8): Promise<ElementC
     appName: r.app_name,
   }));
 }
+
+export interface FlowTypeEntry extends HubLink {
+  apps: string[];
+}
+
+/** Every flow type with published flows, biggest first, for the /flows index. */
+export async function flowTypeIndex(): Promise<FlowTypeEntry[]> {
+  return asAnon(async (sql) => {
+    const rows = await sql<{ slug: string; name: string; count: unknown; apps: string[] }[]>`
+      select tx.slug, tx.name, count(*) as count,
+        (array_agg(distinct a.name order by a.name))[1:3] as apps
+      from flows f
+      join apps a on a.id = f.app_id and a.status = 'published'
+      join taxonomy tx on tx.kind = 'flow_type' and tx.slug = f.flow_type
+      group by tx.slug, tx.name order by count(*) desc, tx.name`;
+    return rows.map((r) => ({
+      slug: r.slug,
+      name: r.name,
+      count: num(r.count),
+      href: hubHref('flow_type', r.slug),
+      apps: r.apps ?? [],
+    }));
+  }).catch(() => []);
+}

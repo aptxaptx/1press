@@ -35,6 +35,7 @@ const abs = (p: string) => (/^https?:\/\//.test(p) ? p : `${site.url}${p}`);
 const STATIC = [
   '/',
   '/library',
+  '/flows',
   '/press',
   '/systems',
   '/learn',
