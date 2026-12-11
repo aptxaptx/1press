@@ -90,7 +90,7 @@ describe('parseCode on restrained CSS', () => {
   const f = parseCode(RESTRAINED_CSS, 'styles.css');
   it('resolves custom properties', () => {
     expect(f.colorPairs.length).toBeGreaterThan(0);
-    expect(f.fontFamilies).toEqual(expect.arrayContaining(['bricolage grotesque', 'fraunces']));
+    expect(f.fontFamilies).toEqual(expect.arrayContaining(['default-sans']));
   });
   it('sees states and focus replacement', () => {
     expect(f.states.hover).toBeGreaterThan(0);

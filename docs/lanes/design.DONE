@@ -1,0 +1,41 @@
+# Design lane: DONE (tokens, 2026-12-11)
+
+## What changed
+
+Applied CLAUDE.md section 43b Apple-style minimalism to the live product chrome tokens and the code paths that assert them.
+
+### `packages/ui/src/tokens.css`
+
+- **Light:** canvas/surface `#ffffff`, sunk `#f5f5f7`, ink `#1d1d1f`, muted `#6e6e73`, line `#d2d2d7`, accent pills `#0071e3`, links `#0066cc`, on-accent `#ffffff`, accent-soft `#e8f2ff`.
+- **Dark:** canvas `#000000`, surface/sunk `#1d1d1f`, ink `#f5f5f7`, muted `#a1a1a6`, line `#424245`, accent `#2997ff`.
+- **Type:** system SF stack for `--font-sans`, `--font-head`, and `--font-body` (no Fraunces). Head weight 600.
+- **Shape:** `--radius-card` / `--radius-tile` 18px; `--nav-height` 48px.
+- Removed Fly coral (`#ff6f57`), violet ink (`#241a47`), and lavender sunk tiles.
+
+### Other product surfaces
+
+- `packages/ui/src/base.css` — h1/h2 use system stack and `--weight-head`.
+- `packages/tools` DEFAULT_SYSTEM and default type pairing (`system-sf`) aligned with section 30.
+- `packages/community` `sampleTokens()` / `sampleSystem()` — the shipped **1press** system export, not Paper Type or other seed brands.
+- `apps/extension/static/popup.css` — popup chrome tokens.
+- `docs/lanes/design-rules.md` — rules rewritten for 43b (no coral/Fraunces on product UI).
+
+### Tests updated
+
+- `apps/web/test/tokens.test.ts` — asserts section 30 hex values, 18px radii, SF stack, nav height, contrast.
+- `packages/tools` and `packages/community` tests that encode the 1press default system (not community seed fixtures).
+
+## Left unchanged on purpose
+
+- Paper Type and other `SEED_SYSTEMS` that use Fraunces as a sample brand.
+- Press/DNA OG card rendering (still Fraunces in satori per D-press-07) — separate follow-up if cards should match 43b.
+- Marketing `HeroArt` SVG (still has legacy accent fills until illustrations are removed in a visuals pass).
+
+## Verification
+
+```bash
+npx pnpm@9 --filter @1press/ui test
+npx pnpm@9 --filter web test -- tokens.test.ts
+npx pnpm@9 --filter @1press/tools test
+npx pnpm@9 --filter @1press/community test -- preview.test.ts exports.test.ts
+```

@@ -7,22 +7,22 @@ import { sampleSystem, sampleTokens, validateSystem } from '../src/systems';
 describe('preview vars', () => {
   it('maps the sample tokens to scoped custom properties', () => {
     const v = previewVars(sampleTokens(), 'light');
-    expect(v['--sys-canvas']).toBe('#f3f2fa');
-    expect(v['--sys-accent']).toBe('#5b45e0');
+    expect(v['--sys-canvas']).toBe('#ffffff');
+    expect(v['--sys-accent']).toBe('#0071e3');
     expect(v['--sys-on-accent']).toBe('#ffffff');
     expect(v['--sys-radius-control']).toBe('10px');
-    expect(v['--sys-radius-card']).toBe('16px');
+    expect(v['--sys-radius-card']).toBe('18px');
     expect(v['--sys-radius-pill']).toBe('9999px');
     expect(v['--sys-size-heading']).toBe('28px');
     expect(v['--sys-size-body']).toBe('16px');
     expect(v['--sys-duration']).toBe('200ms');
     expect(v['--sys-easing']).toBe('ease-out');
-    expect(v['--sys-font-heading']).toBe('"Fraunces", "Georgia", serif');
+    expect(v['--sys-font-heading']).toContain('-apple-system');
   });
 
   it('uses the dark set and picks a readable color on a light accent', () => {
     const v = previewVars(sampleTokens(), 'dark');
-    expect(v['--sys-canvas']).toBe('#14132a');
+    expect(v['--sys-canvas']).toBe('#000000');
     expect(contrastRatio(v['--sys-accent']!, v['--sys-on-accent']!)).toBeGreaterThanOrEqual(4.5);
   });
 

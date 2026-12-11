@@ -213,3 +213,5 @@ Shipped skills/, plugins/ (including .mcp.json), docs routes and CONTRIBUTING on
 
 ## D-52 Sources lane bootstrap (2026-12-11)
 Providers table + policy gate before any adapter network call. Galleries seed as enabled=false / metadata-only. Never rehost gallery images.
+
+**D-53 Product tokens: Apple minimalism (43b).** `packages/ui/src/tokens.css` and section 30 are the source of truth: white/`#f5f5f7` sunk, ink `#1d1d1f`, one blue accent `#0071e3` / links `#0066cc`, system SF stack for all product UI type (no Fraunces on chrome), 18px card radius, 48px nav. Fly coral/violet and Fraunces display are retired for product surfaces; community seed systems may still use Fraunces as sample brands. Revisit: OG share cards and marketing art if they should match 43b literally (D-press-07 still uses Fraunces in satori).

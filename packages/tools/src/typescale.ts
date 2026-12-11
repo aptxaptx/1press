@@ -27,12 +27,20 @@ export interface FontPair {
 /** Curated pairings. Every family is free on Google Fonts and Fontsource. */
 export const FONT_PAIRS: FontPair[] = [
   {
+    id: 'system-sf',
+    head: '-apple-system',
+    body: '-apple-system',
+    mono: 'JetBrains Mono',
+    headWeight: 600,
+    note: 'System SF stack for headlines and body. Minimal and product-first; the 1press pairing.',
+  },
+  {
     id: 'fraunces-bricolage',
     head: 'Fraunces',
     body: 'Bricolage Grotesque',
     mono: 'JetBrains Mono',
     headWeight: 500,
-    note: 'Soft humanist serif over a friendly grotesque. Warm and calm; the 1press pairing.',
+    note: 'Soft humanist serif over a friendly grotesque. Warm and calm.',
   },
   {
     id: 'inter-tight-inter',
@@ -115,7 +123,7 @@ export interface TypeScaleOptions {
   ratio?: number | RatioId;
   /** Number of steps, 2 to 10. Default 6. */
   steps?: number;
-  /** A FONT_PAIRS id. Ignored when families is given. Default fraunces-bricolage. */
+  /** A FONT_PAIRS id. Ignored when families is given. Default system-sf. */
   pair?: string;
   families?: { head: string; body: string; mono?: string; headWeight?: number };
   /** Round sizes to a multiple of this many px. Default 1. */
@@ -172,7 +180,7 @@ export function generateTypeScale(opts: TypeScaleOptions = {}): TypeTokens {
   if (!(base > 0) || !(ratio > 1)) throw new Error('base must be positive and ratio above 1');
 
   const pair =
-    FONT_PAIRS.find((p) => p.id === (opts.pair ?? 'fraunces-bricolage')) ?? FONT_PAIRS[0]!;
+    FONT_PAIRS.find((p) => p.id === (opts.pair ?? 'system-sf')) ?? FONT_PAIRS[0]!;
   const fam = opts.families;
   const labels = useLabels(count);
 

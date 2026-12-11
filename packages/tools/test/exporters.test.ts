@@ -15,7 +15,7 @@ const tokens: ToolTokens = {
   name: 'Acme',
   icons: { set: 'lucide', size: 20, stroke: 1.5, icons: ['search'] },
 };
-const ACCENT = '#5b45e0';
+const ACCENT = '#0071e3';
 const ids = EXPORT_FORMATS.map((f) => f.id);
 
 function balanced(s: string): boolean {
@@ -130,10 +130,10 @@ describe('css', () => {
     expect(out).toContain(':root {');
     expect(out).toContain('[data-theme="dark"] {');
     expect(out).toContain('@media (prefers-color-scheme: dark)');
-    expect(out).toContain('--color-canvas: #f3f2fa;');
-    expect(out).toContain('--color-canvas: #14132a;');
-    expect(out).toContain('--font-head: "Fraunces", serif;');
-    expect(out).toContain('--font-body: "Bricolage Grotesque", sans-serif;');
+    expect(out).toContain('--color-canvas: #ffffff;');
+    expect(out).toContain('--color-canvas: #000000;');
+    expect(out).toContain('--font-head: -apple-system;');
+    expect(out).toContain('--font-body: -apple-system;');
     expect(out).toContain('--radius-pill: 999px;');
     expect(out).toContain('--icon-size: 20px;');
   });
@@ -164,7 +164,7 @@ describe('json formats', () => {
       'dark',
     ]);
     const dark = doc.dark as { color: Record<string, { $value: string }> };
-    expect(dark.color.accent?.$value).toBe('#8f7dff');
+    expect(dark.color.accent?.$value).toBe('#2997ff');
   });
 
   it('falls back to a plain value for an unparseable shadow', () => {
@@ -224,7 +224,7 @@ describe('react-native', () => {
       shadows: Record<string, { shadowColor: string }>;
     };
     expect(obj.typeScale['text-2']).toEqual({ fontSize: 16, lineHeight: 26 });
-    expect(obj.shadows.float?.shadowColor).toBe('#1c1b3a');
+    expect(obj.shadows.float?.shadowColor).toBe('#000000');
   });
 });
 
@@ -232,7 +232,7 @@ describe('markdown and text', () => {
   it('claude-md holds tokens, rules and the master prompt', () => {
     const out = exportSystem(tokens, 'claude-md');
     expect(out).toContain('## Design system: Acme');
-    expect(out).toContain('| accent | #5b45e0 | #8f7dff |');
+    expect(out).toContain('| accent | #0071e3 | #2997ff |');
     expect(out).toContain('### Master prompt');
     expect(out).toContain('One primary action per screen');
   });

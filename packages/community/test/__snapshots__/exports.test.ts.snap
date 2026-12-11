@@ -14,32 +14,32 @@ exports[`exports > claude-md > matches its snapshot 2`] = `
 
 Follow this design system for every screen you build in this project.
 
-Calm lavender canvas, warm serif headlines, one violet accent.
+White canvas, system type, one blue accent. Apple-style minimalism.
 
 ## Master prompt
 
-Build this screen with the 1press design system. Use the canvas color for the page and surface for cards. Headlines in Fraunces 500, body in Bricolage Grotesque. One violet accent for the primary action only. Keep spacing on a 4px grid, 10px radius on controls and 16px on cards.
+Build this screen with the 1press design system. White canvas (#ffffff), sunk bands #f5f5f7, ink #1d1d1f. System SF stack for headlines and body at weight 600/400. One blue accent (#0071e3) for the primary action; links #0066cc. Keep spacing on a 4px grid, 10px radius on controls and 18px on cards.
 
 ## Tokens
 
 | Color | Light | Dark |
 | --- | --- | --- |
-| canvas | #f3f2fa | #14132a |
-| surface | #ffffff | #1d1c38 |
-| ink | #1c1b3a | #eeedf9 |
-| muted | #5d5b7a | #a9a7c4 |
-| line | #e3e1f0 | #2c2a4a |
-| accent | #5b45e0 | #8f7dff |
-| accent-soft | #ebe7ff | #2b2560 |
-| success | #1f8a5b | #3fc28a |
-| warning | #b7791f | #e0a84a |
-| danger | #c2413a | #ef6b62 |
+| canvas | #ffffff | #000000 |
+| surface | #ffffff | #1d1d1f |
+| ink | #1d1d1f | #f5f5f7 |
+| muted | #6e6e73 | #a1a1a6 |
+| line | #d2d2d7 | #424245 |
+| accent | #0071e3 | #2997ff |
+| accent-soft | #e8f2ff | #1a2a3a |
+| success | #1a7f4e | #3fc28a |
+| warning | #a8650a | #e0a84a |
+| danger | #c4332b | #ef6b62 |
 
-- Fonts: heading Fraunces 500, body Bricolage Grotesque 400, mono JetBrains Mono 400.
+- Fonts: heading -apple-system 600, body -apple-system 400, mono JetBrains Mono 400.
 - Type scale: small 14px/1.6 400, body 16px/1.6 400, lead 20px/1.6 400, title 28px/1.1 500, headline 40px/1.1 500, display 56px/1.1 500.
 - Spacing: 4px grid; 1=4px, 2=8px, 3=12px, 4=16px, 6=24px, 8=32px, 12=48px, 16=64px.
-- Radius: control 10px, card 16px, pill 9999px.
-- Shadows: float \`0 4px 16px rgba(28, 27, 58, 0.08), 0 1px 2px rgba(28, 27, 58, 0.06)\`.
+- Radius: control 10px, card 18px, pill 9999px.
+- Shadows: float \`0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08)\`.
 - Motion: fast 150ms, base 200ms, slow 250ms; easing out ease-out.
 
 ## Components
@@ -79,22 +79,22 @@ exports[`exports > css > matches its snapshot 2`] = `
 "/* Quiet Violet design system v3 from 1press: https://1press.com/s/quiet-violet. Made by Ada Lovelace (https://ada.dev). Forked from 1press by 1press: https://1press.com/s/1press. */
 
 :root {
-  --color-canvas: #f3f2fa;
+  --color-canvas: #ffffff;
   --color-surface: #ffffff;
-  --color-ink: #1c1b3a;
-  --color-muted: #5d5b7a;
-  --color-line: #e3e1f0;
-  --color-accent: #5b45e0;
-  --color-accent-soft: #ebe7ff;
-  --color-success: #1f8a5b;
-  --color-warning: #b7791f;
-  --color-danger: #c2413a;
+  --color-ink: #1d1d1f;
+  --color-muted: #6e6e73;
+  --color-line: #d2d2d7;
+  --color-accent: #0071e3;
+  --color-accent-soft: #e8f2ff;
+  --color-success: #1a7f4e;
+  --color-warning: #a8650a;
+  --color-danger: #c4332b;
   --color-violet-100: #ebe7ff;
   --color-violet-500: #5b45e0;
   --color-violet-900: #2b2560;
-  --font-heading: "Fraunces", "Georgia", serif;
-  --font-heading-weight: 500;
-  --font-body: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-heading: "-apple-system", "BlinkMacSystemFont", "SF Pro Display", system-ui, sans-serif;
+  --font-heading-weight: 600;
+  --font-body: "-apple-system", "BlinkMacSystemFont", "SF Pro Text", system-ui, sans-serif;
   --font-body-weight: 400;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --font-mono-weight: 400;
@@ -126,9 +126,9 @@ exports[`exports > css > matches its snapshot 2`] = `
   --space-12: 48px;
   --space-16: 64px;
   --radius-control: 10px;
-  --radius-card: 16px;
+  --radius-card: 18px;
   --radius-pill: 9999px;
-  --shadow-float: 0 4px 16px rgba(28, 27, 58, 0.08), 0 1px 2px rgba(28, 27, 58, 0.06);
+  --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08);
   --duration-fast: 150ms;
   --duration-base: 200ms;
   --duration-slow: 250ms;
@@ -137,13 +137,13 @@ exports[`exports > css > matches its snapshot 2`] = `
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --color-canvas: #14132a;
-    --color-surface: #1d1c38;
-    --color-ink: #eeedf9;
-    --color-muted: #a9a7c4;
-    --color-line: #2c2a4a;
-    --color-accent: #8f7dff;
-    --color-accent-soft: #2b2560;
+    --color-canvas: #000000;
+    --color-surface: #1d1d1f;
+    --color-ink: #f5f5f7;
+    --color-muted: #a1a1a6;
+    --color-line: #424245;
+    --color-accent: #2997ff;
+    --color-accent-soft: #1a2a3a;
     --color-success: #3fc28a;
     --color-warning: #e0a84a;
     --color-danger: #ef6b62;
@@ -154,13 +154,13 @@ exports[`exports > css > matches its snapshot 2`] = `
 }
 
 [data-theme="dark"] {
-  --color-canvas: #14132a;
-  --color-surface: #1d1c38;
-  --color-ink: #eeedf9;
-  --color-muted: #a9a7c4;
-  --color-line: #2c2a4a;
-  --color-accent: #8f7dff;
-  --color-accent-soft: #2b2560;
+  --color-canvas: #000000;
+  --color-surface: #1d1d1f;
+  --color-ink: #f5f5f7;
+  --color-muted: #a1a1a6;
+  --color-line: #424245;
+  --color-accent: #2997ff;
+  --color-accent-soft: #1a2a3a;
   --color-success: #3fc28a;
   --color-warning: #e0a84a;
   --color-danger: #ef6b62;
@@ -183,27 +183,27 @@ exports[`exports > cursorrules > matches its snapshot 2`] = `
 
 You are building UI with the Quiet Violet design system. Follow it on every screen.
 
-Build this screen with the 1press design system. Use the canvas color for the page and surface for cards. Headlines in Fraunces 500, body in Bricolage Grotesque. One violet accent for the primary action only. Keep spacing on a 4px grid, 10px radius on controls and 16px on cards.
+Build this screen with the 1press design system. White canvas (#ffffff), sunk bands #f5f5f7, ink #1d1d1f. System SF stack for headlines and body at weight 600/400. One blue accent (#0071e3) for the primary action; links #0066cc. Keep spacing on a 4px grid, 10px radius on controls and 18px on cards.
 
 Tokens:
 | Color | Light | Dark |
 | --- | --- | --- |
-| canvas | #f3f2fa | #14132a |
-| surface | #ffffff | #1d1c38 |
-| ink | #1c1b3a | #eeedf9 |
-| muted | #5d5b7a | #a9a7c4 |
-| line | #e3e1f0 | #2c2a4a |
-| accent | #5b45e0 | #8f7dff |
-| accent-soft | #ebe7ff | #2b2560 |
-| success | #1f8a5b | #3fc28a |
-| warning | #b7791f | #e0a84a |
-| danger | #c2413a | #ef6b62 |
+| canvas | #ffffff | #000000 |
+| surface | #ffffff | #1d1d1f |
+| ink | #1d1d1f | #f5f5f7 |
+| muted | #6e6e73 | #a1a1a6 |
+| line | #d2d2d7 | #424245 |
+| accent | #0071e3 | #2997ff |
+| accent-soft | #e8f2ff | #1a2a3a |
+| success | #1a7f4e | #3fc28a |
+| warning | #a8650a | #e0a84a |
+| danger | #c4332b | #ef6b62 |
 
-- Fonts: heading Fraunces 500, body Bricolage Grotesque 400, mono JetBrains Mono 400.
+- Fonts: heading -apple-system 600, body -apple-system 400, mono JetBrains Mono 400.
 - Type scale: small 14px/1.6 400, body 16px/1.6 400, lead 20px/1.6 400, title 28px/1.1 500, headline 40px/1.1 500, display 56px/1.1 500.
 - Spacing: 4px grid; 1=4px, 2=8px, 3=12px, 4=16px, 6=24px, 8=32px, 12=48px, 16=64px.
-- Radius: control 10px, card 16px, pill 9999px.
-- Shadows: float \`0 4px 16px rgba(28, 27, 58, 0.08), 0 1px 2px rgba(28, 27, 58, 0.06)\`.
+- Radius: control 10px, card 18px, pill 9999px.
+- Shadows: float \`0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08)\`.
 - Motion: fast 150ms, base 200ms, slow 250ms; easing out ease-out.
 
 Components:
@@ -250,34 +250,34 @@ exports[`exports > dtcg > matches its snapshot 2`] = `
     "light": {
       "$type": "color",
       "canvas": {
-        "$value": "#f3f2fa"
+        "$value": "#ffffff"
       },
       "surface": {
         "$value": "#ffffff"
       },
       "ink": {
-        "$value": "#1c1b3a"
+        "$value": "#1d1d1f"
       },
       "muted": {
-        "$value": "#5d5b7a"
+        "$value": "#6e6e73"
       },
       "line": {
-        "$value": "#e3e1f0"
+        "$value": "#d2d2d7"
       },
       "accent": {
-        "$value": "#5b45e0"
+        "$value": "#0071e3"
       },
       "accent-soft": {
-        "$value": "#ebe7ff"
+        "$value": "#e8f2ff"
       },
       "success": {
-        "$value": "#1f8a5b"
+        "$value": "#1a7f4e"
       },
       "warning": {
-        "$value": "#b7791f"
+        "$value": "#a8650a"
       },
       "danger": {
-        "$value": "#c2413a"
+        "$value": "#c4332b"
       },
       "violet": {
         "100": {
@@ -294,25 +294,25 @@ exports[`exports > dtcg > matches its snapshot 2`] = `
     "dark": {
       "$type": "color",
       "canvas": {
-        "$value": "#14132a"
+        "$value": "#000000"
       },
       "surface": {
-        "$value": "#1d1c38"
+        "$value": "#1d1d1f"
       },
       "ink": {
-        "$value": "#eeedf9"
+        "$value": "#f5f5f7"
       },
       "muted": {
-        "$value": "#a9a7c4"
+        "$value": "#a1a1a6"
       },
       "line": {
-        "$value": "#2c2a4a"
+        "$value": "#424245"
       },
       "accent": {
-        "$value": "#8f7dff"
+        "$value": "#2997ff"
       },
       "accent-soft": {
-        "$value": "#2b2560"
+        "$value": "#1a2a3a"
       },
       "success": {
         "$value": "#3fc28a"
@@ -341,14 +341,18 @@ exports[`exports > dtcg > matches its snapshot 2`] = `
       "$type": "fontFamily",
       "heading": {
         "$value": [
-          "Fraunces",
-          "Georgia",
-          "serif"
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "SF Pro Display",
+          "system-ui",
+          "sans-serif"
         ]
       },
       "body": {
         "$value": [
-          "Bricolage Grotesque",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "SF Pro Text",
           "system-ui",
           "sans-serif"
         ]
@@ -364,7 +368,7 @@ exports[`exports > dtcg > matches its snapshot 2`] = `
     "weight": {
       "$type": "fontWeight",
       "heading": {
-        "$value": 500
+        "$value": 600
       },
       "body": {
         "$value": 400
@@ -464,7 +468,7 @@ exports[`exports > dtcg > matches its snapshot 2`] = `
       "$value": "10px"
     },
     "card": {
-      "$value": "16px"
+      "$value": "18px"
     },
     "pill": {
       "$value": "9999px"
@@ -475,17 +479,17 @@ exports[`exports > dtcg > matches its snapshot 2`] = `
     "float": {
       "$value": [
         {
-          "color": "rgba(28, 27, 58, 0.08)",
-          "offsetX": "0px",
-          "offsetY": "4px",
-          "blur": "16px",
-          "spread": "0px"
-        },
-        {
-          "color": "rgba(28, 27, 58, 0.06)",
+          "color": "rgba(0, 0, 0, 0.04)",
           "offsetX": "0px",
           "offsetY": "1px",
           "blur": "2px",
+          "spread": "0px"
+        },
+        {
+          "color": "rgba(0, 0, 0, 0.08)",
+          "offsetX": "0px",
+          "offsetY": "8px",
+          "blur": "24px",
           "spread": "0px"
         }
       ]
@@ -532,11 +536,11 @@ exports[`exports > figma > matches its snapshot 2`] = `
   "global": {
     "fontFamilies": {
       "heading": {
-        "value": "Fraunces",
+        "value": "-apple-system",
         "type": "fontFamilies"
       },
       "body": {
-        "value": "Bricolage Grotesque",
+        "value": "-apple-system",
         "type": "fontFamilies"
       },
       "mono": {
@@ -546,7 +550,7 @@ exports[`exports > figma > matches its snapshot 2`] = `
     },
     "fontWeights": {
       "heading": {
-        "value": "500",
+        "value": "600",
         "type": "fontWeights"
       },
       "body": {
@@ -706,7 +710,7 @@ exports[`exports > figma > matches its snapshot 2`] = `
         "type": "borderRadius"
       },
       "card": {
-        "value": "16",
+        "value": "18",
         "type": "borderRadius"
       },
       "pill": {
@@ -719,18 +723,18 @@ exports[`exports > figma > matches its snapshot 2`] = `
         "value": [
           {
             "x": "0",
-            "y": "4",
-            "blur": "16",
+            "y": "1",
+            "blur": "2",
             "spread": "0",
-            "color": "rgba(28, 27, 58, 0.08)",
+            "color": "rgba(0, 0, 0, 0.04)",
             "type": "dropShadow"
           },
           {
             "x": "0",
-            "y": "1",
-            "blur": "2",
+            "y": "8",
+            "blur": "24",
             "spread": "0",
-            "color": "rgba(28, 27, 58, 0.06)",
+            "color": "rgba(0, 0, 0, 0.08)",
             "type": "dropShadow"
           }
         ],
@@ -761,7 +765,7 @@ exports[`exports > figma > matches its snapshot 2`] = `
   "light": {
     "color": {
       "canvas": {
-        "value": "#f3f2fa",
+        "value": "#ffffff",
         "type": "color"
       },
       "surface": {
@@ -769,35 +773,35 @@ exports[`exports > figma > matches its snapshot 2`] = `
         "type": "color"
       },
       "ink": {
-        "value": "#1c1b3a",
+        "value": "#1d1d1f",
         "type": "color"
       },
       "muted": {
-        "value": "#5d5b7a",
+        "value": "#6e6e73",
         "type": "color"
       },
       "line": {
-        "value": "#e3e1f0",
+        "value": "#d2d2d7",
         "type": "color"
       },
       "accent": {
-        "value": "#5b45e0",
+        "value": "#0071e3",
         "type": "color"
       },
       "accent-soft": {
-        "value": "#ebe7ff",
+        "value": "#e8f2ff",
         "type": "color"
       },
       "success": {
-        "value": "#1f8a5b",
+        "value": "#1a7f4e",
         "type": "color"
       },
       "warning": {
-        "value": "#b7791f",
+        "value": "#a8650a",
         "type": "color"
       },
       "danger": {
-        "value": "#c2413a",
+        "value": "#c4332b",
         "type": "color"
       },
       "violet": {
@@ -819,31 +823,31 @@ exports[`exports > figma > matches its snapshot 2`] = `
   "dark": {
     "color": {
       "canvas": {
-        "value": "#14132a",
+        "value": "#000000",
         "type": "color"
       },
       "surface": {
-        "value": "#1d1c38",
+        "value": "#1d1d1f",
         "type": "color"
       },
       "ink": {
-        "value": "#eeedf9",
+        "value": "#f5f5f7",
         "type": "color"
       },
       "muted": {
-        "value": "#a9a7c4",
+        "value": "#a1a1a6",
         "type": "color"
       },
       "line": {
-        "value": "#2c2a4a",
+        "value": "#424245",
         "type": "color"
       },
       "accent": {
-        "value": "#8f7dff",
+        "value": "#2997ff",
         "type": "color"
       },
       "accent-soft": {
-        "value": "#2b2560",
+        "value": "#1a2a3a",
         "type": "color"
       },
       "success": {
@@ -923,25 +927,25 @@ export const theme = {
   },
   "colors": {
     "light": {
-      "canvas": "#f3f2fa",
+      "canvas": "#ffffff",
       "surface": "#ffffff",
-      "ink": "#1c1b3a",
-      "muted": "#5d5b7a",
-      "line": "#e3e1f0",
-      "accent": "#5b45e0",
-      "accentSoft": "#ebe7ff",
-      "success": "#1f8a5b",
-      "warning": "#b7791f",
-      "danger": "#c2413a"
+      "ink": "#1d1d1f",
+      "muted": "#6e6e73",
+      "line": "#d2d2d7",
+      "accent": "#0071e3",
+      "accentSoft": "#e8f2ff",
+      "success": "#1a7f4e",
+      "warning": "#a8650a",
+      "danger": "#c4332b"
     },
     "dark": {
-      "canvas": "#14132a",
-      "surface": "#1d1c38",
-      "ink": "#eeedf9",
-      "muted": "#a9a7c4",
-      "line": "#2c2a4a",
-      "accent": "#8f7dff",
-      "accentSoft": "#2b2560",
+      "canvas": "#000000",
+      "surface": "#1d1d1f",
+      "ink": "#f5f5f7",
+      "muted": "#a1a1a6",
+      "line": "#424245",
+      "accent": "#2997ff",
+      "accentSoft": "#1a2a3a",
       "success": "#3fc28a",
       "warning": "#e0a84a",
       "danger": "#ef6b62"
@@ -949,11 +953,11 @@ export const theme = {
   },
   "fonts": {
     "heading": {
-      "family": "Fraunces",
-      "weight": "500"
+      "family": "-apple-system",
+      "weight": "600"
     },
     "body": {
-      "family": "Bricolage Grotesque",
+      "family": "-apple-system",
       "weight": "400"
     },
     "mono": {
@@ -963,37 +967,37 @@ export const theme = {
   },
   "text": {
     "small": {
-      "fontFamily": "Bricolage Grotesque",
+      "fontFamily": "-apple-system",
       "fontSize": 14,
       "lineHeight": 22,
       "fontWeight": "400"
     },
     "body": {
-      "fontFamily": "Bricolage Grotesque",
+      "fontFamily": "-apple-system",
       "fontSize": 16,
       "lineHeight": 26,
       "fontWeight": "400"
     },
     "lead": {
-      "fontFamily": "Bricolage Grotesque",
+      "fontFamily": "-apple-system",
       "fontSize": 20,
       "lineHeight": 32,
       "fontWeight": "400"
     },
     "title": {
-      "fontFamily": "Fraunces",
+      "fontFamily": "-apple-system",
       "fontSize": 28,
       "lineHeight": 31,
       "fontWeight": "500"
     },
     "headline": {
-      "fontFamily": "Fraunces",
+      "fontFamily": "-apple-system",
       "fontSize": 40,
       "lineHeight": 44,
       "fontWeight": "500"
     },
     "display": {
-      "fontFamily": "Fraunces",
+      "fontFamily": "-apple-system",
       "fontSize": 56,
       "lineHeight": 62,
       "fontWeight": "500"
@@ -1011,19 +1015,19 @@ export const theme = {
   },
   "radius": {
     "control": 10,
-    "card": 16,
+    "card": 18,
     "pill": 9999
   },
   "shadow": {
     "float": {
-      "shadowColor": "#1c1b3a",
+      "shadowColor": "#000000",
       "shadowOffset": {
         "width": 0,
-        "height": 4
+        "height": 8
       },
       "shadowOpacity": 0.08,
-      "shadowRadius": 8,
-      "elevation": 8
+      "shadowRadius": 12,
+      "elevation": 12
     }
   },
   "motion": {
@@ -1060,48 +1064,48 @@ exports[`exports > shadcn > matches its snapshot 2`] = `
 
 @layer base {
   :root {
-    --background: 247.5 44.4% 96.5%;
-    --foreground: 241.9 36.5% 16.7%;
+    --background: 0 0% 100%;
+    --foreground: 240 3.3% 11.8%;
     --card: 0 0% 100%;
-    --card-foreground: 241.9 36.5% 16.7%;
+    --card-foreground: 240 3.3% 11.8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 241.9 36.5% 16.7%;
-    --primary: 248.5 71.4% 57.5%;
+    --popover-foreground: 240 3.3% 11.8%;
+    --primary: 210.1 100% 44.5%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 250 100% 95.3%;
-    --secondary-foreground: 241.9 36.5% 16.7%;
-    --muted: 250 100% 95.3%;
-    --muted-foreground: 243.9 14.6% 41.8%;
-    --accent: 250 100% 95.3%;
-    --accent-foreground: 241.9 36.5% 16.7%;
-    --destructive: 3.1 54% 49.4%;
+    --secondary: 213.9 100% 95.5%;
+    --secondary-foreground: 240 3.3% 11.8%;
+    --muted: 213.9 100% 95.5%;
+    --muted-foreground: 240 2.2% 44.1%;
+    --accent: 213.9 100% 95.5%;
+    --accent-foreground: 240 3.3% 11.8%;
+    --destructive: 3.1 64% 46.9%;
     --destructive-foreground: 0 0% 100%;
-    --border: 248 33.3% 91.2%;
-    --input: 248 33.3% 91.2%;
-    --ring: 248.5 71.4% 57.5%;
+    --border: 240 5.9% 83.3%;
+    --input: 240 5.9% 83.3%;
+    --ring: 210.1 100% 44.5%;
     --radius: 0.625rem;
   }
 
   .dark {
-    --background: 242.6 37.7% 12%;
-    --foreground: 245 50% 95.3%;
-    --card: 242.1 33.3% 16.5%;
-    --card-foreground: 245 50% 95.3%;
-    --popover: 242.1 33.3% 16.5%;
-    --popover-foreground: 245 50% 95.3%;
-    --primary: 248.3 100% 74.5%;
-    --primary-foreground: 241.9 36.5% 16.7%;
-    --secondary: 246.1 44.4% 26.1%;
-    --secondary-foreground: 245 50% 95.3%;
-    --muted: 246.1 44.4% 26.1%;
-    --muted-foreground: 244.1 19.7% 71.2%;
-    --accent: 246.1 44.4% 26.1%;
-    --accent-foreground: 245 50% 95.3%;
+    --background: 0 0% 0%;
+    --foreground: 240 11.1% 96.5%;
+    --card: 240 3.3% 11.8%;
+    --card-foreground: 240 11.1% 96.5%;
+    --popover: 240 3.3% 11.8%;
+    --popover-foreground: 240 11.1% 96.5%;
+    --primary: 209.2 100% 58%;
+    --primary-foreground: 240 3.3% 11.8%;
+    --secondary: 210 38.1% 16.5%;
+    --secondary-foreground: 240 11.1% 96.5%;
+    --muted: 210 38.1% 16.5%;
+    --muted-foreground: 240 2.7% 64.1%;
+    --accent: 210 38.1% 16.5%;
+    --accent-foreground: 240 11.1% 96.5%;
     --destructive: 3.8 81.5% 66.1%;
-    --destructive-foreground: 241.9 36.5% 16.7%;
-    --border: 243.8 27.6% 22.7%;
-    --input: 243.8 27.6% 22.7%;
-    --ring: 248.3 100% 74.5%;
+    --destructive-foreground: 240 3.3% 11.8%;
+    --border: 240 2.2% 26.5%;
+    --input: 240 2.2% 26.5%;
+    --ring: 209.2 100% 58%;
   }
 }
 "
@@ -1124,43 +1128,43 @@ export default {
     "extend": {
       "colors": {
         "canvas": {
-          "DEFAULT": "#f3f2fa",
-          "dark": "#14132a"
+          "DEFAULT": "#ffffff",
+          "dark": "#000000"
         },
         "surface": {
           "DEFAULT": "#ffffff",
-          "dark": "#1d1c38"
+          "dark": "#1d1d1f"
         },
         "ink": {
-          "DEFAULT": "#1c1b3a",
-          "dark": "#eeedf9"
+          "DEFAULT": "#1d1d1f",
+          "dark": "#f5f5f7"
         },
         "muted": {
-          "DEFAULT": "#5d5b7a",
-          "dark": "#a9a7c4"
+          "DEFAULT": "#6e6e73",
+          "dark": "#a1a1a6"
         },
         "line": {
-          "DEFAULT": "#e3e1f0",
-          "dark": "#2c2a4a"
+          "DEFAULT": "#d2d2d7",
+          "dark": "#424245"
         },
         "accent": {
-          "DEFAULT": "#5b45e0",
-          "dark": "#8f7dff"
+          "DEFAULT": "#0071e3",
+          "dark": "#2997ff"
         },
         "accent-soft": {
-          "DEFAULT": "#ebe7ff",
-          "dark": "#2b2560"
+          "DEFAULT": "#e8f2ff",
+          "dark": "#1a2a3a"
         },
         "success": {
-          "DEFAULT": "#1f8a5b",
+          "DEFAULT": "#1a7f4e",
           "dark": "#3fc28a"
         },
         "warning": {
-          "DEFAULT": "#b7791f",
+          "DEFAULT": "#a8650a",
           "dark": "#e0a84a"
         },
         "danger": {
-          "DEFAULT": "#c2413a",
+          "DEFAULT": "#c4332b",
           "dark": "#ef6b62"
         },
         "violet": {
@@ -1171,12 +1175,16 @@ export default {
       },
       "fontFamily": {
         "heading": [
-          "Fraunces",
-          "Georgia",
-          "serif"
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "SF Pro Display",
+          "system-ui",
+          "sans-serif"
         ],
         "body": [
-          "Bricolage Grotesque",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "SF Pro Text",
           "system-ui",
           "sans-serif"
         ],
@@ -1242,11 +1250,11 @@ export default {
       },
       "borderRadius": {
         "control": "10px",
-        "card": "16px",
+        "card": "18px",
         "pill": "9999px"
       },
       "boxShadow": {
-        "float": "0 4px 16px rgba(28, 27, 58, 0.08), 0 1px 2px rgba(28, 27, 58, 0.06)"
+        "float": "0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08)"
       },
       "transitionDuration": {
         "fast": "150ms",

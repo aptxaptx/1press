@@ -21,8 +21,8 @@ describe('generateTypeScale', () => {
       'text-6',
     ]);
     expect(t.steps.map((s) => s.use)).toEqual(['caption', 'body', 'lead', 'h3', 'h2', 'h1']);
-    expect(t.headFamily).toBe('Fraunces');
-    expect(t.bodyFamily).toBe('Bricolage Grotesque');
+    expect(t.headFamily).toBe('-apple-system');
+    expect(t.bodyFamily).toBe('-apple-system');
   });
 
   it('accepts a ratio id, a pair id and explicit families', () => {
@@ -87,7 +87,7 @@ describe('FONT_PAIRS and typePrompt', () => {
   });
   it('names families and every step', () => {
     const p = typePrompt(generateTypeScale());
-    expect(p).toContain('Fraunces');
+    expect(p).toContain('-apple-system');
     expect(p).toContain('--text-6: 39px');
     expect(p).not.toMatch(/[\u{1F300}-\u{1FAFF}]/u);
   });

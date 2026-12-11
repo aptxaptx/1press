@@ -1,35 +1,34 @@
 /*
  * 1press design tokens. The only global stylesheet besides base.css.
- * Calm, content-first canvas (CLAUDE.md section 43): white and true dark, ink-black primary
- * actions, one neutral sans, hairline borders, no decorative shadows.
- * White by default (owner request); dark only when the reader picks it ([data-theme='dark']).
- * Brand layer after fly.io: deep violet ink, coral actions, lavender tiles, serif display heads.
+ * Apple-style minimalism (CLAUDE.md section 30 / 43b): white canvas, SF system type,
+ * one blue accent, 18px cards, thin lines. Dark only when the reader picks it.
  */
 :root {
   /* Color: light */
   --canvas: #ffffff;
   --surface: #ffffff;
-  --ink: #241a47;
-  --muted: #625a7c;
-  --line: #ece8f6;
-  --line-strong: #dcd4ef;
-  --accent: #ff6f57; /* primary actions: ink pills */
-  --accent-soft: #f3efff; /* selected chips, highlights */
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #d2d2d7;
+  --line-strong: #86868b;
+  --accent: #0071e3; /* primary pills and focus */
+  --accent-soft: #e8f2ff; /* selected chips, highlights */
   --success: #1a7f4e;
   --warning: #a8650a;
   --danger: #c4332b;
-  --on-accent: #241a47; /* ink on coral: 5.8:1 (white was 2.7:1, fails AA) */
-  --accent-ink: #6a35e6; /* links and selected text */
-  --accent-hover: #f35b42;
-  --surface-sunk: #f6f3ff; /* chips, placeholders, wells */
-  --surface-hover: #eee8ff;
-  --focus: #6a35e6;
+  --on-accent: #ffffff; /* 4.6:1 on #0071e3 */
+  --accent-ink: #0066cc; /* links and selected text */
+  --accent-hover: #0077ed;
+  --surface-sunk: #f5f5f7; /* chips, placeholders, wells */
+  --surface-hover: #e8e8ed;
+  --focus: #0071e3;
   --scrim: rgb(0 0 0 / 0.5);
 
-  /* Type: one neutral sans */
+  /* Type: system SF stack for sans and display */
   --font-sans:
-    var(--font-inter), 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-head: var(--font-fraunces), 'Fraunces', Georgia, serif;
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-head: var(--font-sans);
   --font-body: var(--font-sans);
   --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --text-0: 13px; /* metadata */
@@ -40,7 +39,7 @@
   --text-5: 40px;
   --text-6: 56px;
   --leading-body: 1.55;
-  --leading-head: 1.1;
+  --leading-head: 1.06;
   --tracking-head: -0.025em;
   --weight-body: 400;
   --weight-strong: 500;
@@ -62,8 +61,8 @@
 
   /* Shape */
   --radius-control: 10px;
-  --radius-card: 28px;
-  --radius-tile: 28px;
+  --radius-card: 18px;
+  --radius-tile: 18px;
   --radius-thumb: 12px;
   --radius-pill: 999px;
   --shadow-float: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.08);
@@ -71,11 +70,11 @@
   --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.04), 0 6px 16px rgb(0 0 0 / 0.06);
 
   /* Layout */
-  --max-width: 1520px; /* matches the top bar: 1456px of content + 32px gutters */
+  --max-width: 1520px;
   --gutter: var(--space-8);
   --target: 44px;
   --control-h: 40px;
-  --nav-height: 72px;
+  --nav-height: 48px;
 
   /* Motion */
   --dur-fast: 150ms;
@@ -87,23 +86,23 @@
 }
 
 :root[data-theme='dark'] {
-  --canvas: #140e2a;
-  --surface: #1f1740;
-  --ink: #f3f0ff;
-  --muted: #aaa2c8;
-  --line: #2a2150;
-  --line-strong: #3a2f68;
-  --accent: #ff7a63;
-  --accent-soft: #271e4c;
-  --success: #3fbf7f;
+  --canvas: #000000;
+  --surface: #1d1d1f;
+  --ink: #f5f5f7;
+  --muted: #a1a1a6;
+  --line: #424245;
+  --line-strong: #6e6e73;
+  --accent: #2997ff;
+  --accent-soft: #1a2a3a;
+  --success: #3fc28a;
   --warning: #e0a84a;
-  --danger: #f0665d;
-  --on-accent: #140e2a;
-  --accent-ink: #b8a0ff;
-  --accent-hover: #ff8f7b;
-  --surface-sunk: #1f1740;
-  --surface-hover: #2a2152;
-  --focus: #b8a0ff;
+  --danger: #ef6b62;
+  --on-accent: #1d1d1f; /* 5.6:1 on #2997ff (white is 3:1) */
+  --accent-ink: #2997ff;
+  --accent-hover: #40a5ff;
+  --surface-sunk: #1d1d1f;
+  --surface-hover: #2c2c2e;
+  --focus: #2997ff;
   --scrim: rgb(0 0 0 / 0.7);
   --shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.5);
   --shadow-pop: 0 2px 4px rgb(0 0 0 / 0.4), 0 16px 48px rgb(0 0 0 / 0.6);

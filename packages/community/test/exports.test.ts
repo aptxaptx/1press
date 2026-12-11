@@ -128,14 +128,14 @@ describe('exports', () => {
     const { body } = exportSystem(forkedSystem(), 'css');
     expect(checkCss(body)).toEqual([]);
     for (const v of [
-      '--color-canvas: #f3f2fa;',
-      '--color-canvas: #14132a;',
+      '--color-canvas: #ffffff;',
+      '--color-canvas: #000000;',
       '--color-violet-500: #5b45e0;',
-      '--font-heading: "Fraunces", "Georgia", serif;',
+      '--font-heading: "-apple-system", "BlinkMacSystemFont", "SF Pro Display", system-ui, sans-serif;',
       '--text-display-size: 56px;',
       '--space-4: 16px;',
       '--radius-pill: 9999px;',
-      '--shadow-float: 0 4px 16px',
+      '--shadow-float: 0 1px 2px',
       '--duration-fast: 150ms;',
       '--ease-out: cubic-bezier(0, 0, 0.58, 1);',
     ])
@@ -155,9 +155,9 @@ describe('exports', () => {
 
   it('shadcn primary text is readable on the accent', () => {
     const { body } = exportSystem(sampleSystem(), 'shadcn');
-    // light accent #5b45e0 takes white text
+    // light accent #0071e3 takes white text
     expect(body).toContain('--primary-foreground: 0 0% 100%;');
-    expect(contrastRatio('#5b45e0', '#ffffff')).toBeGreaterThan(4.5);
+    expect(contrastRatio('#0071e3', '#ffffff')).toBeGreaterThan(4.5);
   });
 
   it('CSS checker catches broken output', () => {
@@ -170,9 +170,9 @@ describe('exports', () => {
     expect(doc.$description).toBe(creditLine(forkedSystem()));
     expect(doc.$extensions['com.1press'].forkedFrom).toBe('https://1press.com/s/1press');
     expect(doc.color.light.$type).toBe('color');
-    expect(doc.color.light.accent).toEqual({ $value: '#5b45e0' });
+    expect(doc.color.light.accent).toEqual({ $value: '#0071e3' });
     expect(doc.color.dark.violet['500']).toEqual({ $value: '#8f7dff' });
-    expect(doc.font.family.heading.$value).toEqual(['Fraunces', 'Georgia', 'serif']);
+    expect(doc.font.family.heading.$value[0]).toBe('-apple-system');
     expect(doc.typography.title.$value.fontFamily).toBe('{font.family.heading}');
     expect(doc.spacing['4']).toEqual({ $value: '16px' });
     expect(doc.shadow.float.$value).toHaveLength(2);
@@ -197,11 +197,11 @@ describe('exports', () => {
     const doc = JSON.parse(exportSystem(forkedSystem(), 'figma').body);
     expect(doc.$metadata.tokenSetOrder).toEqual(['global', 'light', 'dark']);
     expect(doc.$metadata.credit).toBe(creditLine(forkedSystem()));
-    expect(doc.light.color.accent).toEqual({ value: '#5b45e0', type: 'color' });
+    expect(doc.light.color.accent).toEqual({ value: '#0071e3', type: 'color' });
     expect(doc.global.boxShadow.float.value[0]).toMatchObject({
       x: '0',
-      y: '4',
-      blur: '16',
+      y: '1',
+      blur: '2',
       type: 'dropShadow',
     });
     expect(doc.global.typography.title.value.fontFamily).toBe('{fontFamilies.heading}');
@@ -215,12 +215,12 @@ describe('exports', () => {
       theme: { extend: Record<string, Record<string, unknown>> };
     };
     expect(config.darkMode).toBe('class');
-    expect(config.theme.extend.colors!.canvas).toEqual({ DEFAULT: '#f3f2fa', dark: '#14132a' });
+    expect(config.theme.extend.colors!.canvas).toEqual({ DEFAULT: '#ffffff', dark: '#000000' });
     expect(config.theme.extend.fontSize!.body).toEqual([
       '1rem',
       { lineHeight: '1.6', fontWeight: '400' },
     ]);
-    expect(config.theme.extend.borderRadius!.card).toBe('16px');
+    expect(config.theme.extend.borderRadius!.card).toBe('18px');
   });
 
   it('React Native theme is a typed object with numeric sizes', () => {
@@ -231,16 +231,16 @@ describe('exports', () => {
       shadow: Record<string, { shadowColor: string; shadowOpacity: number; shadowRadius: number }>;
       spacing: Record<string, number>;
     };
-    expect(theme.colors.light.accentSoft).toBe('#ebe7ff');
+    expect(theme.colors.light.accentSoft).toBe('#e8f2ff');
     expect(theme.text.title).toMatchObject({
-      fontFamily: 'Fraunces',
+      fontFamily: '-apple-system',
       fontSize: 28,
       lineHeight: 31,
     });
     expect(theme.shadow.float).toMatchObject({
-      shadowColor: '#1c1b3a',
+      shadowColor: '#000000',
       shadowOpacity: 0.08,
-      shadowRadius: 8,
+      shadowRadius: 12,
     });
     expect(theme.spacing['4']).toBe(16);
     expect(body).toContain('export type Theme = typeof theme;');
@@ -253,7 +253,7 @@ describe('exports', () => {
       expect(body).toContain(s.prompt);
       expect(body).toContain('- One primary action per screen.');
       expect(body).toContain('- Button: ');
-      expect(body).toContain('| accent | #5b45e0 | #8f7dff |');
+      expect(body).toContain('| accent | #0071e3 | #2997ff |');
     }
     expect(exportSystem(s, 'claude-md').body.startsWith('# Design system: Quiet Violet\n')).toBe(
       true,

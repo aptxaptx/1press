@@ -63,11 +63,11 @@ describe('completeSystem', () => {
   });
 
   it('uses the section 30 values by default', () => {
-    expect(DEFAULT_SYSTEM.color.light.accent).toBe('#5b45e0');
-    expect(DEFAULT_SYSTEM.color.dark.canvas).toBe('#14132a');
+    expect(DEFAULT_SYSTEM.color.light.accent).toBe('#0071e3');
+    expect(DEFAULT_SYSTEM.color.dark.canvas).toBe('#000000');
     expect(DEFAULT_SYSTEM.type.steps.map((s) => s.size)).toEqual([14, 16, 20, 28, 40, 56]);
     expect(Object.values(DEFAULT_SYSTEM.space.space).every((v) => v % 4 === 0)).toBe(true);
-    expect(DEFAULT_SYSTEM.color.ramps.brand['600']).toBe('#5b45e0');
+    expect(DEFAULT_SYSTEM.color.ramps.brand['600']).toBe('#0071e3');
   });
 });
 
@@ -87,12 +87,12 @@ describe('systemPrompt', () => {
   const prompt = systemPrompt({ name: 'Acme', icons });
 
   it('covers colors in both themes, type, spacing, radius, shadow, motion and icons', () => {
-    expect(prompt).toContain('#5b45e0');
-    expect(prompt).toContain('#8f7dff');
+    expect(prompt).toContain('#0071e3');
+    expect(prompt).toContain('#2997ff');
     expect(prompt).toContain('Colors, light theme');
     expect(prompt).toContain('Colors, dark theme');
-    expect(prompt).toContain('Fraunces');
-    expect(prompt).toContain('Bricolage Grotesque');
+    expect(prompt).toContain('-apple-system');
+    expect(prompt).not.toContain('Fraunces');
     expect(prompt).toContain('JetBrains Mono');
     expect(prompt).toContain('56px');
     expect(prompt).toContain('line height 1.6');

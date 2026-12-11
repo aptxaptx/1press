@@ -42,29 +42,29 @@ export default function Landing() {
 `;
 
 export const RESTRAINED_CSS = `:root {
-  --canvas: #f3f2fa;
+  --canvas: #ffffff;
   --surface: #ffffff;
-  --ink: #1c1b3a;
-  --muted: #5d5b7a;
-  --line: #e3e1f0;
-  --accent: #5b45e0;
-  --danger: #c2413a;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #d2d2d7;
+  --accent: #0071e3;
+  --danger: #c4332b;
 }
 
 body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
 }
 
 h1, h2 {
-  font-family: 'Fraunces', Georgia, serif;
-  font-weight: 500;
-  line-height: 1.1;
+  font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.06;
 }
 h1 { font-size: 40px; margin: 0 0 24px; }
 h2 { font-size: 28px; margin: 0 0 16px; }

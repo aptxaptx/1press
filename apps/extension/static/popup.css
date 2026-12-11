@@ -1,33 +1,33 @@
-/* 1press popup. Tokens from CLAUDE.md section 30; type scale 14, 16, 20, 28; 4px grid. */
+/* 1press popup. Tokens from CLAUDE.md section 30 / 43b; type scale 14, 16, 20, 28; 4px grid. */
 :root {
-  --canvas: #f3f2fa;
+  --canvas: #ffffff;
   --surface: #ffffff;
-  --ink: #1c1b3a;
-  --muted: #5d5b7a;
-  --line: #e3e1f0;
-  --accent: #5b45e0;
-  --accent-ink: #ffffff;
-  --accent-soft: #ebe7ff;
-  --danger: #c2413a;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: #d2d2d7;
+  --accent: #0071e3;
+  --accent-ink: #0066cc;
+  --accent-soft: #e8f2ff;
+  --danger: #c4332b;
   --radius-control: 10px;
-  --radius-card: 16px;
+  --radius-card: 18px;
   --font-body:
-    'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-head: 'Fraunces', ui-serif, 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-head: var(--font-body);
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --canvas: #14132a;
-    --surface: #1d1c38;
-    --ink: #eeedf9;
-    --muted: #a9a7c4;
-    --line: #2c2a4a;
-    --accent: #8f7dff;
-    --accent-ink: #14132a;
-    --accent-soft: #2b2560;
+    --canvas: #000000;
+    --surface: #1d1d1f;
+    --ink: #f5f5f7;
+    --muted: #a1a1a6;
+    --line: #424245;
+    --accent: #2997ff;
+    --accent-ink: #2997ff;
+    --accent-soft: #1a2a3a;
     --danger: #ef6b62;
     color-scheme: dark;
   }
@@ -264,7 +264,7 @@ body {
 
 .primary {
   background: var(--accent);
-  color: var(--accent-ink);
+  color: #ffffff;
   border: 0;
 }
 
@@ -283,7 +283,7 @@ body {
 
 .link,
 .credit a {
-  color: var(--accent);
+  color: var(--accent-ink);
   text-underline-offset: 3px;
 }
 

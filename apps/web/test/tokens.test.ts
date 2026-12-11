@@ -7,20 +7,20 @@ const css = readFileSync(
   'utf8',
 );
 
-// CLAUDE.md sections 43 and 43a (design lane): white by default, Fly-style brand layer, light then dark.
+// CLAUDE.md section 30 / 43b (Apple minimalism): white by default, light then dark.
 const spec: Record<string, [string, string]> = {
-  canvas: ['#ffffff', '#140e2a'],
-  surface: ['#ffffff', '#1f1740'],
-  ink: ['#241a47', '#f3f0ff'],
-  muted: ['#625a7c', '#aaa2c8'],
-  line: ['#ece8f6', '#2a2150'],
-  accent: ['#ff6f57', '#ff7a63'],
-  'on-accent': ['#241a47', '#140e2a'],
-  'accent-ink': ['#6a35e6', '#b8a0ff'],
-  'surface-sunk': ['#f6f3ff', '#1f1740'],
-  success: ['#1a7f4e', '#3fbf7f'],
+  canvas: ['#ffffff', '#000000'],
+  surface: ['#ffffff', '#1d1d1f'],
+  ink: ['#1d1d1f', '#f5f5f7'],
+  muted: ['#6e6e73', '#a1a1a6'],
+  line: ['#d2d2d7', '#424245'],
+  accent: ['#0071e3', '#2997ff'],
+  'on-accent': ['#ffffff', '#1d1d1f'],
+  'accent-ink': ['#0066cc', '#2997ff'],
+  'surface-sunk': ['#f5f5f7', '#1d1d1f'],
+  success: ['#1a7f4e', '#3fc28a'],
   warning: ['#a8650a', '#e0a84a'],
-  danger: ['#c4332b', '#f0665d'],
+  danger: ['#c4332b', '#ef6b62'],
 };
 
 function luminance(hex: string): number {
@@ -38,7 +38,7 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-describe('tokens.css matches sections 43 and 43a', () => {
+describe('tokens.css matches section 30 (43b)', () => {
   const [light, ...darkBlocks] = css.split(
     /@media \(prefers-color-scheme: dark\)|:root\[data-theme='dark'\]/,
   );
@@ -51,14 +51,18 @@ describe('tokens.css matches sections 43 and 43a', () => {
   it('type scale is 14, 16, 20, 28, 40, 56', () => {
     [14, 16, 20, 28, 40, 56].forEach((px, i) => expect(css).toContain(`--text-${i + 1}: ${px}px;`));
   });
-  it('radius 10 on controls and 28 on cards and tiles', () => {
+  it('radius 10 on controls and 18 on cards and tiles', () => {
     expect(css).toContain('--radius-control: 10px;');
-    expect(css).toContain('--radius-card: 28px;');
-    expect(css).toContain('--radius-tile: 28px;');
+    expect(css).toContain('--radius-card: 18px;');
+    expect(css).toContain('--radius-tile: 18px;');
   });
-  it('serif display heads, sans body', () => {
-    expect(css).toContain('--font-head: var(--font-fraunces)');
-    expect(css).toContain('--font-body: var(--font-sans);');
+  it('system SF stack for sans and display heads', () => {
+    expect(css).toContain('-apple-system, BlinkMacSystemFont');
+    expect(css).toContain('--font-head: var(--font-sans);');
+    expect(css).not.toContain('Fraunces');
+  });
+  it('nav height 48px', () => {
+    expect(css).toContain('--nav-height: 48px;');
   });
   it('text pairs keep 4.5:1 in both themes', () => {
     for (const t of [0, 1] as const) {

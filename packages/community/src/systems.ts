@@ -442,25 +442,25 @@ export function sampleTokens(): SystemTokens {
   return {
     color: {
       light: {
-        canvas: '#f3f2fa',
+        canvas: '#ffffff',
         surface: '#ffffff',
-        ink: '#1c1b3a',
-        muted: '#5d5b7a',
-        line: '#e3e1f0',
-        accent: '#5b45e0',
-        'accent-soft': '#ebe7ff',
-        success: '#1f8a5b',
-        warning: '#b7791f',
-        danger: '#c2413a',
+        ink: '#1d1d1f',
+        muted: '#6e6e73',
+        line: '#d2d2d7',
+        accent: '#0071e3',
+        'accent-soft': '#e8f2ff',
+        success: '#1a7f4e',
+        warning: '#a8650a',
+        danger: '#c4332b',
       },
       dark: {
-        canvas: '#14132a',
-        surface: '#1d1c38',
-        ink: '#eeedf9',
-        muted: '#a9a7c4',
-        line: '#2c2a4a',
-        accent: '#8f7dff',
-        'accent-soft': '#2b2560',
+        canvas: '#000000',
+        surface: '#1d1d1f',
+        ink: '#f5f5f7',
+        muted: '#a1a1a6',
+        line: '#424245',
+        accent: '#2997ff',
+        'accent-soft': '#1a2a3a',
         success: '#3fc28a',
         warning: '#e0a84a',
         danger: '#ef6b62',
@@ -468,8 +468,14 @@ export function sampleTokens(): SystemTokens {
     },
     type: {
       fonts: {
-        heading: { stack: ['Fraunces', 'Georgia', 'serif'], weight: 500 },
-        body: { stack: ['Bricolage Grotesque', 'system-ui', 'sans-serif'], weight: 400 },
+        heading: {
+          stack: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'system-ui', 'sans-serif'],
+          weight: 600,
+        },
+        body: {
+          stack: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'system-ui', 'sans-serif'],
+          weight: 400,
+        },
         mono: { stack: ['JetBrains Mono', 'ui-monospace', 'monospace'], weight: 400 },
       },
       scale: {
@@ -485,9 +491,9 @@ export function sampleTokens(): SystemTokens {
       base: 4,
       scale: { '1': 4, '2': 8, '3': 12, '4': 16, '6': 24, '8': 32, '12': 48, '16': 64 },
     },
-    radius: { control: 10, card: 16, pill: 9999 },
+    radius: { control: 10, card: 18, pill: 9999 },
     shadow: {
-      float: '0 4px 16px rgba(28, 27, 58, 0.08), 0 1px 2px rgba(28, 27, 58, 0.06)',
+      float: '0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.08)',
     },
     motion: {
       duration: { fast: 150, base: 200, slow: 250 },
@@ -500,7 +506,7 @@ export function sampleSystem(overrides: Partial<DesignSystem> = {}): DesignSyste
   return {
     slug: '1press',
     name: '1press',
-    description: 'Calm lavender canvas, warm serif headlines, one violet accent.',
+    description: 'White canvas, system type, one blue accent. Apple-style minimalism.',
     version: 1,
     tokens: sampleTokens(),
     components: [
@@ -534,7 +540,7 @@ export function sampleSystem(overrides: Partial<DesignSystem> = {}): DesignSyste
       'No decorative gradients or emoji icons.',
     ],
     prompt:
-      'Build this screen with the 1press design system. Use the canvas color for the page and surface for cards. Headlines in Fraunces 500, body in Bricolage Grotesque. One violet accent for the primary action only. Keep spacing on a 4px grid, 10px radius on controls and 16px on cards.',
+      'Build this screen with the 1press design system. White canvas (#ffffff), sunk bands #f5f5f7, ink #1d1d1f. System SF stack for headlines and body at weight 600/400. One blue accent (#0071e3) for the primary action; links #0066cc. Keep spacing on a 4px grid, 10px radius on controls and 18px on cards.',
     credit: { creator: { name: '1press', handle: '1press', url: 'https://1press.com' } },
     ...overrides,
   };
