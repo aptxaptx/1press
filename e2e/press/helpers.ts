@@ -1,7 +1,7 @@
 import { createDb, type Sql } from '@1press/db';
 
 export const FIXTURE = process.env.PRESS_FIXTURE_URL || 'http://127.0.0.1:4599/';
-export const DB_URL = process.env.DATABASE_URL || 'postgres://postgres@127.0.0.1:54333/onepress';
+export const DB_URL = process.env.DATABASE_URL || 'postgres://postgres@127.0.0.1:54322/onepress';
 
 let sql: Sql | null = null;
 export function db(): Sql {

@@ -25,7 +25,8 @@ import {
   DEFAULT_DAILY_AI_BUDGET_CENTS,
   startOfUtcDay,
 } from '@1press/taste/press/limits';
-import { scorePage, topMarks } from '@1press/taste/press/score';
+import { topMarks } from '@1press/taste/press/score';
+import { scoreSample } from '@1press/taste/rules';
 import type { Mark, TasteResult } from '@1press/taste/sample';
 import { AiError, callClaude, extractJson, isAiLive, MODELS, spentTodayCents } from './ai';
 import { CaptureError, captureUrl, renderHtml, thumbJpeg } from './capture';
@@ -231,7 +232,8 @@ export async function runPress(row: PressRow, opts: RunOptions = {}): Promise<Pr
       lap('capture');
       log('captured', { id: row.id, ...cap.timings, blocked: cap.blockedRequests });
       await setPressStatus(sql, row.id, 'scoring');
-      result = scorePage(cap.sample);
+      // Canonical rule ids and /learn slugs that resolve to real lessons (P1-12).
+      result = scoreSample(cap.sample);
       if (live) {
         try {
           const reviewed = await reviewHierarchy(await thumbForReview(cap.desktop), result, {

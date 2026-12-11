@@ -1,11 +1,14 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`prompt generators > builds the bolt variant 1`] = `
-"Add this screen to my Bolt project as a new page, with these tokens in the global CSS.
+"Add one page to this project: a pricing page in the spirit of Linear's, adapted to my product's content. Do not copy their logo, name or copy.
 
-Build a pricing page in the spirit of Linear's, adapted to my product's content. Do not copy their logo, name or copy.
+Scope: change only the new page, its route and the global CSS. Do not change other pages, shared components, data or config.
+First list the files you will add or change, then build the sections one at a time in the order below.
 
-Structure, top to bottom:
+Theme: add the tokens below as CSS variables in the global stylesheet (src/index.css). If the project uses Tailwind, extend the Tailwind theme to point at these variables. Reuse the project's existing components by name (its Button, Card, Input) and restyle them only through the variables.
+
+Sections, top to bottom:
 1. Headline and yearly toggle
 2. Three plan cards
 3. Comparison table
@@ -14,8 +17,9 @@ Structure, top to bottom:
 Why it works (keep these qualities):
 - One loud plan: Only the recommended tier uses the accent.
 
-Design tokens:
+Tokens:
 \`\`\`css
+/* Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing */
 :root {
   --canvas: #f7f8f8;
   --ink: #08090a;
@@ -37,6 +41,7 @@ Design tokens:
 \`\`\`
 
 Rules: one primary action, about 4 type sizes, 2 weights, 1 accent, a 4px spacing grid, 4.5:1 text contrast, 44px targets, visible focus. No emoji icons, no decorative gradients, no hype copy.
+If I attached a screenshot, use it for layout and spacing only.
 
 Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing"
 `;
@@ -124,11 +129,15 @@ Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press
 `;
 
 exports[`prompt generators > builds the lovable variant 1`] = `
-"Add this screen to my Lovable app. Keep my existing pages and data, and apply these tokens app-wide.
+"Add a pricing page to my app in the spirit of Linear's, adapted to my product's content. Do not copy their logo, name or copy.
 
-Build a pricing page in the spirit of Linear's, adapted to my product's content. Do not copy their logo, name or copy.
+Scope: build only this screen, as a new page with its own route. Leave every existing page, component and data source unchanged. If anything is unclear, ask me before you build.
 
-Structure, top to bottom:
+Theme: add the tokens below as CSS variables in src/index.css and map them in tailwind.config.ts, so Tailwind classes and the shadcn/ui components use them. No hard-coded colors or sizes in components.
+
+Look: calm and precise, with clear typographic hierarchy, like Linear. Use real copy for my product, not placeholder text.
+
+Sections, top to bottom (build them in this order):
 1. Headline and yearly toggle
 2. Three plan cards
 3. Comparison table
@@ -137,8 +146,9 @@ Structure, top to bottom:
 Why it works (keep these qualities):
 - One loud plan: Only the recommended tier uses the accent.
 
-Design tokens:
+Tokens:
 \`\`\`css
+/* Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing */
 :root {
   --canvas: #f7f8f8;
   --ink: #08090a;
@@ -160,6 +170,56 @@ Design tokens:
 \`\`\`
 
 Rules: one primary action, about 4 type sizes, 2 weights, 1 accent, a 4px spacing grid, 4.5:1 text contrast, 44px targets, visible focus. No emoji icons, no decorative gradients, no hype copy.
+If I attached a screenshot of the pattern, match its layout and spacing only.
+
+Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing"
+`;
+
+exports[`prompt generators > builds the replit variant 1`] = `
+"Add a pricing page to this app in the spirit of Linear's. Use my product's name, logo and copy throughout.
+
+Plan first: reply with a short plan (the files you will add or change, and how you will check the result) and wait for my approval before changing files.
+
+Scope: add the screen as a new page and route. Keep every existing feature, page and data flow working as it is now.
+
+Theme: put the tokens below in the app's global stylesheet as CSS variables. If the app uses Tailwind, reference them from the Tailwind theme. Components read colors, type, spacing and radius from these variables.
+
+Sections, top to bottom:
+1. Headline and yearly toggle
+2. Three plan cards
+3. Comparison table
+4. FAQ
+
+Why it works (keep these qualities):
+- One loud plan: Only the recommended tier uses the accent.
+
+Tokens:
+\`\`\`css
+/* Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing */
+:root {
+  --canvas: #f7f8f8;
+  --ink: #08090a;
+  --accent-primary: #5e6ad2;
+  --font-heading: Inter Display, sans-serif;
+  --font-body: Inter, sans-serif;
+  --text-1: 14px;
+  --text-2: 16px;
+  --text-3: 24px;
+  --text-4: 48px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 32px;
+  --radius-1: 6px;
+  --radius-2: 12px;
+  --shadow: 0 1px 2px rgba(0,0,0,.06);
+}
+\`\`\`
+
+Rules: one primary action, about 4 type sizes, 2 weights, 1 accent, a 4px spacing grid, 4.5:1 text contrast, 44px targets, visible focus, icons from one line set, flat surfaces and plain, specific copy.
+If I attached a screenshot, it shows the layout and spacing to follow, filled with my content.
+
+When done: check the page at 390 and 1440px wide, tab through it with the keyboard, and confirm the other pages still work.
 
 Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing"
 `;
@@ -204,11 +264,18 @@ Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press
 `;
 
 exports[`prompt generators > builds the v0 variant 1`] = `
-"Generate a React component for this screen with shadcn/ui primitives, themed with these tokens.
+"Build a pricing page in the spirit of Linear's, adapted to my product's content. Do not copy their logo, name or copy.
 
-Build a pricing page in the spirit of Linear's, adapted to my product's content. Do not copy their logo, name or copy.
+Stack: Next.js App Router, Tailwind CSS and shadcn/ui. Use only shadcn/ui components that exist; if you need one that does not, say so instead of inventing it.
 
-Structure, top to bottom:
+Theme: put the tokens below in app/globals.css as CSS variables and use them through Tailwind classes. No hex values in components.
+Set the shadcn theme variables from them:
+- --background: #f7f8f8 (canvas)
+- --foreground: #08090a (ink)
+- --primary: #5e6ad2 (accentPrimary)
+- --radius: 6px
+
+Layout, top to bottom (mobile first, then 768 and 1440px):
 1. Headline and yearly toggle
 2. Three plan cards
 3. Comparison table
@@ -217,8 +284,9 @@ Structure, top to bottom:
 Why it works (keep these qualities):
 - One loud plan: Only the recommended tier uses the accent.
 
-Design tokens:
+Tokens:
 \`\`\`css
+/* Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing */
 :root {
   --canvas: #f7f8f8;
   --ink: #08090a;
@@ -239,7 +307,9 @@ Design tokens:
 }
 \`\`\`
 
+States: include loading, empty and error states, and keyboard focus for every control.
 Rules: one primary action, about 4 type sizes, 2 weights, 1 accent, a 4px spacing grid, 4.5:1 text contrast, 44px targets, visible focus. No emoji icons, no decorative gradients, no hype copy.
+If I attached a screenshot, follow its layout and colors; the behavior is described above.
 
 Pattern "Calm three-tier pricing" from Linear, curated on 1press: https://1press.com/p/linear-pricing"
 `;

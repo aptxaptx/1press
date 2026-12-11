@@ -3,6 +3,8 @@
  * Every output names its source and links back to 1press. Pure and browser-safe.
  */
 
+import { builderVariants } from './builders';
+
 export const SITE_URL = 'https://1press.com';
 
 export interface PatternTokens {
@@ -27,7 +29,7 @@ export interface PromptInput {
   creator?: string | null;
 }
 
-export const PROMPT_TOOLS = ['claude-code', 'cursor', 'lovable', 'v0', 'bolt'] as const;
+export const PROMPT_TOOLS = ['claude-code', 'cursor', 'lovable', 'v0', 'bolt', 'replit'] as const;
 export type PromptTool = (typeof PROMPT_TOOLS)[number];
 
 export const PROMPT_TOOL_LABELS: Record<PromptTool, string> = {
@@ -36,6 +38,7 @@ export const PROMPT_TOOL_LABELS: Record<PromptTool, string> = {
   lovable: 'Lovable',
   v0: 'v0',
   bolt: 'Bolt',
+  replit: 'Replit',
 };
 
 export const patternUrl = (slug: string) => `${SITE_URL}/p/${slug}`;
@@ -134,22 +137,23 @@ export function buildPrompt(i: PromptInput): string {
   ].join('\n');
 }
 
-const TOOL_PREFIX: Record<PromptTool, string> = {
+const TOOL_PREFIX: Record<'claude-code' | 'cursor', string> = {
   'claude-code':
     'Work in this repo. Reuse its components and styling approach, add the tokens to the project stylesheet, then build the screen. Run the app and check it at 390 and 1440px.',
   cursor:
     'Edit the current project. Add the tokens to the global stylesheet and build the screen as a new route with the existing components.',
-  lovable:
-    'Add this screen to my Lovable app. Keep my existing pages and data, and apply these tokens app-wide.',
-  v0: 'Generate a React component for this screen with shadcn/ui primitives, themed with these tokens.',
-  bolt: 'Add this screen to my Bolt project as a new page, with these tokens in the global CSS.',
 };
 
-/** One prompt per AI tool: a short tool-specific instruction, then the shared prompt. */
+/**
+ * One prompt per AI tool. Code editors (Claude Code, Cursor) get a short instruction before the
+ * shared prompt; app builders (Lovable, v0, Bolt, Replit) get prompts tuned to how each builder
+ * works (P7-09, packages/taste/src/builders).
+ */
 export function buildVariants(i: PromptInput): Record<PromptTool, string> {
   const base = buildPrompt(i);
-  return Object.fromEntries(PROMPT_TOOLS.map((t) => [t, `${TOOL_PREFIX[t]}\n\n${base}`])) as Record<
-    PromptTool,
-    string
-  >;
+  return {
+    'claude-code': `${TOOL_PREFIX['claude-code']}\n\n${base}`,
+    cursor: `${TOOL_PREFIX.cursor}\n\n${base}`,
+    ...builderVariants(i),
+  };
 }
