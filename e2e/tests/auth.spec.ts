@@ -10,7 +10,7 @@ test('magic link sign-in, account pages, API key works against /v1, sign out', a
   page,
   request,
 }) => {
-  const email = `e2e-${Date.now()}@example.com`;
+  const email = `e2e-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
 
   await page.goto('/me/keys');
   await expect(page).toHaveURL(/\/signin\?next=%2Fme%2Fkeys/);

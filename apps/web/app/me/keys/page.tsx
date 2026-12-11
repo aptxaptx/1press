@@ -30,7 +30,7 @@ export default async function KeysPage() {
   );
   return (
     <div className={s.layout}>
-      <AccountNav current="/me/keys" />
+      <AccountNav current="/me/keys" role={user.role} />
       <div className={s.main}>
         <header className={s.header}>
           <h1 className={s.title}>API keys</h1>

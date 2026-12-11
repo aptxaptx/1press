@@ -5,13 +5,21 @@ import { execFileSync } from 'node:child_process';
 const DB = process.env.E2E_DATABASE_URL ?? 'postgres://postgres@127.0.0.1:54322/onepress';
 const psql = (sql: string) => execFileSync('psql', [DB, '-Atc', sql]).toString().trim();
 
-// Approvals create real apps and screens; remove them so test data never reaches public lists.
+// Approvals create real apps and screens; remove the ones this run made (parallel copies keep theirs).
+const stamps: string[] = [];
+const newStamp = () => {
+  const s = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+  stamps.push(s);
+  return s;
+};
 test.afterAll(() => {
-  psql(`delete from apps where slug ~ '^e2e-[a-z0-9]+-example$'`);
-  psql(
-    `delete from explorer_candidates where url ~ '^https://(e2e|reject)-[a-z0-9]+\\.example\\.com'`,
-  );
-  psql(`delete from submissions where url ~ '^https://(e2e|reject)-[a-z0-9]+\\.example\\.com'`);
+  for (const s of stamps) {
+    psql(`delete from apps where slug = 'e2e-${s}-example'`);
+    psql(`delete from explorer_candidates where url like 'https://e2e-${s}.example.com%'`);
+    psql(
+      `delete from submissions where url like 'https://e2e-${s}.example.com%' or url like 'https://reject-${s}.example.com%'`,
+    );
+  }
 });
 
 async function signIn(page: Page, email: string, next: string) {
@@ -19,12 +27,15 @@ async function signIn(page: Page, email: string, next: string) {
   await page.getByLabel('Email').fill(email);
   await page.getByRole('button', { name: 'Email me a sign-in link' }).click();
   await page.getByTestId('dev-magic-link').click();
+  await page.waitForURL(
+    (u) => !u.pathname.startsWith('/signin') && !u.pathname.startsWith('/auth'),
+  );
 }
 
 test('submit, approve, visible in the library; members cannot open the queue', async ({
   browser,
 }) => {
-  const stamp = Date.now().toString(36);
+  const stamp = newStamp();
   const host = `e2e-${stamp}.example.com`;
   const slug = `e2e-${stamp}-example`;
 
@@ -80,7 +91,7 @@ test('submit, approve, visible in the library; members cannot open the queue', a
 });
 
 test('rejecting needs a reason', async ({ page }) => {
-  const stamp = Date.now().toString(36);
+  const stamp = newStamp();
   const email = `curator2-${stamp}@example.com`;
   await signIn(page, email, '/me');
   psql(

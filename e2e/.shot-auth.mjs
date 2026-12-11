@@ -1,9 +1,16 @@
 import { chromium } from '@playwright/test';
 const [, , handle, out, ...paths] = process.argv;
 const b = await chromium.launch();
-for (const [w, scheme] of [[1440, 'light'], [390, 'dark']]) {
+for (const [w, scheme] of [
+  [1440, 'light'],
+  [390, 'dark'],
+]) {
   const ctx = await b.newContext({ viewport: { width: w, height: 900 }, colorScheme: scheme });
-  await ctx.addInitScript((s) => { try { localStorage.setItem('theme', s); } catch {} }, scheme);
+  await ctx.addInitScript((s) => {
+    try {
+      localStorage.setItem('theme', s);
+    } catch {}
+  }, scheme);
   const p = await ctx.newPage();
   await p.goto('http://localhost:3000/signin');
   if (handle !== '-') {
@@ -14,7 +21,10 @@ for (const [w, scheme] of [[1440, 'light'], [390, 'dark']]) {
   }
   for (const path of paths) {
     await p.goto(`http://localhost:3000${path}`, { waitUntil: 'networkidle' });
-    await p.screenshot({ path: `${out}/${path.replace(/\//g, '_')}-${w}-${scheme}.png`, fullPage: true });
+    await p.screenshot({
+      path: `${out}/${path.replace(/\//g, '_')}-${w}-${scheme}.png`,
+      fullPage: true,
+    });
   }
   await ctx.close();
 }

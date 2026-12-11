@@ -8,6 +8,19 @@ import { db } from '@1press/db';
 import { GLOSSARY, TRACKS } from '@1press/tools/learn/client';
 import { allLessons, lessonHref } from '@/app/learn/_lib/data';
 import { MIN_INDEXABLE } from '@/lib/seo/hubs';
+
+/** The free tools under /tools (section 16); /check is the taste checker. */
+const TOOL_IDS = [
+  'color-palette',
+  'contrast-checker',
+  'type-scale',
+  'spacing-radius',
+  'icon-picker',
+  'logo-starter',
+  'screenshot-to-tokens',
+  'taste-dna',
+  'system-exporter',
+] as const;
 import { site } from '@/lib/site';
 
 export const SITEMAPS = ['pages', 'apps', 'patterns', 'screens', 'hubs'] as const;
@@ -39,6 +52,8 @@ const STATIC = [
   '/privacy',
   '/takedown',
   '/status',
+  '/check',
+  '/dna',
 ];
 
 type Row = { path: string; at: Date | null; image?: string | null };
@@ -55,6 +70,7 @@ export async function rows(id: SitemapId): Promise<Row[]> {
         })),
         ...lessons.map((l) => ({ path: lessonHref(l), at: null })),
         ...GLOSSARY.map((g) => ({ path: `/glossary/${g.slug}`, at: null })),
+        ...TOOL_IDS.map((t) => ({ path: `/tools/${t}`, at: null })),
       ];
       const db_ = await sql<Row[]>`
         select '/weekly/' || slug as path, published_at as at from weekly_issues
@@ -63,7 +79,12 @@ export async function rows(id: SitemapId): Promise<Row[]> {
         select '/s/' || slug, updated_at from systems where status = 'published' and visibility = 'public'
         union all
         select '/@' || handle, updated_at from profiles
-          where handle is not null and role in ('creator', 'curator', 'admin')`;
+          where handle is not null and role in ('creator', 'curator', 'admin')
+        union all
+        select '/r/' || id, updated_at from presses where public and status = 'done'
+        union all
+        select '/dna/' || domain, coalesce(captured_at, updated_at) from taste_dna
+          where status = 'done' or captured_at is not null`;
       return [...STATIC.map((path) => ({ path, at: null })), ...learn, ...db_];
     }
     case 'apps':

@@ -22,6 +22,8 @@ export function resolveMediaPath(key: string[], root = ROOT): string | null {
     key.some((p) => p === '' || p === '.' || p === '..' || p.includes('\\') || p.includes('\0'))
   )
     return null;
+  // Private inputs (Press my app screenshot uploads, D-press-06) are never served publicly.
+  if (key[0] === 'press' && key[1] === 'uploads') return null;
   const file = path.resolve(root, ...key);
   if (!file.startsWith(root + path.sep)) return null;
   if (!(path.extname(file).toLowerCase() in TYPES)) return null;

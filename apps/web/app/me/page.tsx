@@ -22,7 +22,7 @@ export default async function MePage() {
   const name = user.name ?? user.handle ?? user.email ?? 'there';
   return (
     <div className={s.layout}>
-      <AccountNav current="/me" />
+      <AccountNav current="/me" role={user.role} />
       <div className={s.main}>
         <header className={s.header}>
           <h1 className={s.title}>Hello, {name}</h1>

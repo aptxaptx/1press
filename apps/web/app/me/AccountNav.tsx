@@ -11,7 +11,19 @@ const LINKS = [
   { href: '/me/privacy', label: 'Privacy' },
 ] as const;
 
-export function AccountNav({ current }: { current: (typeof LINKS)[number]['href'] }) {
+export function AccountNav({
+  current,
+  role = 'member',
+}: {
+  current: (typeof LINKS)[number]['href'];
+  role?: string;
+}) {
+  const staff = [
+    ...(role === 'curator' || role === 'admin'
+      ? [{ href: '/curate', label: 'Curator queue' }]
+      : []),
+    ...(role === 'admin' ? [{ href: '/admin', label: 'Admin' }] : []),
+  ];
   return (
     <nav aria-label="Account" className={s.nav}>
       <ul>
@@ -20,6 +32,11 @@ export function AccountNav({ current }: { current: (typeof LINKS)[number]['href'
             <Link href={l.href} aria-current={l.href === current ? 'page' : undefined}>
               {l.label}
             </Link>
+          </li>
+        ))}
+        {staff.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href}>{l.label}</Link>
           </li>
         ))}
       </ul>

@@ -15,6 +15,7 @@ export const footerNav = [
       { href: '/systems', label: 'Design systems' },
       { href: '/collections', label: 'Collections' },
       { href: '/tools', label: 'Free tools' },
+      { href: '/dna', label: 'Taste DNA' },
       { href: '/benchmark', label: 'Benchmark' },
     ],
   },

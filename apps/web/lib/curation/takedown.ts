@@ -36,7 +36,8 @@ export async function fileTakedown(_prev: TakedownState, form: FormData): Promis
   if (reason.length < 10) return fail('Tell us briefly what is yours and what you want done.');
   if (form.get('confirm') !== 'on') return fail('Confirm that the information is accurate.');
   const ip = ((await headers()).get('x-forwarded-for') ?? 'local').split(',')[0]!.trim();
-  if (!allow(`takedown:${ip}`, 10, 60 * 60_000))
+  // Per network in production only, as for sign-in: local runs share one address.
+  if (process.env.NODE_ENV === 'production' && !allow(`takedown:${ip}`, 10, 60 * 60_000))
     return fail('Too many requests. Write to legal@1press.com instead.');
   const itemId = UUID.exec(url)?.[0] ?? null;
   await as(

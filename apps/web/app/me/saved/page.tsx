@@ -27,7 +27,7 @@ export default async function SavedPage() {
   });
   return (
     <div className={s.layout}>
-      <AccountNav current="/me/saved" />
+      <AccountNav current="/me/saved" role={user.role} />
       <div className={s.main}>
         <header className={s.header}>
           <h1 className={s.title}>Saved</h1>

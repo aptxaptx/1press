@@ -28,7 +28,7 @@ for (const [path, h1] of PAGES) {
 }
 
 test('takedown form validates and files a request only admins can read', async ({ page }) => {
-  const stamp = Date.now().toString(36);
+  const stamp = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
   await page.goto('/takedown');
   await page.getByLabel('Your email').fill(`owner-${stamp}@example.com`);
   await page.getByLabel('1press link').fill('https://1press.com/a/acme');
