@@ -4,7 +4,7 @@ use std::sync::Arc;
 
 use sqlx::{PgPool, postgres::PgPoolOptions};
 
-use crate::config::Config;
+use crate::{config::Config, search::SearchEngine};
 
 #[derive(Clone)]
 pub struct AppState {
@@ -15,6 +15,7 @@ pub struct Inner {
     pub config: Config,
     pub db: PgPool,
     pub started: std::time::Instant,
+    pub search: SearchEngine,
 }
 
 impl std::ops::Deref for AppState {
@@ -26,11 +27,13 @@ impl std::ops::Deref for AppState {
 
 impl AppState {
     pub fn new(config: Config, db: PgPool) -> Self {
+        let search = SearchEngine::new(config.cache_ttl);
         Self {
             inner: Arc::new(Inner {
                 config,
                 db,
                 started: std::time::Instant::now(),
+                search,
             }),
         }
     }
