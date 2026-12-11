@@ -18,7 +18,7 @@ export interface SeedApp {
 
 export const SEED_PAGES_PER_APP = 8;
 
-const COMMON = [
+export const COMMON = [
   '/',
   '/pricing',
   '/features',
@@ -32,7 +32,7 @@ const COMMON = [
   '/blog',
 ];
 
-const signupFlow = (pricing = '/pricing', signup = '/signup') => ({
+export const signupFlow = (pricing = '/pricing', signup = '/signup') => ({
   name: 'Pricing to sign up',
   type: 'sign-up',
   paths: ['/', pricing, signup],

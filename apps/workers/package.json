@@ -19,7 +19,9 @@
     "seed:patterns": "tsx src/seed/load-patterns.ts",
     "scale": "tsx src/ops/scaler.ts",
     "queue:replay": "tsx src/ops/replay.ts",
-    "gold:eval": "tsx src/gold/cli.ts"
+    "gold:eval": "tsx src/gold/cli.ts",
+    "explorer:run": "tsx src/scale/run.ts",
+    "explorer:report": "tsx src/scale/report-cli.ts"
   },
   "dependencies": {
     "@1press/db": "workspace:*",

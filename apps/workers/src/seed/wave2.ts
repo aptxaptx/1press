@@ -1,0 +1,148 @@
+import { COMMON, signupFlow, type SeedApp } from './apps';
+
+/**
+ * Wave 2 (P4-12): well-known products with public marketing sites, chosen to fill thin
+ * categories after the section 21 seed list. Discovered candidates fill the rest of the 100
+ * (D-engine-21). Same rules as the seed: public pages only, robots respected, credit always.
+ */
+type Row = [
+  slug: string,
+  name: string,
+  url: string,
+  category: string,
+  description: string,
+  platforms?: string[],
+];
+
+const ROWS: Row[] = [
+  [
+    'figma',
+    'Figma',
+    'https://www.figma.com',
+    'design',
+    'Collaborative interface design and prototyping.',
+  ],
+  ['framer', 'Framer', 'https://www.framer.com', 'design', 'Website builder for designers.'],
+  ['webflow', 'Webflow', 'https://webflow.com', 'design', 'Visual website development platform.'],
+  ['sketch', 'Sketch', 'https://www.sketch.com', 'design', 'Design toolkit for Mac.'],
+  ['spline', 'Spline', 'https://spline.design', 'design', '3D design in the browser.'],
+  ['pitch', 'Pitch', 'https://pitch.com', 'productivity', 'Presentation software for teams.'],
+  ['loom', 'Loom', 'https://www.loom.com', 'productivity', 'Async video messaging for work.'],
+  ['slack', 'Slack', 'https://slack.com', 'productivity', 'Messaging for teams.'],
+  ['asana', 'Asana', 'https://asana.com', 'productivity', 'Work management for teams.'],
+  [
+    'airtable',
+    'Airtable',
+    'https://www.airtable.com',
+    'productivity',
+    'Apps and databases without code.',
+  ],
+  ['calcom', 'Cal.com', 'https://cal.com', 'productivity', 'Open scheduling infrastructure.'],
+  ['superhuman', 'Superhuman', 'https://superhuman.com', 'productivity', 'Fast email client.'],
+  ['craft', 'Craft', 'https://www.craft.do', 'productivity', 'Docs and notes app.'],
+  ['height', 'Height', 'https://height.app', 'productivity', 'Autonomous project management.'],
+  ['todoist', 'Todoist', 'https://www.todoist.com', 'productivity', 'To-do list and task manager.'],
+  ['dropbox', 'Dropbox', 'https://www.dropbox.com', 'productivity', 'File storage and sharing.'],
+  ['miro', 'Miro', 'https://miro.com', 'productivity', 'Online whiteboard for teams.'],
+  ['retool', 'Retool', 'https://retool.com', 'dev-tools', 'Build internal tools fast.'],
+  ['resend', 'Resend', 'https://resend.com', 'dev-tools', 'Email API for developers.'],
+  ['clerk', 'Clerk', 'https://clerk.com', 'dev-tools', 'Authentication and user management.'],
+  ['neon', 'Neon', 'https://neon.com', 'dev-tools', 'Serverless Postgres.'],
+  ['railway', 'Railway', 'https://railway.com', 'dev-tools', 'Infrastructure platform for apps.'],
+  ['planetscale', 'PlanetScale', 'https://planetscale.com', 'dev-tools', 'Database platform.'],
+  ['sentry', 'Sentry', 'https://sentry.io', 'dev-tools', 'Application monitoring.'],
+  ['posthog', 'PostHog', 'https://posthog.com', 'dev-tools', 'Product analytics suite.'],
+  ['tailscale', 'Tailscale', 'https://tailscale.com', 'dev-tools', 'Secure networks made simple.'],
+  ['flyio', 'Fly.io', 'https://fly.io', 'dev-tools', 'Run apps close to users.'],
+  ['warp', 'Warp', 'https://www.warp.dev', 'dev-tools', 'Agentic development environment.'],
+  ['cursor', 'Cursor', 'https://cursor.com', 'dev-tools', 'AI code editor.'],
+  ['zed', 'Zed', 'https://zed.dev', 'dev-tools', 'High-performance code editor.'],
+  ['replit', 'Replit', 'https://replit.com', 'dev-tools', 'Build apps with AI in the browser.'],
+  ['postman', 'Postman', 'https://www.postman.com', 'dev-tools', 'API platform.'],
+  ['anthropic', 'Anthropic', 'https://www.anthropic.com', 'ai', 'AI safety and research company.'],
+  ['midjourney', 'Midjourney', 'https://www.midjourney.com', 'ai', 'Image generation.'],
+  ['elevenlabs', 'ElevenLabs', 'https://elevenlabs.io', 'ai', 'AI voice generation.'],
+  ['runway', 'Runway', 'https://runwayml.com', 'ai', 'AI video tools.'],
+  ['lovable', 'Lovable', 'https://lovable.dev', 'ai', 'Build apps by chatting with AI.'],
+  ['v0', 'v0', 'https://v0.app', 'ai', 'Generate UI with AI.'],
+  ['granola', 'Granola', 'https://www.granola.ai', 'ai', 'AI notepad for meetings.'],
+  ['wise', 'Wise', 'https://wise.com', 'fintech', 'International money transfers.'],
+  ['ramp', 'Ramp', 'https://ramp.com', 'fintech', 'Corporate cards and spend management.'],
+  ['brex', 'Brex', 'https://www.brex.com', 'fintech', 'Spend platform for businesses.'],
+  ['monzo', 'Monzo', 'https://monzo.com', 'fintech', 'Mobile bank.'],
+  ['coinbase', 'Coinbase', 'https://www.coinbase.com', 'fintech', 'Crypto exchange.'],
+  ['cashapp', 'Cash App', 'https://cash.app', 'fintech', 'Send, spend and save money.'],
+  ['gumroad', 'Gumroad', 'https://gumroad.com', 'commerce', 'Sell products directly to customers.'],
+  [
+    'lemonsqueezy',
+    'Lemon Squeezy',
+    'https://www.lemonsqueezy.com',
+    'commerce',
+    'Payments and tax for software.',
+  ],
+  [
+    'squarespace',
+    'Squarespace',
+    'https://www.squarespace.com',
+    'commerce',
+    'Website and online store builder.',
+  ],
+  ['allbirds', 'Allbirds', 'https://www.allbirds.com', 'commerce', 'Sustainable shoes.'],
+  ['calm', 'Calm', 'https://www.calm.com', 'health', 'Sleep and meditation app.'],
+  ['oura', 'Oura', 'https://ouraring.com', 'health', 'Smart ring for sleep and health.'],
+  ['whoop', 'WHOOP', 'https://www.whoop.com', 'health', 'Fitness and health wearable.'],
+  [
+    'brilliant',
+    'Brilliant',
+    'https://brilliant.org',
+    'education',
+    'Interactive learning in math and science.',
+  ],
+  [
+    'khanacademy',
+    'Khan Academy',
+    'https://www.khanacademy.org',
+    'education',
+    'Free world-class education.',
+  ],
+  ['spotify', 'Spotify', 'https://www.spotify.com', 'media', 'Music and podcast streaming.'],
+  ['pocketcasts', 'Pocket Casts', 'https://pocketcasts.com', 'media', 'Podcast player.'],
+  ['substack', 'Substack', 'https://substack.com', 'media', 'Subscription publishing platform.'],
+  ['medium', 'Medium', 'https://medium.com', 'media', 'Publishing platform.'],
+  ['bluesky', 'Bluesky', 'https://bsky.social', 'social', 'Open social network.'],
+  ['mastodon', 'Mastodon', 'https://joinmastodon.org', 'social', 'Decentralized social network.'],
+  ['booking', 'Booking.com', 'https://www.booking.com', 'travel', 'Hotels and travel booking.'],
+  ['hopper', 'Hopper', 'https://hopper.com', 'travel', 'Travel booking app.'],
+  ['lyft', 'Lyft', 'https://www.lyft.com', 'travel', 'Ride sharing.'],
+  ['1password', '1Password', 'https://1password.com', 'productivity', 'Password manager.'],
+  ['arcade', 'Arcade', 'https://www.arcade.software', 'productivity', 'Interactive product demos.'],
+  ['attio', 'Attio', 'https://attio.com', 'productivity', 'CRM for modern teams.'],
+  ['amie', 'Amie', 'https://amie.so', 'productivity', 'Calendar, notes and tasks.'],
+  ['readwise', 'Readwise', 'https://readwise.io', 'productivity', 'Highlights and reading app.'],
+];
+
+const slugRe = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+export const WAVE2_APPS: SeedApp[] = ROWS.map(
+  ([slug, name, url, category, description, platforms]) => {
+    if (!slugRe.test(slug)) throw new Error(`bad slug ${slug}`);
+    return {
+      slug,
+      name,
+      url,
+      category,
+      description,
+      platforms: platforms ?? ['web'],
+      paths: [
+        ...COMMON,
+        '/enterprise',
+        '/security',
+        '/docs',
+        '/integrations',
+        '/templates',
+        '/careers',
+      ],
+      flow: signupFlow(),
+    };
+  },
+);
