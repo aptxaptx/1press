@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { expectNoSeriousA11y, signInAs, sql } from './helpers';
 
-test.afterAll(async () => sql.end());
-
 test('profile shows a seed creator with stats, badges and work', async ({ page }) => {
   await page.goto('/u/mira');
   await expect(page.getByRole('heading', { level: 1, name: 'Mira Okafor' })).toBeVisible();
@@ -20,7 +18,10 @@ test('a member follows and unfollows a creator', async ({ page, context }) => {
   await page.goto('/u/tomas');
   const btn = page.getByRole('button', { name: 'Follow' });
   await btn.click();
-  await expect(page.getByRole('button', { name: 'Following' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Following' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   await page.reload();
   await expect(page.getByRole('button', { name: 'Following' })).toBeVisible();
   await page.getByRole('button', { name: 'Following' }).click();
