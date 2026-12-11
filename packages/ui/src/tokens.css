@@ -18,7 +18,7 @@
   --success: #1a7f4e;
   --warning: #a8650a;
   --danger: #c4332b;
-  --on-accent: #ffffff;
+  --on-accent: #241a47; /* ink on coral: 5.8:1 (white was 2.7:1, fails AA) */
   --accent-ink: #6a35e6; /* links and selected text */
   --accent-hover: #f35b42;
   --surface-sunk: #f6f3ff; /* chips, placeholders, wells */
@@ -98,7 +98,7 @@
   --success: #3fbf7f;
   --warning: #e0a84a;
   --danger: #f0665d;
-  --on-accent: #ffffff;
+  --on-accent: #140e2a;
   --accent-ink: #b8a0ff;
   --accent-hover: #ff8f7b;
   --surface-sunk: #1f1740;
