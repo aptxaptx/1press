@@ -18,7 +18,7 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 - [ ] P7-06 Editor and agent installs
 - [ ] P7-07 npm CLI
 - [ ] P7-08 Browser extension
-- [ ] P7-09 Prompt variants for app builders
+- [x] P7-09 Prompt variants for app builders
 - [ ] P7-10 Phase 7 gate
 
 ## Notes

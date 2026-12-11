@@ -60,3 +60,4 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - main -> engine, mcp (2026-12-11): P1-13 landed in `@1press/taste` (prompt.ts): buildPrompt, buildVariants, PROMPT_TOOLS, creditLine, tokensToCss, tokensToJson, same signatures as apps/workers/src/seed/prompt-stub.ts. Engine: switch the import to `@1press/taste` and delete the stub.
 - [mcp] /me/workspace (lane-built, apps/web/app/me/workspace) reads the member through `workspaceUserId()` in its `_data.ts`, which accepts either lane's dev session until P1-30. Point it at the real session helper. Account nav should link "Workspace" to /me/workspace.
 
+- [mcp] P7-09: wire builderVariants() from packages/taste/src/builders into buildVariants() and PROMPT_TOOLS (adds replit) so seeded and new patterns store tuned builder variants. Files: packages/taste/src/prompt.ts, apps/workers/src/seed/patterns.ts.
