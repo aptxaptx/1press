@@ -755,3 +755,10 @@ Section 43 is carried out by a sixth lane, `design` (port 3006, branch lane/desi
 ## 44. Skill and MCP (owner request)
 
 The 1press Skill and MCP must beat every existing UI/UX skill on the market and work in all LLM clients (Claude Code, Claude.ai, ChatGPT, Cursor, VS Code/Copilot, Codex, Gemini CLI, Windsurf, any MCP client). A seventh lane, `skill` (branch lane/mcp, run-skill.sh), researches competitors, builds the portable Agent Skill plus a sharper MCP, and proves the win with a blind-judged eval in docs/skill/EVAL.md. Main merges lane/mcp as usual and writes REPORT.md only after docs/lanes/skill.DONE also exists.
+
+### 43a. Update: Fly.io brand layer, white by default (owner, 2026-12-11)
+
+The owner likes fly.io's illustration style and design system. The site is now WHITE BY DEFAULT; dark only when the reader picks it (no prefers-color-scheme switch). Two layers:
+- Library and app surfaces keep the Mobbin structure from section 43 (wide search, index, underline tabs, card grid, detail pages).
+- The brand layer follows section 30 and fly.io's feel: deep violet ink #241a47, coral primary pills #ff6f57, violet links, lavender tiles, Fraunces serif display heads (italic violet second line), grainy pastel gradient bands, and original hand-drawn ink-outline illustrations with character (balloon, floating islands of UI, the little press). Never reuse Fly.io artwork.
+Approved reference: docs/design-ref/1press-after-fly-light.png and -dark.png (home page as committed).
