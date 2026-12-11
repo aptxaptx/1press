@@ -53,7 +53,7 @@ export default async function FlowTypeHub({ params }: Props) {
                   <img
                     key={t + i}
                     src={t}
-                    alt={i === 0 ? fl.alt : ''}
+                    alt={i === 0 ? fl.alt : `${fl.appName} ${fl.name}, step ${i + 1}`}
                     width={320}
                     height={200}
                     loading={i === 0 ? 'eager' : 'lazy'}

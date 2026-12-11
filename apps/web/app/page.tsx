@@ -73,7 +73,7 @@ export default async function Home() {
                   <Link href={`/p/${p.slug}`} className={s.feature}>
                     <img
                       src={p.thumbUrl}
-                      alt=""
+                      alt={`${p.appName}: ${p.title}`}
                       width={640}
                       height={400}
                       className={s.featureImg}

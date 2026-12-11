@@ -38,7 +38,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       (sc.summary ?? `${sc.altText}.`) +
       ` A real ${type} from ${sc.app.name}, with its colors, elements and a prompt for your AI.`,
     alternates: { canonical: `/screens/${canonical}` },
-    openGraph: { images: [{ url: sc.displayUrl, alt: sc.altText }] },
   };
 }
 

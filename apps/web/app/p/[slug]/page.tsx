@@ -30,7 +30,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${p.title}: ${p.app.name} ${typeLabel(p.screenType).toLowerCase()} pattern`,
     description: description.slice(0, 300),
     alternates: { canonical: `/p/${p.slug}` },
-    openGraph: { images: [{ url: p.displayUrl, alt: p.altText }] },
   };
 }
 
@@ -275,7 +274,7 @@ export default async function PatternPage({ params }: Props) {
                 <Link href={`/p/${r.slug}`} className={s.relatedLink}>
                   <img
                     src={r.thumbUrl}
-                    alt=""
+                    alt={`${r.appName}: ${r.title}`}
                     width={640}
                     height={400}
                     loading="lazy"
