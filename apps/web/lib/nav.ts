@@ -13,6 +13,7 @@ export const footerNav = [
       { href: '/library', label: 'Library' },
       { href: '/press', label: 'Press my app' },
       { href: '/systems', label: 'Design systems' },
+      { href: '/collections', label: 'Collections' },
       { href: '/tools', label: 'Free tools' },
       { href: '/benchmark', label: 'Benchmark' },
     ],
@@ -39,7 +40,8 @@ export const footerNav = [
     title: '1press',
     links: [
       { href: '/about', label: 'About' },
-      { href: '/guidelines', label: 'Credit guidelines' },
+      { href: '/guidelines', label: 'Guidelines' },
+      { href: '/featuring-log', label: 'Featuring log' },
       { href: '/takedown', label: 'Takedown' },
       { href: '/terms', label: 'Terms' },
       { href: '/privacy', label: 'Privacy' },

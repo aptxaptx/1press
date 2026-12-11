@@ -44,6 +44,9 @@ importers:
       '@1press/taste':
         specifier: workspace:*
         version: link:../../packages/taste
+      '@1press/tools':
+        specifier: workspace:^
+        version: link:../../packages/tools
       '@1press/ui':
         specifier: workspace:*
         version: link:../../packages/ui

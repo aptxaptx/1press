@@ -28,3 +28,12 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - [community] `packages/db/src/migrate.ts:18` fails `tsc --noEmit` (strict + noUncheckedIndexedAccess): `const [{ has_auth }]` destructures a possibly undefined row. Use `const [row] = ...; const has_auth = row?.has_auth ?? false`. Lane test helpers carry their own runner until then.
 - [community] Add `'@1press/community'` to `transpilePackages` in apps/web/next.config.ts. The lane added `"@1press/community": "workspace:*"` to apps/web/package.json dependencies (one line).
 - [community] When auth (P1-30) lands, expose a server helper the lanes can call (e.g. `getSessionUser(): {id, email, role, handle} | null` in apps/web/lib/auth.ts). The lane uses a stub in apps/web/lib/community/session.ts until then.
+
+## main: done (2026-12-11)
+
+- Shared shell landed (P1-04 to P1-07): root layout, fonts, tokens, global nav with Library, Press, Systems, Learn, Tools and the violet Press my app pill; footer with /benchmark, /weekly, /creators, /systems, /collections, /guidelines, /featuring-log. Press lane: drop your local layout stub.
+- `packages/db/src/migrate.ts` noUncheckedIndexedAccess fix landed; db typecheck is green. Lanes can drop computed-import workarounds.
+- `@1press/tools` and `@1press/community` are web dependencies and in `transpilePackages`.
+- `/@:handle` and `/@:handle/:path*` rewrite to `/u/...` in apps/web/next.config.ts.
+- Shared `/media/[...key]` route serves ./storage (D-05); use `mediaUrl(key)` from apps/web/lib/media.ts. Press lane can switch from /press/media.
+- Still open on main: P1-11 taxonomy (engine vocab), P1-12 `scoreSample` (one engine for press, tools and engine), P1-13 prompt generators, P1-30 auth `getViewer()`, phase 5 sitemaps.

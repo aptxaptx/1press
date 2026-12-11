@@ -15,6 +15,7 @@
     "@1press/community": "workspace:*",
     "@1press/db": "workspace:*",
     "@1press/taste": "workspace:*",
+    "@1press/tools": "workspace:^",
     "@1press/ui": "workspace:*",
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource/fraunces": "^5.3.1",
