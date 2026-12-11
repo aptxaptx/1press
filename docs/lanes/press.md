@@ -63,7 +63,7 @@ Five weakest things found after phase 2 and 3, top three fixed:
 4. Logged: the Copy prompt status line reserves space under the button even when empty, leaving a visible gap in the score panel.
 5. Logged: with left-aligned reprints the slider's default 50% shows a mostly empty "after" half; consider starting at 35% or showing the reprint's hero first.
 
-Also open: Lighthouse was not run in this lane (no local install); the shared /media route has its own "trace the whole project" build warning (request filed).
+Also open: Lighthouse was not run in this lane (no local install).
 
 
 - Phase 2 gate green on lane/press: `e2e/gates/phase2.spec.ts` (press about 3.5 s on the fixture site, X card 1200x628 PNG about 200 KB). Run the press e2e with: fixture site on 127.0.0.1:4599, worker running, web on 3003 with PRESS_ALLOW_HOSTS=127.0.0.1 PRESS_DNA_BASE_URL=http://127.0.0.1:4599/, then `cd e2e && npx playwright test -c press/playwright.config.ts`.
