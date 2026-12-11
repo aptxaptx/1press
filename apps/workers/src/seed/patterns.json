@@ -1,0 +1,1641 @@
+[
+  {
+    "app": "linear",
+    "pageUrl": "https://linear.app/pricing",
+    "theme": "dark",
+    "slug": "linear-pricing-four-columns-hairline-dividers",
+    "title": "Four plan columns split by hairlines, one filled button",
+    "summary": "Four plans sit in open columns with no card chrome, and a single filled button marks Business as the plan to pick.",
+    "screenType": "pricing",
+    "structure": [
+      "Top nav: logo left, six text links centered right, Log in text link and a light Sign up pill",
+      "Left-aligned page title 'Pricing' with no subtitle",
+      "Four plan columns separated by 1px vertical hairlines: plan name, price with unit in muted text, a billing note or yearly toggle, then a checklist",
+      "Each column ends with a full-width pill button aligned on one baseline; only Business uses a filled light button",
+      "Logo strip with a one-line trust statement and a 'Customer stories' text link",
+      "Full comparison table: feature names left, four plan columns, grouped by section headings (Core, Code, Integrations, Security)",
+      "Closing two-line headline with Get started and Contact sales buttons"
+    ],
+    "why": [
+      {
+        "title": "One filled button",
+        "body": "Every column has a button, but only Business gets the light filled pill; the others are dark outlines. The eye lands on the recommended plan without a badge or a color.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Columns without cards",
+        "body": "Plans are divided by thin vertical lines instead of boxed cards, so four dense columns fit at 1440px without feeling crowded.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Price and unit split by tone",
+        "body": "'$16' is set in bright ink and 'per user/month' in muted gray on the same line, so the number reads first and the unit second.",
+        "principle": "typography"
+      },
+      {
+        "title": "Inheritance in the first bullet",
+        "body": "Each paid list starts with 'All Free features +' or 'All Basic features +', so lists stay short and show only what changes between tiers.",
+        "principle": "laws-of-ux"
+      },
+      {
+        "title": "Restrained palette",
+        "body": "The whole page is near-black, white and gray; the only color is the violet of the yearly toggles, which marks the one setting a visitor can change.",
+        "principle": "color"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 5,
+      "composition": 5,
+      "typography": 4,
+      "color": 5,
+      "copy": 4,
+      "craft": 5,
+      "originality": 4
+    },
+    "featured": true,
+    "callouts": [
+      {
+        "x": 0.569,
+        "y": 0.123,
+        "label": "Only filled button on the page marks Business"
+      },
+      {
+        "x": 0.3,
+        "y": 0.057,
+        "label": "Yearly toggle is the single use of color"
+      },
+      {
+        "x": 0.574,
+        "y": 0.048,
+        "label": "Price bright, unit muted on one line"
+      }
+    ]
+  },
+  {
+    "app": "stripe",
+    "pageUrl": "https://stripe.com/en-ca/pricing",
+    "theme": "light",
+    "slug": "stripe-pricing-product-rows-with-rate-panel",
+    "title": "Per-product pricing rows with a rate panel on the right",
+    "summary": "Each product is a row: description and button on the left, its exact rates in a tinted panel on the right.",
+    "screenType": "pricing",
+    "structure": [
+      "Top nav with product menus, Sign in outline button and a filled Contact sales button",
+      "Sub-header with page name left and anchor links to Standard and Custom pricing right",
+      "Two-tone headline: first sentence dark, second sentence gray",
+      "Two side-by-side cards on a gradient band: Standard and Custom pricing, each with three short proof chips",
+      "List of product rows: colored left edge, name, one-paragraph description and Start now button; tinted right panel with rates, units and a 'See pricing details' link",
+      "Explore section: left sidebar with product search and category list, right column of product rows grouped by area"
+    ],
+    "why": [
+      {
+        "title": "Rates in their own panel",
+        "body": "Each row puts the rate ('0.7% of subscription volume') in a tinted right panel, so a visitor can scan all prices down one column without reading descriptions.",
+        "principle": "grids"
+      },
+      {
+        "title": "Number above its unit",
+        "body": "Rates sit in bold on one line with the unit on the next line in regular weight, which keeps complex usage pricing readable.",
+        "principle": "typography"
+      },
+      {
+        "title": "Two-tone headline",
+        "body": "The headline states the promise in dark ink and the three options in gray, so the page explains its own structure in one sentence.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Sidebar for a long catalog",
+        "body": "The lower section adds a product search and category list on the left, which turns dozens of products into something a visitor can filter.",
+        "principle": "heuristics"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 3,
+      "composition": 4,
+      "typography": 4,
+      "color": 3,
+      "copy": 4,
+      "craft": 4,
+      "originality": 3
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "chatgpt",
+    "pageUrl": "https://chatgpt.com/pricing",
+    "theme": "light",
+    "slug": "chatgpt-pricing-monochrome-four-cards-segmented",
+    "title": "Monochrome plan cards behind an audience switch",
+    "summary": "A segmented control splits individual and business plans, and four quiet cards lead with large prices and black buttons.",
+    "screenType": "pricing",
+    "structure": [
+      "Top nav: logo left, centered text links, black Log in pill and outlined Sign up pill",
+      "Small product label, centered 'Pricing' title and one-line subtitle",
+      "Segmented control to switch between Individual and Business & Enterprise plans",
+      "Four equal cards: plan name, one-line purpose, large price with '/ month', full-width black button, then a checklist",
+      "Paid cards open their list with 'Everything in X and:' and a divider",
+      "Card footers carry fine print and limits links",
+      "Logo strip, then a centered comparison table with a row of plan buttons and grouped feature rows"
+    ],
+    "why": [
+      {
+        "title": "Audience switch first",
+        "body": "The segmented control above the cards lets a visitor pick personal or business before reading prices, so only four cards show at a time.",
+        "principle": "laws-of-ux"
+      },
+      {
+        "title": "Price as the largest text in each card",
+        "body": "Prices are set at about twice the plan name size, so the four cards compare by cost at a glance.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Strict monochrome",
+        "body": "Black, white and gray only; nothing competes with the content, which suits a product whose plans differ in subtle limits.",
+        "principle": "color"
+      },
+      {
+        "title": "Weak primary signal",
+        "body": "All four buttons are the same black pill and no plan is marked as recommended, so the page does not guide the choice the way the rest of its hierarchy does.",
+        "principle": "visual-hierarchy"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 4,
+      "craft": 4,
+      "originality": 3
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "vercel",
+    "pageUrl": "https://vercel.com/pricing",
+    "theme": "dark",
+    "slug": "vercel-pricing-three-panels-lifted-pro",
+    "title": "Three joined plan panels with the middle one lifted",
+    "summary": "Three plans share one bordered block; Pro gets a lighter surface, a Popular tag and the only white button.",
+    "screenType": "pricing",
+    "structure": [
+      "Top nav: logo, two menus and two links left; Get a Demo and Log In outlined, Sign Up filled white on the right",
+      "Two-line left-aligned headline at display size, no subtitle",
+      "One bordered block split into three panels: plan name, very large price or 'Custom', one-sentence pitch, divider, icon checklist, button",
+      "Middle panel uses a slightly lighter surface, a small 'Popular' tag and a filled white button; side panels use dark outline buttons",
+      "Tax note in small centered text under the block",
+      "Two feature cards with small diagrams explaining usage billing and spend limits",
+      "Comparison table with a feature search field and plan headers, grouped by product area"
+    ],
+    "why": [
+      {
+        "title": "Lift without color",
+        "body": "Pro is marked by a slightly lighter panel and the one white button. On a black page that small shift in value is enough to pull the eye to the middle.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Display-size prices",
+        "body": "'$0', '$20' and 'Custom' are set at headline size with '/mo.' in small mono, so the three costs read as a row before any feature text.",
+        "principle": "typography"
+      },
+      {
+        "title": "Icons that carry meaning",
+        "body": "Each feature line has its own small line icon, which makes long lists easier to scan without adding color.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Searchable comparison",
+        "body": "The long feature table starts with a search field aligned to the plan headers, so a visitor can jump to one limit instead of scrolling hundreds of rows.",
+        "principle": "heuristics"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 5,
+      "composition": 5,
+      "typography": 5,
+      "color": 4,
+      "copy": 4,
+      "craft": 5,
+      "originality": 4
+    },
+    "featured": true,
+    "callouts": [
+      {
+        "x": 0.409,
+        "y": 0.11,
+        "label": "Only white button sits on the recommended plan"
+      },
+      {
+        "x": 0.402,
+        "y": 0.053,
+        "label": "Lighter panel and small tag mark Pro"
+      },
+      {
+        "x": 0.137,
+        "y": 0.195,
+        "label": "Search field filters the long comparison"
+      }
+    ]
+  },
+  {
+    "app": "revolut",
+    "pageUrl": "https://www.revolut.com/our-pricing-plans",
+    "theme": "dark",
+    "slug": "revolut-pricing-card-art-plans-comparison-grid",
+    "title": "Plan cards led by product art above a five-plan grid",
+    "summary": "Each plan is shown as its physical card, then a five-column grid compares prices and benefits in grouped panels.",
+    "screenType": "pricing",
+    "structure": [
+      "Black hero: eyebrow 'Plans comparison', large headline, short paragraph and one white pill button, with product photography on the right",
+      "Centered section title with a single 'Download the app' button",
+      "Four tall tiles, each topped with the plan's card image, then plan name and a short value statement",
+      "'Plans at a glance' grid: five plan headers with name, monthly price and a Get button",
+      "Benefits grouped in rounded gray panels (Everyday, Travel, Investments, Savings) with icon and info tooltip per row",
+      "Long footnotes, a plan picker block on dark background and footer"
+    ],
+    "why": [
+      {
+        "title": "Product as the visual",
+        "body": "Each plan tile shows the actual card in its finish, so the difference between tiers is visible before any text.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Grouped benefit panels",
+        "body": "Rows are boxed into rounded panels by theme, which breaks a 30-row table into four readable sections.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Values instead of checkmarks",
+        "body": "Cells state real limits ('£400/month limit', '20% discount') rather than ticks, so the grid answers the actual question of how much.",
+        "principle": "heuristics"
+      },
+      {
+        "title": "No recommended plan",
+        "body": "Five identical Get buttons give no suggested tier, and a large empty black band sits below the grid in this capture.",
+        "principle": "visual-hierarchy"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 3,
+      "composition": 3,
+      "typography": 4,
+      "color": 4,
+      "copy": 3,
+      "craft": 4,
+      "originality": 4
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "mercury",
+    "pageUrl": "https://mercury.com/pricing",
+    "theme": "light",
+    "slug": "mercury-pricing-three-plans-one-filled-trial",
+    "title": "Three plans in one panel with a single filled trial button",
+    "summary": "Three plans share one white panel; only the middle plan has a filled button, and an accordion keeps the comparison short.",
+    "screenType": "pricing",
+    "structure": [
+      "Top nav with menus, Log in text link and a filled Open account pill",
+      "Centered two-line headline and a subtitle that states the free tier in words",
+      "One white panel with a 'Compare plans' header and an annual pricing toggle showing the discount",
+      "Three columns: plan name with the tier word in accent color, price, one-sentence fit, button, then 'Everything you get with X, plus' list and add-ons",
+      "Full-width footer strip inside the panel with a cross-sell line and arrow",
+      "Collapsed accordion comparison by category with an Expand all control",
+      "Testimonial quote, Pricing FAQ accordion, dark footer with disclosures"
+    ],
+    "why": [
+      {
+        "title": "One filled button",
+        "body": "'Start 30-day free trial' is the only solid accent button; the other two plans use soft tinted buttons, so the recommended path is clear.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Accent on the tier word",
+        "body": "'Plus' and 'Pro' are set in the accent color after 'Mercury', which names the difference between plans with color alone.",
+        "principle": "color"
+      },
+      {
+        "title": "Discount stated on the toggle",
+        "body": "The annual toggle label includes '(15% off)', so the value of switching is visible before anyone flips it.",
+        "principle": "forms"
+      },
+      {
+        "title": "Collapsed comparison",
+        "body": "The comparison opens as a list of closed categories, which keeps a dense banking feature set to one screen until the visitor asks for more.",
+        "principle": "laws-of-ux"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 5,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 4,
+      "craft": 3,
+      "originality": 3
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "notion",
+    "pageUrl": "https://www.notion.com/pricing",
+    "theme": "light",
+    "slug": "notion-pricing-two-group-panels-four-plans",
+    "title": "Four plans grouped into two panels by audience",
+    "summary": "Plans are paired into an individual panel and a team panel, and only the recommended Business plan gets a black button.",
+    "screenType": "pricing",
+    "structure": [
+      "Announcement bar, then nav with links left, centered logo, Request a demo and a soft Try Notion button right",
+      "Large left-aligned headline with a logo row directly underneath",
+      "Pay monthly / Pay yearly segmented switch with the savings stated beside it, currency note on the right",
+      "Two panels: white outlined panel for Free and Plus, gray filled panel for Business and Enterprise, each with its own headline",
+      "Each plan: name, price with seat unit, one-line fit, button, then an 'Everything in X, and:' list",
+      "Customer quote in serif beside the panels, and a credits note card inside the team panel",
+      "Plans and features table with plan headers and buttons on top, then a Q&A accordion"
+    ],
+    "why": [
+      {
+        "title": "Grouping by audience",
+        "body": "Free and Plus share a white panel; Business and Enterprise share a gray one with its own headline. A visitor first picks a group, then a plan, which halves the choice.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "One black button",
+        "body": "Business is the only plan with a solid black button and a 'Recommended' tag; the other three use light gray buttons, so the primary action is clear.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Savings next to the switch",
+        "body": "'Save up to 20% with yearly' sits beside the billing switch, so the reason to switch is read at the moment of choosing.",
+        "principle": "forms"
+      },
+      {
+        "title": "Illustration with restraint",
+        "body": "One small hand-drawn spot illustration in the team panel adds character without competing with prices.",
+        "principle": "dieter-rams"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 5,
+      "composition": 5,
+      "typography": 4,
+      "color": 4,
+      "copy": 4,
+      "craft": 5,
+      "originality": 5
+    },
+    "featured": true,
+    "callouts": [
+      {
+        "x": 0.62,
+        "y": 0.1,
+        "label": "Only black button marks the recommended plan"
+      },
+      {
+        "x": 0.635,
+        "y": 0.07,
+        "label": "Gray panel groups the team plans"
+      },
+      {
+        "x": 0.144,
+        "y": 0.056,
+        "label": "Billing switch with the saving stated beside it"
+      }
+    ]
+  },
+  {
+    "app": "supabase",
+    "pageUrl": "https://supabase.com/pricing",
+    "theme": "dark",
+    "slug": "supabase-pricing-raised-pro-card-cost-estimator",
+    "title": "Raised Pro card plus a compute cost estimator",
+    "summary": "Four plans with a raised Pro card and the only green button, followed by an estimator that shows a monthly total.",
+    "screenType": "pricing",
+    "structure": [
+      "Announcement bar and nav with GitHub star count, Sign in and a green Start your project button",
+      "Centered headline and subtitle, with small 'Ask ChatGPT', 'Ask Claude' and 'Copy as Markdown' links",
+      "Four plan cards in a row; Pro is raised with its own border, a 'Most Popular' tag and the only green button",
+      "Each card: monospace plan name, fit sentence, large price, button, a gray note on usage and overages, then a checklist with per-unit overage prices",
+      "'How compute pricing works' estimator: choose plan, add projects, see a line-item monthly total",
+      "Tables for compute sizes and disk configurations, add-on cards, then a full comparison table with plan buttons on top"
+    ],
+    "why": [
+      {
+        "title": "Overage under each limit",
+        "body": "Pro list items show the included amount and, in gray beneath, the price after it ('then $0.125 per GB'), so usage pricing is never hidden.",
+        "principle": "typography"
+      },
+      {
+        "title": "Raised recommended card",
+        "body": "Pro sits slightly taller with its own border and the only green button, which is the one place the brand color appears in the plan row.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Estimator turns rules into a total",
+        "body": "The compute section lets a visitor add projects and see 'Total $25', which answers the real question for usage-based pricing.",
+        "principle": "feedback"
+      },
+      {
+        "title": "Too many sizes and faces",
+        "body": "Monospace plan names, sans body and several small gray sizes make the page busier than its structure needs.",
+        "principle": "typography"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 4,
+      "typography": 3,
+      "color": 4,
+      "copy": 4,
+      "craft": 4,
+      "originality": 4
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "claude",
+    "pageUrl": "https://claude.com/pricing",
+    "theme": "light",
+    "slug": "claude-pricing-serif-cards-with-line-icons",
+    "title": "Serif plan cards with line icons on a warm canvas",
+    "summary": "Plan cards pair a line icon and serif name with a short purpose line, and the comparison table opens with a search field.",
+    "screenType": "pricing",
+    "structure": [
+      "Top nav with menus, Contact sales outline and Try Claude filled button; breadcrumb row below",
+      "Centered serif 'Pricing' title and a three-way segmented control (Individual, Team & Enterprise, API)",
+      "Four white cards on a warm off-white canvas: line icon, serif plan name, purpose line, price, billing note, black button",
+      "Paid cards list 'Everything in X, plus:' with small 'New' tags on recent features",
+      "Centered footnotes on usage limits and taxes",
+      "Comparison table with a search field and plan buttons on top, grouped sections that collapse",
+      "FAQ with its own tab switch, dark footer"
+    ],
+    "why": [
+      {
+        "title": "Serif names, sans details",
+        "body": "Plan names and section titles are in a serif while lists are in a sans, which gives the page warmth and separates headings from detail.",
+        "principle": "typography"
+      },
+      {
+        "title": "Icons as plan identity",
+        "body": "Each plan has its own small line drawing that grows more complex with the tier, a quiet way to show progression.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Searchable comparison",
+        "body": "The comparison table starts with a search field in the header row, so a visitor can find one feature among dozens of rows.",
+        "principle": "heuristics"
+      },
+      {
+        "title": "Prices too small",
+        "body": "'$24' is barely larger than the plan subtitle, and in this capture a cookie dialog covers the fourth card, so comparing by price is harder than it should be.",
+        "principle": "visual-hierarchy"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 3,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 4,
+      "craft": 4,
+      "originality": 4
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "github",
+    "pageUrl": "https://github.com/pricing",
+    "theme": "light",
+    "slug": "github-pricing-three-columns-recommended-strip",
+    "title": "Three plan columns with a recommended strip on top",
+    "summary": "A trial-first hero leads into three plan columns; a 'Recommended' strip and green top border mark Enterprise.",
+    "screenType": "pricing",
+    "structure": [
+      "Top nav with search field, Sign in and a black Sign up button",
+      "Mono eyebrow, large headline, short paragraph, green primary and gray secondary buttons",
+      "Three plan columns in a bordered grid; Enterprise carries a 'RECOMMENDED' strip and a green top border",
+      "Each column: name, fit sentence, price with 'USD per user / month', green button, collapsible includes list and featured add-ons",
+      "Add-ons grid of nine cards with icon, name, one line and arrow",
+      "Logo strip, a customer story with photo, then a long comparison table where each feature has a short explanation"
+    ],
+    "why": [
+      {
+        "title": "Recommended strip",
+        "body": "A thin labeled strip over the Enterprise column marks the suggested plan without changing the card layout.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Features explained in the table",
+        "body": "Comparison rows include a short description under each feature name, so visitors learn what a feature is where they compare it.",
+        "principle": "heuristics"
+      },
+      {
+        "title": "Add-ons kept separate",
+        "body": "Paid add-ons live in their own nine-card grid below the plans, which keeps the plan columns about plans.",
+        "principle": "grids"
+      },
+      {
+        "title": "Competing primaries",
+        "body": "The hero, all three plans and the story block each use a filled green button, and a cookie banner covers the plan buttons in this capture, which weakens the one main action.",
+        "principle": "visual-hierarchy"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 3,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 4,
+      "craft": 3,
+      "originality": 3
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "raycast",
+    "pageUrl": "https://www.raycast.com/pro",
+    "theme": "dark",
+    "slug": "raycast-pro-dark-pricing-with-model-table",
+    "title": "Dark upgrade page that sells features before the plan cards",
+    "summary": "A dark Pro page that walks through AI chat, a model comparison table and feature tiles before ending on three plan cards with a yearly toggle.",
+    "screenType": "pricing",
+    "structure": [
+      "Floating rounded top nav with logo, text links, Log in and a light Download button",
+      "Hero with a small product badge, short headline, two-line subhead, one Compare Plans button and a monospace 'Starting at $8/month' line",
+      "Product demo section: a real chat window mock showing an agent fetching tasks, then two smaller feature cards",
+      "Model picker: provider tabs with logos above a table of models with dashed speed and intelligence meters and context size",
+      "Repeated 'Compare Plans' call with the starting price, then feature tiles for sync, clipboard history, window layouts and themes",
+      "Monthly and Yearly segmented toggle above three plan cards (Free, Pro, Teams) with a large price, billing note and full-width button",
+      "Enterprise block with feature columns and a Contact Us button, then a link to the enterprise page"
+    ],
+    "why": [
+      {
+        "title": "Price promise early, plans late",
+        "body": "The hero gives only 'Starting at $8/month' under one button, so the reader knows the cost floor while the page spends its length on what Pro does.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Meters instead of numbers",
+        "body": "The model table shows speed and intelligence as short red dash meters, so a long list of models can be scanned for the fast or smart ones without reading specs.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Real product in the demo",
+        "body": "The chat mock shows an actual task with tool calls and a result line, which explains the agent better than a feature list would.",
+        "principle": "web"
+      },
+      {
+        "title": "One accent on a dark canvas",
+        "body": "Near-black surfaces with grey text keep red for the meters and small labels only, so the few colored details carry the information.",
+        "principle": "color"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 3,
+      "craft": 4,
+      "originality": 4
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "strava",
+    "pageUrl": "https://www.strava.com/subscribe",
+    "theme": "light",
+    "slug": "strava-subscribe-trial-timeline-pricing",
+    "title": "Subscription page with a trial timeline and four plan cards",
+    "summary": "Opens with a three-step trial timeline that says when you pay, then shows four plans, feature rows and a free versus paid comparison table.",
+    "screenType": "pricing",
+    "structure": [
+      "Centered wordmark and icon over a dark hero with a warm gradient corner and a bold one-line headline",
+      "White card with a vertical timeline: Today (unlock features), 2 days before (reminder), In 30 days (charge and cancel window)",
+      "Sticky bar with the offer, the after-trial price and tax note on the left and one orange trial button on the right",
+      "Section headline and a 2 by 2 grid of plan cards, each with a small discount tag, plan name in tracked caps, large price, billing line and button",
+      "Three feature cards with small app UI previews and short captions",
+      "Cross-sell band for a partner product with three previews and one button",
+      "Free versus Subscription comparison table with icons per row and check marks, then a photo banner with a final trial button"
+    ],
+    "why": [
+      {
+        "title": "The trial explained as a timeline",
+        "body": "Three dated steps with icons on a connecting line answer the real worry, when will I be charged, before any price is shown.",
+        "principle": "heuristics"
+      },
+      {
+        "title": "Price is the biggest thing in each card",
+        "body": "Each plan states the monthly equivalent at about three times body size, with the yearly billed amount and tax note in small text right under it.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "The recommended plan is inverted",
+        "body": "The individual plan is the only light card with a filled orange button, so it stands out from three dark cards with outlined buttons.",
+        "principle": "laws-of-ux"
+      },
+      {
+        "title": "Comparison as a checklist",
+        "body": "The table lists features as plain sentences with icons and puts the free and paid checks in two narrow columns, so the gap reads at a glance.",
+        "principle": "grids"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 4,
+      "craft": 3,
+      "originality": 4
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "linear",
+    "pageUrl": "https://linear.app/login",
+    "theme": "dark",
+    "slug": "linear-login-dark-stacked-providers",
+    "title": "Dark sign-in with one filled option and three quiet alternatives",
+    "summary": "Logo, one short title and four stacked pill buttons, where only the most common method is filled with color.",
+    "screenType": "sign-in",
+    "structure": [
+      "Full-height dark background with a faint vertical gradient and no navigation",
+      "Centered logo mark above a single-line title 'Log in to Linear'",
+      "Primary pill button 'Continue with Google' filled with the brand violet",
+      "Three dark pill buttons of the same width: email, SAML SSO, passkey",
+      "One line of small muted text with Sign up and learn more links"
+    ],
+    "why": [
+      {
+        "title": "One filled button",
+        "body": "Only Google gets the violet fill; email, SSO and passkey share a dark grey fill, so the likely path is obvious and the others stay one click away.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Nothing else on the page",
+        "body": "There is no nav, footer or marketing copy, only the logo, title, four buttons and one line of links, which keeps the task to a single decision.",
+        "principle": "dieter-rams"
+      },
+      {
+        "title": "Equal widths, even rhythm",
+        "body": "All four buttons share the same width, height and gap, so the stack reads as one group of choices.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Low-key sign-up link",
+        "body": "New users get a muted one-liner instead of a second button, keeping sign-in the only action that looks like an action.",
+        "principle": "laws-of-ux"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 5,
+      "composition": 5,
+      "typography": 4,
+      "color": 5,
+      "copy": 4,
+      "craft": 5,
+      "originality": 3
+    },
+    "featured": true,
+    "callouts": [
+      {
+        "x": 0.5,
+        "y": 0.45,
+        "label": "Only the main method is filled with the accent"
+      },
+      {
+        "x": 0.5,
+        "y": 0.583,
+        "label": "Alternatives share one quiet style and width"
+      },
+      {
+        "x": 0.5,
+        "y": 0.718,
+        "label": "Sign-up is a muted text link, not a button"
+      }
+    ]
+  },
+  {
+    "app": "github",
+    "pageUrl": "https://github.com/login",
+    "theme": "light",
+    "slug": "github-login-form-with-social-fallback",
+    "title": "Classic username and password sign-in with social options below",
+    "summary": "A narrow form with labeled fields and one green button, then an 'or' divider, two social buttons and a passkey link.",
+    "screenType": "sign-in",
+    "structure": [
+      "White page with the logo mark and a centered 'Sign in to GitHub' title",
+      "Labeled username or email field",
+      "Password label with 'Forgot password?' aligned right on the same row, then the field",
+      "Full-width green Sign in button",
+      "'or' divider line, then Continue with Google and Continue with Apple as light grey buttons",
+      "'New to GitHub? Create an account' line and a separate Sign in with a passkey link",
+      "Grey footer strip with legal and support links"
+    ],
+    "why": [
+      {
+        "title": "Forgot password where you need it",
+        "body": "The recovery link sits on the password label row, right next to the field it is about, instead of under the button.",
+        "principle": "forms"
+      },
+      {
+        "title": "Clear primary and secondary",
+        "body": "The green filled button is the only saturated block; the social buttons are pale grey with icons, so the password path leads and the others follow the divider.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Labels above fields",
+        "body": "Each field has a visible bold label above it rather than placeholder text, so it stays readable after typing starts.",
+        "principle": "accessibility"
+      },
+      {
+        "title": "Narrow single column",
+        "body": "The form is about 350px wide with every control the same width, which makes the reading path a straight line down.",
+        "principle": "grids"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 5,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 5,
+      "craft": 4,
+      "originality": 3
+    },
+    "featured": true,
+    "callouts": [
+      {
+        "x": 0.582,
+        "y": 0.282,
+        "label": "Recovery link on the password label row"
+      },
+      {
+        "x": 0.5,
+        "y": 0.382,
+        "label": "One filled button for the main path"
+      },
+      {
+        "x": 0.5,
+        "y": 0.439,
+        "label": "Divider separates password from social sign-in"
+      }
+    ]
+  },
+  {
+    "app": "vercel",
+    "pageUrl": "https://vercel.com/login",
+    "theme": "light",
+    "slug": "vercel-login-email-first-provider-list",
+    "title": "Email-first sign-in followed by a list of provider buttons",
+    "summary": "An email field with a black button leads, followed by five same-style provider buttons and a link to show more options.",
+    "screenType": "sign-in",
+    "structure": [
+      "Minimal header: logo mark on the left, outlined Sign Up button on the right",
+      "Centered title 'Log in to Vercel'",
+      "Email field and a full-width black 'Continue with Email' button",
+      "Stack of white outlined buttons with icons: Google, GitHub, ChatGPT, SAML SSO, Passkey",
+      "'Show other options' text button, then 'Don't have an account? Sign Up'",
+      "Small Terms and Privacy links at the bottom"
+    ],
+    "why": [
+      {
+        "title": "Email gets the only dark button",
+        "body": "The black filled button under the email field is the single high-contrast element, so the email path reads as the default.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Providers look alike on purpose",
+        "body": "Every provider button shares the same outline, height and centered icon plus label, so the list reads as a set of equal alternatives.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Overflow behind a link",
+        "body": "Less common methods sit behind 'Show other options', which caps the visible list instead of showing every provider.",
+        "principle": "laws-of-ux"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 4,
+      "craft": 4,
+      "originality": 3
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "supabase",
+    "pageUrl": "https://supabase.com/dashboard/sign-in",
+    "theme": "dark",
+    "slug": "supabase-sign-in-split-with-testimonial",
+    "title": "Split sign-in with the form on the left and a quote on the right",
+    "summary": "Dark split layout: providers and an email form on a narrow left panel, a large customer quote with avatar filling the right.",
+    "screenType": "sign-in",
+    "structure": [
+      "Thin top banner with a maintenance notice and close button",
+      "Left panel: logo, 'Welcome back' heading and 'Sign in to your account' subline",
+      "Three outlined provider buttons with icons: GitHub, ChatGPT, SSO",
+      "'or' divider, then labeled Email and Password fields with Forgot password? on the label row and a show-password toggle",
+      "Full-width green Sign in button, a sign-up link and small terms text",
+      "Right panel: large quote mark, a customer quote in big type and the author's avatar and handle; Documentation link top right"
+    ],
+    "why": [
+      {
+        "title": "Form stays narrow, the rest is proof",
+        "body": "The form takes about a third of the width; the right side uses the space for one customer quote in large type instead of leaving it empty.",
+        "principle": "grids"
+      },
+      {
+        "title": "Green only on the submit",
+        "body": "Providers are outlined and the fields are dark, so the green Sign in button is the one colored control.",
+        "principle": "color"
+      },
+      {
+        "title": "Password field has a reveal toggle",
+        "body": "An eye icon inside the password field lets users check what they typed, which cuts failed attempts.",
+        "principle": "forms"
+      },
+      {
+        "title": "System status in context",
+        "body": "The maintenance window is shown in a thin banner at the top with exact times, before anyone tries to sign in.",
+        "principle": "heuristics"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 3,
+      "craft": 4,
+      "originality": 4
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "discord",
+    "pageUrl": "https://discord.com/login",
+    "theme": "light",
+    "slug": "discord-login-with-qr-code-panel",
+    "title": "Sign-in card with a QR code login next to the form",
+    "summary": "A dark card on an illustrated background pairs an email and password form with a QR code you scan from the mobile app.",
+    "screenType": "sign-in",
+    "structure": [
+      "Full-bleed blue and purple illustrated background with blurred objects and stars; logo top left",
+      "Centered dark card split into two columns",
+      "Left column: 'Welcome back!' heading, friendly subline, labeled email or phone and password fields with required markers",
+      "Forgot your password? link under the password field, full-width blurple Log In button, 'Need an account? Register'",
+      "Right column: QR code with the app icon in the center, 'Log in with QR Code' heading, one line of instructions and a passkey link"
+    ],
+    "why": [
+      {
+        "title": "A second way in, side by side",
+        "body": "The QR code sits next to the form, so people already signed in on their phone can skip typing a password entirely.",
+        "principle": "laws-of-ux"
+      },
+      {
+        "title": "Brand lives in the background",
+        "body": "The playful illustration stays behind a plain dark card, so the brand shows without adding noise to the form itself.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Required fields are marked",
+        "body": "Both fields carry a red asterisk and a visible label, so users know what is needed before they submit.",
+        "principle": "forms"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 4,
+      "typography": 3,
+      "color": 4,
+      "copy": 4,
+      "craft": 4,
+      "originality": 4
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "robinhood",
+    "pageUrl": "https://robinhood.com/signup",
+    "theme": "dark",
+    "slug": "robinhood-signup-download-app-handoff",
+    "title": "Web sign-up that hands off to the mobile app with a QR code",
+    "summary": "A black split screen tells you to finish sign-up in the app, with a large headline, a line drawing and a QR code with three short benefits.",
+    "screenType": "download",
+    "structure": [
+      "Black full-screen split layout with a thin vertical divider; logo top left",
+      "Left: very large two-line headline 'Download the app to continue' and one line of supporting text",
+      "Left bottom: white line-art illustration of nested arches",
+      "Right: 'Scan the QR code to download' label above a white rounded QR code tile",
+      "Three benefit lines with small sparkle markers under the QR code"
+    ],
+    "why": [
+      {
+        "title": "Says the hard truth in the headline",
+        "body": "The page cannot finish sign-up on the web, and the headline says exactly that in very large type instead of hiding it.",
+        "principle": "heuristics"
+      },
+      {
+        "title": "Black and white only",
+        "body": "The page uses white on black with no accent, so the white QR tile becomes the obvious next step.",
+        "principle": "color"
+      },
+      {
+        "title": "Benefits under the action",
+        "body": "Three short claims sit right below the QR code, giving a reason to scan at the moment of decision.",
+        "principle": "laws-of-ux"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 3,
+      "craft": 4,
+      "originality": 3
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "linear",
+    "pageUrl": "https://linear.app/changelog",
+    "theme": "dark",
+    "slug": "linear-changelog-dated-rail-long-form-entries",
+    "title": "Changelog with a dated left rail and long-form release notes",
+    "summary": "Each release gets a date on a thin left rail, a large title, a product image, bold-led bullets and collapsible fix lists.",
+    "screenType": "changelog",
+    "structure": [
+      "Top nav with logo, text links, Log in and a light Sign up pill",
+      "Large page title 'Now' with category tabs (All, Changelog, launches, team, community, press) and a search field with a bell icon",
+      "Two-column entry layout: date with a small dot on a thin vertical line on the left, content column on the right",
+      "Entry: large title, wide product screenshot or video, then paragraphs and bullet lists with bold lead-in phrases",
+      "Sub-features inside an entry as smaller headings with their own short sections",
+      "Collapsed rows at the end of an entry for Fixes, Improvements, Keyboard shortcuts, API and MCP server"
+    ],
+    "why": [
+      {
+        "title": "Dates on their own rail",
+        "body": "Dates sit in a narrow left column on a thin line, so you can scan time down the left edge while reading content in a single 600px column.",
+        "principle": "grids"
+      },
+      {
+        "title": "Bold lead-ins make bullets skimmable",
+        "body": "Each bullet opens with a short bold phrase like 'Keep documents up to date.', so the list reads as a summary before the details.",
+        "principle": "typography"
+      },
+      {
+        "title": "Small fixes collapsed",
+        "body": "Fixes, Improvements and API changes are folded into rows with chevrons, keeping the headline feature dominant while the full list stays one click away.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Restrained dark palette",
+        "body": "Text is light grey on near-black and the only color is the small orange dot on the latest date, so the screenshots carry the visual weight.",
+        "principle": "color"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 5,
+      "composition": 5,
+      "typography": 5,
+      "color": 4,
+      "copy": 5,
+      "craft": 5,
+      "originality": 4
+    },
+    "featured": true,
+    "callouts": [
+      {
+        "x": 0.111,
+        "y": 0.049,
+        "label": "Dates on a thin rail, separate from content"
+      },
+      {
+        "x": 0.4,
+        "y": 0.131,
+        "label": "Bold lead-ins turn bullets into a summary"
+      },
+      {
+        "x": 0.486,
+        "y": 0.412,
+        "label": "Fixes and API changes folded into rows"
+      }
+    ]
+  },
+  {
+    "app": "vercel",
+    "pageUrl": "https://vercel.com/changelog",
+    "theme": "light",
+    "slug": "vercel-changelog-timeline-with-authors",
+    "title": "Compact changelog timeline with titles, one-line summaries and authors",
+    "summary": "A date timeline on the left and short entries on the right, each with a large title, one summary sentence and the people who shipped it.",
+    "screenType": "changelog",
+    "structure": [
+      "Top nav with product menus and three right-side buttons: Get a Demo, Log In, black Sign Up",
+      "Large 'Changelog' title, a row of category pills with the active one shaded, a search field and an RSS icon",
+      "Thin vertical timeline line with day labels that appear only when the date changes",
+      "Entry: large two-line title, one or two lines of grey summary, then author avatars with names and roles",
+      "Generous vertical space between entries",
+      "'Show more' pill button at the end of the list"
+    ],
+    "why": [
+      {
+        "title": "Dates only where they change",
+        "body": "The timeline shows '10 December' once for two entries, so grouping by day is clear without repeating labels.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Title does the work",
+        "body": "Titles are about 2.5 times the summary size and state the change in plain words, so the page can be read from titles alone.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Credit to the people who shipped",
+        "body": "Each entry ends with small avatars, names and roles, which gives the release a human source without taking space from the content.",
+        "principle": "web"
+      },
+      {
+        "title": "Monochrome and quiet",
+        "body": "Black text on off-white with grey summaries and no accent color keeps the page calm, matching how short each entry is.",
+        "principle": "swiss-style"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 5,
+      "composition": 4,
+      "typography": 5,
+      "color": 4,
+      "copy": 4,
+      "craft": 4,
+      "originality": 4
+    },
+    "featured": true,
+    "callouts": [
+      {
+        "x": 0.496,
+        "y": 0.048,
+        "label": "Category pills with the active one shaded"
+      },
+      {
+        "x": 0.308,
+        "y": 0.131,
+        "label": "Day label shown once per group of entries"
+      },
+      {
+        "x": 0.5,
+        "y": 0.159,
+        "label": "Author avatars and names credit each release"
+      }
+    ]
+  },
+  {
+    "app": "claude",
+    "pageUrl": "https://claude.com/changelog",
+    "theme": "light",
+    "slug": "claude-changelog-filter-sidebar-tagged-entries",
+    "title": "Changelog with a filter sidebar and tagged entries",
+    "summary": "A left column with search, faceted filters and RSS sits beside a dated timeline of short entries tagged by stage and product.",
+    "screenType": "changelog",
+    "structure": [
+      "Top nav with product menus, Login, outlined Contact sales and black Try Claude; breadcrumb row below",
+      "Left column: serif 'Changelog' title, one-line description, search field, collapsible filters (launch stage, product, feature, surface, model, department, account type) and RSS plus Copy link",
+      "Right column: thin vertical timeline with dates and small dots per entry",
+      "Entry: bold title, one or two lines of description, a row of small tag chips starting with the launch stage and a +N overflow chip",
+      "Some entries add a wide rounded image or product mock on a soft tinted background",
+      "View more button at the end, then a large dark footer"
+    ],
+    "why": [
+      {
+        "title": "Filters match how people search",
+        "body": "Facets like product, surface, model and account type let an admin find only the changes that apply to them in a long, busy log.",
+        "principle": "laws-of-ux"
+      },
+      {
+        "title": "Launch stage comes first",
+        "body": "The first chip on each entry is the stage (Beta, Generally available), shaded slightly darker than the rest, so maturity is visible before the topic tags.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Tag overflow stays tidy",
+        "body": "Entries show three tags and a +N chip, keeping every tag row on one line.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Serif title, sans entries",
+        "body": "The serif page title gives the brand voice while entries use a plain sans at two sizes, so the list stays easy to scan.",
+        "principle": "typography"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 4,
+      "craft": 3,
+      "originality": 4
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "raycast",
+    "pageUrl": "https://www.raycast.com/changelog",
+    "theme": "dark",
+    "slug": "raycast-changelog-dark-release-notes-with-date-rail",
+    "title": "Dark changelog with a date rail and grouped release notes",
+    "summary": "Each release gets a hero image, a short story, then terse New, Improvements and Fixes lists that lead with the feature name in bold.",
+    "screenType": "changelog",
+    "structure": [
+      "Floating rounded top nav with logo, product links, Log in and one light Download button",
+      "Page title on the left of the content column, platform segmented control (macOS, Windows, iOS, macOS V1) on the right",
+      "Left rail per release: colored version pill above the release date, beside the entry",
+      "Release hero image with the version tag and headline set inside it",
+      "Two to five short paragraphs introducing the headline feature, with inline links to the manual and developer docs",
+      "Grouped lists under New, Improvements and Fixes headings; each item starts with a bold area name followed by one plain sentence",
+      "Next release follows after generous vertical space, repeating the same layout"
+    ],
+    "why": [
+      {
+        "title": "Area names make long lists scannable",
+        "body": "Every item opens with a bold area like Calculator or MCP, so a reader can skim 40 fixes and stop only at the parts of the app they use.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Date rail separates when from what",
+        "body": "The version pill and date sit in their own narrow column left of the text, so the reading column stays clean and releases are easy to find while scrolling.",
+        "principle": "grids"
+      },
+      {
+        "title": "Story first, list second",
+        "body": "The headline feature gets a hero image and a few paragraphs before the lists, so the one change that matters most is not buried among small fixes.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Plain, specific copy",
+        "body": "Fix notes describe the user-visible symptom, like snippets not expanding after granting Accessibility access, rather than internal jargon.",
+        "principle": "heuristics"
+      },
+      {
+        "title": "Platform filter at the top",
+        "body": "A segmented control next to the title switches the whole log between macOS, Windows and iOS instead of mixing platforms in one feed.",
+        "principle": "laws-of-ux"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 5,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 5,
+      "craft": 4,
+      "originality": 4
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "supabase",
+    "pageUrl": "https://supabase.com",
+    "theme": "dark",
+    "slug": "supabase-home-dark-product-bento-grid",
+    "title": "Dark developer home with a product bento grid",
+    "summary": "A two-line headline and one green primary button lead into a bento grid where each product tile shows a small diagram of what it does.",
+    "screenType": "home",
+    "structure": [
+      "Announcement bar with launch week links above the nav",
+      "Top nav with product menus, GitHub star count, Sign in and a green Start your project button",
+      "Hero: two-line headline with the second line in the brand green, supporting copy on the right, primary and secondary buttons",
+      "Bento grid of product tiles, one large tile for the core product and smaller tiles for the rest, each with an icon, one-line description and a small illustration",
+      "Logo wall of customers in a ruled band",
+      "Tabbed dashboard preview, framework code sample with a framework switcher, and template cards",
+      "Customer stories, community quotes, open source note, repeated closing call to action and a dense footer"
+    ],
+    "why": [
+      {
+        "title": "Two-line promise with color split",
+        "body": "Build in a weekend sits in white and Scale to millions in green, so the headline reads as a before and after without extra words.",
+        "principle": "color"
+      },
+      {
+        "title": "Bento grid sized by importance",
+        "body": "Postgres gets the double-width tile and every other product a single tile, which tells the visitor the database is the core and the rest plug into it.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Tiles show, not tell",
+        "body": "Each tile carries a small diagram of what the product does, like an email list for Auth or a REST path list for Data APIs, instead of generic icons.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "One green action",
+        "body": "Green is reserved for Start your project in the nav and hero, so the primary action stands out against a near-black page.",
+        "principle": "color"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 4,
+      "craft": 3,
+      "originality": 3
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "perplexity",
+    "pageUrl": "https://www.perplexity.ai",
+    "theme": "light",
+    "slug": "perplexity-home-centered-ask-box-with-sidebar",
+    "title": "AI search home with one centered ask box and a quiet sidebar",
+    "summary": "The page is a single question and one input; mode switches, model picker and voice live inside the box so nothing competes with typing.",
+    "screenType": "home",
+    "structure": [
+      "Left sidebar with logo, search and collapse icons, New session, Automations, Artifacts, Plugins and More",
+      "Sidebar sections for teammates (with a create card), projects and sessions, each showing a plain empty state",
+      "Sidebar footer with Sign in and View plans",
+      "Centered small mark and a question headline: What do you want to know?",
+      "Large input with a thin accent border; inside it attach, Search and Computer mode toggle, model picker, mic and a round submit button",
+      "Two suggestion cards below the input explaining each mode in one line",
+      "Terms and privacy links at the bottom of the main area"
+    ],
+    "why": [
+      {
+        "title": "One clear job",
+        "body": "The headline asks a question and the input is the only large element, so a new visitor knows to type without reading anything else.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Controls tucked into the input",
+        "body": "Mode, model, attach and voice sit inside the input frame as small controls, keeping options close to the action without adding a toolbar.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Honest empty states",
+        "body": "Projects and Sessions say No projects and No recent sessions in muted text instead of hiding the sections, so the sidebar structure is learned before it fills.",
+        "principle": "states"
+      },
+      {
+        "title": "Mode cards explain the toggle",
+        "body": "The two cards under the box restate Search and Computer with a one-line description each, turning an abstract toggle into a clear choice.",
+        "principle": "chat-ui"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 5,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 4,
+      "craft": 3,
+      "originality": 3
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "supabase",
+    "pageUrl": "https://supabase.com/docs",
+    "theme": "light",
+    "slug": "supabase-docs-landing-sectioned-directory",
+    "title": "Docs landing as a sectioned directory with a copyable agent prompt",
+    "summary": "A two-column rhythm, label on the left and links on the right, turns a huge docs set into calm, scannable sections.",
+    "screenType": "docs",
+    "structure": [
+      "Docs top nav with product menus, search field with Cmd+K hint, Ask AI and a green Sign up button",
+      "Header with title and one-line description on the left, a tabbed Agent Prompt and CLI panel with a copy button on the right",
+      "Section rows split by thin rules: section title and short description in a left column, content grid in the right column",
+      "Connect a framework: three-column grid of framework logos in square tiles with names",
+      "Build your backend: one wide card for Database, then two-up cards for Auth, Storage, Realtime and Edge Functions",
+      "Smaller icon lists for extensions, client libraries, migration guides and self-hosting, plus an Explore more card grid",
+      "Footer with support, changelog and status links"
+    ],
+    "why": [
+      {
+        "title": "Repeated two-column rhythm",
+        "body": "Every section puts its title and one sentence in a fixed left column and its links on the right, so after the first section the eye knows where to look.",
+        "principle": "grids"
+      },
+      {
+        "title": "Card weight follows importance",
+        "body": "Database gets a full-width card with a longer description while lesser products get half-width cards or bare icon rows, ranking the content without labels.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "A prompt for the agent, not just the human",
+        "body": "The header panel holds a ready-made setup prompt with a copy button, so a builder can hand setup to their AI tool in one step.",
+        "principle": "web"
+      },
+      {
+        "title": "Restrained color",
+        "body": "The page is grey and white with green used only for Sign up and text links, letting the framework logos be the only color on the page.",
+        "principle": "color"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 5,
+      "composition": 5,
+      "typography": 4,
+      "color": 4,
+      "copy": 4,
+      "craft": 4,
+      "originality": 4
+    },
+    "featured": true,
+    "callouts": [
+      {
+        "x": 0.761,
+        "y": 0.06,
+        "label": "Copyable agent prompt next to the title"
+      },
+      {
+        "x": 0.141,
+        "y": 0.338,
+        "label": "Fixed left column labels every section"
+      },
+      {
+        "x": 0.622,
+        "y": 0.208,
+        "label": "Logo tiles make frameworks scannable"
+      }
+    ]
+  },
+  {
+    "app": "vercel",
+    "pageUrl": "https://vercel.com/marketplace",
+    "theme": "light",
+    "slug": "vercel-marketplace-integration-directory-cards",
+    "title": "Integration marketplace with featured carousel and tagged cards",
+    "summary": "Filters and search sit beside the title, a carousel features partners, and uniform cards with category tags make the catalog easy to scan.",
+    "screenType": "integrations",
+    "structure": [
+      "Top nav with product menus and Contact, Log In and a black Sign Up button",
+      "Large page title on the left, type and category dropdowns and a search field with a slash shortcut on the right",
+      "Featured carousel of wide partner cards with a promo image, logo and one-line description, with arrow controls",
+      "Recently added row of four cards",
+      "Native integrations grid: four-column cards with logo, category pill top right, name and two-line description",
+      "Last card in the grid is Request an Integration, then a Show more button",
+      "External integrations as a denser compact list with logo, name, category tag and short line, then another Show more"
+    ],
+    "why": [
+      {
+        "title": "Filters live with the title",
+        "body": "Type, category and search sit on the same line as Marketplace, so narrowing the catalog is possible before any scrolling.",
+        "principle": "laws-of-ux"
+      },
+      {
+        "title": "Uniform cards, one variable",
+        "body": "Every card has the same logo position, name, description and category pill, so the eye compares only the content.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Two densities for two tiers",
+        "body": "Native integrations get roomy cards while external ones drop to a compact list, showing the difference in support level through layout alone.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "A way out of the catalog",
+        "body": "Request an Integration sits as the last card in the grid, so someone who did not find their tool has a next step in place.",
+        "principle": "heuristics"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 4,
+      "typography": 4,
+      "color": 3,
+      "copy": 4,
+      "craft": 4,
+      "originality": 3
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "chatgpt",
+    "pageUrl": "https://chatgpt.com/download",
+    "theme": "light",
+    "slug": "chatgpt-download-desktop-and-mobile-split",
+    "title": "Download page split into desktop and mobile with QR codes",
+    "summary": "Two mirrored blocks, one per device, each with a large headline, short copy and the right download action for that device.",
+    "screenType": "download",
+    "structure": [
+      "Top nav with centered links, black Log in and outlined Sign up for free",
+      "Desktop block: product image on the left, large three-line headline on the right, two short paragraphs, one black Download for macOS pill and a quiet text link for the Chrome extension",
+      "Mobile block mirrored: headline and copy on the left, phone screenshot on a soft gradient card on the right",
+      "Two QR codes in bordered tiles, each with an iOS or Android pill button below it",
+      "Minimal footer with two link columns, social icons and a language picker"
+    ],
+    "why": [
+      {
+        "title": "One action per device",
+        "body": "The desktop block has a single black Download for macOS pill, with the Chrome extension demoted to a text link, so the main choice is obvious.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "QR codes meet the desktop visitor",
+        "body": "Someone reading on a laptop can scan a code with their phone instead of searching an app store, and each code is paired with its store button.",
+        "principle": "heuristics"
+      },
+      {
+        "title": "Mirrored zigzag layout",
+        "body": "Image left then right alternates the two blocks, so they read as parallel options while staying clearly separate.",
+        "principle": "grids"
+      },
+      {
+        "title": "Headline does the labeling",
+        "body": "Download ChatGPT for desktop and for mobile are set at the largest size on the page, so no extra section labels are needed.",
+        "principle": "typography"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 5,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 4,
+      "craft": 4,
+      "originality": 3
+    },
+    "featured": true,
+    "callouts": [
+      {
+        "x": 0.581,
+        "y": 0.303,
+        "label": "Single primary download for the desktop"
+      },
+      {
+        "x": 0.221,
+        "y": 0.657,
+        "label": "QR code paired with its store button"
+      },
+      {
+        "x": 0.631,
+        "y": 0.131,
+        "label": "Headline names the device, no extra labels"
+      }
+    ]
+  },
+  {
+    "app": "arc",
+    "pageUrl": "https://arc.net/faq",
+    "theme": "light",
+    "slug": "arc-faq-single-column-long-answers",
+    "title": "FAQ as a single readable column of open answers",
+    "summary": "Questions are bold headings with every answer open, in a narrow column with a direct voice and one download call to action at the end.",
+    "screenType": "help-center",
+    "structure": [
+      "Small top nav with logo and four links",
+      "Wavy-edged announcement banner in brand blue across the full width",
+      "Large centered display title in brand blue with an updated date in small monospace caps",
+      "Narrow centered column: each question as a bold heading followed by open paragraphs, inline links and short bullet lists",
+      "Full-width blue closing band with a one-line headline and a white Download Arc for Mac button",
+      "Footer inside the blue band with product and resources link columns"
+    ],
+    "why": [
+      {
+        "title": "Answers are open, not hidden",
+        "body": "No accordions: every answer is visible, so the page can be read top to bottom and searched with the browser.",
+        "principle": "heuristics"
+      },
+      {
+        "title": "Narrow measure for long text",
+        "body": "The text column is about 70 characters wide, which keeps multi-paragraph answers comfortable to read.",
+        "principle": "typography"
+      },
+      {
+        "title": "Voice builds trust",
+        "body": "Answers like No, absolutely not. Zero chance. Never. are short and direct, which suits privacy questions better than legal phrasing.",
+        "principle": "heuristics"
+      },
+      {
+        "title": "Brand color framed at both ends",
+        "body": "Blue appears in the title and the closing band, while the reading area stays black on white with blue only for links.",
+        "principle": "color"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 3,
+      "typography": 4,
+      "color": 4,
+      "copy": 5,
+      "craft": 3,
+      "originality": 4
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "mercury",
+    "pageUrl": "https://mercury.com/about",
+    "theme": "light",
+    "slug": "mercury-about-company-story-and-press-cards",
+    "title": "Company about page with story blocks and press quote cards",
+    "summary": "Centered section titles introduce alternating image and text blocks, an investor logo row and a grid of press quotes with read links.",
+    "screenType": "about",
+    "structure": [
+      "Top nav with Log in, a grey Launch demo and a violet Open account button",
+      "Centered two-line headline over a wide brand video",
+      "Centered section title, then alternating rows of large image and short headed paragraph",
+      "Diagram card showing how products connect around the core account",
+      "Backed by the best: short line and a scrolling row of investor logos",
+      "Press grid: three-column cards with outlet name, a short quote and a Read the story pill",
+      "Team and culture blocks, two contact cards (Say hello, Press inquiries), then a dark footer"
+    ],
+    "why": [
+      {
+        "title": "Press as quotes, not logos",
+        "body": "Each card pairs the outlet with an actual line from its coverage, so the proof says something instead of only showing a masthead.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "Calm, consistent section rhythm",
+        "body": "Every section opens with a centered medium-weight title and plenty of space, which keeps a long page orderly.",
+        "principle": "spacing"
+      },
+      {
+        "title": "Contact split by audience",
+        "body": "Two small cards separate general messages from press inquiries, each with one Email us button.",
+        "principle": "heuristics"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 4,
+      "typography": 4,
+      "color": 4,
+      "copy": 3,
+      "craft": 3,
+      "originality": 3
+    },
+    "featured": false,
+    "callouts": []
+  },
+  {
+    "app": "raycast",
+    "pageUrl": "https://www.raycast.com/customers",
+    "theme": "dark",
+    "slug": "raycast-customers-story-card-index",
+    "title": "Compact customer story index with three dark cards",
+    "summary": "A short centered intro and three equal story cards, each with a large logo and an outcome-led title, then one quiet contact prompt.",
+    "screenType": "customers",
+    "structure": [
+      "Floating rounded top nav with a light Download button",
+      "Centered page title with a two-line description",
+      "Row of three equal dark cards: white customer logo, bold story title naming the outcome, Read story link with chevron",
+      "Small pill-shaped prompt below: Want to onboard your team? Contact us",
+      "Brand illustration of red angled shapes leading into a six-column footer and newsletter signup"
+    ],
+    "why": [
+      {
+        "title": "Titles carry the result",
+        "body": "Card titles like How incident.io responds to incidents faster with Raycast state the outcome, so each card works even without opening the story.",
+        "principle": "visual-hierarchy"
+      },
+      {
+        "title": "Equal cards for equal weight",
+        "body": "The three stories share one size and layout, with the logo as the only variable, which keeps the row calm and easy to compare.",
+        "principle": "gestalt"
+      },
+      {
+        "title": "A soft next step",
+        "body": "Contact us sits in a small pill under the cards instead of a loud banner, fitting a page that only has three items.",
+        "principle": "visual-hierarchy"
+      }
+    ],
+    "rubric": {
+      "hierarchy": 4,
+      "composition": 3,
+      "typography": 4,
+      "color": 4,
+      "copy": 3,
+      "craft": 4,
+      "originality": 3
+    },
+    "featured": false,
+    "callouts": []
+  }
+]

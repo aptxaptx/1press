@@ -15,7 +15,8 @@
     "lint": "eslint --no-error-on-unmatched-pattern src test",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "seed:verify": "tsx src/seed/verify.ts"
+    "seed:verify": "tsx src/seed/verify.ts",
+    "seed:patterns": "tsx src/seed/load-patterns.ts"
   },
   "dependencies": {
     "@1press/db": "workspace:*",

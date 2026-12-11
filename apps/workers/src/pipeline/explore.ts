@@ -6,7 +6,9 @@ import { EmbeddingUnavailableError, embedImage, embedText } from '../analyze/emb
 import { ocrTextFromSample } from '../analyze/ocr';
 import { tagScreen } from '../analyze/tag';
 import { capturePage, type CaptureOptions } from '../capture/capture';
+import { dHash, isNearDuplicate, type PageFingerprint } from '../discover/near-dup';
 import { collectSitemapUrls, planPages, type PlannedPage } from '../discover/site-map';
+import { cropScreen } from '../crops/crops';
 import { detectFlows, stepNote } from '../flows/detect';
 import { robotsCache, safeFetch } from '../net/safe-fetch';
 import { scorePage } from '../score';
@@ -40,6 +42,7 @@ export interface ExploreReport {
   pages: { url: string; pageType: string; screenType?: string; ok: boolean; error?: string }[];
   screens: number;
   flows: number;
+  crops: number;
   costCents: number;
   embeddings: boolean;
 }
@@ -66,6 +69,7 @@ export async function exploreApp(
     pages: [],
     screens: 0,
     flows: 0,
+    crops: 0,
     costCents: 0,
     embeddings: true,
   };
@@ -74,10 +78,13 @@ export async function exploreApp(
 
   // 1. Home first: its links seed the page plan.
   const captures = new Map<string, { plan: PlannedPage; result: CaptureResult }>();
+  const prints = new Map<string, PageFingerprint>();
   const home: PlannedPage = { url: new URL(app.url).href, pageType: 'home', rank: 0, from: 'root' };
   try {
     const result = await capturePage(home.url, captureOpts);
     captures.set(home.url, { plan: home, result });
+    const fp = await fingerprint(result, store);
+    if (fp) prints.set(home.url, fp);
     report.pages.push({ url: home.url, pageType: 'home', ok: true });
   } catch (e) {
     report.pages.push({ url: home.url, pageType: 'home', ok: false, error: msg(e) });
@@ -131,7 +138,11 @@ export async function exploreApp(
         throw new Error(`redirected off-site to ${result.finalUrl}`);
       if ([...captures.values()].some((c) => norm(c.result.finalUrl) === norm(result.finalUrl)))
         throw new Error('duplicate after redirect');
+      const fp = await fingerprint(result, store);
+      const twin = fp && [...prints].find(([, other]) => isNearDuplicate(fp, other))?.[0];
+      if (twin) throw new Error(`near-duplicate of ${twin}`);
       captures.set(p.url, { plan: p, result });
+      if (fp) prints.set(p.url, fp);
       report.pages.push({ url: p.url, pageType: p.pageType, ok: true });
       log(`${app.slug}: captured ${p.url}`);
     } catch (e) {
@@ -216,7 +227,26 @@ export async function exploreApp(
         imageEmbedding: imgEmb,
       });
       report.screens++;
-      if (s.viewport === 1440 && s.theme === 'light') screenIdsByUrl.set(norm(result.finalUrl), id);
+      if (s.viewport === 1440 && s.theme === 'light') {
+        screenIdsByUrl.set(norm(result.finalUrl), id);
+        // Element crops (P4-05) from the desktop light render only, so each component is cut once.
+        const full = await store.get(s.full.key);
+        if (full) {
+          try {
+            const crops = await cropScreen(sql, {
+              screenId: id,
+              image: full,
+              keyBase: s.full.key.replace(/\/[^/]+$/, ''),
+              outline: s.outline,
+              sample: s.sample,
+              storage: store,
+            });
+            report.crops += crops.length;
+          } catch (e) {
+            log(`${app.slug}: crops failed for ${result.finalUrl}: ${msg(e)}`);
+          }
+        }
+      }
     }
   }
 
@@ -269,6 +299,14 @@ export async function exploreApp(
     report.flows++;
   }
   return report;
+}
+
+/** First-screen hash and page text of the desktop light render, for near-duplicate checks. */
+async function fingerprint(result: CaptureResult, store: Storage): Promise<PageFingerprint | null> {
+  const shot =
+    result.shots.find((s) => s.viewport === 1440 && s.theme === 'light') ?? result.shots[0];
+  const buf = shot && (await store.get(shot.view.key));
+  return buf ? { hash: await dHash(buf), text: ocrTextFromSample(shot.sample) } : null;
 }
 
 function safeNorm(u: string): string | null {
