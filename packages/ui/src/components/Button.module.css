@@ -1,15 +1,18 @@
+/* Pills everywhere (section 43): ink primary, quiet hairline secondary, bare ghost. */
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: var(--target);
+  min-height: var(--control-h);
   padding: 0 var(--space-5);
   border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  font-size: var(--text-2);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-1);
   font-weight: var(--weight-strong);
   line-height: 1;
+  letter-spacing: -0.005em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -20,42 +23,57 @@
     transform var(--dur-fast) var(--ease-out);
 }
 
+/* Keeps a 44px hit area on a 40px pill. */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+}
+
 .button:active {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .button:disabled,
 .button[aria-disabled='true'] {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: 0.45;
   transform: none;
 }
 
-.sm {
-  min-height: var(--target);
-  padding: 0 var(--space-4);
+.md {
   font-size: var(--text-1);
+}
+
+.sm {
+  min-height: 34px;
+  padding: 0 var(--space-4);
+  font-size: var(--text-0);
+}
+
+.sm::before {
+  inset: -5px 0;
 }
 
 .primary {
   background: var(--accent);
   color: var(--on-accent);
-  border-radius: var(--radius-pill);
 }
 
 .primary:hover {
-  background: var(--accent-ink);
+  background: var(--accent-hover);
   color: var(--on-accent);
 }
 
 .secondary {
   background: var(--surface);
-  border-color: var(--line);
+  border-color: var(--line-strong);
   color: var(--ink);
 }
 
 .secondary:hover {
-  border-color: var(--muted);
+  background: var(--surface-sunk);
+  border-color: var(--line-strong);
   color: var(--ink);
 }
 
@@ -71,8 +89,8 @@
 
 .icon {
   display: inline-flex;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 
 .icon :global(svg) {

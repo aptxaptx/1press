@@ -7,7 +7,7 @@
 
 .glass {
   position: absolute;
-  left: var(--space-3);
+  left: 14px;
   width: 18px;
   height: 18px;
   color: var(--muted);
@@ -18,9 +18,9 @@
   width: 100%;
   min-height: var(--target);
   padding: 0 52px 0 40px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunk);
   color: var(--ink);
   font-size: var(--text-1);
   transition: border-color var(--dur-fast) var(--ease-out);
@@ -35,13 +35,14 @@
 }
 
 .input:hover {
-  border-color: var(--muted);
+  background: var(--surface-hover);
 }
 
 .input:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid color-mix(in srgb, var(--focus) 25%, transparent);
   outline-offset: 0;
-  border-color: var(--accent);
+  border-color: var(--focus);
+  background: var(--surface);
 }
 
 .kbd {
@@ -53,8 +54,8 @@
   background: var(--canvas);
   color: var(--muted);
   font-family: var(--font-body);
-  font-size: var(--text-1);
-  line-height: 20px;
+  font-size: 12px;
+  line-height: 18px;
   pointer-events: none;
 }
 

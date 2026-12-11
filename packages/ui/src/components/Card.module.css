@@ -13,13 +13,16 @@
 .interactive {
   transition:
     border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out),
     transform var(--dur-base) var(--ease-out);
 }
 
 .interactive:hover {
-  border-color: var(--muted);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-2px);
 }
 
 .interactive:focus-within {
-  border-color: var(--accent);
+  border-color: var(--ink);
 }

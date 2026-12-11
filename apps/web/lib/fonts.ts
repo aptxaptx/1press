@@ -30,3 +30,14 @@ export const jetbrains = localFont({
   fallback: ['ui-monospace', 'Menlo', 'monospace'],
   adjustFontFallback: false,
 });
+
+/** The one UI typeface (section 43): Inter, variable weight, Latin subset, self-hosted. */
+export const inter = localFont({
+  src: '../app/fonts/inter-wght.woff2',
+  weight: '100 900',
+  style: 'normal',
+  variable: '--font-inter',
+  display: 'swap',
+  fallback: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+  adjustFontFallback: 'Arial',
+});

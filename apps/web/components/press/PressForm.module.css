@@ -77,7 +77,7 @@
 }
 
 .url:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
   border-color: var(--accent);
 }
@@ -112,7 +112,7 @@
 }
 
 .drop:focus-within {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -171,7 +171,7 @@
 }
 
 .textButton:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
 }
 
 .error {
@@ -219,7 +219,7 @@
 }
 
 .taste:has(.radio:focus-visible) {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -305,7 +305,7 @@
 }
 
 .primary:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 

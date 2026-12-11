@@ -1,39 +1,48 @@
 /*
- * 1press design tokens (CLAUDE.md section 30). The only global stylesheet besides base.css.
+ * 1press design tokens. The only global stylesheet besides base.css.
+ * Calm, content-first canvas (CLAUDE.md section 43): white and true dark, ink-black primary
+ * actions, one neutral sans, hairline borders, no decorative shadows.
  * Light by default, dark via prefers-color-scheme, and [data-theme] overrides both.
  */
 :root {
   /* Color: light */
-  --canvas: #f3f2fa;
+  --canvas: #ffffff;
   --surface: #ffffff;
-  --ink: #1c1b3a;
-  --muted: #5d5b7a;
-  --line: #e3e1f0;
-  --accent: #5b45e0;
-  --accent-soft: #ebe7ff;
-  --success: #1f8a5b;
-  --warning: #b7791f;
-  --danger: #c2413a;
+  --ink: #0d0d0d;
+  --muted: #6b6b6b;
+  --line: #ebebeb;
+  --line-strong: #d6d6d6;
+  --accent: #0d0d0d; /* primary actions: ink pills */
+  --accent-soft: #f2f2f2; /* selected chips, highlights */
+  --success: #1a7f4e;
+  --warning: #a8650a;
+  --danger: #c4332b;
   --on-accent: #ffffff;
-  --accent-ink: #4a35c9; /* accent text on accent-soft and hover state */
-  --surface-sunk: #ebe9f5;
-  --scrim: rgb(20 19 42 / 0.48);
+  --accent-ink: #0d0d0d; /* links and selected text */
+  --accent-hover: #2e2e2e;
+  --surface-sunk: #f5f5f5; /* chips, placeholders, wells */
+  --surface-hover: #ededed;
+  --focus: #2563eb;
+  --scrim: rgb(0 0 0 / 0.5);
 
-  /* Type */
-  --font-head: var(--font-fraunces), 'Iowan Old Style', Georgia, serif;
-  --font-body: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  /* Type: one neutral sans */
+  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: var(--font-sans);
+  --font-body: var(--font-sans);
   --font-mono: var(--font-jetbrains), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --text-0: 13px; /* metadata */
   --text-1: 14px;
   --text-2: 16px;
   --text-3: 20px;
   --text-4: 28px;
   --text-5: 40px;
   --text-6: 56px;
-  --leading-body: 1.6;
+  --leading-body: 1.55;
   --leading-head: 1.1;
+  --tracking-head: -0.025em;
   --weight-body: 400;
-  --weight-strong: 600;
-  --weight-head: 500;
+  --weight-strong: 500;
+  --weight-head: 600;
 
   /* Space: 4px grid */
   --space-1: 4px;
@@ -51,15 +60,18 @@
 
   /* Shape */
   --radius-control: 10px;
-  --radius-card: 16px;
+  --radius-card: 14px;
+  --radius-thumb: 12px;
   --radius-pill: 999px;
-  --shadow-float: 0 1px 2px rgb(28 27 58 / 0.06), 0 8px 24px rgb(28 27 58 / 0.08);
-  --shadow-pop: 0 2px 4px rgb(28 27 58 / 0.06), 0 16px 40px rgb(28 27 58 / 0.12);
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px rgb(0 0 0 / 0.08);
+  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.04), 0 16px 48px rgb(0 0 0 / 0.14);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.04), 0 6px 16px rgb(0 0 0 / 0.06);
 
   /* Layout */
-  --max-width: 1240px;
-  --gutter: var(--space-6);
+  --max-width: 1320px;
+  --gutter: var(--space-8);
   --target: 44px;
+  --control-h: 40px;
   --nav-height: 64px;
 
   /* Motion */
@@ -73,43 +85,53 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --canvas: #14132a;
-    --surface: #1d1c38;
-    --ink: #eeedf9;
-    --muted: #a9a7c4;
-    --line: #2c2a4a;
-    --accent: #8f7dff;
-    --accent-soft: #2b2560;
-    --success: #3fc28a;
+    --canvas: #0a0a0a;
+    --surface: #121212;
+    --ink: #f2f2f2;
+    --muted: #a3a3a3;
+    --line: #222222;
+    --line-strong: #333333;
+    --accent: #f2f2f2;
+    --accent-soft: #1f1f1f;
+    --success: #3fbf7f;
     --warning: #e0a84a;
-    --danger: #ef6b62;
-    --on-accent: #14132a;
-    --accent-ink: #b3a7ff;
-    --surface-sunk: #191831;
-    --scrim: rgb(5 5 15 / 0.64);
-    --shadow-float: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
-    --shadow-pop: 0 2px 4px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.45);
+    --danger: #f0665d;
+    --on-accent: #0a0a0a;
+    --accent-ink: #f2f2f2;
+    --accent-hover: #d4d4d4;
+    --surface-sunk: #171717;
+    --surface-hover: #242424;
+    --focus: #6ea2ff;
+    --scrim: rgb(0 0 0 / 0.7);
+    --shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.5);
+    --shadow-pop: 0 2px 4px rgb(0 0 0 / 0.4), 0 16px 48px rgb(0 0 0 / 0.6);
+    --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px rgb(0 0 0 / 0.4);
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --canvas: #14132a;
-  --surface: #1d1c38;
-  --ink: #eeedf9;
-  --muted: #a9a7c4;
-  --line: #2c2a4a;
-  --accent: #8f7dff;
-  --accent-soft: #2b2560;
-  --success: #3fc28a;
+  --canvas: #0a0a0a;
+  --surface: #121212;
+  --ink: #f2f2f2;
+  --muted: #a3a3a3;
+  --line: #222222;
+  --line-strong: #333333;
+  --accent: #f2f2f2;
+  --accent-soft: #1f1f1f;
+  --success: #3fbf7f;
   --warning: #e0a84a;
-  --danger: #ef6b62;
-  --on-accent: #14132a;
-  --accent-ink: #b3a7ff;
-  --surface-sunk: #191831;
-  --scrim: rgb(5 5 15 / 0.64);
-  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.3);
-  --shadow-pop: 0 2px 4px rgb(0 0 0 / 0.3), 0 16px 40px rgb(0 0 0 / 0.45);
+  --danger: #f0665d;
+  --on-accent: #0a0a0a;
+  --accent-ink: #f2f2f2;
+  --accent-hover: #d4d4d4;
+  --surface-sunk: #171717;
+  --surface-hover: #242424;
+  --focus: #6ea2ff;
+  --scrim: rgb(0 0 0 / 0.7);
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.5);
+  --shadow-pop: 0 2px 4px rgb(0 0 0 / 0.4), 0 16px 48px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 16px rgb(0 0 0 / 0.4);
   color-scheme: dark;
 }
 

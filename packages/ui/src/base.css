@@ -19,7 +19,10 @@ body {
   line-height: var(--leading-body);
   font-weight: var(--weight-body);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  font-feature-settings: 'cv11', 'ss01';
+  font-optical-sizing: auto;
 }
 
 h1,
@@ -28,7 +31,7 @@ h3 {
   font-family: var(--font-head);
   font-weight: var(--weight-head);
   line-height: var(--leading-head);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-head);
   margin: 0;
   text-wrap: balance;
 }
@@ -48,13 +51,16 @@ p {
 }
 
 a {
-  color: var(--accent-ink);
+  color: var(--ink);
+  text-decoration-color: var(--line-strong);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  transition: text-decoration-color var(--dur-fast) var(--ease-out);
 }
 
 a:hover {
-  color: var(--accent);
+  color: var(--ink);
+  text-decoration-color: currentColor;
 }
 
 img,
@@ -80,14 +86,19 @@ pre {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 ::selection {
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--focus) 22%, transparent);
   color: var(--ink);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 0;
 }
 
 .visually-hidden {

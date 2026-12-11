@@ -20,7 +20,7 @@
   gap: var(--space-1);
   padding: var(--space-4) var(--space-5);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--ink);
   border-radius: var(--radius-control);
   background: var(--surface);
   box-shadow: var(--shadow-pop);

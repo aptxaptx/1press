@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { Dialog } from '@1press/ui';
+import { Dialog, buttonClass } from '@1press/ui';
 import { primaryNav } from '@/lib/nav';
 import { ThemeToggle } from './ThemeToggle';
 import { AccountLink } from './AccountLink';
@@ -31,6 +31,9 @@ export function MobileSheet({
             <AccountLink className={s.sheetLink} onClick={close} />
           </li>
         </ul>
+        <Link href="/press" className={buttonClass('primary', 'md', s.sheetPress)} onClick={close}>
+          Press my app
+        </Link>
         <div className={s.sheetTheme}>
           <span>Theme</span>
           <ThemeToggle />

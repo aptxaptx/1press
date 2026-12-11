@@ -44,7 +44,7 @@
 .terms a:focus-visible,
 .lessonCard:focus-visible,
 .relatedPill:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 

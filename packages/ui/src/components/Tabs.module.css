@@ -9,15 +9,17 @@
 .list {
   display: flex;
   gap: var(--space-1);
-  border-bottom: 1px solid var(--line);
+  padding: 2px;
   overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .trigger {
   position: relative;
-  min-height: var(--target);
+  min-height: 36px;
   padding: 0 var(--space-4);
   border: 0;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--muted);
   font-size: var(--text-1);
@@ -28,21 +30,19 @@
 
 .trigger:hover {
   color: var(--ink);
+  background: var(--surface-sunk);
 }
 
 .trigger[data-state='active'] {
-  color: var(--ink);
+  color: var(--canvas);
+  background: var(--ink);
 }
 
-.trigger[data-state='active']::after {
+/* 44px hit area on a 36px pill. */
+.trigger::before {
   content: '';
   position: absolute;
-  left: var(--space-3);
-  right: var(--space-3);
-  bottom: -1px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
+  inset: -4px 0;
 }
 
 .panel:focus-visible {

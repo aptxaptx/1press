@@ -1,21 +1,19 @@
 import s from './Logo.module.css';
 
-/** Wordmark: a small press glyph plus "1press" in the headline serif. */
+/** Wordmark: a solid ink tile with a press plate, plus "1press" in the UI sans. */
 export function Logo() {
   return (
     <span className={s.logo}>
-      <svg
-        viewBox="0 0 28 28"
-        className={s.mark}
-        aria-hidden="true"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M6 5.5h16" stroke="var(--ink)" strokeWidth="2.2" />
-        <path d="M14 5.5v4" stroke="var(--ink)" strokeWidth="2.2" />
-        <rect x="7" y="9.5" width="14" height="9" rx="2" stroke="var(--ink)" strokeWidth="2.2" />
-        <path d="M4 23h20" stroke="var(--accent)" strokeWidth="2.6" />
+      <svg viewBox="0 0 24 24" className={s.mark} aria-hidden="true">
+        <rect width="24" height="24" rx="7" fill="var(--ink)" />
+        <path
+          d="M7 7.5h10M12 7.5v3M8.5 10.5h7v4.5h-7zM6.5 17.5h11"
+          fill="none"
+          stroke="var(--canvas)"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
       <span className={s.word}>1press</span>
     </span>

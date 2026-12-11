@@ -2,17 +2,16 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--canvas) 88%, transparent);
-  backdrop-filter: saturate(1.4) blur(12px);
-  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  background: color-mix(in srgb, var(--canvas) 92%, transparent);
+  backdrop-filter: saturate(1.8) blur(16px);
+  -webkit-backdrop-filter: saturate(1.8) blur(16px);
   border-bottom: 1px solid var(--line);
 }
 
 .inner {
   display: flex;
   align-items: center;
-  gap: var(--space-6);
-  max-width: var(--max-width);
+  gap: var(--space-5);
   height: var(--nav-height);
   margin: 0 auto;
   padding: 0 var(--gutter);
@@ -32,7 +31,7 @@
 
 .navList {
   display: flex;
-  gap: var(--space-1);
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -43,7 +42,6 @@
   align-items: center;
   min-height: var(--target);
   padding: 0 var(--space-3);
-  border-radius: var(--radius-control);
   color: var(--muted);
   font-size: var(--text-1);
   font-weight: var(--weight-strong);
@@ -56,35 +54,33 @@
   color: var(--ink);
 }
 
-.navLink[aria-current='page'] {
-  background: var(--surface-sunk);
-}
-
 .searchButton {
   display: flex;
   flex: 1 1 auto;
   align-items: center;
-  gap: var(--space-3);
+  gap: 10px;
   min-width: 160px;
-  max-width: 360px;
+  max-width: 560px;
   min-height: var(--target);
-  margin-left: auto;
+  margin: 0 auto;
   padding: 0 var(--space-2) 0 var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunk);
   color: var(--muted);
   font: inherit;
+  font-size: var(--text-1);
   text-align: left;
   cursor: text;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .searchButton:hover {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  background: var(--surface-hover);
 }
 
 .searchButton:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -92,6 +88,7 @@
   flex: none;
   width: 18px;
   height: 18px;
+  color: var(--ink);
 }
 
 .searchText {
@@ -103,11 +100,13 @@
 }
 
 .searchKbd {
-  padding: 2px 6px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  font-family: var(--font-mono);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--canvas);
+  color: var(--muted);
+  font-family: var(--font-body);
   font-size: 12px;
+  line-height: 18px;
 }
 
 .actions {
@@ -129,7 +128,7 @@
 }
 
 .signin:hover {
-  color: var(--accent-ink);
+  color: var(--muted);
 }
 
 .press {
@@ -141,11 +140,15 @@
   place-items: center;
   width: var(--target);
   height: var(--target);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
   color: var(--ink);
   cursor: pointer;
+}
+
+.menuButton:hover {
+  background: var(--surface-sunk);
 }
 
 .menuButton svg {
@@ -170,6 +173,8 @@
   color: var(--ink);
   font-family: var(--font-head);
   font-size: var(--text-3);
+  font-weight: var(--weight-head);
+  letter-spacing: var(--tracking-head);
   text-decoration: none;
 }
 
@@ -178,7 +183,7 @@
   color: var(--ink);
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .signin {
     display: none;
   }
@@ -200,29 +205,21 @@
 
 @media (max-width: 600px) {
   .inner {
-    gap: var(--space-3);
+    gap: var(--space-2);
     padding: 0 var(--space-4);
   }
 
   .searchButton {
-    flex: none;
-    min-width: var(--target);
-    width: var(--target);
-    margin-left: auto;
-    padding: 0;
-    justify-content: center;
-    border-color: transparent;
-    background: none;
-    cursor: pointer;
+    min-width: 0;
+    padding: 0 var(--space-3);
   }
 
-  .searchText,
   .searchKbd {
     display: none;
   }
 
-  .actions {
-    margin-left: auto;
+  .press {
+    display: none;
   }
 }
 
@@ -248,4 +245,10 @@
   .actions {
     gap: var(--space-1);
   }
+}
+
+.sheetPress {
+  width: 100%;
+  margin-top: var(--space-4);
+  min-height: var(--target);
 }

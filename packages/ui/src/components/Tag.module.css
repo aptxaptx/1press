@@ -1,11 +1,13 @@
+/* Soft pills for tags and metadata. */
 .tag {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  min-height: 28px;
-  padding: 0 var(--space-3);
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 10px;
   border-radius: var(--radius-pill);
-  font-size: var(--text-1);
+  font-size: var(--text-0);
+  font-weight: var(--weight-strong);
   line-height: 1;
   white-space: nowrap;
 }
@@ -20,7 +22,7 @@
 .link::before {
   content: '';
   position: absolute;
-  inset: -8px 0;
+  inset: -9px 0;
 }
 
 .neutral {
@@ -29,18 +31,18 @@
 }
 
 a.neutral:hover {
-  background: var(--line);
+  background: var(--surface-hover);
   color: var(--ink);
 }
 
 .accent {
-  background: var(--accent-soft);
-  color: var(--accent-ink);
+  background: var(--ink);
+  color: var(--canvas);
 }
 
 a.accent:hover {
-  color: var(--accent-ink);
-  background: var(--line);
+  background: var(--accent-hover);
+  color: var(--canvas);
 }
 
 .success,
@@ -56,8 +58,8 @@ a.accent:hover {
 .danger::after {
   content: '';
   order: -1;
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
 }
 

@@ -6,13 +6,14 @@
 .label {
   font-size: var(--text-1);
   font-weight: var(--weight-strong);
+  color: var(--ink);
 }
 
 .input {
   min-height: var(--target);
   width: 100%;
   padding: 0 var(--space-4);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--ink);
@@ -27,10 +28,14 @@
   border-color: var(--muted);
 }
 
+textarea.input {
+  padding: var(--space-3) var(--space-4);
+}
+
 .input:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid color-mix(in srgb, var(--focus) 25%, transparent);
   outline-offset: 0;
-  border-color: var(--accent);
+  border-color: var(--focus);
 }
 
 .input[aria-invalid='true'] {

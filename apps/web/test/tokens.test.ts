@@ -7,21 +7,21 @@ const css = readFileSync(
   'utf8',
 );
 
-// CLAUDE.md section 30: every token, light then dark.
+// CLAUDE.md section 43 (design lane): calm white and true-dark canvas, ink primary, light then dark.
 const spec: Record<string, [string, string]> = {
-  canvas: ['#f3f2fa', '#14132a'],
-  surface: ['#ffffff', '#1d1c38'],
-  ink: ['#1c1b3a', '#eeedf9'],
-  muted: ['#5d5b7a', '#a9a7c4'],
-  line: ['#e3e1f0', '#2c2a4a'],
-  accent: ['#5b45e0', '#8f7dff'],
-  'accent-soft': ['#ebe7ff', '#2b2560'],
-  success: ['#1f8a5b', '#3fc28a'],
-  warning: ['#b7791f', '#e0a84a'],
-  danger: ['#c2413a', '#ef6b62'],
+  canvas: ['#ffffff', '#0a0a0a'],
+  surface: ['#ffffff', '#121212'],
+  ink: ['#0d0d0d', '#f2f2f2'],
+  muted: ['#6b6b6b', '#a3a3a3'],
+  line: ['#ebebeb', '#222222'],
+  accent: ['#0d0d0d', '#f2f2f2'],
+  'accent-soft': ['#f2f2f2', '#1f1f1f'],
+  success: ['#1a7f4e', '#3fbf7f'],
+  warning: ['#a8650a', '#e0a84a'],
+  danger: ['#c4332b', '#f0665d'],
 };
 
-describe('tokens.css matches section 30', () => {
+describe('tokens.css matches section 43', () => {
   const [light, ...darkBlocks] = css.split(
     /@media \(prefers-color-scheme: dark\)|:root\[data-theme='dark'\]/,
   );
@@ -34,8 +34,12 @@ describe('tokens.css matches section 30', () => {
   it('type scale is 14, 16, 20, 28, 40, 56', () => {
     [14, 16, 20, 28, 40, 56].forEach((px, i) => expect(css).toContain(`--text-${i + 1}: ${px}px;`));
   });
-  it('radius 10 on controls and 16 on cards', () => {
+  it('radius 10 on controls and 14 on cards', () => {
     expect(css).toContain('--radius-control: 10px;');
-    expect(css).toContain('--radius-card: 16px;');
+    expect(css).toContain('--radius-card: 14px;');
+  });
+  it('one neutral sans for headings and body', () => {
+    expect(css).toContain('--font-head: var(--font-sans);');
+    expect(css).toContain('--font-body: var(--font-sans);');
   });
 });
