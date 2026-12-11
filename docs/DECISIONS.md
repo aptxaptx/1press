@@ -160,3 +160,5 @@ State at planning time: every key in .env is empty; Docker, the Supabase CLI, fl
 **D-37 Cards use `content-visibility: auto` instead of a JS virtualizer.** With 36 cards per page and fixed 4:3 frames, the browser skips offscreen rendering without client JavaScript, keeping the library under the 100 KB JS budget. Paging is plain links (shareable, crawlable); revisit infinite scroll if pages grow.
 
 **D-38 Quick search fallback.** `/api/search` asks the Rust service (`SEARCH_API_URL`) with a 350 ms timeout and falls back to Postgres full-text (OR-of-lexemes tsquery plus trigram title similarity). Every query is logged to `search_queries` with its result count for the Explorer backlog.
+
+**D-39 No root loading.tsx.** A root `loading.tsx` makes every route stream before `notFound()` can run, so unknown slugs answered HTTP 200 (soft 404s that crawlers index). Routes now return real 404s; Next keeps the current page on screen during navigation, and library pages render in well under a second. A route that needs a skeleton adds its own `loading.tsx` below a segment that has already validated its params.

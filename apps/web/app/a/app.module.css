@@ -1,0 +1,535 @@
+/* Shared by /a/[slug], /a/[slug]/history and /flows/[slug]. */
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-6) var(--space-12);
+  align-items: end;
+  padding: var(--space-6) 0 var(--space-12);
+  border-bottom: 1px solid var(--line);
+}
+
+.headText {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 68ch;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-6);
+}
+
+.lede {
+  margin: 0;
+  font-size: var(--text-3);
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credit {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: end;
+  text-align: right;
+}
+
+.creditLine {
+  margin: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.muted {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.section {
+  padding-top: var(--space-12);
+}
+
+.section:last-child {
+  padding-bottom: var(--space-20);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.sectionHead h2 {
+  margin: 0;
+  font-size: var(--text-4);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-10) 0;
+  color: var(--muted);
+}
+
+/* ---------- Flow and pattern cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-8) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flowCard,
+.patternCard {
+  display: grid;
+  gap: var(--space-2);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-card);
+}
+
+.flowCard:focus-visible,
+.patternCard:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.flowThumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface-sunk);
+}
+
+.flowThumbs img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.patternFrame {
+  display: block;
+  margin-bottom: var(--space-1);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface-sunk);
+}
+
+.patternFrame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.flowCard:hover .flowThumbs,
+.patternCard:hover .patternFrame {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+
+.cardTitle {
+  font-weight: var(--weight-strong);
+  line-height: 1.35;
+}
+
+.flowCard:hover .cardTitle,
+.patternCard:hover .cardTitle {
+  text-decoration: underline;
+}
+
+.cardMeta {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+/* ---------- Design system summary ---------- */
+
+.system {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--line);
+}
+
+.block {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--surface);
+}
+
+.blockWide {
+  grid-column: 1 / -1;
+}
+
+.blockTitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-1);
+  font-weight: var(--weight-strong);
+  color: var(--muted);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatch {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-1);
+}
+
+.chip {
+  display: block;
+  height: 56px;
+  margin-bottom: var(--space-1);
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.swatchRole {
+  font-weight: var(--weight-strong);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--muted);
+  white-space: pre-wrap;
+}
+
+.defs {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.defs div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: baseline;
+}
+
+.defs dt {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.defs dd {
+  margin: 0;
+}
+
+.scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-4) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scale li {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+}
+
+.scaleSample {
+  font-family: var(--font-body);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.footnote {
+  margin: var(--space-4) 0 0;
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+/* ---------- History ---------- */
+
+.timeline {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.version {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr) minmax(0, 360px);
+  gap: var(--space-6) var(--space-8);
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.version:first-child {
+  padding-top: 0;
+}
+
+.when {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.when time {
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-size: var(--text-3);
+  line-height: var(--leading-head);
+}
+
+.versionBody {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.versionBody p {
+  margin: 0;
+}
+
+.miniPalette {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.miniPalette li {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  margin-right: -6px;
+  box-shadow:
+    0 0 0 2px var(--canvas),
+    inset 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+.versionThumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface-sunk);
+}
+
+.versionThumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.versionThumb:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+
+/* ---------- Flow strip ---------- */
+
+.strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(300px, 440px);
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0 0 var(--space-4);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+
+.step {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  scroll-snap-align: start;
+}
+
+.stepHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.stepNum {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: var(--weight-strong);
+  font-size: var(--text-1);
+}
+
+/* A hairline runs from each step to the next, so the strip reads as one path. */
+.stepRule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.step:last-child .stepRule {
+  display: none;
+}
+
+.stepLink {
+  display: grid;
+  gap: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-card);
+}
+
+.stepLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.stepFrame {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-sunk);
+  background-size: cover;
+  background-position: top center;
+}
+
+.stepFrame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.stepLink:hover .stepFrame {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+
+.stepLink:hover .cardTitle {
+  text-decoration: underline;
+}
+
+.note {
+  margin: 0;
+  color: var(--muted);
+  max-width: 44ch;
+}
+
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+}
+
+@media (max-width: 900px) {
+  .head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .credit {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .system {
+    grid-template-columns: 1fr;
+  }
+
+  .version {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .version .versionThumb {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: var(--text-5);
+  }
+
+  .lede {
+    font-size: var(--text-2);
+  }
+
+  .section {
+    padding-top: var(--space-10);
+  }
+
+  .head {
+    padding-bottom: var(--space-8);
+  }
+
+  .strip {
+    grid-auto-columns: 78%;
+  }
+}
