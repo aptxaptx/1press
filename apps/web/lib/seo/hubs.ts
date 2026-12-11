@@ -74,12 +74,12 @@ export async function screenTypeHub(type: string, category?: string): Promise<Sc
       select tx.slug, tx.name, count(*) as count
       from library_pages l join apps a on a.id = l.app_id
       join taxonomy tx on tx.kind = 'category' and tx.slug = a.category
-      where l.theme = 'light' and l.screen_type = ${type}
+      where l.preferred and l.screen_type = ${type}
       group by tx.slug, tx.name order by count(*) desc, tx.name`;
     const related = await sql<{ slug: string; name: string; count: unknown }[]>`
       select tx.slug, tx.name, count(*) as count
       from library_pages l join taxonomy tx on tx.kind = 'screen_type' and tx.slug = l.screen_type
-      where l.theme = 'light' and l.screen_type <> ${type}
+      where l.preferred and l.screen_type <> ${type}
       group by tx.slug, tx.name having count(*) >= ${MIN_INDEXABLE}
       order by count(*) desc limit 12`;
     return {
@@ -124,7 +124,7 @@ export async function elementHub(element: string): Promise<ScreenHub | null> {
       select tx.slug, tx.name, count(*) as count
       from library_pages l, unnest(l.ui_elements) e
       join taxonomy tx on tx.kind = 'ui_element' and tx.slug = e
-      where l.theme = 'light' and e <> ${element}
+      where l.preferred and e <> ${element}
         and ${element} = any(l.ui_elements)
       group by tx.slug, tx.name order by count(*) desc limit 12`;
     return {
@@ -222,19 +222,19 @@ export async function hubTerms(kind: HubKind): Promise<{ slug: string; category?
     if (kind === 'screen_type')
       return sql<{ slug: string }[]>`
         select l.screen_type as slug from library_pages l
-        where l.theme = 'light' and l.screen_type is not null
+        where l.preferred and l.screen_type is not null
         group by 1 having count(*) >= 1`;
     if (kind === 'ui_element')
       return sql<{ slug: string }[]>`
         select e as slug from library_pages l, unnest(l.ui_elements) e
         join taxonomy tx on tx.kind = 'ui_element' and tx.slug = e
-        where l.theme = 'light' group by e having count(*) >= 1`;
+        where l.preferred group by e having count(*) >= 1`;
     if (kind === 'flow_type')
       return sql<{ slug: string }[]>`
         select flow_type as slug from flows where flow_type is not null group by 1`;
     return sql<{ slug: string; category: string }[]>`
       select l.screen_type as slug, a.category from library_pages l join apps a on a.id = l.app_id
-      where l.theme = 'light' and l.screen_type is not null and a.category is not null
+      where l.preferred and l.screen_type is not null and a.category is not null
       group by 1, 2`;
   }).catch(() => []);
 }
@@ -252,4 +252,39 @@ export function hubTitle(
       ? ''
       : ` from ${from.join(apps.length > 2 ? ', ' : ' and ')}${apps.length > 2 ? ' and more' : ''}`;
   return `${count} ${phrase} ${suffix}${tail}`;
+}
+
+/** The biggest indexable hubs, for the home page and the library (P5-07 internal linking). */
+export async function popularHubs(limit = 10): Promise<HubLink[]> {
+  return asAnon(async (sql) => {
+    const rows = await sql<{ kind: HubKind; slug: string; name: string; count: unknown }[]>`
+      (select 'screen_type'::text as kind, tx.slug, tx.name, count(*) as count
+        from library_pages l join taxonomy tx on tx.kind = 'screen_type' and tx.slug = l.screen_type
+        where l.preferred and l.screen_type <> 'other'
+        group by tx.slug, tx.name having count(*) >= ${MIN_INDEXABLE})
+      union all
+      (select 'flow_type', tx.slug, tx.name, count(*) from flows f
+        join taxonomy tx on tx.kind = 'flow_type' and tx.slug = f.flow_type
+        group by tx.slug, tx.name having count(*) >= ${MIN_INDEXABLE})
+      union all
+      (select 'ui_element', tx.slug, tx.name, count(*)
+        from library_pages l, unnest(l.ui_elements) e
+        join taxonomy tx on tx.kind = 'ui_element' and tx.slug = e
+        where l.preferred group by tx.slug, tx.name having count(*) >= ${MIN_INDEXABLE})
+      order by count desc`;
+    const pick = (kind: HubKind, n: number) => rows.filter((r) => r.kind === kind).slice(0, n);
+    return [...pick('screen_type', limit), ...pick('flow_type', 3), ...pick('ui_element', 4)].map(
+      (r) => ({
+        slug: r.slug,
+        name:
+          r.kind === 'screen_type'
+            ? searchPhrase(r.name)
+            : r.kind === 'flow_type'
+              ? searchPhrase(r.name, 'flow_type')
+              : r.name.toLowerCase(),
+        count: num(r.count),
+        href: hubHref(r.kind, r.slug),
+      }),
+    );
+  }).catch(() => []);
 }

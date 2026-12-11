@@ -89,14 +89,15 @@ export function FilterBar({ query, facets }: { query: LibraryQuery; facets: Face
         </label>
         <fieldset className={s.toggle}>
           <legend className="visually-hidden">Theme</legend>
-          {(['light', 'dark'] as const).map((t) => (
+          {([null, 'light', 'dark'] as const).map((t) => (
             <button
-              key={t}
+              key={t ?? 'auto'}
               type="button"
-              aria-pressed={(query.theme ?? 'light') === t}
-              onClick={() => go({ theme: t === 'light' ? null : t })}
+              aria-pressed={(query.theme ?? null) === t}
+              title={t === null ? 'Light where captured, otherwise dark' : undefined}
+              onClick={() => go({ theme: t })}
             >
-              {t === 'light' ? 'Light' : 'Dark'}
+              {t === null ? 'Auto' : t === 'light' ? 'Light' : 'Dark'}
             </button>
           ))}
         </fieldset>

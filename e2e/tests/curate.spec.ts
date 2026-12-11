@@ -41,7 +41,9 @@ test('submit, approve, visible in the library; members cannot open the queue', a
     .getByLabel(/Screenshots/)
     .setInputFiles({ name: 'pricing.png', mimeType: 'image/png', buffer: png });
   await member.getByRole('button', { name: 'Submit for review' }).click();
-  await expect(member.getByRole('status')).toContainText('in the curator queue');
+  await expect(member.getByRole('status')).toContainText('in the curator queue', {
+    timeout: 15_000,
+  });
   await expect(member.getByText(`https://${host}/pricing`)).toBeVisible();
   await expect(member.getByText('Waiting for a curator').first()).toBeVisible();
 

@@ -145,7 +145,7 @@ export default async function ScreenPage({ params }: Props) {
 
         <aside className={s.aside}>
           <div className={s.labels}>
-            <TagLink href={`/library?type=${sc.screenType ?? ''}`} tone="accent">
+            <TagLink href={sc.screenType ? `/examples/${sc.screenType}` : '/library'} tone="accent">
               {type}
             </TagLink>
             {sc.autoCaptured && <Tag>Auto-captured</Tag>}
@@ -241,7 +241,7 @@ export default async function ScreenPage({ params }: Props) {
               <ul className={s.tags}>
                 {sc.uiElements.map((e) => (
                   <li key={e.slug}>
-                    <TagLink href={`/library?element=${e.slug}`}>{e.name}</TagLink>
+                    <TagLink href={`/ui-elements/${e.slug}`}>{e.name}</TagLink>
                   </li>
                 ))}
               </ul>

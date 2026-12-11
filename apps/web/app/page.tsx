@@ -4,6 +4,7 @@ import { buttonClass, CodeBlock, PressMascot } from '@1press/ui';
 import { Container } from '@/components/page/Container';
 import { Grid } from '@/components/library/Grid';
 import { homeData, type HomeData } from '@/lib/library/home';
+import { popularHubs } from '@/lib/seo/hubs';
 import s from './page.module.css';
 
 export const revalidate = 300;
@@ -21,7 +22,7 @@ async function load(): Promise<HomeData | null> {
 }
 
 export default async function Home() {
-  const data = await load();
+  const [data, hubs] = await Promise.all([load(), popularHubs()]);
   return (
     <>
       <Container>
@@ -103,6 +104,27 @@ export default async function Home() {
               <Link href="/library">Browse everything</Link>
             </div>
             <Grid items={data.trending} />
+          </section>
+        </Container>
+      )}
+
+      {hubs.length > 0 && (
+        <Container>
+          <section className={s.section} aria-labelledby="examples">
+            <h2 id="examples" className={s.h2}>
+              Popular examples
+            </h2>
+            <p className={s.note}>Every screen type, flow and element with enough real examples.</p>
+            <ul className={s.apps}>
+              {hubs.map((h) => (
+                <li key={h.href}>
+                  <Link href={h.href} className={s.appChip}>
+                    {h.name}
+                    <span className={s.appCount}>{h.count}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         </Container>
       )}

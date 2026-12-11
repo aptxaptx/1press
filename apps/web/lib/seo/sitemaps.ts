@@ -84,22 +84,22 @@ export async function rows(id: SitemapId): Promise<Row[]> {
       return sql<Row[]>`
         select '/screens/' || l.id as path, l.captured_at as at, l.image_url as image
         from library_pages l join apps a on a.id = l.app_id and a.status = 'published'
-        where l.status = 'published' and l.theme = 'light'
+        where l.status = 'published' and l.preferred
         order by l.captured_at desc limit 45000`;
     case 'hubs':
       return sql<Row[]>`
         select '/examples/' || l.screen_type as path, max(l.captured_at) as at from library_pages l
-          where l.theme = 'light' and l.screen_type is not null
+          where l.preferred and l.screen_type is not null
           group by l.screen_type having count(*) >= ${MIN_INDEXABLE}
         union all
         select '/examples/' || l.screen_type || '/' || a.category, max(l.captured_at) from library_pages l
           join apps a on a.id = l.app_id
-          where l.theme = 'light' and l.screen_type is not null and a.category is not null
+          where l.preferred and l.screen_type is not null and a.category is not null
           group by l.screen_type, a.category having count(*) >= ${MIN_INDEXABLE}
         union all
         select '/ui-elements/' || e, max(l.captured_at) from library_pages l, unnest(l.ui_elements) e
           join taxonomy tx on tx.kind = 'ui_element' and tx.slug = e
-          where l.theme = 'light' group by e having count(*) >= ${MIN_INDEXABLE}
+          where l.preferred group by e having count(*) >= ${MIN_INDEXABLE}
         union all
         select '/flows/type/' || f.flow_type, max(f.updated_at) from flows f
           join apps a on a.id = f.app_id and a.status = 'published'

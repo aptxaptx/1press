@@ -94,7 +94,7 @@ export default async function PatternPage({ params }: Props) {
           '@type': 'ListItem',
           position: 2,
           name: type,
-          item: `${site.url}/library?type=${p.screenType ?? ''}`,
+          item: p.screenType ? `${site.url}/examples/${p.screenType}` : `${site.url}/library`,
         },
         { '@type': 'ListItem', position: 3, name: p.title, item: `${site.url}${path}` },
       ],
@@ -112,7 +112,7 @@ export default async function PatternPage({ params }: Props) {
       <nav aria-label="Breadcrumb" className={s.crumbs}>
         <Link href="/library">Library</Link>
         <span aria-hidden="true">/</span>
-        <Link href={`/library?type=${p.screenType ?? ''}`}>{type}</Link>
+        <Link href={p.screenType ? `/examples/${p.screenType}` : '/library'}>{type}</Link>
       </nav>
 
       <div className={s.layout}>

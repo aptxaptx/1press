@@ -74,7 +74,7 @@ test('pulls API rejects junk and unknown items', async ({ request }) => {
   ).toBe(400);
 });
 
-test('screen page opens from the library and links every tag to a filtered view', async ({
+test('screen page opens from the library and links tags to hubs and filtered views', async ({
   page,
 }) => {
   await page.goto('/library?type=pricing', { waitUntil: 'networkidle' });
@@ -82,12 +82,13 @@ test('screen page opens from the library and links every tag to a filtered view'
   expect(href).toMatch(/^\/screens\/[0-9a-f-]{36}$/);
   await page.goto(href!, { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  const elementLinks = page.locator('a[href^="/library?element="]');
+  // Screen types and UI elements link to their SEO hubs (P5-07); colors to a filtered view.
+  const elementLinks = page.locator('a[href^="/ui-elements/"]');
   expect(await elementLinks.count()).toBeGreaterThan(0);
   await expect(page.locator('a[href^="/library?color="]').first()).toBeVisible();
   await expect(page.getByRole('link', { name: /^Pricing$/ }).first()).toHaveAttribute(
     'href',
-    '/library?type=pricing',
+    '/examples/pricing',
   );
   expect(serious(await new AxeBuilder({ page }).analyze())).toEqual([]);
 });

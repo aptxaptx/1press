@@ -51,7 +51,7 @@ export async function comparison(aSlug: string, bSlug: string): Promise<Comparis
       { id: string; slug: string; name: string; category: string | null; pages: unknown }[]
     >`
       select a.id, a.slug, a.name, a.category,
-        (select count(*) from library_pages l where l.app_id = a.id and l.theme = 'light') as pages
+        (select count(*) from library_pages l where l.app_id = a.id and l.preferred) as pages
       from apps a where a.slug in (${aSlug}, ${bSlug}) and a.status = 'published'`;
     const A = apps.find((x) => x.slug === aSlug);
     const B = apps.find((x) => x.slug === bSlug);
@@ -69,7 +69,7 @@ export async function comparison(aSlug: string, bSlug: string): Promise<Comparis
       select distinct on (l.app_id, l.screen_type) l.app_id, l.screen_type, tx.name as type_name, l.id,
         coalesce(l.thumb_url, l.image_url) as thumb, l.alt_text as alt
       from library_pages l join taxonomy tx on tx.kind = 'screen_type' and tx.slug = l.screen_type
-      where l.theme = 'light' and l.app_id in (${A.id}, ${B.id}) and l.screen_type <> 'other'
+      where l.preferred and l.app_id in (${A.id}, ${B.id}) and l.screen_type <> 'other'
       order by l.app_id, l.screen_type, l.taste_score desc nulls last, l.captured_at desc`;
     const byType = new Map<string, { name: string; a?: CompareShot; b?: CompareShot }>();
     for (const s of shots) {
@@ -116,7 +116,7 @@ export async function comparePairs(): Promise<string[]> {
       with ok as (
         select a.slug, a.category from apps a
         where a.status = 'published' and a.category is not null
-          and (select count(*) from library_pages l where l.app_id = a.id and l.theme = 'light') >= ${MIN_INDEXABLE}
+          and (select count(*) from library_pages l where l.app_id = a.id and l.preferred) >= ${MIN_INDEXABLE}
       )
       select x.slug as a, y.slug as b from ok x join ok y on x.category = y.category and x.slug < y.slug`;
     return rows.map((r) => canonicalPair(r.a, r.b));
