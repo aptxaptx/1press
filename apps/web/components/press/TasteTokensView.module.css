@@ -1,0 +1,151 @@
+.wrap {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.group {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.heading {
+  font-family: var(--font-body);
+  font-weight: var(--weight-strong);
+  font-size: var(--text-2);
+  letter-spacing: 0;
+}
+
+.swatches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-4);
+}
+
+.swatch {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.chip {
+  height: 64px;
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 1px rgb(28 27 58 / 0.12);
+  margin-bottom: var(--space-1);
+}
+
+.role {
+  font-size: var(--text-1);
+  font-weight: var(--weight-strong);
+}
+
+.hex {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.columns {
+  display: grid;
+  gap: var(--space-10);
+}
+
+@media (min-width: 768px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.meta {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.scale {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+
+.scale li {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sample {
+  line-height: 1.1;
+}
+
+.shapes {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.shape {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 64px;
+  border: 1.5px solid var(--ink);
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.json {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-4);
+}
+
+.summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  cursor: pointer;
+  font-weight: var(--weight-strong);
+  color: var(--accent-ink);
+}
+
+.summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.code {
+  margin-top: var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--surface-sunk);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.codeBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.code pre {
+  margin: 0;
+  padding: var(--space-4);
+  max-height: 360px;
+  overflow: auto;
+  line-height: 1.5;
+}
+
+.code pre:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
