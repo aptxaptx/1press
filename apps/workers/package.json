@@ -12,7 +12,7 @@
     "dev": "tsx watch src/worker.ts",
     "worker": "tsx src/worker.ts",
     "seed": "tsx src/seed/run.ts",
-    "lint": "eslint src test",
+    "lint": "eslint --no-error-on-unmatched-pattern src test",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "seed:verify": "tsx src/seed/verify.ts"

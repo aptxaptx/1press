@@ -1,0 +1,35 @@
+.wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-1);
+}
+
+.caption {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  color: var(--muted);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  font-weight: var(--weight-strong);
+  background: var(--surface-sunk);
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}

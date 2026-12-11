@@ -1,0 +1,36 @@
+//! 1press MCP, REST API and search service (CLAUDE.md section 22).
+
+pub mod config;
+pub mod error;
+pub mod health;
+pub mod state;
+
+use axum::{Router, routing::get};
+use tower_http::{cors::CorsLayer, trace::TraceLayer};
+
+pub use state::AppState;
+
+/// Build the full HTTP router. Kept free of I/O so tests can mount it on any listener.
+pub fn router(state: AppState) -> Router {
+    Router::new()
+        .route("/health", get(health::health))
+        .layer(CorsLayer::permissive())
+        .layer(TraceLayer::new_for_http())
+        .with_state(state)
+}
+
+/// JSON logs in production, readable logs in development.
+pub fn init_tracing() {
+    use tracing_subscriber::{EnvFilter, fmt};
+    let filter =
+        EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new("info,sqlx=warn"));
+    if std::env::var("LOG_FORMAT").as_deref() == Ok("pretty") {
+        let _ = fmt().with_env_filter(filter).try_init();
+    } else {
+        let _ = fmt()
+            .json()
+            .with_env_filter(filter)
+            .with_current_span(false)
+            .try_init();
+    }
+}

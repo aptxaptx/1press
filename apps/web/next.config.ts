@@ -3,9 +3,16 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  transpilePackages: ['@1press/ui', '@1press/taste', '@1press/db'],
+  transpilePackages: ['@1press/ui', '@1press/taste', '@1press/db', '@1press/tools', '@1press/community'],
   serverExternalPackages: ['postgres'],
   images: { formats: ['image/webp'] },
+  async rewrites() {
+    // Creator profiles live at /@handle (section 9); Next treats @ folders as parallel-route slots, so they render from /u.
+    return [
+      { source: '/@:handle', destination: '/u/:handle' },
+      { source: '/@:handle/:path*', destination: '/u/:handle/:path*' },
+    ];
+  },
 };
 
 export default config;

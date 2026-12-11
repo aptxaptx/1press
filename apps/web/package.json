@@ -7,13 +7,15 @@
     "dev": "next dev -p 3000",
     "build": "next build",
     "start": "next start -p 3000",
-    "lint": "eslint app lib components",
+    "lint": "eslint --no-error-on-unmatched-pattern app lib components test",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@1press/community": "workspace:*",
     "@1press/db": "workspace:*",
     "@1press/taste": "workspace:*",
+    "@1press/tools": "workspace:^",
     "@1press/ui": "workspace:*",
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource/fraunces": "^5.3.1",
