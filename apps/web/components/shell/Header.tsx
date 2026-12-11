@@ -17,7 +17,9 @@ export function Header() {
         <NavLinks />
         <HeaderSearch />
         <div className={s.actions}>
-          <ThemeToggle />
+          <span className={s.theme}>
+            <ThemeToggle />
+          </span>
           <Link href="/signin" className={s.signin}>
             Sign in
           </Link>

@@ -1,0 +1,93 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { createDb } from '@1press/db';
+
+const sql = createDb(process.env.DATABASE_URL ?? 'postgres://postgres@127.0.0.1:54322/onepress', 2);
+test.afterAll(async () => sql.end());
+
+const serious = (r: { violations: { impact?: string | null }[] }) =>
+  r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+
+async function onePattern() {
+  const [p] = await sql<{ id: string; slug: string }[]>`
+    select id, slug from patterns where status = 'published' order by featured_at desc nulls last, slug limit 1`;
+  if (!p) throw new Error('seed has no published pattern');
+  return p;
+}
+
+const pullCount = async (id: string) =>
+  Number(
+    (
+      await sql`select count(*)::int as n from pulls where item_type = 'pattern' and item_id = ${id}`
+    )[0]!.n,
+  );
+
+test('Copy prompt writes exactly one pull and the count updates', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const p = await onePattern();
+  await page.goto(`/p/${p.slug}`, { waitUntil: 'networkidle' });
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Why it works' })).toBeVisible();
+
+  const before = await pullCount(p.id);
+  const shown = Number((await page.getByTestId('pull-count').innerText()).replace(/\D/g, ''));
+
+  await page.getByRole('radio', { name: 'Cursor' }).check();
+  const posted = page.waitForResponse((r) => r.url().endsWith('/api/pulls') && r.ok());
+  await page.getByRole('button', { name: 'Copy prompt for Cursor' }).click();
+  await posted;
+
+  await expect(page.getByText('Prompt copied').first()).toBeVisible();
+  const clip = await page.evaluate(() => navigator.clipboard.readText());
+  expect(clip).toContain(`https://1press.com/p/${p.slug}`);
+  await expect(page.getByTestId('pull-count')).toHaveText(new RegExp(`^${shown + 1} pull`));
+  expect(await pullCount(p.id)).toBe(before + 1);
+
+  const [row] = await sql`select source, client, user_id from pulls
+    where item_type = 'pattern' and item_id = ${p.id} order by id desc limit 1`;
+  expect(row).toMatchObject({ source: 'copy', client: 'cursor', user_id: null });
+
+  expect(serious(await new AxeBuilder({ page }).analyze())).toEqual([]);
+});
+
+test('pulls API rejects junk and unknown items', async ({ request }) => {
+  expect(
+    (await request.post('/api/pulls', { data: { itemType: 'pattern', itemId: 'x' } })).status(),
+  ).toBe(400);
+  expect(
+    (
+      await request.post('/api/pulls', {
+        data: { itemType: 'pattern', itemId: '00000000-0000-4000-8000-000000000000' },
+      })
+    ).status(),
+  ).toBe(404);
+  expect(
+    (
+      await request.post('/api/pulls', {
+        data: {
+          itemType: 'pattern',
+          itemId: '00000000-0000-4000-8000-000000000000',
+          source: 'mcp',
+        },
+      })
+    ).status(),
+  ).toBe(400);
+});
+
+test('screen page opens from the library and links every tag to a filtered view', async ({
+  page,
+}) => {
+  await page.goto('/library?type=pricing', { waitUntil: 'networkidle' });
+  await page.locator('main article a').first().click();
+  await expect(page).toHaveURL(/\/screens\/[0-9a-f-]{36}$/);
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  const elementLinks = page.locator('a[href^="/library?element="]');
+  expect(await elementLinks.count()).toBeGreaterThan(0);
+  await expect(page.locator('a[href^="/library?color="]').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Pricing$/ }).first()).toHaveAttribute(
+    'href',
+    '/library?type=pricing',
+  );
+  expect(serious(await new AxeBuilder({ page }).analyze())).toEqual([]);
+});
