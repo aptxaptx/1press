@@ -14,11 +14,13 @@ export async function GET(
   if (!claims || (side !== 'left' && side !== 'right'))
     return new Response('Not found', { status: 404 });
   const url = await runImage(side === 'left' ? claims.l : claims.r, claims.m);
-  const data = await readMedia(mediaUrlToRelative(url));
+  const rel = mediaUrlToRelative(url);
+  const data = await readMedia(rel);
   if (!data) return new Response('Not found', { status: 404 });
+  const type = rel?.endsWith('.png') ? 'image/png' : rel?.endsWith('.jpg') ? 'image/jpeg' : 'image/webp';
   return new Response(new Uint8Array(data), {
     headers: {
-      'content-type': 'image/webp',
+      'content-type': type,
       'cache-control': 'private, max-age=3600',
       'x-robots-tag': 'noindex',
     },
