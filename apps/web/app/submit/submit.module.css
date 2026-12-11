@@ -1,0 +1,150 @@
+.page {
+  display: grid;
+  gap: var(--space-10);
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--gutter) var(--space-20);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-5);
+}
+
+.lede {
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-8);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.label {
+  font-weight: var(--weight-strong);
+}
+
+.optional,
+.hint {
+  color: var(--muted);
+  font-weight: var(--weight-body);
+}
+
+.hint {
+  font-size: var(--text-1);
+}
+
+.textarea,
+.file {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+}
+
+.textarea:focus-visible,
+.file:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ok {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.mine {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.h2 {
+  font-size: var(--text-3);
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.url {
+  overflow-wrap: anywhere;
+  font-weight: var(--weight-strong);
+}
+
+.meta,
+.reason {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.status::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  background: var(--muted);
+  vertical-align: 1px;
+}
+
+.status[data-status='approved']::before {
+  background: var(--success);
+}
+
+.status[data-status='rejected']::before {
+  background: var(--danger);
+}
+
+.status[data-status='changes_requested']::before {
+  background: var(--warning);
+}
+
+.file::file-selector-button {
+  margin-right: var(--space-3);
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+}
+
+.file::file-selector-button:hover {
+  border-color: var(--accent);
+}

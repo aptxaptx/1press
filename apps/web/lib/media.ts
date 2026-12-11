@@ -37,3 +37,16 @@ export function mediaUrl(key: string): string {
   const base = process.env.R2_PUBLIC_URL;
   return base ? `${base.replace(/\/$/, '')}/${key}` : `/media/${key}`;
 }
+
+/**
+ * Write bytes under a storage key and return its public URL. Local disk until R2 is wired (the
+ * R2 upload replaces this body; callers keep the same contract).
+ */
+export async function writeMedia(key: string, bytes: Uint8Array): Promise<string> {
+  const file = resolveMediaPath(key.split('/'));
+  if (!file) throw new Error(`invalid media key ${key}`);
+  const { mkdir, writeFile } = await import('node:fs/promises');
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, bytes);
+  return mediaUrl(key);
+}

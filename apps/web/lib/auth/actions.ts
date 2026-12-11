@@ -34,15 +34,11 @@ export async function requestMagicLink(_prev: SignInState, form: FormData): Prom
   const email = normalizeEmail(String(form.get('email') ?? ''));
   const next = safeNext(String(form.get('next') ?? ''));
   if (!email) return { status: 'error', message: 'Enter a valid email address.' };
-  if (
-    !allow(`signin:${await clientKey()}`, 5, 10 * 60_000) ||
-    !allow(`signin:${email}`, 3, 10 * 60_000)
-  )
-    return {
-      status: 'error',
-      email,
-      message: 'Too many links requested. Try again in 10 minutes.',
-    };
+  // Per email always; per network only in production (shared offices sit behind one address).
+  const perNetwork =
+    process.env.NODE_ENV !== 'production' || allow(`signin:${await clientKey()}`, 30, 10 * 60_000);
+  if (!perNetwork || !allow(`signin:${email}`, 3, 10 * 60_000))
+    return { status: 'error', email, message: 'Too many links requested. Try again in 10 minutes.' };
 
   const confirm = new URL('/auth/confirm', await origin());
   confirm.searchParams.set('next', next);
