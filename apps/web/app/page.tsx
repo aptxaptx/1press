@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buttonClass } from '@1press/ui';
 import { HeroInstall } from '@/components/home/HeroInstall';
+import { HeroArt } from '@/components/home/HeroArt';
 import { Container } from '@/components/page/Container';
 import { Grid } from '@/components/library/Grid';
 import { homeData, type HomeData } from '@/lib/library/home';
@@ -39,20 +40,39 @@ export default async function Home() {
     <div className={s.page}>
       <section className={s.hero}>
         <div className={s.heroCopy}>
-          <h1 className={s.title}>Taste, in one press.</h1>
+          <h1 className={s.title}>
+            Taste, in one press.
+            <em className={s.titleAccent}>Real screens for whatever your AI builds.</em>
+          </h1>
           <p className={s.lede}>
             The open design reference library
-            {data && ` of ${data.totals.screens.toLocaleString('en-US')} real screens`}. Free to
-            browse, one line to put inside your AI.
+            {data && ` of ${data.totals.screens.toLocaleString('en-US')} real screens`}, free to
+            browse and one line from your AI.
           </p>
           <div className={s.ctas}>
             <Link href="/library" className={s.primary}>
-              Browse for free
+              Browse for free <span aria-hidden="true">›</span>
             </Link>
-            <Link href="/docs/mcp" className={s.secondary}>
-              View docs <span aria-hidden="true">→</span>
+            <Link href="/press" className={s.ghost}>
+              Press my app
             </Link>
           </div>
+        </div>
+        <HeroArt className={s.art} />
+      </section>
+
+      <section className={s.agents} aria-labelledby="agents">
+        <div className={s.agentsCopy}>
+          <h2 id="agents" className={s.h2Serif}>
+            Works with the AI you already use
+          </h2>
+          <p className={s.sub2}>
+            Add the 1press MCP for the live library, or the Skill for taste rules that work
+            offline. Pick your tool, copy one line.
+          </p>
+          <Link href="/docs/mcp" className={s.link}>
+            See every install <span aria-hidden="true">→</span>
+          </Link>
         </div>
         <HeroInstall />
       </section>
@@ -166,21 +186,6 @@ export default async function Home() {
         </section>
       )}
 
-      <section className={s.mcp} aria-labelledby="mcp">
-        <div>
-          <h2 id="mcp" className={s.h2}>
-            Taste inside your AI
-          </h2>
-          <p className={s.sub}>
-            Open source MCP for Claude, ChatGPT and Cursor. Your AI searches the library and builds
-            with real patterns, with credit to who made them.
-          </p>
-        </div>
-        <code className={s.code}>claude mcp add --transport http 1press https://mcp.1press.com/mcp</code>
-        <Link href="/docs/mcp" className={s.secondary}>
-          Set up the MCP <span aria-hidden="true">→</span>
-        </Link>
-      </section>
     </div>
   );
 }
