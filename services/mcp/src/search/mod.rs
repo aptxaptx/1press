@@ -634,6 +634,7 @@ struct ScreenRow {
     theme: String,
     summary: Option<String>,
     ui_elements: Vec<String>,
+    styles: Vec<String>,
     colors: Vec<String>,
     image_url: String,
     thumb_url: Option<String>,
@@ -641,13 +642,14 @@ struct ScreenRow {
     source: String,
     app_slug: String,
     app_name: String,
+    app_category: Option<String>,
     credit_name: String,
     credit_url: String,
     pattern_slug: Option<String>,
     pattern_title: Option<String>,
 }
 
-pub const SCREEN_SELECT: &str = "select s.id, s.title, s.screen_type, s.platform, s.theme, s.summary, s.ui_elements, s.colors, s.image_url, s.thumb_url, s.taste_score, s.source, a.slug as app_slug, a.name as app_name, a.credit_name, a.credit_url, pt.slug as pattern_slug, pt.title as pattern_title from public.screens s join public.apps a on a.id = s.app_id left join lateral (select slug, title from public.patterns where screen_id = s.id and status = 'published' order by featured_at desc nulls last limit 1) pt on true";
+pub const SCREEN_SELECT: &str = "select s.id, s.title, s.screen_type, s.platform, s.theme, s.summary, s.ui_elements, s.styles, s.colors, s.image_url, s.thumb_url, s.taste_score, s.source, a.slug as app_slug, a.name as app_name, a.category as app_category, a.credit_name, a.credit_url, pt.slug as pattern_slug, pt.title as pattern_title from public.screens s join public.apps a on a.id = s.app_id left join lateral (select slug, title from public.patterns where screen_id = s.id and status = 'published' order by featured_at desc nulls last limit 1) pt on true";
 
 fn screen_hit(site: &str, r: ScreenRow, score: Option<f64>) -> ScreenHit {
     let url = format!("{site}/screens/{}", r.id);
@@ -658,12 +660,14 @@ fn screen_hit(site: &str, r: ScreenRow, score: Option<f64>) -> ScreenHit {
             slug: r.app_slug.clone(),
             name: r.app_name,
             url: format!("{site}/a/{}", r.app_slug),
+            category: r.app_category,
         },
         screen_type: r.screen_type,
         platform: r.platform,
         theme: r.theme,
         summary: r.summary,
         ui_elements: r.ui_elements,
+        styles: r.styles,
         colors: r.colors,
         thumbnail_url: abs_url(site, r.thumb_url.as_deref().unwrap_or(&r.image_url)),
         image_url: abs_url(site, &r.image_url),
@@ -740,6 +744,7 @@ struct PatternRow {
     thumb_url: Option<String>,
     app_slug: String,
     app_name: String,
+    app_category: Option<String>,
     credit_name: String,
     credit_url: String,
     creator_handle: Option<String>,
@@ -805,7 +810,7 @@ async fn hydrate_patterns(
     }
     let only: Vec<Uuid> = ids.iter().map(|x| x.0).collect();
     let rows: Vec<PatternRow> = sqlx::query_as(
-        "select p.id, p.slug, p.title, p.summary, p.why, p.rubric_avg, p.featured_at is not null as featured, s.screen_type, s.platform, s.image_url, s.thumb_url, a.slug as app_slug, a.name as app_name, a.credit_name, a.credit_url, pr.handle as creator_handle, pr.name as creator_name from public.patterns p join public.screens s on s.id = p.screen_id join public.apps a on a.id = s.app_id left join public.profiles pr on pr.id = p.creator_id where p.id = any($1)",
+        "select p.id, p.slug, p.title, p.summary, p.why, p.rubric_avg, p.featured_at is not null as featured, s.screen_type, s.platform, s.image_url, s.thumb_url, a.slug as app_slug, a.name as app_name, a.category as app_category, a.credit_name, a.credit_url, pr.handle as creator_handle, pr.name as creator_name from public.patterns p join public.screens s on s.id = p.screen_id join public.apps a on a.id = s.app_id left join public.profiles pr on pr.id = p.creator_id where p.id = any($1)",
     )
     .bind(&only)
     .fetch_all(db)
@@ -834,6 +839,7 @@ async fn hydrate_patterns(
                         url: format!("{site}/a/{}", r.app_slug),
                         slug: r.app_slug,
                         name: r.app_name,
+                        category: r.app_category,
                     },
                     screen_type: r.screen_type,
                     platform: r.platform,

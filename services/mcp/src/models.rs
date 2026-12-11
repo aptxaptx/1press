@@ -37,7 +37,9 @@ impl Credit {
 pub struct AppRef {
     pub slug: String,
     pub name: String,
+    /// The app's page on 1press.
     pub url: String,
+    pub category: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema, JsonSchema, PartialEq)]
@@ -57,6 +59,7 @@ pub struct ScreenHit {
     pub theme: String,
     pub summary: Option<String>,
     pub ui_elements: Vec<String>,
+    pub styles: Vec<String>,
     pub colors: Vec<String>,
     pub thumbnail_url: String,
     pub image_url: String,
