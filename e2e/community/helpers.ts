@@ -31,6 +31,11 @@ export async function expectNoSeriousA11y(page: Page) {
   ).toEqual([]);
 }
 
+/** Remove every account the e2e run created. Call from test.afterAll in specs that use freshMember. */
+export async function cleanupMembers() {
+  await sql`delete from auth.users where email like '%@e2e.1press.dev'`;
+}
+
 /** Create a fresh member for one test run and return its handle. */
 export async function freshMember(prefix = 'e2e'): Promise<string> {
   const handle =

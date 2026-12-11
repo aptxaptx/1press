@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { badgesFor, BADGE_LABELS, profileHref } from '@1press/community';
+import { badgesFor, BADGE_LABELS, countLabel, profileHref } from '@1press/community';
 import { Avatar } from '@/components/community/Avatar';
 import { Empty } from '@/components/community/Empty';
 import k from '@/components/community/kit.module.css';

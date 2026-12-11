@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { hashInviteCode } from '../../packages/community/src/invites';
-import { expectNoSeriousA11y, freshMember, signInAs, sql } from './helpers';
+import { cleanupMembers, expectNoSeriousA11y, freshMember, signInAs, sql } from './helpers';
+
+test.afterAll(cleanupMembers);
 
 test('directory lists seed creators', async ({ page }) => {
   await page.goto('/creators');
