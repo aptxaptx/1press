@@ -1,0 +1,17 @@
+{
+  "name": "@1press/timemachine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "tsx record.ts",
+    "lint": "eslint --no-error-on-unmatched-pattern *.ts test",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.10.2",
+    "sharp": "^0.35.6"
+  }
+}
