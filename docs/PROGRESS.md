@@ -12,8 +12,9 @@ Public open-source surface focuses on Skill + MCP + CLI for users (see README). 
 2. Blocked, needs a human:
    - P1-36 Deploy: no VERCEL_TOKEN or FLY_API_TOKEN. With tokens: `bash scripts/deploy.sh`. Without: `ONEPRESS_TUNNEL=1 bash scripts/deploy.sh` on a build VM only (it publishes the local server).
 2.0 Lanes DONE on main: press, tools, community, mcp (P7-10 gate 3/3), sources, design (43b Apple tokens). OSS Skill/MCP/CLI docs are user-facing only.
-3. **Only engine remains** before Finish: P4-12 scale crawl is running on this VM (`tmux 1press-scale`, `logs/scale-p4.log`, DB `onepress_engine` on `:54322`). When `pnpm explorer:report` is clean → P4-13 gate → `docs/lanes/engine.DONE` → F-01 / F-02. Skill EVAL prompts are frozen in `docs/skill/EVAL.md` (scores still empty).
-4. Environment: web `:3000` (LIVE_URL), Postgres `127.0.0.1:54322`, MCP e2e used `:3012` + web `:3002`.
+3. **Only engine remains** before Finish: P4-12 scale crawl running (`tmux 1press-scale`, `logs/scale-p4.log`, `onepress_engine` on `:54322`, concurrency 5 / pages 14). When `explorer:report` is clean → P4-13 → `engine.DONE` → F-01 / F-02.
+3a. **skill.DONE** on main: EVAL table scored (1press 1.8 vs baseline 0.5); see `docs/skill/EVAL.md` and `docs/lanes/skill.DONE`.
+4. Environment: web `:3000` (LIVE_URL), MCP `:8787`, Postgres `127.0.0.1:54322`, frame loop `tmux 1press-frames`.
 
 ## Phase 1. Wedge
 

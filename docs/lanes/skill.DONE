@@ -1,0 +1,17 @@
+# skill lane DONE
+
+Finished on main 2026-12-11 (America/Toronto).
+
+## Shipped
+
+- Portable Agent Skill at `skills/1press` (+ evals README)
+- Claude plugin marketplace entry `plugins/1press` with `.mcp.json`
+- User docs: `/docs/skills`, `/docs/mcp`, `/docs/cli`, `/docs/api`, `CONTRIBUTING.md`
+- Install helper `@1press/install` and `public/skills/1press.zip`
+- **Eval:** `docs/skill/EVAL.md` scored — 1press avg 1.8 vs library-less baseline 0.5; winner call written
+
+## Notes
+
+- Directory submissions stay human-only (section 39).
+- Prompt 4 (taste check) under-fires on contrast; logged in IMPROVEMENTS, not blocking DONE.
+- Public OSS surface stays Skill/MCP/CLI; no backend layout in user docs.

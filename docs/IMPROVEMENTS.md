@@ -2,7 +2,7 @@
 
 Issues logged after 3 failed attempts, and review findings not fixed in their phase. Newest at the top.
 
-None yet.
+- [skill/EVAL #4] `/v1/check` basic rules scored a low-contrast `#999` on `#eee` 11px button **100/100 with 0 marks**. Credit and fix prompt still return, but roast/contrast/type rules need to fire on tiny type and weak contrast before claiming parity with a senior taste pass.
 - [mcp] OAuth: support Client ID Metadata Documents (URL-form client_id, MCP spec 2025-11-25) next to dynamic registration; prune expired oauth_tokens rows nightly; a "connected apps" list on /me/settings to revoke clients.
 - [mcp] Rate limits are per Fly machine (in-memory governor). Move to a shared Upstash limiter if abuse shows up.
 
