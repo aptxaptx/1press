@@ -102,7 +102,7 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P5-06 Canonicals, noindex and robots
 - [x] P5-07 Internal linking and breadcrumbs
 - [x] P5-08 Curator intro slots
-- [ ] P5-09 Revalidation on data change
+- [x] P5-09 Revalidation on data change
 - [ ] P5-10 Phase 5 gate
 
 ## Phase 6. Creators

@@ -3,6 +3,7 @@ import { queue, type Handler } from '../queue';
 import { dueApps, recrawlApp } from '../recrawl/recrawl';
 import { SEED_APPS } from '../seed/apps';
 import { exploreApp, type ExploreApp } from './explore';
+import { notifyRevalidate } from '@1press/db/revalidate';
 
 /**
  * Job handler registry: kind -> handler. Only kinds listed here are claimed by `pnpm worker`.
@@ -100,6 +101,8 @@ export function makeHandlers(sql: () => Sql = db) {
     if (p.candidateId)
       await sql()`update public.explorer_candidates set status = 'captured', app_id = ${r.appId}, updated_at = now()
         where id = ${p.candidateId}`;
+    // Rebuild the app's pages, hubs and sitemaps now instead of at the next hourly revalidation.
+    await notifyRevalidate({ apps: [p.app.slug] });
     return {
       costCents: r.costCents,
       result: {
@@ -118,6 +121,7 @@ export function makeHandlers(sql: () => Sql = db) {
     const app = await exploreAppFor(sql(), job.payload.slug);
     if (!app) return { result: { skipped: 'app not found' } };
     const r = await recrawlApp(sql(), app);
+    await notifyRevalidate({ apps: [app.slug] });
     return {
       costCents: r.explore.costCents,
       result: {

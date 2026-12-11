@@ -44,3 +44,8 @@ Founder to-dos (human-only, section 39):
   - Enable the Google and GitHub providers with their client ids.
 - Without Supabase keys, development uses the magic link mock: the link appears on /signin and in the server log. `ONEPRESS_ALLOW_MOCK_AUTH=1` allows it on a private staging build only, never on a public one.
 - `API_KEY_PEPPER` must be the same value on the web and the Rust service.
+
+## Revalidation (main, P5-09)
+
+- `REVALIDATE_SECRET` (random, 32+ characters) on the web app and the workers, same value.
+- `REVALIDATE_URL` on the workers: `https://<site>/api/revalidate`. Without both, pages still refresh on their hourly revalidation.

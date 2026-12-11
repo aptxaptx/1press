@@ -19,6 +19,11 @@ type Props = { params: Promise<{ slug: string }> };
 
 export const revalidate = 3600;
 
+/** Rendered on first request, then served statically until revalidated (section 31). */
+export async function generateStaticParams() {
+  return [];
+}
+
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 
 function describe(app: AppInfo, flows: number): string {
