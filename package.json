@@ -1,0 +1,30 @@
+{
+  "name": "1press",
+  "private": true,
+  "packageManager": "pnpm@9.15.9",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint && bash scripts/no-tailwind.sh",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "check": "bash scripts/check.sh",
+    "db:dev": "pnpm --filter @1press/db dev",
+    "db:reset": "pnpm --filter @1press/db reset",
+    "seed": "pnpm --filter @1press/workers seed",
+    "timemachine:record": "tsx scripts/timemachine/record.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.2",
+    "vitest": "^2.1.8"
+  }
+}

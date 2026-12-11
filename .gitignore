@@ -3,3 +3,12 @@ logs/
 node_modules/
 target/
 .next/
+.cache/
+.bin/
+storage/
+.turbo/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.pglite/

@@ -1,0 +1,14 @@
+{
+  "name": "@1press/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "e2e": "playwright test", "lint": "eslint tests", "typecheck": "tsc --noEmit" },
+  "devDependencies": {
+    "@1press/db": "workspace:*",
+    "@playwright/test": "^1.66.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/node": "^22.10.2"
+  }
+}

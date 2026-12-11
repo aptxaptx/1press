@@ -61,3 +61,13 @@ State at planning time: every key in .env is empty; Docker, the Supabase CLI, fl
 **D-25 Hub intros are human-written.** Hubs render without an intro block until a curator writes one; no generated filler (section 25).
 
 **D-26 Support contact.** /about uses `hello@1press.com` as the support address placeholder until the founder sets a real one (listed in SETUP.md).
+
+## Build session 1 (2026-12-11)
+
+**D-27 Local Postgres 18 replaces PGlite (supersedes D-04).** Homebrew Postgres 18 is on the machine. pgvector 0.8.1 is built from source into `./.bin/pgext` and loaded through Postgres 18's `extension_control_path` and `dynamic_library_path`, so nothing is written outside the project. `scripts/pg.sh start` runs a cluster in `.cache/pg` on port 54322 (the Supabase local default). The same `auth` shim (packages/db/local/supabase_shim.sql) gives `anon`, `authenticated`, `service_role` roles and `auth.uid()`, `auth.role()`, `auth.jwt()`. RLS tests use `SET LOCAL ROLE` plus `request.jwt.claims`, exactly like PostgREST.
+
+**D-28 Each DB test file gets its own fresh database** (`onepress_test_<pid>_<rand>`), migrated and dropped afterwards, so tests never touch dev data.
+
+**D-29 pnpm installed into `./.bin/pnpm`** (supersedes D-02's `npx pnpm@9`), npm and pnpm caches in `./.cache`. Scripts prepend `./.bin/pnpm/bin` to PATH.
+
+**D-30 Aggregate views (item_stats, creator_stats) run with owner rights** so pull counts are public while raw pull rows stay private to admins and the credited creator.

@@ -1,0 +1,11 @@
+node_modules
+.next
+.cache
+.bin
+target
+storage
+timemachine
+logs
+pnpm-lock.yaml
+*.md
+CLAUDE.md
