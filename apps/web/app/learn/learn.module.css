@@ -476,12 +476,23 @@
   font-size: var(--text-1);
 }
 
-.exampleDo .exampleLabel {
-  color: var(--success);
+.exampleLabel::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  vertical-align: 1px;
 }
 
-.exampleDont .exampleLabel {
-  color: var(--danger);
+/* The label text stays ink for contrast; the dot and the top border carry the color. */
+.exampleDo .exampleLabel::before {
+  background: var(--success);
+}
+
+.exampleDont .exampleLabel::before {
+  background: var(--danger);
 }
 
 .exampleCaption {

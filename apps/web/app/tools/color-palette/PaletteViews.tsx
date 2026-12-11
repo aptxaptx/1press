@@ -12,7 +12,10 @@ const INK = '#1c1b3a';
 
 /** White or ink, whichever reads better on the swatch. */
 export function labelColor(bg: string): string {
-  return contrastRatio(WHITE, bg) >= contrastRatio(INK, bg) ? WHITE : INK;
+  const best = contrastRatio(WHITE, bg) >= contrastRatio(INK, bg) ? WHITE : INK;
+  if (contrastRatio(best, bg) >= 4.5) return best;
+  // Mid tones: pure black or white always reaches at least 4.58:1.
+  return contrastRatio(WHITE, bg) >= contrastRatio('#000000', bg) ? WHITE : '#000000';
 }
 
 const RAMP_NAMES: { key: keyof ColorTokens['ramps']; label: string }[] = [

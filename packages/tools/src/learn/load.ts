@@ -18,7 +18,7 @@ export function defaultLessonsDir(start: string = process.cwd()): string {
   let dir = start;
   for (;;) {
     for (const candidate of [join(dir, 'packages', 'tools', 'content', 'lessons'), join(dir, 'content', 'lessons')]) {
-      if (existsSync(candidate) && existsSync(join(candidate, 'foundations'))) return candidate;
+      if (existsSync(/*turbopackIgnore: true*/ candidate) && existsSync(/*turbopackIgnore: true*/ join(candidate, 'foundations'))) return candidate;
     }
     const parent = dirname(dir);
     if (parent === dir) break;
@@ -29,9 +29,9 @@ export function defaultLessonsDir(start: string = process.cwd()): string {
 
 function walk(dir: string): string[] {
   const out: string[] = [];
-  for (const name of readdirSync(dir).sort()) {
+  for (const name of readdirSync(/*turbopackIgnore: true*/ dir).sort()) {
     const full = join(dir, name);
-    if (statSync(full).isDirectory()) out.push(...walk(full));
+    if (statSync(/*turbopackIgnore: true*/ full).isDirectory()) out.push(...walk(full));
     else if (name.endsWith('.md')) out.push(full);
   }
   return out;
@@ -39,7 +39,7 @@ function walk(dir: string): string[] {
 
 /** Read and parse every lesson under `dir` (one folder per track), sorted by track and position. */
 export function loadLessons(dir: string = defaultLessonsDir()): Lesson[] {
-  return sortLessons(walk(dir).map((path) => parseLesson(readFileSync(path, 'utf8'), path)));
+  return sortLessons(walk(dir).map((path) => parseLesson(readFileSync(/*turbopackIgnore: true*/ path, 'utf8'), path)));
 }
 
 /** Load one lesson by key ("track/slug"), or undefined. */

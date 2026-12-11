@@ -108,3 +108,14 @@ State at planning time: every key in .env is empty; Docker, the Supabase CLI, fl
 **D-tools-04 Icon sets are prebuilt JSON catalogues.** Lucide (ISC), Phosphor regular (MIT) and Heroicons outline (MIT) are converted at build time into packages/tools/data/icons-<set>.json and fetched only by the icon picker page, so no other page ships icon data.
 
 **D-tools-05 The pasted-code checker reads source, not a render.** /check scores pasted CSS, HTML, JSX/TSX (Tailwind classes included) from the text itself; URL checks reuse the main lane's page rules (P1-12) through the worker capture once available, and fall back to fetching the HTML and scoring it as code. Pasted code is only held in memory for the request and stored only when the user shares the result.
+
+
+**D-tools-06 Screenshot to tokens stays in the browser.** Quantization runs on a canvas and the page promises the image never leaves the browser. Claude vision (type and spacing guesses) is a follow-up behind ANTHROPIC_API_KEY with an explicit "analyze with AI" opt-in, logged in docs/lanes/tools.md.
+
+**D-tools-07 /tools/taste-dna is a doorway, not a second DNA engine.** It normalizes a domain and opens /dna/<domain>, which the press lane owns.
+
+**D-tools-08 Shared checks store a hash, never the code.** Share re-scores on the server (so scores cannot be forged), stores score, marks, roast and the SHA-256 of the input in public.checks with public=true, and /check/[id] is noindex. Existing RLS allows anonymous inserts. A per-process rate limit (20 URL checks, 30 shares per 10 minutes per hashed IP) stands in until main ships the shared limiter.
+
+**D-tools-09 Learn progress syncs through tool_saves.** Signed-out progress lives in localStorage; when signed in it merges into one tool_saves row (tool = 'learn-progress'), because lesson_progress references a lessons table that stays empty while lessons are Markdown files. Drills use 12 built-in pairs drawn as data until curated library pairs exist.
+
+**D-tools-10 Unknown /check/[id] is a soft 404.** The shared root loading.tsx streams responses, so notFound() renders the not-found UI with status 200; the page is noindex. Tests assert the not-found UI, not the status.
