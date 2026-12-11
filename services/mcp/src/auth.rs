@@ -79,15 +79,17 @@ fn bearer(headers: &HeaderMap) -> Option<String> {
         .map(|s| s.trim().to_string())
 }
 
-/// Client IP as seen behind Fly or another proxy.
-pub fn client_ip(headers: &HeaderMap, peer: Option<std::net::IpAddr>) -> Option<String> {
-    for h in ["fly-client-ip", "cf-connecting-ip", "x-real-ip"] {
-        if let Some(v) = headers.get(h).and_then(|v| v.to_str().ok()) {
-            return Some(v.trim().to_string());
-        }
-    }
-    if let Some(v) = headers.get("x-forwarded-for").and_then(|v| v.to_str().ok())
+/// Client IP. Only the one header our own proxy sets is trusted (TRUSTED_IP_HEADER, Fly-Client-IP
+/// on Fly); anything else a caller sends, like X-Forwarded-For, could be forged to dodge limits.
+pub fn client_ip(
+    headers: &HeaderMap,
+    peer: Option<std::net::IpAddr>,
+    trusted: Option<&str>,
+) -> Option<String> {
+    if let Some(h) = trusted
+        && let Some(v) = headers.get(h).and_then(|v| v.to_str().ok())
         && let Some(first) = v.split(',').next()
+        && !first.trim().is_empty()
     {
         return Some(first.trim().to_string());
     }
@@ -112,7 +114,7 @@ pub async fn resolve(
         .and_then(|v| v.to_str().ok())
         .unwrap_or("");
     let client = client_hint.and_then(client_id).or_else(|| client_id(ua));
-    let ip = client_ip(headers, peer);
+    let ip = client_ip(headers, peer, state.config.trusted_ip_header.as_deref());
     let mut caller = Caller {
         client,
         visitor_hash: ip
@@ -196,12 +198,21 @@ mod tests {
     }
 
     #[test]
-    fn client_ip_prefers_fly_header() {
+    fn client_ip_trusts_only_the_proxy_header() {
+        let peer: std::net::IpAddr = "10.0.0.9".parse().unwrap();
         let mut h = HeaderMap::new();
         h.insert("x-forwarded-for", "1.1.1.1, 2.2.2.2".parse().unwrap());
-        assert_eq!(client_ip(&h, None).as_deref(), Some("1.1.1.1"));
+        assert_eq!(client_ip(&h, Some(peer), None).as_deref(), Some("10.0.0.9"));
+        assert_eq!(
+            client_ip(&h, Some(peer), Some("fly-client-ip")).as_deref(),
+            Some("10.0.0.9")
+        );
         h.insert("fly-client-ip", "3.3.3.3".parse().unwrap());
-        assert_eq!(client_ip(&h, None).as_deref(), Some("3.3.3.3"));
+        assert_eq!(
+            client_ip(&h, Some(peer), Some("fly-client-ip")).as_deref(),
+            Some("3.3.3.3")
+        );
+        assert_eq!(client_ip(&h, Some(peer), None).as_deref(), Some("10.0.0.9"));
     }
 
     #[test]

@@ -19,10 +19,11 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    auth,
+    auth, check,
     error::AppError,
     export::Format,
     models::{PatternHit, ScreenHit},
+    press,
     repo::{self, Caller},
     search::{self, Filters, SearchRequest},
     state::AppState,
@@ -86,6 +87,36 @@ pub struct GetMySystemArgs {
     /// Export format: css (default), json, tailwind, shadcn, react-native, figma, claude-md or cursorrules.
     #[serde(default)]
     pub format: Option<Format>,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct PressArgs {
+    /// Public link to the page to press, e.g. https://example.com/pricing.
+    pub url: String,
+    /// Taste to reprint in: linear, stripe, things, arc, surprise (default), or a design system slug from search_systems.
+    #[serde(default)]
+    pub taste: Option<String>,
+    /// Set to true only after the user agreed to the press described by the first call.
+    #[serde(default)]
+    pub confirm: bool,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct GetPressArgs {
+    /// Press id returned by press.
+    pub id: String,
+}
+
+#[derive(Debug, Deserialize, JsonSchema)]
+pub struct CheckTasteArgs {
+    /// UI code to check: HTML, CSS, JSX, TSX or Tailwind classes. Not stored.
+    pub code: String,
+    /// Optional file name, helps detect the language (e.g. Pricing.tsx).
+    #[serde(default)]
+    pub filename: Option<String>,
+    /// Also return roast mode: the same findings as an honest, funny roast.
+    #[serde(default)]
+    pub roast: bool,
 }
 
 #[derive(Clone)]
@@ -165,7 +196,7 @@ impl OnePressMcp {
     pub fn new(state: AppState) -> Self {
         Self {
             state,
-            tool_router: Self::tool_router(),
+            tool_router: Self::tool_router() + Self::press_router(),
         }
     }
 
@@ -536,6 +567,239 @@ impl OnePressMcp {
             Err(e) => tool_error(e),
         }
     }
+}
+
+#[tool_router(router = press_router)]
+impl OnePressMcp {
+    /// Press my app: score a live page and reprint it in a chosen taste.
+    #[tool(
+        name = "press",
+        description = "Press my app: capture a public web page, score it on the 1press taste standard, and reprint it in a chosen taste (linear, stripe, things, arc, surprise, or a design system slug). Returns the score, top 5 marks with fixes, the taste's tokens and one prompt that makes the real app match, plus a shareable result page. This creates a public result and uses one of the caller's free daily presses, so call it first without confirm, show the user what will happen, and call again with confirm: true only after they agree.",
+        annotations(
+            title = "Press my app",
+            read_only_hint = false,
+            destructive_hint = false,
+            idempotent_hint = false,
+            open_world_hint = true
+        )
+    )]
+    async fn press(
+        &self,
+        Parameters(args): Parameters<PressArgs>,
+        ctx: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, ErrorData> {
+        let caller = match self.caller(&ctx).await {
+            Ok(c) => c,
+            Err(e) => return tool_error(e),
+        };
+        let st = &self.state;
+        let prepared = async {
+            let url = press::check_url(&args.url)?;
+            let taste = press::resolve_taste(&st.db, args.taste.as_deref()).await?;
+            let usage = press::usage(&st.db, &caller).await?;
+            Ok::<_, AppError>((url, taste, usage))
+        };
+        let (url, taste, (used, limit)) = match prepared.await {
+            Ok(x) => x,
+            Err(e) => return tool_error(e),
+        };
+        if !args.confirm {
+            let left = (limit - used).max(0);
+            let text = format!(
+                "Ready to press {url} in the {taste} taste. 1press will open the page in a sandboxed browser, score it, reprint it and publish the result at a public link on {site}. It uses 1 of {left} free presses left today (cached presses are free). Ask the user to confirm, then call press again with confirm: true.",
+                taste = taste.trim_start_matches("system:"),
+                site = st.config.site_url
+            );
+            return ok_result(
+                text,
+                &serde_json::json!({ "needs_confirmation": true, "url": url, "taste": taste, "remaining_today": left }),
+            );
+        }
+        let started = match press::start(&st.db, &caller, &url, &taste).await {
+            Ok(s) => s,
+            Err(e) => return tool_error(e),
+        };
+        let wait = if started.cached {
+            std::time::Duration::ZERO
+        } else {
+            st.config.press_wait
+        };
+        let r = match press::wait(&st.db, &st.config.site_url, started.id, &caller, wait).await {
+            Ok(r) => r,
+            Err(e) => return tool_error(e),
+        };
+        if r.done {
+            st.pulls.log(caller.pull("press", r.id, None, None, "mcp"));
+        }
+        press_reply(&r, Some(started.remaining))
+    }
+
+    /// Check on a press that was still running.
+    #[tool(
+        name = "get_press",
+        description = "Get a press result by id: status, score, marks with fixes, tokens and the prompt. Use it when press returned before the reprint was ready.",
+        annotations(
+            title = "Get press result",
+            read_only_hint = true,
+            open_world_hint = false
+        )
+    )]
+    async fn get_press(
+        &self,
+        Parameters(args): Parameters<GetPressArgs>,
+        ctx: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, ErrorData> {
+        let caller = match self.caller(&ctx).await {
+            Ok(c) => c,
+            Err(e) => return tool_error(e),
+        };
+        match press::get(
+            &self.state.db,
+            &self.state.config.site_url,
+            &args.id,
+            &caller,
+        )
+        .await
+        {
+            Ok(r) => press_reply(&r, None),
+            Err(e) => tool_error(e),
+        }
+    }
+
+    /// Taste checker for code.
+    #[tool(
+        name = "check_taste",
+        description = "Check UI code (HTML, CSS, JSX, TSX, Tailwind) against the 1press taste standard: type scale, weights, color count, AI-default look, emoji icons, spacing grid, hype copy, contrast, focus and more. Returns a score, marks by severity with fixes and /learn links, and a fix prompt. Optional roast mode. The code is not stored.",
+        annotations(title = "Check taste", read_only_hint = true, open_world_hint = false)
+    )]
+    async fn check_taste(
+        &self,
+        Parameters(args): Parameters<CheckTasteArgs>,
+        ctx: RequestContext<RoleServer>,
+    ) -> Result<CallToolResult, ErrorData> {
+        if let Err(e) = self.caller(&ctx).await {
+            return tool_error(e);
+        }
+        let r = match check::check(
+            &self.state,
+            &args.code,
+            args.filename.as_deref(),
+            args.roast,
+        )
+        .await
+        {
+            Ok(r) => r,
+            Err(e) => return tool_error(e),
+        };
+        let marks = r
+            .marks
+            .iter()
+            .map(|m| {
+                format!(
+                    "- [{}] {}: {} Fix: {}",
+                    m["severity"].as_str().unwrap_or(""),
+                    m["title"].as_str().unwrap_or(""),
+                    m["detail"].as_str().unwrap_or(""),
+                    m["fix"].as_str().unwrap_or("")
+                )
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        let roast = r
+            .roast
+            .as_ref()
+            .map(|v| {
+                let lines = v["lines"]
+                    .as_array()
+                    .map(|a| {
+                        a.iter()
+                            .filter_map(|l| l.as_str())
+                            .collect::<Vec<_>>()
+                            .join("\n")
+                    })
+                    .unwrap_or_default();
+                format!(
+                    "\n\n## Roast\n{}\n{}",
+                    v["headline"].as_str().unwrap_or(""),
+                    lines
+                )
+            })
+            .unwrap_or_default();
+        let text = format!(
+            "Taste score: {}/100\n\n## Marks\n{}{}\n\n## Fix prompt\n{}\n\n{}",
+            r.score,
+            if marks.is_empty() {
+                "None.".into()
+            } else {
+                marks
+            },
+            roast,
+            r.prompt,
+            r.credit
+        );
+        ok_result(text, &r)
+    }
+}
+
+fn press_reply(
+    r: &press::PressResult,
+    remaining: Option<i64>,
+) -> Result<CallToolResult, ErrorData> {
+    let left = remaining
+        .map(|n| format!(" ({n} free presses left today)"))
+        .unwrap_or_default();
+    if r.status == "failed" {
+        return Ok(CallToolResult::error(vec![ContentBlock::text(format!(
+            "The press failed: {}. Result page: {}",
+            r.error
+                .as_deref()
+                .unwrap_or("the page could not be captured"),
+            r.result_url
+        ))]));
+    }
+    if !r.done {
+        return ok_result(
+            format!(
+                "Still pressing (status: {}). Call get_press with id {} in a few seconds, or open {}{left}",
+                r.status, r.id, r.result_url
+            ),
+            r,
+        );
+    }
+    let marks = r
+        .marks
+        .as_array()
+        .map(|a| {
+            a.iter()
+                .take(5)
+                .map(|m| {
+                    format!(
+                        "- [{}] {}: {}",
+                        m["severity"].as_str().unwrap_or(""),
+                        m["title"].as_str().unwrap_or(""),
+                        m["fix"].as_str().unwrap_or("")
+                    )
+                })
+                .collect::<Vec<_>>()
+                .join("\n")
+        })
+        .unwrap_or_default();
+    let text = format!(
+        "Pressed {} in the {} taste{left}.\n\nTaste score: {}/100\n\n## Top marks\n{}\n\n## Prompt to make the real app match\n{}\n\n## Tokens\n```json\n{}\n```\n\nBefore and after: {}\n{}",
+        r.url.as_deref().unwrap_or("the page"),
+        r.taste.trim_start_matches("system:"),
+        r.score.map(|s| s.to_string()).unwrap_or_else(|| "-".into()),
+        if marks.is_empty() {
+            "None.".into()
+        } else {
+            marks
+        },
+        r.prompt.as_deref().unwrap_or(""),
+        serde_json::to_string_pretty(&r.tokens).unwrap_or_default(),
+        r.result_url,
+        r.note
+    );
+    ok_result(text, r)
 }
 
 #[tool_handler(router = self.tool_router)]

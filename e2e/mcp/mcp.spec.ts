@@ -27,7 +27,7 @@ test('lists tools, searches patterns, gets one and logs an mcp pull', async ({ b
   ]) {
     expect(names).toContain(n);
   }
-  for (const t of tools) expect(t.annotations?.readOnlyHint, t.name).toBe(true);
+  for (const t of tools) expect(t.annotations?.readOnlyHint, t.name).toBe(t.name !== 'press');
 
   const search = await client.callTool({
     name: 'search_patterns',
@@ -49,6 +49,21 @@ test('lists tools, searches patterns, gets one and logs an mcp pull', async ({ b
     arguments: { id: 'linear-inspired', format: 'claude-md' },
   });
   expect(textOf(sys)).toContain('1press');
+
+  const check = await client.callTool({
+    name: 'check_taste',
+    arguments: { code: '<h1 style="outline:none">🚀 Go</h1>' },
+  });
+  expect(check.isError).toBeFalsy();
+  expect(textOf(check)).toContain('Taste score:');
+
+  const pressPreview = await client.callTool({
+    name: 'press',
+    arguments: { url: 'https://example.com', taste: 'linear' },
+  });
+  expect(
+    (pressPreview.structuredContent as { needs_confirmation: boolean }).needs_confirmation,
+  ).toBe(true);
   await client.close();
 
   const admin =
