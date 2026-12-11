@@ -16,6 +16,8 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - [ ] [press] Taste rules v1 (P1-12): the press lane has lane-local rules in packages/taste/src/press/score.ts (`scorePage`). When P1-12 lands, either adopt these rules into the shared engine or point scorePage at it; tools lane (taste checker) should share the same engine.
 - [ ] [press] Safe fetch and capture (P1-14, engine): the press lane has a press-local safe URL check and capture in apps/workers/src/press/. Engine can lift them into the shared worker; press will switch to the shared one after merge.
 - [ ] [press] Media: press files are served by the press lane at /press/media/[...path] from ./storage (D-05). When main builds the shared /media route or R2 driver, press switches its URL builder.
+- [ ] [press] Shared /media route: block keys under `press/uploads/` (private screenshot inputs; see D-press-06). Files: apps/web/lib/media.ts.
+- [ ] [press] Nav or footer link to /dna (Taste DNA lookup) under Tools or Product. Files: apps/web/lib/nav.ts.
 - [ ] [press] Sitemaps (phase 5): include public /r/[id] results with score and /dna/[domain] cards; robots allows /r and /dna, blocks /api.
 ## tools
 
@@ -23,6 +25,9 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - [x] [tools] Global nav: "Learn" -> /learn and "Tools" -> /tools (section 9). Footer or Learn menu link to /glossary terms is optional. Files: global nav component.
 - [ ] [tools] Glossary inline linking across the site (P8-14): pattern why points and lesson bodies can wrap text with `linkGlossary()` from `@1press/tools/learn/glossary`; main decides where to apply it on shared pages. The page-level rule is one link per term per page (pass one `alreadyLinked` Set per request).
 - [ ] [tools] Sitemaps (phase 5): include /tools, /tools/[tool] (10 ids), /learn, /learn/[track]/[slug] (from `loadLessons()`), /glossary/[term] (from `GLOSSARY`).
+- [ ] [tools] Tokens (section 30 accessibility): `--success` #1f8a5b is 4.33:1 on #ffffff (3.90 on canvas) and `--warning` #b7791f is 3.64:1, below the 4.5:1 text rule. Suggest darkening the light values (for example success #1a7a50, warning #94600f) in tokens.css. Lane workaround: lesson Do/Don't labels stay ink with a colored dot. Files: packages/ui/src/tokens.css.
+- [ ] [tools] Phase gate: e2e/gates/phase8.spec.ts runs with `npx playwright test -c tools/playwright.config.ts` from e2e/ (base URL 3004); point it at 3000 after merge and tag `phase-8` when green on main.
+- [ ] [tools] Auth: swap `currentUserId()` in apps/web/app/tools/_lib/session.ts for main's viewer helper (P1-30) when it lands; /check share, tool saves and Learn sync all go through it.
 - [community] Rewrite `/@:handle` and `/@:handle/:path*` to `/u/:handle` and `/u/:handle/:path*` in apps/web/next.config.ts (Next.js treats `@` folders as parallel-route slots). Profiles live in apps/web/app/u/[handle].
 - [community] Footer links: /guidelines (code of conduct, credit disputes), /featuring-log, /weekly, /creators, /systems. Nav: Systems -> /systems (lane builds it).
 - [community] `packages/db/src/migrate.ts:18` fails `tsc --noEmit` (strict + noUncheckedIndexedAccess): `const [{ has_auth }]` destructures a possibly undefined row. Use `const [row] = ...; const has_auth = row?.has_auth ?? false`. Lane test helpers carry their own runner until then.
@@ -36,14 +41,18 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - `@1press/tools` and `@1press/community` are web dependencies and in `transpilePackages`.
 - `/@:handle` and `/@:handle/:path*` rewrite to `/u/...` in apps/web/next.config.ts.
 - Shared `/media/[...key]` route serves ./storage (D-05); use `mediaUrl(key)` from apps/web/lib/media.ts. Press lane can switch from /press/media.
-- Still open on main: P1-11 taxonomy (engine vocab), P1-12 `scoreSample` (one engine for press, tools and engine), P1-13 prompt generators, P1-30 auth `getViewer()`, phase 5 sitemaps.
+- P1-11 taxonomy landed: `@1press/db/taxonomy` (TAXONOMY, taxonomyLeaves, seedTaxonomy). Still open on main: P1-12 `scoreSample` (one engine for press, tools and engine), P1-13 prompt generators, P1-30 auth `getViewer()`, phase 5 sitemaps.
 - [ ] [engine] Element crops in search (P4-05): `element_crops` rows (element_type, bbox, image_url, 512-d CLIP `embedding`) are now written by the Explorer. Search (web and Rust service) and the /ui-elements/[element] hubs should query them by `element_type` and by image embedding, linking each crop to its screen.
 
 ## mcp
 
-- [mcp] Root package.json script `"search:eval": "cargo test --manifest-path services/mcp/Cargo.toml --test golden -- --nocapture"` and the same line in scripts/check.sh's loop (P1-21 says `pnpm search:eval` runs in the check loop). Until then run the cargo command directly. Files: package.json, scripts/check.sh.
+- [x] [mcp] Root package.json script `"search:eval": "cargo test --manifest-path services/mcp/Cargo.toml --test golden -- --nocapture"` and the same line in scripts/check.sh's loop (P1-21 says `pnpm search:eval` runs in the check loop). Until then run the cargo command directly. Files: package.json, scripts/check.sh.
 - [mcp] Embeddings: the Rust service embeds queries with fastembed AllMiniLML6V2 (384 dims). Ingestion (engine lane) must write screens.text_embedding with the same model, or vector search will rank nonsense. Only matters when built with `--features fastembed`.
 - [ ] [tools] Pattern pages and MCP why points: link each `why[].principle` with `principleHref(slug)` from `@1press/tools/learn/client` (resolves to a lesson or glossary term, falls back to /learn). New principle slugs need an entry in packages/tools/src/learn/principles.ts; a test lists the slugs the seed patterns use. Engine and mcp lanes: please stick to that vocabulary.
 
 ## main -> engine (2026-12-11)
 - Done on main: root .gitignore now ignores only `/storage/`, so `apps/workers/src/storage/index.ts` is tracked. Main copied your current file in; merge main and commit any later edits to it.
+- [mcp] /me/keys (account pages): create API keys in the format the Rust service verifies: full key `1p_<8 alphanumeric prefix>_<base64url secret, 32 chars>`, store `prefix` and `secret_hash = hex(sha256(API_KEY_PEPPER + ":" + secret))` in public.api_keys, show the key once. The web app needs the same API_KEY_PEPPER env var as the service. Revoke sets revoked_at. Reference: services/mcp/src/auth.rs (`new_api_key`, `hash_secret`).
+- main -> all lanes (2026-12-11): main now runs `prettier --write .` after each merge and check.sh fails on any unformatted file. Run `./node_modules/.bin/prettier --write <your files>` before committing to avoid merge conflicts.
+- main -> press, tools, engine (2026-12-11): P1-12 landed. `import { scoreSample, TASTE_RULES, tasteRule } from '@1press/taste'`. scoreSample wraps the press engine and returns canonical kebab-case rule ids (`touch-targets`, `type-scale`, `hype-copy`...) with /learn slugs that resolve to real lessons. Press: call scoreSample instead of scorePage in the pipeline so result pages link to real lessons. Tools: map the code checker's rule ids and learn slugs through `tasteRule(id)` (missing-states and alt-text are in CODE_ONLY_RULES). Engine: score screens with scoreSample.
+- main -> engine, mcp (2026-12-11): P1-13 landed in `@1press/taste` (prompt.ts): buildPrompt, buildVariants, PROMPT_TOOLS, creditLine, tokensToCss, tokensToJson, same signatures as apps/workers/src/seed/prompt-stub.ts. Engine: switch the import to `@1press/taste` and delete the stub.

@@ -51,3 +51,74 @@ describe('Taste DNA summary', () => {
     expect(dnaUrl('stripe.com', 'http://127.0.0.1:9/')).toBe('http://127.0.0.1:9/');
   });
 });
+
+import { dnaPalette } from '../../src/press/dna';
+import type { PageSample, StyleSample } from '@1press/taste/sample';
+
+function el(p: Partial<StyleSample>): StyleSample {
+  return {
+    tag: 'div',
+    text: '',
+    box: { x: 0, y: 0, w: 100, h: 20 },
+    fontFamily: 'Arial',
+    fontSize: 16,
+    fontWeight: 400,
+    lineHeight: null,
+    letterSpacing: null,
+    textTransform: 'none',
+    color: '#000000',
+    backgroundColor: 'rgba(0, 0, 0, 0)',
+    effectiveBackground: '#ffffff',
+    backgroundImage: 'none',
+    borderRadius: 0,
+    boxShadow: 'none',
+    margin: [0, 0, 0, 0],
+    padding: [0, 0, 0, 0],
+    gap: null,
+    interactive: false,
+    role: null,
+    effects: '',
+    ...p,
+  };
+}
+
+describe('Taste DNA palette roles', () => {
+  it('keeps white hero text and a dark footer out of ink and surface on a light page', () => {
+    const sample: PageSample = {
+      url: 'https://x.test/',
+      title: '',
+      viewport: { width: 1440, height: 900 },
+      theme: 'light',
+      headings: [],
+      text: '',
+      focusVisible: null,
+      rootVars: {},
+      elements: [
+        el({ tag: 'body', backgroundColor: '#fafafa', box: { x: 0, y: 0, w: 1440, h: 3000 } }),
+        el({
+          tag: 'h1',
+          text: 'A very long white hero headline over a gradient',
+          color: '#ffffff',
+          fontSize: 64,
+        }),
+        el({ tag: 'footer', backgroundColor: '#111111', box: { x: 0, y: 2800, w: 1440, h: 200 } }),
+        el({ tag: 'div', backgroundColor: '#eeeeee', box: { x: 0, y: 900, w: 400, h: 300 } }),
+        el({ tag: 'p', text: 'Body copy in near black that runs a while', color: '#222222' }),
+        el({ tag: 'p', text: 'Muted secondary copy', color: '#666666' }),
+        el({
+          tag: 'a',
+          text: 'Start',
+          color: '#ffffff',
+          backgroundColor: '#3366ff',
+          interactive: true,
+        }),
+      ],
+    };
+    const roles = Object.fromEntries(dnaPalette(sample).map((c) => [c.role, c.hex]));
+    expect(roles.canvas).toBe('#fafafa');
+    expect(roles.ink).toBe('#222222');
+    expect(roles.accent).toBe('#3366ff');
+    expect(roles.surface).toBe('#eeeeee');
+    expect(roles.muted).toBe('#666666');
+  });
+});

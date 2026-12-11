@@ -5,13 +5,15 @@
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { createDb, type Sql } from '@1press/db';
+import { DB_URL } from './helpers';
 import { BRIEFS } from '../../packages/taste/src/benchmark/briefs';
 import { leaderboard, parseVotesCsv } from '../../packages/taste/src/benchmark/stats';
 
-const ROOT = path.resolve(__dirname, '../..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const STORAGE = process.env.STORAGE_DIR || path.join(ROOT, 'storage');
 const MODELS = ['Fixture model A', 'Fixture model B'];
 const VOTE_MONTH = '2031-05';
@@ -55,7 +57,7 @@ async function seedMonth(
 
 test.describe('benchmark', () => {
   test.beforeAll(async ({ browser }) => {
-    const url = process.env.DATABASE_URL ?? '';
+    const url = DB_URL;
     if (!/127\.0\.0\.1|localhost/.test(url))
       throw new Error('benchmark e2e seeds fixture runs: local DATABASE_URL only');
     sql = createDb(url, 2);
@@ -108,7 +110,7 @@ test.describe('benchmark', () => {
     await left.click();
     await expect(page.getByText(/Vote saved/)).toBeVisible();
     await expect(page.getByText(/Fixture model (A|B) (with 1press|alone)/).first()).toBeVisible();
-    const [{ n }] = await sql<
+    const [{ n } = { n: -1 }] = await sql<
       { n: number }[]
     >`select count(*)::int as n from benchmark_votes v join benchmark_runs r on r.id = v.run_a where r.month = ${VOTE_MONTH}`;
     expect(n).toBe(1);

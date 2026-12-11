@@ -1,0 +1,82 @@
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.notice {
+  margin-bottom: var(--space-8);
+}
+
+.list {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.info {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.name {
+  font-family: var(--font-head);
+  font-size: var(--text-3);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.name:hover {
+  color: var(--accent-ink);
+}
+
+.links {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.crumbs a {
+  color: var(--muted);
+}
+
+.ownerBar {
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}

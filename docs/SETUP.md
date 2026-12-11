@@ -26,3 +26,11 @@ Founder to-dos (human-only, section 39):
 - Set the real support email for /about (placeholder `hello@1press.com`).
 - Create a GitHub repo and add it as `origin`.
 - Register the DMCA agent; legal review of terms and privacy.
+
+## MCP service (mcp lane)
+
+- `INTERNAL_API_URL` (e.g. https://1press.com) and `INTERNAL_API_TOKEN` on the Rust service, and the same `INTERNAL_API_TOKEN` on the web app: check_taste then uses the full checker. Without them it uses built-in basic rules (mock).
+- `API_KEY_PEPPER` on the Rust service and the web app (API keys are created on /me/keys and verified by the service). Required in production.
+- `PRESS_WAIT_SECS` (default 45): how long the press tool waits for the press worker.
+- `TRUSTED_IP_HEADER`: defaults to fly-client-ip on Fly; set it only to a header your own proxy overwrites.
+

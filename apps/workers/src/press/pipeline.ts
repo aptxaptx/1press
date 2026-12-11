@@ -294,11 +294,11 @@ export async function runPress(row: PressRow, opts: RunOptions = {}): Promise<Pr
     lap('total');
     log('done', {
       id: row.id,
+      ms: timings,
       score: result.score,
       marks: marks.length,
       mode,
       taste: taste.id,
-      ...timings,
     });
     return { id: row.id, status: 'done', timings };
   } catch (err) {

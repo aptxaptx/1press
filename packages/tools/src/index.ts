@@ -11,3 +11,4 @@ export * from './system';
 export * from './exporters';
 export * from './check';
 export * from './learn';
+export * from './domain';

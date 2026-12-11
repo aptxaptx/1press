@@ -129,9 +129,15 @@ export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{1
 export const isUuid = (s: string) => UUID.test(s);
 
 /** Plain one-line reading of a score. */
-export function scoreVerdict(score: number): string {
+export function scoreVerdict(score: number, withMarks = true): string {
   if (score >= 85) return 'Strong taste. Only small fixes left.';
-  if (score >= 70) return 'A solid base. The marks below hold it back.';
-  if (score >= 50) return 'Generic in places. Start with the first mark.';
-  return 'Mostly default styling. The fixes below make the biggest difference.';
+  if (score >= 70)
+    return withMarks
+      ? 'A solid base. The marks below hold it back.'
+      : 'A solid base with a few rough edges.';
+  if (score >= 50)
+    return withMarks ? 'Generic in places. Start with the first mark.' : 'Generic in places.';
+  return withMarks
+    ? 'Mostly default styling. The fixes below make the biggest difference.'
+    : 'Mostly default styling.';
 }

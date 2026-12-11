@@ -16,27 +16,27 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 
 - [x] P1-01 Monorepo scaffold
 - [x] P1-02 Self-check loop runner
-- [ ] P1-03 Time machine recorder
+- [x] P1-03 Time machine recorder
 - [x] P1-04 Web app shell and tokens
 - [x] P1-05 UI primitives
 - [x] P1-06 Illustrations
 - [x] P1-07 Global layout
-- [ ] P1-08 Schema migrations (phase 1 tables)
-- [ ] P1-09 Local Postgres and DB client
-- [ ] P1-10 Row-level security
-- [ ] P1-11 Taxonomy seed
-- [ ] P1-12 Taste rules v1
-- [ ] P1-13 Prompt and token generators
+- [x] P1-08 Schema migrations (phase 1 tables)
+- [x] P1-09 Local Postgres and DB client
+- [x] P1-10 Row-level security
+- [x] P1-11 Taxonomy seed
+- [x] P1-12 Taste rules v1
+- [x] P1-13 Prompt and token generators
 - [x] P1-14 Safe fetch and capture worker [lane: engine]
 - [x] P1-15 Job queue [lane: engine]
 - [x] P1-16 Analyze and tag [lane: engine]
-- [ ] P1-17 First 20 apps [lane: engine]
-- [ ] P1-18 First patterns [lane: engine]
+- [x] P1-17 First 20 apps [lane: engine]
+- [x] P1-18 First patterns [lane: engine]
 - [x] P1-19 Rust service scaffold [lane: mcp]
 - [x] P1-20 Hybrid search [lane: mcp]
 - [x] P1-21 Golden search set [lane: mcp]
-- [ ] P1-22 MCP server [lane: mcp]
-- [ ] P1-23 REST API, keys and rate limits [lane: mcp]
+- [x] P1-22 MCP server [lane: mcp]
+- [x] P1-23 REST API, keys and rate limits [lane: mcp]
 - [ ] P1-24 Search and Cmd+K
 - [ ] P1-25 Library page
 - [ ] P1-26 Screen page
@@ -79,10 +79,10 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 ## Phase 4. Explorer at scale
 
 - [x] P4-01 Discover sources [lane: engine]
-- [ ] P4-02 Site mapper [lane: engine]
+- [x] P4-02 Site mapper [lane: engine]
 - [ ] P4-03 Interaction videos [lane: engine]
 - [x] P4-04 Flow detection [lane: engine]
-- [ ] P4-05 Element crops [lane: engine]
+- [x] P4-05 Element crops [lane: engine]
 - [ ] P4-06 Score stage [lane: engine]
 - [ ] P4-07 Recrawl and redesign watch [lane: engine]
 - [x] P4-08 Mobile capture [lane: engine]

@@ -17,7 +17,8 @@
     "db:dev": "pnpm --filter @1press/db dev",
     "db:reset": "pnpm --filter @1press/db reset",
     "seed": "pnpm --filter @1press/workers seed",
-    "timemachine:record": "tsx scripts/timemachine/record.ts"
+    "timemachine:record": "pnpm --filter @1press/timemachine record",
+    "search:eval": "cargo test --manifest-path services/mcp/Cargo.toml --test golden -- --nocapture"
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",

@@ -5,6 +5,7 @@
  */
 import { db, type Sql } from '@1press/db';
 import {
+  contrastRatio,
   isNeutral,
   parseColor,
   rgbDistance,
@@ -27,7 +28,8 @@ import { checkBudget, MAX_ATTEMPTS } from './pipeline';
 import { UnsafeUrlError, type Lookup } from './safe-url';
 import { dnaPaths, putFile } from './storage';
 
-export type ColorRole = 'canvas' | 'surface' | 'ink' | 'muted' | 'accent' | 'accent-2' | 'neutral';
+export type ColorRole =
+  'canvas' | 'surface' | 'ink' | 'muted' | 'accent' | 'accent-2' | 'neutral' | 'color';
 
 export interface DnaColor {
   hex: string;
@@ -103,19 +105,29 @@ export function dnaPalette(sample: PageSample, max = 6): DnaColor[] {
     picked.push({ s, role });
   };
   const neutralBgs = bgs.filter((s) => isNeutral(s.c));
-  take(neutralBgs[0] ?? bgs[0], 'canvas');
+  const canvas = neutralBgs[0] ?? bgs[0];
+  take(canvas, 'canvas');
+  // Ink and muted must read on the canvas; white text on a dark hero is not the page's ink.
+  const readable = (s: Swatch, min: number) => !canvas || contrastRatio(s.c, canvas.c) >= min;
   const neutralTexts = texts.filter((s) => isNeutral(s.c, 0.2));
-  take(neutralTexts[0] ?? texts[0], 'ink');
+  take(neutralTexts.find((s) => readable(s, 4.5)) ?? texts.find((s) => readable(s, 4.5)), 'ink');
   const accents = swatches
     .filter((s) => !isNeutral(s.c))
     .sort((a, b) => b.interactive * 1e9 + b.area - (a.interactive * 1e9 + a.area));
   take(accents[0], 'accent');
-  take(neutralBgs[1], 'surface');
-  take(neutralTexts[1], 'muted');
+  // A surface sits close to the canvas (a card or panel), not a dark footer band on a light page.
+  take(
+    neutralBgs.slice(1).find((s) => canvas && contrastRatio(s.c, canvas.c) < 1.35),
+    'surface',
+  );
+  take(
+    neutralTexts.find((s) => readable(s, 2.5) && !picked.some((p) => rgbDistance(p.s.c, s.c) < 14)),
+    'muted',
+  );
   take(accents[1], 'accent-2');
   for (const s of [...bgs, ...texts]) {
     if (picked.length >= max) break;
-    take(s, isNeutral(s.c) ? 'neutral' : 'accent-2');
+    take(s, isNeutral(s.c) ? 'neutral' : 'color');
   }
   const chosen = picked.slice(0, max);
   const total = chosen.reduce((sum, p) => sum + p.s.area, 0) || 1;

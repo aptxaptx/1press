@@ -7,15 +7,17 @@
   "types": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
-    "./migrate": "./src/migrate.ts"
+    "./migrate": "./src/migrate.ts",
+    "./taxonomy": "./src/taxonomy.ts"
   },
   "scripts": {
-    "dev": "bash ../../scripts/pg.sh start && tsx src/migrate.ts",
+    "dev": "bash ../../scripts/pg.sh start && tsx src/seed.ts",
     "migrate": "tsx src/migrate.ts",
     "reset": "tsx src/migrate.ts --reset",
     "lint": "eslint --no-error-on-unmatched-pattern src test",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "seed": "tsx src/seed.ts"
   },
   "dependencies": {
     "postgres": "^3.4.5"
