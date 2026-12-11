@@ -153,12 +153,14 @@ const BUILDERS: Record<string, Builder> = {
       `<text x="32" y="32" text-anchor="middle" dominant-baseline="central" font-family="${escapeXml(LOGO_FONTS.grotesque)}" font-size="32" font-weight="700">${escapeXml(a)}</text>`;
     return { style: 'Monogram in a rounded square', svg: svg(64, 64, body, name) };
   },
-  'initial-slashed': (name) => {
+  'initial-tile': (name) => {
     const [a] = initials(name);
+    const id = `op-tile-${a.charCodeAt(0)}`;
     const body =
-      `<text x="32" y="32" text-anchor="middle" dominant-baseline="central" font-family="${escapeXml(LOGO_FONTS.grotesque)}" font-size="44" font-weight="700">${escapeXml(a)}</text>` +
-      `<line x1="14" y1="56" x2="50" y2="8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`;
-    return { style: 'Slashed initial', svg: svg(64, 64, body, name) };
+      `<mask id="${id}"><rect width="64" height="64" fill="white"/>` +
+      `<text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="${escapeXml(LOGO_FONTS.grotesque)}" font-size="36" font-weight="700" fill="black">${escapeXml(a)}</text></mask>` +
+      `<rect x="2" y="2" width="60" height="60" rx="16" mask="url(#${id})"/>`;
+    return { style: 'Knocked-out initial on a tile', svg: svg(64, 64, body, name) };
   },
   'monogram-stacked': (name) => {
     const [a, b] = initials(name);

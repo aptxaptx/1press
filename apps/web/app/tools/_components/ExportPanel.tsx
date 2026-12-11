@@ -42,7 +42,10 @@ export function ExportPanel({
         prompt: output.prompt,
       });
       if (res.ok) toast({ title: 'Saved to your workspace', tone: 'success' });
-      else if (res.reason === 'signed-out') {
+      else if (res.reason === 'signed-out' && output.tool === 'system-exporter') {
+        // The combined system is made of parts already kept in this browser; do not add it as a part of itself.
+        toast({ title: 'Sign in to save your system', description: 'Your parts stay in this browser until then.' });
+      } else if (res.reason === 'signed-out') {
         addPart(output.tool, output.tokens);
         toast({
           title: 'Saved in this browser',
