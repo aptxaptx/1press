@@ -32,8 +32,10 @@ export const footerNav = [
     title: 'Developers',
     links: [
       { href: '/docs/mcp', label: 'MCP server' },
+      { href: '/docs/skills', label: 'Agent Skill' },
       { href: '/docs/api', label: 'REST API' },
       { href: '/docs/cli', label: 'CLI' },
+      { href: '/sources', label: 'Sources' },
       { href: '/status', label: 'Status' },
     ],
   },

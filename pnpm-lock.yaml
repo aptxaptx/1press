@@ -62,6 +62,9 @@ importers:
       '@1press/db':
         specifier: workspace:*
         version: link:../../packages/db
+      '@1press/install':
+        specifier: workspace:*
+        version: link:../../packages/install
       '@1press/taste':
         specifier: workspace:*
         version: link:../../packages/taste
@@ -204,6 +207,15 @@ importers:
       '@types/node':
         specifier: ^22.10.2
         version: 22.20.8
+
+  packages/install:
+    devDependencies:
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vitest:
+        specifier: ^2.1.8
+        version: 2.1.9(@types/node@22.20.8)(jsdom@25.0.1)
 
   packages/taste:
     devDependencies:

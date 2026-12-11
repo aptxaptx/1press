@@ -26,5 +26,6 @@ lane_loop mcp 3002 &
 lane_loop press 3003 &
 lane_loop tools 3004 &
 lane_loop community 3005 &
+lane_loop sources 3007 &
 wait
 echo "all lanes finished"

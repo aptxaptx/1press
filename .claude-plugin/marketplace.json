@@ -1,0 +1,22 @@
+{
+  "name": "1press",
+  "owner": {
+    "name": "1press",
+    "url": "https://1press.com"
+  },
+  "metadata": {
+    "description": "Taste, in one press — search real UI, pull systems, check taste."
+  },
+  "plugins": [
+    {
+      "name": "1press",
+      "source": "./plugins/1press",
+      "description": "1press Agent Skill plus MCP connection helpers for Claude Code.",
+      "version": "0.1.0",
+      "author": {
+        "name": "1press",
+        "url": "https://github.com/aptxaptx/1press"
+      }
+    }
+  ]
+}

@@ -54,7 +54,7 @@ test('the status page lists each part of the system', async ({ page }) => {
  * Routes the mcp lane built on lane/mcp (P7-03 to P7-06) that are waiting for a merge main's
  * sandbox cannot do (docs/lanes/requests.md). Remove once lane/mcp is merged.
  */
-const PENDING_MERGE = new Set(['/docs/mcp', '/docs/api', '/docs/cli']);
+const PENDING_MERGE = new Set<string>();
 /** Apps the parallel curate test creates and deletes while this crawl runs. */
 const IN_FLIGHT = /\/e2e-[a-z0-9]+-example\b/;
 

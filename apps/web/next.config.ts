@@ -10,6 +10,7 @@ const config: NextConfig = {
     '@1press/db',
     '@1press/tools',
     '@1press/community',
+    '@1press/install',
   ],
   serverExternalPackages: ['postgres'],
   // Curator hub intros are read from disk at render time (P5-08).

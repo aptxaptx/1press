@@ -413,27 +413,28 @@ Supabase Postgres; row-level security on every table; created\_at and updated\_a
 
 Views: item\_stats, creator\_stats, trending\_items. RLS: visitors read published items; members write their own rows; only curators approve; only admins change roles.
 
-## 30. 1press design system (Fly.io-inspired)
+## 30. 1press design system (Apple-style minimalism)
 
-Warm, friendly and calm, inspired by Fly.io and made our own.
+Minimal, product-first, Apple-like. White by default; dark only when the reader picks it. Section 43b supersedes older Fly/coral looks. Library structure still follows Mobbin (section 43): wide search, underline tabs, screenshot card grids — never Mobbin's brand, copy or images.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| Canvas | #f3f2fa (soft lavender white) | #14132a |
-| Surface (cards, panels) | #ffffff | #1d1c38 |
-| Ink (text) | #1c1b3a (deep navy) | #eeedf9 |
-| Muted text | #5d5b7a | #a9a7c4 |
-| Line | #e3e1f0 | #2c2a4a |
-| Accent (primary actions, links) | #5b45e0 (our violet) | #8f7dff |
-| Accent soft (highlights, selected) | #ebe7ff | #2b2560 |
-| Success / warning / danger | #1f8a5b / #b7791f / #c2413a | #3fc28a / #e0a84a / #ef6b62 |
+| Canvas | #ffffff | #000000 |
+| Band / sunk surface | #f5f5f7 | #1d1d1f |
+| Surface (cards, panels) | #ffffff | #1d1d1f |
+| Ink (text) | #1d1d1f | #f5f5f7 |
+| Muted text | #6e6e73 | #a1a1a6 |
+| Line | #d2d2d7 | #424245 |
+| Accent (primary pills) | #0071e3 | #2997ff |
+| Accent ink (links) | #0066cc | #2997ff |
+| Accent soft (selected) | #e8f2ff | #1a2a3a |
+| Success / warning / danger | #1a7f4e / #a8650a / #c4332b | #3fc28a / #e0a84a / #ef6b62 |
 
-- Type: headlines in a soft humanist serif at weight 500 (Fraunces, free; or license Mackinac for the closest Fly feel); body in Bricolage Grotesque; code in JetBrains Mono. Scale: 14, 16, 20, 28, 40, 56px; body line height 1.6, headlines 1.1.
-- Shape: 10px radius on controls, 16px on cards, pill buttons for the primary action; soft low shadows only on floating elements.
-- Layout: 1240px max width, 4px spacing grid, generous whitespace; library grids edge to edge.
-- Illustration: original hand-drawn line illustrations in navy and violet with one character, the little press; used for heroes, empty states, errors and the Press animation. Never reuse Fly.io artwork.
-- Components: top nav with violet Press my app pill, search field with Cmd+K hint, cards for screens with hover preview, tags as soft pills, code blocks with copy button, toasts, dialogs, tabs, tables, skeleton loaders.
-- Motion: one purposeful animation per moment (the press roller, grid-to-detail transition); 150 to 250 ms ease-out; respects reduced motion.
+- Type: system SF stack (`-apple-system`, SF Pro, Inter fallback) for everything. Big bold centred headlines with tight tracking; 17px body; 13–14px muted metadata. No serif display. Code in SF Mono / JetBrains Mono.
+- Shape: 18px radii on cards, pill primary buttons (blue), thin translucent 48px nav with 13px links. Soft shadows only on floating layers.
+- Layout: generous whitespace, 4px grid, library grids edge to edge. Imagery is the product itself: real library screens like a device lineup. No decorative illustrations, coral, grain or gradient bands on product surfaces.
+- Components: sticky minimal top bar with prominent search, screenshot cards on sunk mats, underline tabs, grey pill chips (selected = ink/blue pill), code blocks with copy, toasts, dialogs, skeleton loaders.
+- Motion: one purposeful moment per interaction; 150–250 ms ease-out; respects reduced motion.
 - Accessibility: all text pairs at 4.5:1 or better; focus rings in accent; 44px targets.
 
 ## 31. Speed and performance
@@ -590,10 +591,12 @@ capture &
 CAP=$!
 trap 'kill $CAP 2>/dev/null' EXIT
 
-claude -p "$(cat MASTER_PROMPT.md)" --dangerously-skip-permissions > logs/session-0.log 2>&1
-i=1
+if [ ! -f docs/PROGRESS.md ]; then
+  claude -p "$(cat MASTER_PROMPT.md)" --dangerously-skip-permissions > logs/session-0.log 2>&1
+fi
+i=$(ls logs/session-*.log 2>/dev/null | wc -l | tr -d ' ')
 until [ -f docs/REPORT.md ]; do
-  claude -p "continue: read docs/PROGRESS.md and keep building until every phase in section 34 is done and docs/REPORT.md is written. Keep the dev server on port 3000 and docs/LIVE_URL current." --dangerously-skip-permissions > "logs/session-$i.log" 2>&1
+  claude -p "continue: read docs/PROGRESS.md and keep building until every phase in section 34 is done and docs/REPORT.md is written. You are the main lane: follow CLAUDE.md section 41 (merge lane/* branches after every task). Keep the open-source skill, MCP docs and CONTRIBUTING.md current. Keep the dev server on port 3000 and docs/LIVE_URL current." --dangerously-skip-permissions > "logs/session-$i.log" 2>&1
   i=$((i+1))
   sleep 10
   if [ "$i" -gt 300 ]; then echo "stopped after 300 sessions"; break; fi
@@ -695,16 +698,18 @@ Claude Code installs ffmpeg and cloudflared on the build machine if they are mis
 
 ## 41. Parallel build (overrides the strict phase order in sections 34 and 36)
 
-The founder asked for speed, so the build runs as six Claude Code loops at once. Each loop is a "lane" with its own git worktree and branch. This section overrides "never start a phase before the previous one passes" for lanes; quality bars and the self-check loop still apply.
+The founder asked for speed, so the build runs as parallel Claude Code loops. Each loop is a "lane" with its own git worktree and branch. This section overrides "never start a phase before the previous one passes" for lanes; quality bars and the self-check loop still apply.
 
 | Lane | Worktree | Branch | Dev port | Owns |
 | --- | --- | --- | --- | --- |
-| main (integrator) | ~/1press | main | 3000 | P1-01 to P1-13, P1-24 to P1-37, phase 5 (SEO), merging lanes, every phase gate re-check after merge, Finish (F-01, F-02) |
+| main (integrator) | ~/1press | main | 3000 | P1-01 to P1-13, P1-24 to P1-37, phase 5 (SEO), merging lanes, open-source packaging (skill, MCP docs, CONTRIBUTING), every phase gate re-check after merge, Finish (F-01, F-02) |
 | engine | ~/1press-lanes/engine | lane/engine | 3001 | P1-14 to P1-18, phase 4 (Explorer) |
-| mcp | ~/1press-lanes/mcp | lane/mcp | 3002 | P1-19 to P1-23, P2-10, phase 7 (Distribution) |
+| mcp | ~/1press-lanes/mcp | lane/mcp | 3002 | P1-19 to P1-23, P2-10, phase 7 (Distribution); also skill packaging when run-skill.sh runs |
 | press | ~/1press-lanes/press | lane/press | 3003 | Phase 2 (except P2-10), phase 3 (Benchmark) |
 | tools | ~/1press-lanes/tools | lane/tools | 3004 | Phase 8 (Tools and Learn) |
 | community | ~/1press-lanes/community | lane/community | 3005 | Phases 6, 9 and 10 |
+| design | ~/1press-lanes/design | lane/design | 3006 | Sections 43 / 43a / 43b visual system applied across pages |
+| sources | ~/1press-lanes/sources | lane/sources | 3007 | Section 45 OpenRouter-for-design providers, /sources, adapters |
 
 Every task in docs/PROGRESS.md carries "[lane: X]"; untagged tasks belong to main. Only work on tasks your lane owns.
 
@@ -721,11 +726,12 @@ Rules for every lane except main:
 
 Rules for main:
 
-- After every task: for each lane branch (lane/engine, lane/mcp, lane/press, lane/tools, lane/community), run `git merge --no-edit lane/<name>`, fix conflicts, run typecheck and tests, commit. Then tick merged lane tasks in docs/PROGRESS.md (read docs/lanes/<lane>.md on main).
+- After every task: for each lane branch (lane/engine, lane/mcp, lane/press, lane/tools, lane/community, lane/design, lane/sources), run `git merge --no-edit lane/<name>`, fix conflicts, run typecheck and tests, commit. Then tick merged lane tasks in docs/PROGRESS.md (read docs/lanes/<lane>.md on main).
 - Handle docs/lanes/requests.md early: shared shell, tokens, nav and layout changes the lanes need come first.
 - Build the shared web shell (P1-04 to P1-07) before anything else, so the UI lanes inherit it quickly.
+- Keep the open-source surface ready: `skills/1press`, Claude plugin/marketplace files, `/docs/mcp`, `/docs/api`, `/docs/cli`, `/docs/skills`, CONTRIBUTING.md and a clear README install path. Other developers must be able to use the MCP and Skill without private docs.
 - Keep the dev server on port 3000 and docs/LIVE_URL current.
-- Write docs/REPORT.md only after all five docs/lanes/<lane>.DONE files are on main, every phase gate passes after merge, and your own tasks are done.
+- Write docs/REPORT.md only after docs/lanes/{engine,mcp,press,tools,community,design,sources}.DONE (and skill.DONE when section 44 applies) are on main, every phase gate passes after merge, and your own tasks are done.
 
 ## 42. Iteration after the build
 

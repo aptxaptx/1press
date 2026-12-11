@@ -14,6 +14,7 @@
   "dependencies": {
     "@1press/community": "workspace:*",
     "@1press/db": "workspace:*",
+    "@1press/install": "workspace:*",
     "@1press/taste": "workspace:*",
     "@1press/tools": "workspace:^",
     "@1press/ui": "workspace:*",

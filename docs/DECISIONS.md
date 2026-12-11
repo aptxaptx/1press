@@ -207,3 +207,9 @@ State at planning time: every key in .env is empty; Docker, the Supabase CLI, fl
 **D-49 Phase 5 gate review (P5-10).** `pnpm seo:audit` runs the SEO suites (sitemaps and titles, JSON-LD, alt and OG, link graph, hubs, revalidation) against the production build: 24 of 24. Fixed in review: the tagger's catch-all "other" type no longer gets an indexable hub (404, out of sitemaps and related lists); OG cards carry `CDN-Cache-Control` so the edge renders each at most daily; `seo:audit` itself now runs from the root. Human-only: submit /sitemap.xml in Google Search Console and Bing Webmaster Tools, and write the first curator hub intros (docs/HUB_INTROS.md). The dev e2e config runs 4 workers locally, since this machine also serves the lane dev servers.
 
 **D-50 Home fold test follows the 43a hero.** The owner-approved home leads with "Browse for free" and a "Press my app" pill; the inline press field moved below the agents band. The 390px fold test now checks both hero actions (about y=416) instead of the field. The hero install transcript's check mark uses `--success` (4.5:1 on the lavender box) instead of a hardcoded GitHub green that axe flagged at 2.3:1.
+
+## D-51 Open-source Skill and MCP on main (2026-12-11)
+Shipped skills/, plugins/ (including .mcp.json), docs routes and CONTRIBUTING on main so other developers can install without waiting for lane/mcp sandbox merges. CLI remains MIT; app/skill AGPL-3.0.
+
+## D-52 Sources lane bootstrap (2026-12-11)
+Providers table + policy gate before any adapter network call. Galleries seed as enabled=false / metadata-only. Never rehost gallery images.
