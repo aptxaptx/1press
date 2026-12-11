@@ -11,7 +11,7 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 - [x] P1-23 REST API, keys and rate limits
 - [x] P2-10 press and check_taste MCP tools
 - [x] P7-01 OAuth 2.1
-- [ ] P7-02 Workspace and get_my_system
+- [x] P7-02 Workspace and get_my_system
 - [ ] P7-03 Claude skill
 - [ ] P7-04 Claude Code plugin
 - [ ] P7-05 ChatGPT app

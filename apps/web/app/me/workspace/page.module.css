@@ -1,0 +1,184 @@
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-16) var(--gutter) var(--space-24);
+  display: grid;
+  gap: var(--space-10);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-size: var(--text-5);
+  line-height: var(--leading-head);
+}
+
+.lead {
+  color: var(--muted);
+  font-size: var(--text-2);
+  line-height: var(--leading-body);
+}
+
+.notice,
+.error {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.active {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: var(--text-1);
+  font-weight: var(--weight-strong);
+  color: var(--muted);
+}
+
+.activeBody {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.activeName {
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-size: var(--text-4);
+}
+
+.activeName a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.activeName a:hover {
+  color: var(--accent);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.h2 {
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-size: var(--text-3);
+}
+
+.meta {
+  font-family: var(--font-body);
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.meta a,
+.lead a {
+  color: var(--accent);
+}
+
+.code {
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--surface-sunk);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  font-family: var(--font-mono);
+  font-size: var(--text-1);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 64px;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.rowText {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.rowName {
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.rowName:hover {
+  color: var(--accent);
+}
+
+.badge {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--text-1);
+  font-weight: var(--weight-strong);
+}
+
+.choose,
+.quiet {
+  min-height: var(--target);
+  padding: 0 var(--space-5);
+  font: inherit;
+  font-weight: var(--weight-strong);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.choose:hover,
+.quiet:hover {
+  background: var(--surface-sunk);
+}
+
+.quiet {
+  padding: 0 var(--space-4);
+  color: var(--muted);
+}
+
+.choose:focus-visible,
+.quiet:focus-visible,
+.rowName:focus-visible,
+.activeName a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
