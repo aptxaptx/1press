@@ -12,6 +12,12 @@ const config: NextConfig = {
     '@1press/community',
   ],
   serverExternalPackages: ['postgres'],
+  // Rewrite barrel imports to direct ones so one Toast import does not ship every Radix primitive.
+  experimental: {
+    optimizePackageImports: ['@1press/ui'],
+    // About 20 KB of CSS per page: inlining it removes three render-blocking requests (LCP).
+    inlineCss: true,
+  },
   images: { formats: ['image/webp'] },
   async rewrites() {
     // Creator profiles live at /@handle (section 9); Next treats @ folders as parallel-route slots, so they render from /u.

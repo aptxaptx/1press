@@ -68,7 +68,7 @@ export default async function Home() {
               <Link href="/library?sort=pulled">All patterns</Link>
             </div>
             <ul className={s.featured}>
-              {data.featured.map((p) => (
+              {data.featured.map((p, i) => (
                 <li key={p.slug}>
                   <Link href={`/p/${p.slug}`} className={s.feature}>
                     <img
@@ -77,7 +77,10 @@ export default async function Home() {
                       width={640}
                       height={400}
                       className={s.featureImg}
-                      loading="lazy"
+                      // The first row is above the fold on desktop and holds the LCP image.
+                      loading={i < 3 ? 'eager' : 'lazy'}
+                      fetchPriority={i === 0 ? 'high' : undefined}
+                      decoding="async"
                     />
                     <span className={s.featureApp}>{p.appName}</span>
                     <span className={s.featureTitle}>{p.title}</span>

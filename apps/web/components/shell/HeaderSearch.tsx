@@ -1,12 +1,21 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
-import { CommandPalette } from './CommandPalette';
 import s from './Header.module.css';
+
+// The palette (Radix Dialog) loads on first open, keeping it out of every page's first load.
+const CommandPalette = dynamic(() => import('./CommandPalette').then((m) => m.CommandPalette), {
+  ssr: false,
+});
 
 /** Header search trigger; Cmd+K or Ctrl+K opens the palette from any page. */
 export function HeaderSearch() {
   const [open, setOpen] = useState(false);
+  const [used, setUsed] = useState(false);
+  useEffect(() => {
+    if (open) setUsed(true);
+  }, [open]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -29,6 +38,7 @@ export function HeaderSearch() {
         type="button"
         className={s.searchButton}
         onClick={() => setOpen(true)}
+        onPointerEnter={() => void import('./CommandPalette')}
         aria-haspopup="dialog"
       >
         <svg viewBox="0 0 20 20" aria-hidden="true" className={s.searchIcon}>
@@ -43,7 +53,7 @@ export function HeaderSearch() {
         <span className={s.searchText}>Search screens, patterns, apps</span>
         <kbd className={s.searchKbd}>⌘K</kbd>
       </button>
-      <CommandPalette open={open} onOpenChange={setOpen} />
+      {used ? <CommandPalette open={open} onOpenChange={setOpen} /> : null}
     </>
   );
 }

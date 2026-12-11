@@ -68,8 +68,10 @@ fi
 
 # 7. Lighthouse budgets
 if skipped 7; then record SKIP "7 lighthouse (CHECK_SKIP)"
-elif [ -f scripts/lighthouse.mjs ] && server_up; then run 7 "lighthouse budgets" node scripts/lighthouse.mjs "$BASE_URL"
-else record SKIP "7 lighthouse: scripts/lighthouse.mjs lands in P1-35"; fi
+elif [ -f scripts/lighthouse.mjs ] && curl -s -o /dev/null --max-time 5 "${PROD_URL:-http://localhost:3100}"; then
+  # Budgets only mean something on a production build (next build && next start -p 3100).
+  run 7 "lighthouse budgets" node scripts/lighthouse.mjs "${PROD_URL:-http://localhost:3100}"
+else record SKIP "7 lighthouse: no production build at ${PROD_URL:-http://localhost:3100}"; fi
 
 # 8. Production build, no user-facing warnings
 build() {

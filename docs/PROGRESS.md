@@ -48,7 +48,7 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P1-32 Docs and info pages (/docs/mcp, /docs/api, /docs/cli come from lane/mcp; that merge is blocked in main's sandbox, see docs/lanes/requests.md)
 - [x] P1-33 SEO and metadata baseline
 - [x] P1-34 Time machine page
-- [ ] P1-35 Performance pass
+- [x] P1-35 Performance pass
 - [ ] P1-36 Deploy
 - [ ] P1-37 Phase 1 gate
 

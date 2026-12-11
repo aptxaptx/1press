@@ -46,9 +46,37 @@ describe('Tabs', () => {
       />,
     );
     const cursor = screen.getByRole('tab', { name: 'Cursor' });
-    fireEvent.mouseDown(cursor, { button: 0, ctrlKey: false });
+    fireEvent.click(cursor);
     expect(cursor.getAttribute('aria-selected')).toBe('true');
     expect(screen.getByRole('tabpanel').textContent).toBe('B');
+  });
+});
+
+describe('Tabs keyboard', () => {
+  it('moves selection and focus with arrows, Home and End, with one tab stop', () => {
+    render(
+      <Tabs
+        label="Variants"
+        tabs={[
+          { value: 'a', label: 'One', content: 'A' },
+          { value: 'b', label: 'Two', content: 'B' },
+          { value: 'c', label: 'Three', content: 'C' },
+        ]}
+      />,
+    );
+    const tabs = screen.getAllByRole('tab');
+    expect(tabs.map((t) => t.tabIndex)).toEqual([0, -1, -1]);
+    tabs[0]!.focus();
+    fireEvent.keyDown(tabs[0]!, { key: 'ArrowLeft' });
+    expect(document.activeElement).toBe(tabs[2]);
+    expect(tabs[2]!.getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByRole('tabpanel').textContent).toBe('C');
+    fireEvent.keyDown(tabs[2]!, { key: 'Home' });
+    expect(document.activeElement).toBe(tabs[0]);
+    fireEvent.keyDown(tabs[0]!, { key: 'End' });
+    expect(tabs[2]!.getAttribute('aria-selected')).toBe('true');
+    const panel = screen.getByRole('tabpanel');
+    expect(panel.getAttribute('aria-labelledby')).toBe(tabs[2]!.id);
   });
 });
 

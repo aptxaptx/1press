@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import '@1press/ui/tokens.css';
 import '@1press/ui/base.css';
-import { ToastProvider, TooltipProvider } from '@1press/ui';
+import { ToastProvider } from '@1press/ui';
 import { bricolage, fraunces, jetbrains } from '@/lib/fonts';
 import { site } from '@/lib/site';
 import { Header } from '@/components/shell/Header';
@@ -40,15 +40,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a href="#main" className={s.skip}>
           Skip to content
         </a>
-        <TooltipProvider>
-          <ToastProvider>
-            <Header />
-            <main id="main" tabIndex={-1} className={s.main}>
-              {children}
-            </main>
-            <Footer />
-          </ToastProvider>
-        </TooltipProvider>
+        <ToastProvider>
+          <Header />
+          <main id="main" tabIndex={-1} className={s.main}>
+            {children}
+          </main>
+          <Footer />
+        </ToastProvider>
       </body>
     </html>
   );

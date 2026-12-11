@@ -57,7 +57,7 @@ test('emails: one link and one unsubscribe; unsubscribe page and one-click POST'
   await sql`insert into notifications (user_id, kind, payload)
     values (${id}, 'featured', ${sql.json({ itemType: 'pattern', title: 'Calm settings', slug: 'calm-settings' })})`;
   await queueEmails(sql, {
-    origin: 'http://localhost:3005',
+    origin: process.env.BASE_URL || 'http://localhost:3005',
     secret: SECRET,
     lifecycle: ['welcome'],
   });

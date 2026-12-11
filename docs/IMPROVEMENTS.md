@@ -13,3 +13,4 @@ None yet.
 - [community] Weekly issue figures: Save shows an icon but Collect does not; give the collection control the same icon treatment everywhere.
 - [community] Auth: the lane still uses the signed dev cookie in apps/web/lib/community/session.ts (`currentUser`). Swap it for main's session helper when P1-30 lands; e2e `signInAs` will need the same change.
 - [community] Token previews on /s/[slug] show light-mode colors in dark mode too; consider following the Light/Dark toggle of the component preview.
+- [main] JS budget: React DOM and the Next runtime alone are about 125 KB gzip (108 KB brotli) per page, above section 31's 100 KB. Options if the founder wants the literal budget: Preact compat is not supported by the App Router; the realistic lever is keeping app JS near zero on public pages (D-45). Revisit when React or Next ship a smaller client runtime.

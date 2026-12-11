@@ -11,7 +11,7 @@ export const sql = createDb(DATABASE_URL, 2);
 export async function signInAs(
   context: BrowserContext,
   handle: string,
-  baseURL = 'http://localhost:3005',
+  baseURL = process.env.BASE_URL || 'http://localhost:3005',
 ) {
   const [row] = await sql<{ id: string }[]>`select id from profiles where handle = ${handle}`;
   if (!row) throw new Error(`no seed profile ${handle}`);

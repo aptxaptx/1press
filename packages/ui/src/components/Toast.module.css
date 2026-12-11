@@ -11,9 +11,11 @@
   padding: var(--space-6);
   list-style: none;
   outline: none;
+  pointer-events: none;
 }
 
 .toast {
+  pointer-events: auto;
   display: grid;
   gap: var(--space-1);
   padding: var(--space-4) var(--space-5);
@@ -47,5 +49,11 @@
   from {
     opacity: 0;
     transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
   }
 }
