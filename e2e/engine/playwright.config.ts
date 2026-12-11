@@ -2,8 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 /** Engine lane e2e (staff pages). Expects the lane dev server on 3001 and the lane database. */
 export default defineConfig({
-  testDir: '.',
-  testMatch: /.*\.spec\.ts/,
+  testDir: '..',
+  testMatch: [/\/e2e\/engine\/[^/]+\.spec\.ts$/, /\/e2e\/gates\/phase4\.spec\.ts$/],
   timeout: 60_000,
   fullyParallel: false,
   workers: 1,

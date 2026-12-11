@@ -175,13 +175,15 @@ export function planPages(input: PlanInput): PlannedPage[] {
   };
 
   consider(base.href, 'root', 0);
-  (input.seedPaths ?? []).forEach((p, i) => consider(p, 'seed', i));
+  // Real links claim page-type slots before guessed seed paths, so a site whose pricing lives
+  // at /plans is not left with a 404 at /pricing (D-engine-25).
   (input.navLinks ?? [])
     .filter((l) => l.inNav !== false)
     .forEach((l, i) => consider(l.href, 'nav', i));
   (input.navLinks ?? [])
     .filter((l) => l.inNav === false)
     .forEach((l, i) => consider(l.href, 'nav', 50 + i));
+  (input.seedPaths ?? []).forEach((p, i) => consider(p, 'seed', i));
   (input.sitemapUrls ?? []).slice(0, 5000).forEach((s, i) => consider(s, 'sitemap', i));
 
   return out.sort((a, b) => a.rank - b.rank).slice(0, cap);

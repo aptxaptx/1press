@@ -247,6 +247,11 @@ export default async function AdminPage() {
             </div>
           )}
         </div>
+        <CountTable
+          title="Pages skipped by policy, latest run per app"
+          keyLabel="Reason"
+          rows={q.skipReasons}
+        />
         <div className={s.panel}>
           <h3 className={s.h3}>Recent failures</h3>
           {q.failed.length === 0 ? (

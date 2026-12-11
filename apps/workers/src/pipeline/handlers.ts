@@ -28,17 +28,37 @@ export function pageOutcomes(pages: { ok: boolean; error?: string }[]): {
   skipped: number;
   failed: number;
   errors: string[];
+  skipReasons: Record<string, number>;
 } {
-  const out = { ok: 0, skipped: 0, failed: 0, errors: [] as string[] };
+  const out = {
+    ok: 0,
+    skipped: 0,
+    failed: 0,
+    errors: [] as string[],
+    skipReasons: {} as Record<string, number>,
+  };
   for (const p of pages) {
     if (p.ok) out.ok++;
-    else if (POLICY_SKIP.test(p.error ?? '')) out.skipped++;
-    else {
+    else if (POLICY_SKIP.test(p.error ?? '')) {
+      out.skipped++;
+      const reason = skipReason(p.error ?? '');
+      out.skipReasons[reason] = (out.skipReasons[reason] ?? 0) + 1;
+    } else {
       out.failed++;
       if (out.errors.length < 5) out.errors.push((p.error ?? 'unknown').slice(0, 200));
     }
   }
   return out;
+}
+
+/** Short reason for a policy skip, for counts in job results and /admin. */
+export function skipReason(error: string): string {
+  const m = POLICY_SKIP.exec(error);
+  if (!m) return 'other';
+  const r = m[1]!;
+  if (r.startsWith('HTTP')) return error.slice(0, 8);
+  if (r === 'Blocked URL') return /robots/i.test(error) ? 'robots' : 'blocked URL';
+  return r;
 }
 
 export interface RecrawlPayload {

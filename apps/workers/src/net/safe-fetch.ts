@@ -13,6 +13,9 @@ import { config } from '../config';
 import { BlockedUrlError, checkUrl, type GuardOptions } from './url-guard';
 import { RobotsCache } from './robots';
 
+/** Response header limit (D-engine-24). */
+export const MAX_HEADER_BYTES = 128 * 1024;
+
 export interface SafeFetchOptions {
   /** Max body bytes (default 5 MB). */
   maxBytes?: number;
@@ -84,6 +87,8 @@ function requestOnce(
         method: opts.method,
         lookup: pinnedLookup(addresses),
         signal,
+        // Some sites send long CSP and link headers; Node's 16 KB default rejects them.
+        maxHeaderSize: MAX_HEADER_BYTES,
         headers: {
           'user-agent': config.userAgent,
           accept: opts.accept,
