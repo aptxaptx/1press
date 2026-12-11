@@ -74,19 +74,19 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P3-04 Blind voting [lane: press]
 - [x] P3-05 Leaderboard [lane: press]
 - [x] P3-06 Monthly schedule and report [lane: press]
-- [ ] P3-07 Phase 3 gate [lane: press]
+- [x] P3-07 Phase 3 gate [lane: press]
 
 ## Phase 4. Explorer at scale
 
 - [x] P4-01 Discover sources [lane: engine]
 - [x] P4-02 Site mapper [lane: engine]
-- [ ] P4-03 Interaction videos [lane: engine]
+- [x] P4-03 Interaction videos [lane: engine]
 - [x] P4-04 Flow detection [lane: engine]
 - [x] P4-05 Element crops [lane: engine]
-- [ ] P4-06 Score stage [lane: engine]
-- [ ] P4-07 Recrawl and redesign watch [lane: engine]
+- [x] P4-06 Score stage [lane: engine]
+- [x] P4-07 Recrawl and redesign watch [lane: engine]
 - [x] P4-08 Mobile capture [lane: engine]
-- [ ] P4-09 Worker scaling [lane: engine]
+- [x] P4-09 Worker scaling [lane: engine]
 - [ ] P4-10 Admin dashboard [lane: engine]
 - [ ] P4-11 Gold set tooling [lane: engine]
 - [ ] P4-12 Scale run [lane: engine]
@@ -121,15 +121,15 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 
 ## Phase 7. Distribution
 
-- [ ] P7-01 OAuth 2.1 [lane: mcp]
-- [ ] P7-02 Workspace and get_my_system [lane: mcp]
+- [x] P7-01 OAuth 2.1 [lane: mcp]
+- [x] P7-02 Workspace and get_my_system [lane: mcp]
 - [ ] P7-03 Claude skill [lane: mcp]
 - [ ] P7-04 Claude Code plugin [lane: mcp]
-- [ ] P7-05 ChatGPT app [lane: mcp]
+- [x] P7-05 ChatGPT app [lane: mcp]
 - [ ] P7-06 Editor and agent installs [lane: mcp]
-- [ ] P7-07 npm CLI [lane: mcp]
-- [ ] P7-08 Browser extension [lane: mcp]
-- [ ] P7-09 Prompt variants for app builders [lane: mcp]
+- [x] P7-07 npm CLI [lane: mcp]
+- [x] P7-08 Browser extension [lane: mcp]
+- [x] P7-09 Prompt variants for app builders [lane: mcp]
 - [ ] P7-10 Phase 7 gate [lane: mcp]
 
 ## Phase 8. Tools and Learn

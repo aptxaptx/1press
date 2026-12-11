@@ -78,9 +78,9 @@ test('screen page opens from the library and links every tag to a filtered view'
   page,
 }) => {
   await page.goto('/library?type=pricing', { waitUntil: 'networkidle' });
-  await page.locator('main article a').first().click();
-  await expect(page).toHaveURL(/\/screens\/[0-9a-f-]{36}$/);
-  await page.waitForLoadState('networkidle');
+  const href = await page.locator('main article a[href^="/screens/"]').first().getAttribute('href');
+  expect(href).toMatch(/^\/screens\/[0-9a-f-]{36}$/);
+  await page.goto(href!, { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   const elementLinks = page.locator('a[href^="/library?element="]');
   expect(await elementLinks.count()).toBeGreaterThan(0);

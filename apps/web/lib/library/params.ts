@@ -51,7 +51,7 @@ export const EMPTY_QUERY: LibraryQuery = {
   color: null,
   app: null,
   theme: null,
-  sort: 'relevance',
+  sort: 'trending',
   group: 'none',
   page: 1,
 };

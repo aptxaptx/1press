@@ -14,7 +14,8 @@
         --accent: #5b45e0;
         --accent-soft: #ebe7ff;
         --on-accent: #ffffff;
-        --font: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        --font:
+          'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
         --head: 'Fraunces', ui-serif, Georgia, serif;
         color-scheme: light;
       }
@@ -182,7 +183,10 @@
 
         function rpc(method, params) {
           var id = nextId++;
-          window.parent.postMessage({ jsonrpc: '2.0', id: id, method: method, params: params || {} }, '*');
+          window.parent.postMessage(
+            { jsonrpc: '2.0', id: id, method: method, params: params || {} },
+            '*',
+          );
           return new Promise(function (resolve, reject) {
             pending[id] = { resolve: resolve, reject: reject };
             setTimeout(function () {
@@ -200,12 +204,17 @@
         function setTheme(t) {
           if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
         }
-        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark');
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          setTheme('dark');
 
         function resize() {
           var h = Math.ceil(document.documentElement.getBoundingClientRect().height);
           if (oa && typeof oa.notifyIntrinsicHeight === 'function') oa.notifyIntrinsicHeight(h);
-          else notify('ui/notifications/size-changed', { width: document.documentElement.clientWidth, height: h });
+          else
+            notify('ui/notifications/size-changed', {
+              width: document.documentElement.clientWidth,
+              height: h,
+            });
         }
 
         function openLink(href) {
@@ -222,10 +231,19 @@
 
         function copy(text, status) {
           function done(ok) {
-            status.textContent = ok ? 'Prompt copied. Paste it into your AI tool.' : 'Copy blocked here. Open the pattern on 1press to copy it.';
+            status.textContent = ok
+              ? 'Prompt copied. Paste it into your AI tool.'
+              : 'Copy blocked here. Open the pattern on 1press to copy it.';
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+            navigator.clipboard.writeText(text).then(
+              function () {
+                done(true);
+              },
+              function () {
+                done(fallbackCopy(text));
+              },
+            );
           } else done(fallbackCopy(text));
         }
         function fallbackCopy(text) {
@@ -247,17 +265,29 @@
 
         function el(tag, attrs, children) {
           var n = document.createElement(tag);
-          if (attrs) for (var k in attrs) {
-            if (k === 'text') n.textContent = attrs[k];
-            else if (k === 'class') n.className = attrs[k];
-            else n.setAttribute(k, attrs[k]);
-          }
-          (children || []).forEach(function (c) { if (c) n.appendChild(c); });
+          if (attrs)
+            for (var k in attrs) {
+              if (k === 'text') n.textContent = attrs[k];
+              else if (k === 'class') n.className = attrs[k];
+              else n.setAttribute(k, attrs[k]);
+            }
+          (children || []).forEach(function (c) {
+            if (c) n.appendChild(c);
+          });
           return n;
         }
         function linkButton(label, href, cls) {
-          var a = el('a', { class: 'btn ' + (cls || 'secondary'), href: href, target: '_blank', rel: 'noopener', text: label });
-          a.addEventListener('click', function (e) { e.preventDefault(); openLink(href); });
+          var a = el('a', {
+            class: 'btn ' + (cls || 'secondary'),
+            href: href,
+            target: '_blank',
+            rel: 'noopener',
+            text: label,
+          });
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            openLink(href);
+          });
           return a;
         }
 
@@ -271,13 +301,16 @@
           b.addEventListener('click', function () {
             if (prompt) return copy(prompt, status);
             status.textContent = 'Getting the prompt';
-            Promise.resolve(callTool('get_pattern', { id: slug })).then(function (r) {
-              var p = promptOf(r);
-              if (p) copy(p, status);
-              else status.textContent = 'Could not get the prompt. Open the pattern on 1press.';
-            }, function () {
-              status.textContent = 'Could not get the prompt. Open the pattern on 1press.';
-            });
+            Promise.resolve(callTool('get_pattern', { id: slug })).then(
+              function (r) {
+                var p = promptOf(r);
+                if (p) copy(p, status);
+                else status.textContent = 'Could not get the prompt. Open the pattern on 1press.';
+              },
+              function () {
+                status.textContent = 'Could not get the prompt. Open the pattern on 1press.';
+              },
+            );
           });
           return b;
         }
@@ -286,20 +319,31 @@
           var status = el('p', { class: 'toast', 'aria-live': 'polite' });
           var slug = item.slug || (item.pattern && item.pattern.slug);
           var title = item.title || (item.app && item.app.name) || 'Screen';
-          var meta = [item.app && item.app.name, item.screen_type, item.platform].filter(Boolean).join(' · ');
+          var meta = [item.app && item.app.name, item.screen_type, item.platform]
+            .filter(Boolean)
+            .join(' · ');
           var actions = el('div', { class: 'actions' }, [
             slug ? copyButton(slug, null, status) : null,
             item.url ? linkButton('Open', item.url) : null,
           ]);
           return el('article', { class: 'card' }, [
-            item.thumbnail_url ? el('img', { class: 'shot', src: item.thumbnail_url, alt: title + (meta ? ', ' + meta : ''), loading: 'lazy' }) : null,
+            item.thumbnail_url
+              ? el('img', {
+                  class: 'shot',
+                  src: item.thumbnail_url,
+                  alt: title + (meta ? ', ' + meta : ''),
+                  loading: 'lazy',
+                })
+              : null,
             el('div', { class: 'body' }, [
               el('h3', { class: 'title', text: title }),
               meta ? el('p', { class: 'meta', text: meta }) : null,
               item.why_summary ? el('p', { class: 'why', text: item.why_summary }) : null,
               actions,
               status,
-              item.credit && item.credit.text ? el('p', { class: 'credit', text: item.credit.text }) : null,
+              item.credit && item.credit.text
+                ? el('p', { class: 'credit', text: item.credit.text })
+                : null,
             ]),
           ]);
         }
@@ -312,23 +356,35 @@
             else if (typeof v === 'object') for (var k in v) walk(v[k]);
           })(tokens);
           if (!colors.length) return null;
-          return el('div', { class: 'swatches', 'aria-label': 'Colors' }, colors.map(function (c) {
-            var s = el('span', { class: 'swatch', title: c });
-            s.style.background = c;
-            return s;
-          }));
+          return el(
+            'div',
+            { class: 'swatches', 'aria-label': 'Colors' },
+            colors.map(function (c) {
+              var s = el('span', { class: 'swatch', title: c });
+              s.style.background = c;
+              return s;
+            }),
+          );
         }
 
         function detail(p) {
           var status = el('p', { class: 'toast', 'aria-live': 'polite' });
-          var points = (p.why || []).map(function (w) { return el('li', { text: w.point }); });
+          var points = (p.why || []).map(function (w) {
+            return el('li', { text: w.point });
+          });
           return el('article', { class: 'detail' }, [
             p.image_url ? el('img', { class: 'shot', src: p.image_url, alt: p.title }) : null,
             el('h3', { class: 'title', text: p.title }),
-            el('p', { class: 'meta', text: [p.app && p.app.name, p.screen_type].filter(Boolean).join(' · ') }),
+            el('p', {
+              class: 'meta',
+              text: [p.app && p.app.name, p.screen_type].filter(Boolean).join(' · '),
+            }),
             points.length ? el('ul', { class: 'points' }, points) : null,
             swatches(p.tokens),
-            el('div', { class: 'actions' }, [copyButton(p.slug, p.prompt, status), p.url ? linkButton('Open on 1press', p.url) : null]),
+            el('div', { class: 'actions' }, [
+              copyButton(p.slug, p.prompt, status),
+              p.url ? linkButton('Open on 1press', p.url) : null,
+            ]),
             status,
             p.credit && p.credit.text ? el('p', { class: 'credit', text: p.credit.text }) : null,
           ]);
@@ -338,7 +394,10 @@
           if (!data) return;
           root.textContent = '';
           if (Array.isArray(data.items)) {
-            if (!data.items.length) root.appendChild(el('p', { class: 'empty', text: 'Nothing matched on 1press. Try fewer words.' }));
+            if (!data.items.length)
+              root.appendChild(
+                el('p', { class: 'empty', text: 'Nothing matched on 1press. Try fewer words.' }),
+              );
             else root.appendChild(el('div', { class: 'strip' }, data.items.map(card)));
           } else if (data.slug && data.prompt) {
             root.appendChild(detail(data));
@@ -348,7 +407,9 @@
           requestAnimationFrame(resize);
           Array.prototype.forEach.call(root.querySelectorAll('img'), function (img) {
             img.addEventListener('load', resize);
-            img.addEventListener('error', function () { img.classList.add('broken'); });
+            img.addEventListener('error', function () {
+              img.classList.add('broken');
+            });
           });
         }
 
@@ -374,18 +435,23 @@
             else p.resolve(m.result);
             return;
           }
-          if (m.method === 'ui/notifications/tool-result' && m.params) render(m.params.structuredContent);
-          else if (m.method === 'ui/notifications/host-context-changed' && m.params) setTheme(m.params.theme);
+          if (m.method === 'ui/notifications/tool-result' && m.params)
+            render(m.params.structuredContent);
+          else if (m.method === 'ui/notifications/host-context-changed' && m.params)
+            setTheme(m.params.theme);
         });
         if (!oa || !oa.toolOutput) {
           rpc('ui/initialize', {
             protocolVersion: '2026-01-26',
             appInfo: { name: '1press', version: '1' },
             appCapabilities: {},
-          }).then(function (r) {
-            if (r && r.hostContext) setTheme(r.hostContext.theme);
-            notify('ui/notifications/initialized', {});
-          }, function () {});
+          }).then(
+            function (r) {
+              if (r && r.hostContext) setTheme(r.hostContext.theme);
+              notify('ui/notifications/initialized', {});
+            },
+            function () {},
+          );
         }
       })();
     </script>
