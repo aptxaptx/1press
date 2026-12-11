@@ -260,11 +260,13 @@ async fn bad_api_key_is_refused_not_anonymous() {
     let base = common::serve(st).await;
     let cfg = StreamableHttpClientTransportConfig::with_uri(format!("{base}/mcp"))
         .auth_header("1p_abcdefgh_notarealsecretvalue00".to_string());
-    let err = ClientConfig::default()
+    let err = match ClientConfig::default()
         .serve(StreamableHttpClientTransport::from_config(cfg))
         .await
-        .err()
-        .expect("initialize must fail with a bad key");
+    {
+        Ok(_) => panic!("initialize must fail with a bad key"),
+        Err(e) => e,
+    };
     let msg = format!("{err:?}");
     assert!(
         msg.contains("AuthRequired") && msg.contains("invalid_token"),
