@@ -23,10 +23,12 @@ capture &
 CAP=$!
 trap 'kill $CAP 2>/dev/null' EXIT
 
-claude -p "$(cat MASTER_PROMPT.md)" --dangerously-skip-permissions > logs/session-0.log 2>&1
-i=1
+if [ ! -f docs/PROGRESS.md ]; then
+  claude -p "$(cat MASTER_PROMPT.md)" --dangerously-skip-permissions > logs/session-0.log 2>&1
+fi
+i=$(ls logs/session-*.log 2>/dev/null | wc -l | tr -d ' ')
 until [ -f docs/REPORT.md ]; do
-  claude -p "continue: read docs/PROGRESS.md and keep building until every phase in section 34 is done and docs/REPORT.md is written. Keep the dev server on port 3000 and docs/LIVE_URL current." --dangerously-skip-permissions > "logs/session-$i.log" 2>&1
+  claude -p "continue: read docs/PROGRESS.md and keep building until every phase in section 34 is done and docs/REPORT.md is written. You are the main lane: follow CLAUDE.md section 41 (merge lane/* branches after every task). Keep the dev server on port 3000 and docs/LIVE_URL current." --dangerously-skip-permissions > "logs/session-$i.log" 2>&1
   i=$((i+1))
   sleep 10
   if [ "$i" -gt 300 ]; then echo "stopped after 300 sessions"; break; fi
