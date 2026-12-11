@@ -7,6 +7,7 @@ import { ocrTextFromSample } from '../analyze/ocr';
 import { tagScreen } from '../analyze/tag';
 import { capturePage, type CaptureOptions } from '../capture/capture';
 import { recordInteractions } from '../capture/interactions';
+import { sampleKey } from '../gold/eval';
 import { dHash, isNearDuplicate, type PageFingerprint } from '../discover/near-dup';
 import { collectSitemapUrls, planPages, type PlannedPage } from '../discover/site-map';
 import { cropScreen } from '../crops/crops';
@@ -196,6 +197,12 @@ export async function exploreApp(
     const page = report.pages.find((p) => p.url === key);
     if (page) page.screenType = tags.screenType;
     const ocr = ocrTextFromSample(primary.sample);
+    // The tagger's inputs, kept beside the images so the gold-set eval can re-tag (P4-11).
+    await store.put(
+      sampleKey(primary.full.key),
+      Buffer.from(JSON.stringify({ sample: primary.sample, outline: primary.outline })),
+      'application/json',
+    );
     // Score stage: the page's rubric comes from its desktop light render (P4-06).
     const primaryScore = scorePage(primary.sample);
     const review = await rubricFor({
