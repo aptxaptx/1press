@@ -77,7 +77,9 @@ export async function seedCollectionId(): Promise<string> {
  * Publish `n` fixture patterns credited to a fresh e2e creator, one minute apart (newest last).
  * Removed with the creator by cleanupMembers (patterns.creator_id is set null; screens stay hidden).
  */
-export async function creatorWithPatterns(n: number): Promise<{ handle: string; id: string; slugs: string[] }> {
+export async function creatorWithPatterns(
+  n: number,
+): Promise<{ handle: string; id: string; slugs: string[] }> {
   const handle = await freshMember('e2e_cre');
   const id = await profileId(handle);
   await sql`update profiles set role = 'creator' where id = ${id}`;

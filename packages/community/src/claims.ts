@@ -51,6 +51,17 @@ export function emailMatchesDomain(email: string, domain: string): boolean {
   return host === d || host.endsWith(`.${d}`);
 }
 
+/**
+ * The domain to prove: the credit domain when the app lives on it or a subdomain of it (an app at
+ * app.linear.app credited to linear.app proves linear.app), otherwise the app's own host.
+ */
+export function claimDomain(appUrl: string, creditUrl: string | null): string | null {
+  const host = domainOf(appUrl);
+  const credit = creditUrl ? domainOf(creditUrl) : null;
+  if (host && credit && (host === credit || host.endsWith(`.${credit}`))) return credit;
+  return host;
+}
+
 export type TxtResolver = (domain: string) => Promise<string[][]>;
 
 export interface DnsProofResult {

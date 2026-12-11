@@ -119,11 +119,19 @@ describe('claims and credit', () => {
   });
 
   it('a pattern credited to another creator cannot be claimed away', async () => {
-    const [c] = await t.asUser(
-      rival,
-      (tx) => tx<{ id: string }[]>`insert into claims (user_id, item_type, item_id, domain, method)
-        values (${rival}, 'pattern', ${creatorPattern}, 'acme.dev', 'dns') returning id`,
-    );
+    // The claim guard (20261211170000) refuses to file it at all.
+    await expect(
+      t.asUser(
+        rival,
+        (tx) => tx`insert into claims (user_id, item_type, item_id, domain, method)
+          values (${rival}, 'pattern', ${creatorPattern}, 'acme.dev', 'dns')`,
+      ),
+    ).rejects.toThrow(/already/);
+    // And approve_claim still refuses one that predates the guard.
+    const [c] = await t.sql<
+      { id: string }[]
+    >`insert into claims (user_id, item_type, item_id, domain, method)
+        values (${rival}, 'pattern', ${creatorPattern}, 'acme.dev', 'dns') returning id`;
     await t.sql`update claims set status = 'verified' where id = ${c!.id}`;
     await expect(t.asUser(curator, (tx) => tx`select approve_claim(${c!.id})`)).rejects.toThrow(
       /another creator/,
