@@ -1,0 +1,131 @@
+/**
+ * `pnpm explorer:run` (P4-12): run the Explorer to the phase 4 targets.
+ *   --discover        refresh explorer_candidates from the discover sources first
+ *   --target N        apps to reach (default 100); the list is padded 15% for failures
+ *   --concurrency N   explore jobs at once (default 4)
+ *   --pages N         pages per app (default 14)
+ *   --dry-run         print the app list and stop
+ * Jobs go through the queue (explorer_jobs), so failures, costs and replays show in /admin.
+ */
+import { parseArgs } from 'node:util';
+import { createDb, type Sql } from '@1press/db';
+import { closeBrowser } from '../capture/capture';
+import { config } from '../config';
+import { runDiscover } from '../discover';
+import { safeFetch } from '../net/safe-fetch';
+import { makeHandlers, type ExploreJob } from '../pipeline/handlers';
+import { queue, runWorker } from '../queue';
+import { SEED_APPS } from '../seed/apps';
+import { WAVE2_APPS } from '../seed/wave2';
+import { explorerReport } from './report';
+
+/** Free hosting subdomains: personal pages and demos, not products (D-engine-21). */
+const SHARED_HOSTS =
+  /\.(github\.io|gitlab\.io|vercel\.app|netlify\.app|pages\.dev|herokuapp\.com|substack\.com|notion\.site|framer\.website|webflow\.io|glitch\.me|replit\.app)$/;
+
+export async function buildPlan(sql: Sql, target: number, pages: number): Promise<ExploreJob[]> {
+  const jobs: ExploreJob[] = [...SEED_APPS, ...WAVE2_APPS].map((a) => ({
+    app: { ...a, seedPaths: a.paths, seedFlow: a.flow },
+    maxPages: pages,
+    videoPages: 2,
+  }));
+  const want = Math.ceil(target * 1.15);
+  if (jobs.length < want) {
+    const taken = new Set(jobs.map((j) => new URL(j.app.url).hostname.replace(/^www\./, '')));
+    const cands = await sql<{ id: string; url: string; name: string; category: string | null }[]>`
+      select id, url, name, category from public.explorer_candidates
+      where status = 'new' and platform = 'web' order by priority desc limit ${want * 3}`;
+    for (const c of cands) {
+      if (jobs.length >= want) break;
+      const host = new URL(c.url).hostname.replace(/^www\./, '');
+      if (taken.has(host) || SHARED_HOSTS.test(host)) continue;
+      taken.add(host);
+      const slug = host
+        .replace(/\.[a-z]+$/, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+        .slice(0, 40);
+      if (!slug) continue;
+      jobs.push({
+        app: {
+          slug,
+          name: c.name,
+          url: c.url,
+          description: '',
+          category: c.category ?? 'other',
+          platforms: ['web'],
+        },
+        maxPages: pages,
+        videoPages: 2,
+        candidateId: c.id,
+      });
+    }
+  }
+  return jobs;
+}
+
+async function main() {
+  const { values } = parseArgs({
+    options: {
+      discover: { type: 'boolean', default: false },
+      target: { type: 'string', default: '100' },
+      concurrency: { type: 'string', default: '4' },
+      pages: { type: 'string', default: '14' },
+      'dry-run': { type: 'boolean', default: false },
+    },
+  });
+  const sql = createDb(config.databaseUrl, Number(values.concurrency) + 4);
+  const started = Date.now();
+  const log = (m: string, extra?: unknown) =>
+    console.log(
+      `[${((Date.now() - started) / 1000).toFixed(0)}s] ${m}${extra ? ' ' + JSON.stringify(extra) : ''}`,
+    );
+  try {
+    if (values.discover) {
+      const r = await runDiscover(sql, {
+        fetchText: async (u) => (await safeFetch(u, { maxBytes: 8_000_000 })).text(),
+      });
+      log('discover', r);
+    }
+    const plan = await buildPlan(sql, Number(values.target), Number(values.pages));
+    log(
+      `plan: ${plan.length} apps`,
+      plan.map((j) => j.app.slug),
+    );
+    if (values['dry-run']) return;
+    const q = queue();
+    const day = new Date().toISOString().slice(0, 10);
+    for (const j of plan)
+      await q.enqueue('explore', j, {
+        idempotencyKey: `scale:${j.app.slug}:${day}`,
+        maxAttempts: 2,
+      });
+    const controller = new AbortController();
+    const watch = setInterval(async () => {
+      const s = (await q.stats()).byKind.explore;
+      if (s) log(`queue: ${s.queued} queued, ${s.running} running, ${s.done} done, ${s.dead} dead`);
+      if (s && s.queued + s.running === 0) controller.abort();
+    }, 30_000);
+    const handlers = makeHandlers(() => sql);
+    await runWorker({
+      queue: q,
+      handlers: { explore: handlers.explore },
+      concurrency: Number(values.concurrency),
+      pollMs: 2000,
+      signal: controller.signal,
+      log: (m, extra) => log(m, extra),
+    });
+    clearInterval(watch);
+    const report = await explorerReport(sql);
+    log('report', report);
+  } finally {
+    await closeBrowser();
+    await sql.end();
+  }
+}
+
+if (process.argv[1]?.endsWith('run.ts'))
+  main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });

@@ -350,7 +350,7 @@ export async function exploreApp(
       ],
     };
   });
-  let flows = detectFlows(pages, { maxFlows: 2 });
+  let flows = detectFlows(pages, { maxFlows: 4 });
   if (!flows.length && app.seedFlow) {
     const urls = app.seedFlow.paths
       .map((p) => safeNorm(new URL(p, app.url).href))

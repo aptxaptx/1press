@@ -11,6 +11,36 @@ import { exploreApp, type ExploreApp } from './explore';
  * - recrawl-schedule: enqueue a recrawl for every app past its cadence (run daily).
  */
 
+export interface ExploreJob {
+  app: ExploreApp;
+  maxPages?: number;
+  videoPages?: number;
+  /** explorer_candidates row to mark captured. */
+  candidateId?: string;
+}
+
+/** Policy skips are not capture failures: robots, off-site redirects, duplicates, missing pages. */
+export const POLICY_SKIP =
+  /^(robots|redirected off-site|duplicate after redirect|near-duplicate|HTTP 40[0-9]|HTTP 410|Blocked URL)/;
+
+export function pageOutcomes(pages: { ok: boolean; error?: string }[]): {
+  ok: number;
+  skipped: number;
+  failed: number;
+  errors: string[];
+} {
+  const out = { ok: 0, skipped: 0, failed: 0, errors: [] as string[] };
+  for (const p of pages) {
+    if (p.ok) out.ok++;
+    else if (POLICY_SKIP.test(p.error ?? '')) out.skipped++;
+    else {
+      out.failed++;
+      if (out.errors.length < 5) out.errors.push((p.error ?? 'unknown').slice(0, 200));
+    }
+  }
+  return out;
+}
+
 export interface RecrawlPayload {
   slug: string;
 }
@@ -41,11 +71,27 @@ export async function exploreAppFor(sql: Sql, slug: string): Promise<ExploreApp 
 }
 
 export function makeHandlers(sql: () => Sql = db) {
-  const explore: Handler<ExploreApp> = async (job) => {
-    const r = await exploreApp(sql(), job.payload);
+  const explore: Handler<ExploreJob | ExploreApp> = async (job) => {
+    const p: ExploreJob = 'app' in job.payload ? job.payload : { app: job.payload };
+    const r = await exploreApp(sql(), p.app, {
+      ...(p.maxPages ? { maxPages: p.maxPages } : {}),
+      ...(p.videoPages !== undefined ? { videoPages: p.videoPages } : {}),
+    });
+    if (p.candidateId)
+      await sql()`update public.explorer_candidates set status = 'captured', app_id = ${r.appId}, updated_at = now()
+        where id = ${p.candidateId}`;
     return {
       costCents: r.costCents,
-      result: { screens: r.screens, flows: r.flows, versionId: r.versionId },
+      result: {
+        app: r.app,
+        screens: r.screens,
+        flows: r.flows,
+        crops: r.crops,
+        videos: r.videos,
+        routes: r.routes,
+        versionId: r.versionId,
+        pages: pageOutcomes(r.pages),
+      },
     };
   };
   const recrawl: Handler<RecrawlPayload> = async (job) => {
