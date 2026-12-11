@@ -1,16 +1,16 @@
 .card {
   display: grid;
-  gap: var(--space-2);
+  gap: 10px;
   content-visibility: auto;
-  contain-intrinsic-size: auto 320px;
+  contain-intrinsic-size: auto 420px;
 }
 
 .link {
   display: grid;
-  gap: var(--space-3);
+  gap: 14px;
   color: inherit;
   text-decoration: none;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-tile);
 }
 
 .link:focus-visible {
@@ -18,15 +18,41 @@
   outline-offset: 4px;
 }
 
+/* Grey tile with the capture inset and centred, like a print on a mat. */
+.tile {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: stretch;
+  aspect-ratio: 5 / 4;
+  padding: 9% 8%;
+  border-radius: var(--radius-tile);
+  background: var(--surface-sunk);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.link:hover .tile {
+  background: var(--surface-hover);
+}
+
 .frame {
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  background-color: var(--surface-sunk);
+  border-radius: 10px;
+  background-color: var(--canvas);
   background-size: cover;
   background-position: top center;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  transition: transform 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .link:hover .frame {
+    transform: scale(1.02);
+  }
 }
 
 .img {
@@ -59,28 +85,64 @@
   }
 }
 
-.link:hover .frame {
-  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+.chip {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--ink) 14%, var(--surface-sunk));
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--surface-sunk);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.text {
+  display: grid;
+  min-width: 0;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
 }
 
 .title {
-  font-weight: var(--weight-strong);
-  line-height: 1.35;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: 0;
-  color: var(--muted);
-  font-size: var(--text-1);
+  display: none;
 }
 
 .app {
   color: inherit;
-}
-
-.app:hover {
-  color: var(--ink);
 }

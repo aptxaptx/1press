@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { buttonClass, CodeBlock, PressMascot } from '@1press/ui';
+import { buttonClass } from '@1press/ui';
 import { Container } from '@/components/page/Container';
 import { Grid } from '@/components/library/Grid';
 import { homeData, type HomeData } from '@/lib/library/home';
@@ -22,152 +22,161 @@ async function load(): Promise<HomeData | null> {
 }
 
 export default async function Home() {
-  const [data, hubs] = await Promise.all([load(), popularHubs()]);
+  const [data, hubs] = await Promise.all([load(), popularHubs(12).catch(() => [])]);
+  const screensCol = hubs.filter((h) => h.href.startsWith('/examples/')).slice(0, 5);
+  const flowsCol = hubs.filter((h) => h.href.startsWith('/flows/')).slice(0, 5);
+  const elementsCol = hubs.filter((h) => h.href.startsWith('/ui-elements/')).slice(0, 5);
+  const appsCol = (data?.apps ?? []).slice(0, 5).map((a) => ({ name: a.name, href: `/a/${a.slug}` }));
+  const columns = [
+    { label: 'Apps', links: appsCol, all: '/library' },
+    { label: 'Screens', links: screensCol, all: '/examples' },
+    { label: 'UI Elements', links: elementsCol, all: '/examples' },
+    { label: 'Flows', links: flowsCol, all: '/flows' },
+  ].filter((c) => c.links.length > 0);
+
   return (
-    <>
-      <Container>
-        <section className={s.hero}>
-          <div className={s.copy}>
-            <h1 className={s.title}>Taste, in one press.</h1>
-            <p className={s.lede}>
-              Real screens from great apps, with why they work. Pull any of them into whatever your
-              AI builds.
-            </p>
-            <form action="/press" className={s.press}>
-              <label htmlFor="press-url" className="visually-hidden">
-                Your app&apos;s link
-              </label>
-              <input
-                id="press-url"
-                name="url"
-                type="url"
-                inputMode="url"
-                placeholder="https://your-app.com"
-                className={s.input}
-              />
-              <button type="submit" className={buttonClass('primary')}>
-                Press my app
-              </button>
-            </form>
-            <p className={s.alt}>
-              See your app reprinted in a great taste. Or{' '}
-              <Link href="/library">browse the library</Link>
-              {data && ` of ${data.totals.screens.toLocaleString('en-US')} screens`}.
-            </p>
-          </div>
-          <PressMascot size={240} className={s.art} />
+    <div className={s.page}>
+      <section className={s.hero}>
+        <h1 className={s.title}>Taste, in one press.</h1>
+        <p className={s.lede}>
+          The open design reference library.
+          {data && ` ${data.totals.screens.toLocaleString('en-US')} real screens from ${data.totals.apps} apps,`}{' '}
+          free to browse, ready for your AI.
+        </p>
+        <div className={s.ctas}>
+          <Link href="/library" className={s.primary}>
+            Browse for free
+          </Link>
+          <Link href="/press" className={s.secondary}>
+            Press my app <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
+
+      {columns.length > 0 && (
+        <nav className={s.index} aria-label="Browse the library">
+          {columns.map((c) => (
+            <div key={c.label} className={s.col}>
+              <p className={s.colLabel}>{c.label}</p>
+              <ul className={s.colList}>
+                {c.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className={s.colLink}>
+                      {l.name.charAt(0).toUpperCase() + l.name.slice(1)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      )}
+
+      <div className={s.controls}>
+        <div className={s.tabs} role="list">
+          <Link href="/" className={s.tab} aria-current="page" role="listitem">
+            Trending
+          </Link>
+          <Link href="/library?sort=new" className={s.tab} role="listitem">
+            Latest
+          </Link>
+          <Link href="/library?sort=pulled" className={s.tab} role="listitem">
+            Most pulled
+          </Link>
+          <Link href="/flows" className={s.tab} role="listitem">
+            Flows
+          </Link>
+        </div>
+        <Link href="/library" className={s.filter}>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+            <path d="M3 6h8M15 6h2M3 14h2M9 14h8" />
+            <circle cx="13" cy="6" r="2" />
+            <circle cx="7" cy="14" r="2" />
+          </svg>
+          Filter
+        </Link>
+      </div>
+
+      <form action="/press" className={s.banner}>
+        <span className={s.badge}>FREE</span>
+        <label htmlFor="press-url" className={s.bannerText}>
+          Press your own app: paste its link and see it reprinted in great taste
+        </label>
+        <input
+          id="press-url"
+          name="url"
+          type="url"
+          inputMode="url"
+          placeholder="https://your-app.com"
+          className={s.input}
+        />
+        <button type="submit" className={buttonClass('primary', 'md')}>
+          Press my app
+        </button>
+      </form>
+
+      {data && data.trending.length > 0 && (
+        <section aria-label="Trending screens">
+          <Grid items={data.trending} />
         </section>
-      </Container>
+      )}
 
       {data && data.featured.length > 0 && (
-        <Container>
-          <section className={s.section} aria-labelledby="featured">
-            <div className={s.sectionHead}>
-              <h2 id="featured" className={s.h2}>
-                Featured this week
-              </h2>
-              <Link href="/library?sort=pulled">All patterns</Link>
-            </div>
-            <ul className={s.featured}>
-              {data.featured.map((p, i) => (
-                <li key={p.slug}>
-                  <Link href={`/p/${p.slug}`} className={s.feature}>
+        <section className={s.section} aria-labelledby="featured">
+          <div className={s.sectionHead}>
+            <h2 id="featured" className={s.h2}>
+              Featured this week
+            </h2>
+            <Link href="/library?sort=pulled" className={s.more}>
+              All patterns
+            </Link>
+          </div>
+          <ul className={s.featured}>
+            {data.featured.map((p, i) => (
+              <li key={p.slug}>
+                <Link href={`/p/${p.slug}`} className={s.feature}>
+                  <span className={s.tile}>
                     <img
                       src={p.thumbUrl}
                       alt={`${p.appName}: ${p.title}`}
                       width={640}
                       height={400}
                       className={s.featureImg}
-                      // The first row is above the fold on desktop and holds the LCP image.
                       loading={i < 3 ? 'eager' : 'lazy'}
-                      fetchPriority={i === 0 ? 'high' : undefined}
                       decoding="async"
                     />
-                    <span className={s.featureApp}>{p.appName}</span>
-                    <span className={s.featureTitle}>{p.title}</span>
-                    {p.firstWhy && <span className={s.featureWhy}>Why it works: {p.firstWhy}</span>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </Container>
-      )}
-
-      {data && data.trending.length > 0 && (
-        <Container wide>
-          <section className={s.section} aria-labelledby="trending">
-            <div className={`${s.sectionHead} ${s.wideHead}`}>
-              <h2 id="trending" className={s.h2}>
-                Trending in the library
-              </h2>
-              <Link href="/library">Browse everything</Link>
-            </div>
-            <Grid items={data.trending} />
-          </section>
-        </Container>
-      )}
-
-      {hubs.length > 0 && (
-        <Container>
-          <section className={s.section} aria-labelledby="examples">
-            <h2 id="examples" className={s.h2}>
-              Popular examples
-            </h2>
-            <p className={s.note}>Every screen type, flow and element with enough real examples.</p>
-            <ul className={s.apps}>
-              {hubs.map((h) => (
-                <li key={h.href}>
-                  <Link href={h.href} className={s.appChip}>
-                    {h.name}
-                    <span className={s.appCount}>{h.count}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </Container>
-      )}
-
-      <Container>
-        <section className={`${s.section} ${s.mcp}`} aria-labelledby="mcp">
-          <div className={s.mcpCopy}>
-            <h2 id="mcp" className={s.h2}>
-              Taste inside your AI
-            </h2>
-            <p>
-              Add the 1press MCP to Claude, ChatGPT or Cursor. Your AI searches the library, reads
-              why a pattern works and follows its tokens, with credit to who made it.
-            </p>
-            <Link href="/docs/mcp" className={buttonClass('secondary')}>
-              Set up the MCP
-            </Link>
-          </div>
-          <CodeBlock
-            code={'claude mcp add --transport http 1press https://mcp.1press.com/mcp'}
-            label="Claude Code"
-          />
+                  </span>
+                  <span className={s.info}>
+                    <span className={s.icon} aria-hidden="true">
+                      {p.appName.charAt(0)}
+                    </span>
+                    <span className={s.text}>
+                      <span className={s.name}>{p.appName}</span>
+                      <span className={s.sub}>{p.title}</span>
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
+      )}
 
-        {data && data.apps.length > 0 && (
-          <section className={s.section} aria-labelledby="apps">
-            <h2 id="apps" className={s.h2}>
-              Captured from {data.totals.apps} apps
-            </h2>
-            <p className={s.note}>Every screen credits the team that made it.</p>
-            <ul className={s.apps}>
-              {data.apps.map((a) => (
-                <li key={a.slug}>
-                  <Link href={`/a/${a.slug}`} className={s.appChip}>
-                    {a.name}
-                    <span className={s.appCount}>{a.screens}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </Container>
-    </>
+      <section className={s.mcp} aria-labelledby="mcp">
+        <div>
+          <h2 id="mcp" className={s.h2}>
+            Taste inside your AI
+          </h2>
+          <p className={s.sub}>
+            Open source MCP for Claude, ChatGPT and Cursor. Your AI searches the library and builds
+            with real patterns, with credit to who made them.
+          </p>
+        </div>
+        <code className={s.code}>claude mcp add --transport http 1press https://mcp.1press.com/mcp</code>
+        <Link href="/docs/mcp" className={s.secondary}>
+          Set up the MCP <span aria-hidden="true">→</span>
+        </Link>
+      </section>
+    </div>
   );
 }
