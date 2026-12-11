@@ -8,6 +8,7 @@ import { CheckResult } from '../CheckResult';
 import { readSharedCheck } from '../_lib/store';
 import { tasteChoices } from '../_lib/tastes';
 import s from '../check.module.css';
+import { site } from '@/lib/site';
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -33,12 +34,12 @@ export default async function SharedCheckPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Taste checker', item: '/check' },
+      { '@type': 'ListItem', position: 1, name: 'Taste checker', item: `${site.url}/check` },
       {
         '@type': 'ListItem',
         position: 2,
         name: `Shared check ${check.result.score}/100`,
-        item: `/check/${check.id}`,
+        item: `${site.url}/check/${check.id}`,
       },
     ],
   };

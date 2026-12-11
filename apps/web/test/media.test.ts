@@ -20,3 +20,10 @@ describe('media paths', () => {
     expect(mediaUrl('screens/x.webp')).toBe('/media/screens/x.webp');
   });
 });
+
+describe('private media', () => {
+  it('never serves Press my app uploads', () => {
+    expect(resolveMediaPath(['press', 'uploads', 'abc.png'], '/tmp/storage')).toBeNull();
+    expect(resolveMediaPath(['press', 'thumbs', 'abc.png'], '/tmp/storage')).not.toBeNull();
+  });
+});

@@ -7,10 +7,13 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 ## Next steps
 
 0. PARALLEL BUILD: read CLAUDE.md section 41 first. Main owns untagged tasks only; merge lane/* branches after every task.
-1. Shared shell is done (P1-04 to P1-07): tokens, packages/ui primitives and illustrations, header, footer, theme, 404, error, /dev/ui. Lanes can build pages on it now.
-2. Next for main: P1-02 (self-check runner), P1-03 (time machine recorder), then P1-08 to P1-13. Migrations 0001_core and 0002_rls already exist with passing schema and RLS tests; verify them against the P1-08 and P1-10 acceptance before ticking.
-3. Environment: the dev server and local Postgres need local port binding, which the default sandbox blocks (see D-32). e2e screenshots: `cd e2e && node shots.mjs ../.cache/shots / /dev/ui`.
-
+1. Main is done with phases 1 and 5 (tags phase-1, phase-5) and tagged phase-8 after re-running its gate on main. press, tools and community lanes are DONE and merged.
+2. Blocked, needs a human:
+   - lane/mcp (P7-03, P7-04, P7-06 and /docs/mcp, /docs/api, /docs/cli) cannot merge in main's sandbox: it refuses to write plugins/1press/.mcp.json. Run `git merge --no-edit lane/mcp` once without that restriction, then typecheck, test and remove PENDING_MERGE from e2e/tests/info.spec.ts.
+   - P1-36 Deploy: no VERCEL_TOKEN or FLY_API_TOKEN. With tokens: `bash scripts/deploy.sh`. Without: `ONEPRESS_TUNNEL=1 bash scripts/deploy.sh` on a build VM only (it publishes the local server).
+2b. Done on main this session (2026-12-11 afternoon): lane requests for analytics (funnel events wired), pattern comments at /p/<slug>/comments, /submit?url= prefill through sign-in, Taste DNA API card plus POST queue, account nav and /curate links, env docs. Remaining open requests belong to lanes (engine: Featured candidates on /curate, element crops; tools: glossary inline links, status-color contrast; mcp: P7-09 builder variants after its merge).
+3. Waiting on lanes: engine P4-12 scale run and P4-13 gate; mcp P7-10 gate. When engine.DONE and mcp.DONE are on main and every gate passes after merge: F-01 time-lapse, F-02 REPORT.md.
+4. Environment: dev server on :3000 (`cd apps/web && npx next dev -p 3000`), production build on :3100 (`NEXT_DIST_DIR=.next-build npx next build && npx next start -p 3100`), Rust service on :8787 for the gate and auth e2e. Checks: `pnpm lighthouse`, `pnpm seo:audit` (production), `cd e2e && npx playwright test` (dev), `npx playwright test -c gates/phase1.config.ts`.
 
 ## Phase 1. Wedge
 
@@ -43,14 +46,14 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P1-27 Pattern page and Copy prompt
 - [x] P1-28 App and flow pages
 - [x] P1-29 Home page
-- [ ] P1-30 Auth and account basics
-- [ ] P1-31 Submit and curator queue
-- [ ] P1-32 Docs and info pages
-- [ ] P1-33 SEO and metadata baseline
-- [ ] P1-34 Time machine page
-- [ ] P1-35 Performance pass
+- [x] P1-30 Auth and account basics
+- [x] P1-31 Submit and curator queue
+- [x] P1-32 Docs and info pages (/docs/mcp, /docs/api, /docs/cli come from lane/mcp; that merge is blocked in main's sandbox, see docs/lanes/requests.md)
+- [x] P1-33 SEO and metadata baseline
+- [x] P1-34 Time machine page
+- [x] P1-35 Performance pass
 - [ ] P1-36 Deploy
-- [ ] P1-37 Phase 1 gate
+- [x] P1-37 Phase 1 gate
 
 ## Phase 2. Press my app
 
@@ -74,62 +77,62 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P3-04 Blind voting [lane: press]
 - [x] P3-05 Leaderboard [lane: press]
 - [x] P3-06 Monthly schedule and report [lane: press]
-- [ ] P3-07 Phase 3 gate [lane: press]
+- [x] P3-07 Phase 3 gate [lane: press]
 
 ## Phase 4. Explorer at scale
 
 - [x] P4-01 Discover sources [lane: engine]
 - [x] P4-02 Site mapper [lane: engine]
-- [ ] P4-03 Interaction videos [lane: engine]
+- [x] P4-03 Interaction videos [lane: engine]
 - [x] P4-04 Flow detection [lane: engine]
 - [x] P4-05 Element crops [lane: engine]
-- [ ] P4-06 Score stage [lane: engine]
-- [ ] P4-07 Recrawl and redesign watch [lane: engine]
+- [x] P4-06 Score stage [lane: engine]
+- [x] P4-07 Recrawl and redesign watch [lane: engine]
 - [x] P4-08 Mobile capture [lane: engine]
-- [ ] P4-09 Worker scaling [lane: engine]
-- [ ] P4-10 Admin dashboard [lane: engine]
-- [ ] P4-11 Gold set tooling [lane: engine]
+- [x] P4-09 Worker scaling [lane: engine]
+- [x] P4-10 Admin dashboard [lane: engine]
+- [x] P4-11 Gold set tooling [lane: engine]
 - [ ] P4-12 Scale run [lane: engine]
 - [ ] P4-13 Phase 4 gate [lane: engine]
 
 ## Phase 5. SEO
 
-- [ ] P5-01 Hub routes
-- [ ] P5-02 Titles and descriptions
-- [ ] P5-03 Structured data
-- [ ] P5-04 Sitemaps
-- [ ] P5-05 Alt text and OG images
-- [ ] P5-06 Canonicals, noindex and robots
-- [ ] P5-07 Internal linking and breadcrumbs
-- [ ] P5-08 Curator intro slots
-- [ ] P5-09 Revalidation on data change
-- [ ] P5-10 Phase 5 gate
+- [x] P5-01 Hub routes
+- [x] P5-02 Titles and descriptions
+- [x] P5-03 Structured data
+- [x] P5-04 Sitemaps
+- [x] P5-05 Alt text and OG images
+- [x] P5-06 Canonicals, noindex and robots
+- [x] P5-07 Internal linking and breadcrumbs
+- [x] P5-08 Curator intro slots
+- [x] P5-09 Revalidation on data change
+- [x] P5-10 Phase 5 gate
 
 ## Phase 6. Creators
 
 - [x] P6-01 Creator schema [lane: community]
 - [x] P6-02 Profile page [lane: community]
 - [x] P6-03 Applications and invites [lane: community]
-- [ ] P6-04 Studio for patterns [lane: community]
-- [ ] P6-05 Design systems [lane: community]
-- [ ] P6-06 Exports [lane: community]
-- [ ] P6-07 Fork and remix [lane: community]
-- [ ] P6-08 Creator analytics [lane: community]
-- [ ] P6-09 Notifications [lane: community]
-- [ ] P6-10 Claiming [lane: community]
-- [ ] P6-11 Phase 6 gate [lane: community]
+- [x] P6-04 Studio for patterns [lane: community]
+- [x] P6-05 Design systems [lane: community]
+- [x] P6-06 Exports [lane: community]
+- [x] P6-07 Fork and remix [lane: community]
+- [x] P6-08 Creator analytics [lane: community]
+- [x] P6-09 Notifications [lane: community]
+- [x] P6-10 Claiming [lane: community]
+- [x] P6-11 Phase 6 gate [lane: community]
 
 ## Phase 7. Distribution
 
-- [ ] P7-01 OAuth 2.1 [lane: mcp]
-- [ ] P7-02 Workspace and get_my_system [lane: mcp]
+- [x] P7-01 OAuth 2.1 [lane: mcp]
+- [x] P7-02 Workspace and get_my_system [lane: mcp]
 - [ ] P7-03 Claude skill [lane: mcp]
 - [ ] P7-04 Claude Code plugin [lane: mcp]
-- [ ] P7-05 ChatGPT app [lane: mcp]
+- [x] P7-05 ChatGPT app [lane: mcp]
 - [ ] P7-06 Editor and agent installs [lane: mcp]
-- [ ] P7-07 npm CLI [lane: mcp]
-- [ ] P7-08 Browser extension [lane: mcp]
-- [ ] P7-09 Prompt variants for app builders [lane: mcp]
+- [x] P7-07 npm CLI [lane: mcp]
+- [x] P7-08 Browser extension [lane: mcp]
+- [x] P7-09 Prompt variants for app builders [lane: mcp]
 - [ ] P7-10 Phase 7 gate [lane: mcp]
 
 ## Phase 8. Tools and Learn
@@ -152,24 +155,24 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 
 ## Phase 9. Community
 
-- [ ] P9-01 Votes and saves everywhere [lane: community]
-- [ ] P9-02 Trending [lane: community]
-- [ ] P9-03 Comments and reports [lane: community]
-- [ ] P9-04 Follows and feed [lane: community]
-- [ ] P9-05 Collections [lane: community]
-- [ ] P9-06 Weekly breakdowns [lane: community]
-- [ ] P9-07 Lifecycle emails [lane: community]
-- [ ] P9-08 Community policy [lane: community]
-- [ ] P9-09 Analytics and privacy [lane: community]
-- [ ] P9-10 Phase 9 gate [lane: community]
+- [x] P9-01 Votes and saves everywhere [lane: community]
+- [x] P9-02 Trending [lane: community]
+- [x] P9-03 Comments and reports [lane: community]
+- [x] P9-04 Follows and feed [lane: community]
+- [x] P9-05 Collections [lane: community]
+- [x] P9-06 Weekly breakdowns [lane: community]
+- [x] P9-07 Lifecycle emails [lane: community]
+- [x] P9-08 Community policy [lane: community]
+- [x] P9-09 Analytics and privacy [lane: community]
+- [x] P9-10 Phase 9 gate [lane: community]
 
 ## Phase 10. Brand builder
 
-- [ ] P10-01 Brief and taste picks [lane: community]
-- [ ] P10-02 Generation [lane: community]
-- [ ] P10-03 Refine [lane: community]
-- [ ] P10-04 Ship [lane: community]
-- [ ] P10-05 Phase 10 gate [lane: community]
+- [x] P10-01 Brief and taste picks [lane: community]
+- [x] P10-02 Generation [lane: community]
+- [x] P10-03 Refine [lane: community]
+- [x] P10-04 Ship [lane: community]
+- [x] P10-05 Phase 10 gate [lane: community]
 
 ## Finish
 

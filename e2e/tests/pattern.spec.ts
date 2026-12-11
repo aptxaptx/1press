@@ -74,20 +74,35 @@ test('pulls API rejects junk and unknown items', async ({ request }) => {
   ).toBe(400);
 });
 
-test('screen page opens from the library and links every tag to a filtered view', async ({
+test('screen page opens from the library and links tags to hubs and filtered views', async ({
   page,
 }) => {
   await page.goto('/library?type=pricing', { waitUntil: 'networkidle' });
-  await page.locator('main article a').first().click();
-  await expect(page).toHaveURL(/\/screens\/[0-9a-f-]{36}$/);
-  await page.waitForLoadState('networkidle');
+  const href = await page.locator('main article a[href^="/screens/"]').first().getAttribute('href');
+  expect(href).toMatch(/^\/screens\/[0-9a-f-]{36}$/);
+  await page.goto(href!, { waitUntil: 'networkidle' });
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  const elementLinks = page.locator('a[href^="/library?element="]');
+  // Screen types and UI elements link to their SEO hubs (P5-07); colors to a filtered view.
+  const elementLinks = page.locator('a[href^="/ui-elements/"]');
   expect(await elementLinks.count()).toBeGreaterThan(0);
   await expect(page.locator('a[href^="/library?color="]').first()).toBeVisible();
   await expect(page.getByRole('link', { name: /^Pricing$/ }).first()).toHaveAttribute(
     'href',
-    '/library?type=pricing',
+    '/examples/pricing',
+  );
+  expect(serious(await new AxeBuilder({ page }).analyze())).toEqual([]);
+});
+
+test('Pattern comments live on their own page, linked from the pattern', async ({ page }) => {
+  const p = await onePattern();
+  await page.goto(`/p/${p.slug}`);
+  await page.getByRole('link', { name: 'Comments and discussion' }).click();
+  await expect(page).toHaveURL(new RegExp(`/p/${p.slug}/comments$`));
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^Comments/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Sign in' }).last()).toHaveAttribute(
+    'href',
+    new RegExp(`next=${encodeURIComponent(`/p/${p.slug}/comments`)}`),
   );
   expect(serious(await new AxeBuilder({ page }).analyze())).toEqual([]);
 });

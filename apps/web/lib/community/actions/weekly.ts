@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { db } from '@1press/db';
 import { isUuid } from '@1press/community/social';
+import { unsubscribeSecret } from '@1press/community/unsubscribe-secret';
 import { sendWeekly, weeklySlug } from '@1press/community/weekly';
 import { site } from '@/lib/site';
 import { asViewer } from '../db';
@@ -11,14 +12,6 @@ import { currentUser, isCurator } from '../session';
 import type { ActionResult } from './social';
 
 export type WeeklyFormState = { error?: string; ok?: boolean } | null;
-
-function unsubscribeSecret(): string {
-  const s = process.env.ONEPRESS_UNSUBSCRIBE_SECRET;
-  if (s) return s;
-  if (process.env.NODE_ENV === 'production')
-    throw new Error('ONEPRESS_UNSUBSCRIBE_SECRET is not set');
-  return 'dev-only-unsubscribe-secret';
-}
 
 function refresh(slug?: string) {
   revalidatePath('/weekly');

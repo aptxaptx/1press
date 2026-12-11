@@ -30,7 +30,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${p.title}: ${p.app.name} ${typeLabel(p.screenType).toLowerCase()} pattern`,
     description: description.slice(0, 300),
     alternates: { canonical: `/p/${p.slug}` },
-    openGraph: { images: [{ url: p.displayUrl, alt: p.altText }] },
   };
 }
 
@@ -95,7 +94,7 @@ export default async function PatternPage({ params }: Props) {
           '@type': 'ListItem',
           position: 2,
           name: type,
-          item: `${site.url}/library?type=${p.screenType ?? ''}`,
+          item: p.screenType ? `${site.url}/examples/${p.screenType}` : `${site.url}/library`,
         },
         { '@type': 'ListItem', position: 3, name: p.title, item: `${site.url}${path}` },
       ],
@@ -113,7 +112,7 @@ export default async function PatternPage({ params }: Props) {
       <nav aria-label="Breadcrumb" className={s.crumbs}>
         <Link href="/library">Library</Link>
         <span aria-hidden="true">/</span>
-        <Link href={`/library?type=${p.screenType ?? ''}`}>{type}</Link>
+        <Link href={p.screenType ? `/examples/${p.screenType}` : '/library'}>{type}</Link>
       </nav>
 
       <div className={s.layout}>
@@ -159,6 +158,9 @@ export default async function PatternPage({ params }: Props) {
             path={path}
             reportHref={`/takedown?url=${encodeURIComponent(path)}`}
           />
+          <Link href={`${path}/comments`} className={s.comments}>
+            Comments and discussion
+          </Link>
         </aside>
       </div>
 
@@ -275,7 +277,7 @@ export default async function PatternPage({ params }: Props) {
                 <Link href={`/p/${r.slug}`} className={s.relatedLink}>
                   <img
                     src={r.thumbUrl}
-                    alt=""
+                    alt={`${r.appName}: ${r.title}`}
                     width={640}
                     height={400}
                     loading="lazy"

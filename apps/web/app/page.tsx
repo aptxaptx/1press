@@ -1,11 +1,15 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buttonClass, CodeBlock, PressMascot } from '@1press/ui';
 import { Container } from '@/components/page/Container';
 import { Grid } from '@/components/library/Grid';
 import { homeData, type HomeData } from '@/lib/library/home';
+import { popularHubs } from '@/lib/seo/hubs';
 import s from './page.module.css';
 
 export const revalidate = 300;
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 async function load(): Promise<HomeData | null> {
   try {
@@ -18,7 +22,7 @@ async function load(): Promise<HomeData | null> {
 }
 
 export default async function Home() {
-  const data = await load();
+  const [data, hubs] = await Promise.all([load(), popularHubs()]);
   return (
     <>
       <Container>
@@ -65,16 +69,19 @@ export default async function Home() {
               <Link href="/library?sort=pulled">All patterns</Link>
             </div>
             <ul className={s.featured}>
-              {data.featured.map((p) => (
+              {data.featured.map((p, i) => (
                 <li key={p.slug}>
                   <Link href={`/p/${p.slug}`} className={s.feature}>
                     <img
                       src={p.thumbUrl}
-                      alt=""
+                      alt={`${p.appName}: ${p.title}`}
                       width={640}
                       height={400}
                       className={s.featureImg}
-                      loading="lazy"
+                      // The first row is above the fold on desktop and holds the LCP image.
+                      loading={i < 3 ? 'eager' : 'lazy'}
+                      fetchPriority={i === 0 ? 'high' : undefined}
+                      decoding="async"
                     />
                     <span className={s.featureApp}>{p.appName}</span>
                     <span className={s.featureTitle}>{p.title}</span>
@@ -90,13 +97,34 @@ export default async function Home() {
       {data && data.trending.length > 0 && (
         <Container wide>
           <section className={s.section} aria-labelledby="trending">
-            <div className={s.sectionHead}>
+            <div className={`${s.sectionHead} ${s.wideHead}`}>
               <h2 id="trending" className={s.h2}>
                 Trending in the library
               </h2>
               <Link href="/library">Browse everything</Link>
             </div>
             <Grid items={data.trending} />
+          </section>
+        </Container>
+      )}
+
+      {hubs.length > 0 && (
+        <Container>
+          <section className={s.section} aria-labelledby="examples">
+            <h2 id="examples" className={s.h2}>
+              Popular examples
+            </h2>
+            <p className={s.note}>Every screen type, flow and element with enough real examples.</p>
+            <ul className={s.apps}>
+              {hubs.map((h) => (
+                <li key={h.href}>
+                  <Link href={h.href} className={s.appChip}>
+                    {h.name}
+                    <span className={s.appCount}>{h.count}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </section>
         </Container>
       )}

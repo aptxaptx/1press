@@ -35,8 +35,16 @@ export default async function PressPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const sp = await searchParams;
-  const [viewer, visitor, tastes] = await Promise.all([getViewer(), getVisitor(), listTastes()]);
-  const used = await countPressesToday(viewer, visitor);
+  // A missing PRESS_HASH_SECRET must not take the page down: the press action refuses on its own.
+  const [viewer, visitor, tastes] = await Promise.all([
+    getViewer(),
+    getVisitor().catch((e: unknown) => {
+      console.error('press: visitor unavailable', (e as Error).message);
+      return null;
+    }),
+    listTastes(),
+  ]);
+  const used = visitor ? await countPressesToday(viewer, visitor) : 0;
   const decision = checkPressLimit({ isMember: viewer.isMember, usedToday: used });
 
   const options: TasteOption[] = [

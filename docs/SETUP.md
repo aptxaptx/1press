@@ -11,8 +11,8 @@ What is mocked today, and what each key turns on. All keys go in `.env` (see `.e
 | FLY_API_TOKEN | Deploying the Rust service and workers | Run locally |
 | VERCEL_TOKEN | Preview deploys and staging.1press.com | Local production build plus Cloudflare tunnel (D-09) |
 | GITHUB_TOKEN plus a git remote | Pushing, CI, previews per commit | Local commits and tags only (D-03) |
-| RESEND_API_KEY | Email | Local outbox at `storage/outbox/` |
-| NEXT_PUBLIC_POSTHOG_KEY | Product analytics | Events logged to console in dev |
+| RESEND_API_KEY, ONEPRESS_UNSUBSCRIBE_SECRET | Email; the secret signs unsubscribe links and is required in production | Local outbox at `storage/outbox/`; a dev secret outside production |
+| NEXT_PUBLIC_POSTHOG_KEY, NEXT_PUBLIC_POSTHOG_HOST | Product analytics (cookie-light; host defaults to us.i.posthog.com) | Events logged to console in dev |
 | SENTRY_DSN | Error reporting | Structured logs only |
 
 Machine tools missing at planning time:
@@ -34,3 +34,23 @@ Founder to-dos (human-only, section 39):
 - `PRESS_WAIT_SECS` (default 45): how long the press tool waits for the press worker.
 - `TRUSTED_IP_HEADER`: defaults to fly-client-ip on Fly; set it only to a header your own proxy overwrites.
 
+
+## Auth (main, P1-30)
+
+- `ONEPRESS_SESSION_SECRET` (16+ random characters): signs the session cookie. Required in production.
+- Supabase Auth turns on when `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are set. In the Supabase dashboard:
+  - Authentication > URL configuration: add `https://<site>/auth/confirm**` and `https://<site>/auth/callback` as redirect URLs.
+  - Authentication > Email templates > Magic Link: make the link `{{ .RedirectTo }}&token_hash={{ .TokenHash }}`.
+  - Enable the Google and GitHub providers with their client ids.
+- Without Supabase keys, development uses the magic link mock: the link appears on /signin and in the server log. `ONEPRESS_ALLOW_MOCK_AUTH=1` allows it on a private staging build only, never on a public one.
+- `API_KEY_PEPPER` must be the same value on the web and the Rust service.
+
+## Revalidation (main, P5-09)
+
+- `REVALIDATE_SECRET` (random, 32+ characters) on the web app and the workers, same value.
+- `REVALIDATE_URL` on the workers: `https://<site>/api/revalidate`. Without both, pages still refresh on their hourly revalidation.
+- `PRESS_HASH_SECRET` (random, 32+ characters): salts the daily visitor hash for press limits. Required in production; without it /press still renders but pressing refuses.
+
+## Workers
+
+Deploy, the queue scaler and dead-letter replay: see apps/workers/README.md.

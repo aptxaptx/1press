@@ -3,6 +3,7 @@
 import * as D from '@radix-ui/react-dialog';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { track } from '@/lib/community/analytics';
 import type { QuickResponse, QuickResult } from '@/lib/library/quick';
 import s from './CommandPalette.module.css';
 
@@ -89,12 +90,15 @@ export function CommandPalette({
   const allHref = `/library?q=${encodeURIComponent(q.trim())}`;
   const go = useCallback(
     (href: string) => {
-      if (q.trim()) saveRecent(q.trim());
+      if (q.trim()) {
+        saveRecent(q.trim());
+        track('search', { query_length: q.trim().length, results: results.length });
+      }
       onOpenChange(false);
       setQ('');
       router.push(href);
     },
-    [q, onOpenChange, router],
+    [q, results.length, onOpenChange, router],
   );
 
   // Options: each result, then "see all results".

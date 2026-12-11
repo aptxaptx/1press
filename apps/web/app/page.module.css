@@ -109,12 +109,18 @@
   font-size: var(--text-4);
 }
 
+.wideHead {
+  /* The grid below runs edge to edge; the heading stays on the page column. */
+  max-width: calc(var(--max-width) - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
 .sectionHead .h2 {
   margin: 0;
 }
 
 .note {
-  margin: calc(var(--space-3) * -1) 0 var(--space-6);
+  margin: var(--space-2) 0 var(--space-6);
   color: var(--muted);
 }
 

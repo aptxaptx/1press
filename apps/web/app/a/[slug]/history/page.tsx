@@ -7,6 +7,13 @@ import { Crumbs } from '@/components/library/Crumbs';
 import { dateFmt, getAppHistory } from '@/lib/library/apps';
 import s from '../../app.module.css';
 
+export const revalidate = 3600;
+
+/** Rendered on first request, then served statically until revalidated (section 31). */
+export async function generateStaticParams() {
+  return [];
+}
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

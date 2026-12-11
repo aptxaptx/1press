@@ -175,3 +175,33 @@ describe('pressPrompt', () => {
     expect(p).not.toMatch(/\n\n\n/);
   });
 });
+
+describe('systemToTaste with community token shapes', () => {
+  it('reads a named-step type scale and survives junk fonts (crashed /press before)', () => {
+    const t = systemToTaste({
+      slug: 'paper-type',
+      name: 'Paper Type',
+      tokens: {
+        type: {
+          scale: {
+            small: { size: 14, weight: 400 },
+            body: { size: 17, weight: 400, lineHeight: 1.65 },
+            h2: { size: 28 },
+            h1: { size: 44 },
+          },
+          head: 'Fraunces',
+          leading: 'tight',
+        } as never,
+      },
+    });
+    expect(t.tokens.type.scale).toEqual([14, 17, 28, 44]);
+    expect(typeof t.tokens.type.head.family).toBe('string');
+    expect(t.tokens.type.leading.body).toBeGreaterThan(1);
+    expect(() => masterPrompt(t)).not.toThrow();
+  });
+
+  it('falls back to the base scale when too few sizes are given', () => {
+    const t = systemToTaste({ slug: 'x', name: 'X', tokens: { type: { scale: [16] } } });
+    expect(t.tokens.type.scale.length).toBeGreaterThanOrEqual(4);
+  });
+});

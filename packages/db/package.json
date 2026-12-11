@@ -8,7 +8,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./migrate": "./src/migrate.ts",
-    "./taxonomy": "./src/taxonomy.ts"
+    "./taxonomy": "./src/taxonomy.ts",
+    "./revalidate": "./src/revalidate.ts"
   },
   "scripts": {
     "dev": "bash ../../scripts/pg.sh start && tsx src/seed.ts",

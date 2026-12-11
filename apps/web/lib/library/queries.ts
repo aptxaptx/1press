@@ -72,7 +72,7 @@ export function searchLibrary(query: LibraryQuery, pageSize = PAGE_SIZE): Promis
     const q = query.q.trim();
     const tsq = q ? orQuery(sql, q) : null;
     const where = [
-      sql`l.theme = ${query.theme ?? 'light'}`,
+      query.theme ? sql`l.theme = ${query.theme}` : sql`l.preferred`,
       query.platform ? sql`l.platform = ${query.platform}` : null,
       query.type ? sql`l.screen_type = ${query.type}` : null,
       query.element ? sql`${query.element} = any(l.ui_elements)` : null,
@@ -144,7 +144,7 @@ export function libraryFacets(): Promise<Facets> {
       select v as slug, coalesce(t.name, initcap(replace(v, '-', ' '))) as name, count(*)::int as count
       from (${col}) x(v) left join taxonomy t on t.kind = ${kind} and t.slug = x.v
       group by v, t.name order by count desc, name`;
-    const light = sql`select * from library_pages where theme = 'light'`;
+    const light = sql`select * from library_pages where preferred`;
     const [type, element, style, category, app, platform, flow] = await Promise.all([
       sql`${tax('screen_type', sql`select screen_type from (${light}) l where screen_type is not null`)}`,
       sql`${tax('ui_element', sql`select unnest(ui_elements) from (${light}) l`)}`,

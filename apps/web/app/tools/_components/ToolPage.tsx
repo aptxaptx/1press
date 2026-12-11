@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Container } from '@/components/page/Container';
 import type { ToolMeta } from '../_lib/registry';
 import s from './tools.module.css';
+import { site } from '@/lib/site';
 
 /** Server frame for one tool: breadcrumb, title, summary, then the client tool. */
 export function ToolPage({ tool, children }: { tool: ToolMeta; children: ReactNode }) {
@@ -10,8 +11,8 @@ export function ToolPage({ tool, children }: { tool: ToolMeta; children: ReactNo
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Tools', item: '/tools' },
-      { '@type': 'ListItem', position: 2, name: tool.name, item: tool.href },
+      { '@type': 'ListItem', position: 1, name: 'Tools', item: `${site.url}/tools` },
+      { '@type': 'ListItem', position: 2, name: tool.name, item: `${site.url}${tool.href}` },
     ],
   };
   return (

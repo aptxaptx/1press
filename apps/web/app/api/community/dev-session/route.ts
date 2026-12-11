@@ -1,29 +1,25 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { db } from '@1press/db';
-import { DEV_COOKIE, mockAuthAllowed, signSession } from '@/lib/community/session';
+import { endSession, mockAuthAllowed, startSession } from '@/lib/auth';
+import { safeNext } from '@/lib/auth/tokens';
 
 /**
- * Dev-only sign-in for the community lane until main's auth (P1-30) lands:
+ * Dev-only sign-in by handle, for e2e helpers and seeded staff accounts:
  * GET /api/community/dev-session?handle=dennis&next=/studio. DELETE signs out.
+ * Off whenever the mock is off (production, or Supabase configured).
  */
 export async function GET(req: NextRequest) {
   if (!mockAuthAllowed()) return new NextResponse('Not found', { status: 404 });
   const handle = req.nextUrl.searchParams.get('handle') ?? '';
-  const next = req.nextUrl.searchParams.get('next') ?? '/';
-  const safeNext = next.startsWith('/') && !next.startsWith('//') ? next : '/';
+  const next = safeNext(req.nextUrl.searchParams.get('next'), '/');
   const rows = await db()<{ id: string }[]>`select id from profiles where handle = ${handle}`;
   if (!rows[0]) return new NextResponse('Unknown handle', { status: 404 });
-  const res = NextResponse.redirect(new URL(safeNext, req.nextUrl.origin));
-  res.cookies.set(DEV_COOKIE, signSession(rows[0].id), {
-    httpOnly: true,
-    sameSite: 'lax',
-    path: '/',
-  });
-  return res;
+  await startSession(rows[0].id);
+  return NextResponse.redirect(new URL(next, req.nextUrl.origin));
 }
 
 export async function DELETE() {
-  const res = new NextResponse(null, { status: 204 });
-  res.cookies.delete(DEV_COOKIE);
-  return res;
+  if (!mockAuthAllowed()) return new NextResponse('Not found', { status: 404 });
+  await endSession();
+  return new NextResponse(null, { status: 204 });
 }

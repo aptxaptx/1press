@@ -7,6 +7,7 @@ import type { Sql } from '@1press/db';
 import { excerpt } from './markdown';
 import { signUnsubscribe } from './notifications';
 import { renderEmail } from './email/templates';
+import { unsubscribeUrls } from './outbox';
 
 export const WEEKLY_KIND = 'weekly';
 
@@ -63,7 +64,7 @@ export function renderWeekly(
 ) {
   const token = signUnsubscribe(userId, WEEKLY_KIND, opts.secret);
   const origin = opts.origin.replace(/\/+$/, '');
-  const unsubscribeUrl = `${origin}/unsubscribe?token=${encodeURIComponent(token)}`;
+  const urls = unsubscribeUrls(origin, token);
   const email = renderEmail(
     'weekly',
     {
@@ -74,9 +75,13 @@ export function renderWeekly(
       excerpt: issue.summary?.trim() || excerpt(issue.body, 280),
       authorName: issue.authorName ?? undefined,
     },
-    { origin, unsubscribeUrl },
+    { origin, unsubscribeUrl: urls.page },
   );
-  return { ...email, token };
+  return {
+    ...email,
+    headers: { ...email.headers, 'List-Unsubscribe': `<${urls.oneClick}>` },
+    token,
+  };
 }
 
 export type SendWeeklyResult =
@@ -131,8 +136,9 @@ export async function sendWeekly(
         continue;
       }
       const e = renderWeekly(input, r.id, opts);
-      await tx`insert into email_outbox (user_id, to_email, kind, subject, html, text, unsubscribe_token)
-        values (${r.id}, ${r.email!}, ${WEEKLY_KIND}, ${e.subject}, ${e.html}, ${e.text}, ${e.token})`;
+      await tx`insert into email_outbox (user_id, to_email, kind, subject, html, text, unsubscribe_token, headers)
+        values (${r.id}, ${r.email!}, ${WEEKLY_KIND}, ${e.subject}, ${e.html}, ${e.text}, ${e.token},
+          ${tx.json(e.headers)})`;
       recipients++;
     }
     await tx`update weekly_issues set sent_at = now(), recipients = ${recipients} where id = ${issueId}`;

@@ -5,6 +5,7 @@ import { NavLinks } from './NavLinks';
 import { HeaderSearch } from './HeaderSearch';
 import { ThemeToggle } from './ThemeToggle';
 import { MobileMenu } from './MobileMenu';
+import { AccountLink } from './AccountLink';
 import s from './Header.module.css';
 
 export function Header() {
@@ -20,9 +21,7 @@ export function Header() {
           <span className={s.theme}>
             <ThemeToggle />
           </span>
-          <Link href="/signin" className={s.signin}>
-            Sign in
-          </Link>
+          <AccountLink className={s.signin} />
           <Link href="/press" className={buttonClass('primary', 'md', s.press)}>
             Press my app
           </Link>

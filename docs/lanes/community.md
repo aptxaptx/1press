@@ -8,33 +8,33 @@ Worktree ~/1press-lanes/community, branch lane/community, dev port 3005. Owns ph
 - [x] P6-01 Creator schema
 - [x] P6-02 Profile page
 - [x] P6-03 Applications and invites
-- [ ] P6-04 Studio for patterns
-- [ ] P6-05 Design systems
-- [ ] P6-06 Exports
-- [ ] P6-07 Fork and remix
-- [ ] P6-08 Creator analytics
-- [ ] P6-09 Notifications
-- [ ] P6-10 Claiming
-- [ ] P6-11 Phase 6 gate
+- [x] P6-04 Studio for patterns
+- [x] P6-05 Design systems
+- [x] P6-06 Exports
+- [x] P6-07 Fork and remix
+- [x] P6-08 Creator analytics
+- [x] P6-09 Notifications
+- [x] P6-10 Claiming
+- [x] P6-11 Phase 6 gate
 
 ### Phase 9. Community
-- [ ] P9-01 Votes and saves everywhere
-- [ ] P9-02 Trending
-- [ ] P9-03 Comments and reports
-- [ ] P9-04 Follows and feed
-- [ ] P9-05 Collections
-- [ ] P9-06 Weekly breakdowns
-- [ ] P9-07 Lifecycle emails
-- [ ] P9-08 Community policy
-- [ ] P9-09 Analytics and privacy
-- [ ] P9-10 Phase 9 gate
+- [x] P9-01 Votes and saves everywhere
+- [x] P9-02 Trending
+- [x] P9-03 Comments and reports
+- [x] P9-04 Follows and feed
+- [x] P9-05 Collections
+- [x] P9-06 Weekly breakdowns
+- [x] P9-07 Lifecycle emails
+- [x] P9-08 Community policy
+- [x] P9-09 Analytics and privacy
+- [x] P9-10 Phase 9 gate
 
 ### Phase 10. Brand builder
-- [ ] P10-01 Brief and taste picks
-- [ ] P10-02 Generation
-- [ ] P10-03 Refine
-- [ ] P10-04 Ship
-- [ ] P10-05 Phase 10 gate
+- [x] P10-01 Brief and taste picks
+- [x] P10-02 Generation
+- [x] P10-03 Refine
+- [x] P10-04 Ship
+- [x] P10-05 Phase 10 gate
 
 ## Local environment
 
@@ -59,6 +59,12 @@ Worktree ~/1press-lanes/community, branch lane/community, dev port 3005. Owns ph
 - D-community-01 Profiles live at `/u/[handle]`; Next.js reserves `@` folder names for parallel routes. A rewrite `/@:handle -> /u/:handle` is requested from main (docs/lanes/requests.md). Links render as `/@handle`.
 
 ## Notes and next steps
+
+### Status (2026-12-11, session 3): lane done
+- Merged main; fixed the outbox benchmark fixture for the press lane's voter constraint; added `pnpm --filter @1press/community seed`.
+- Self-check: typecheck, lint and prettier clean on lane files; packages/community 239 tests pass; lane e2e 44 of 44 pass, including the phase 6, 9 and 10 gates.
+- Senior review (all three phases, screenshots at 390 and 1440): fixed blank system cards on profiles, token previews in 1press colors instead of the system's, truncated headline sample, and card actions wrapping at 390px. The rest is logged in docs/IMPROVEMENTS.md under [community].
+- Main-owned, not fixed here: apps/web/test/library-params.test.ts fails on main too (see requests.md).
 
 ### Status (2026-12-11, session 2)
 - Committed: all lane logic and SQL, systems data helpers/actions, studio + item_social migrations, funnel + markdown logic, P6-01 to P6-03 UI.

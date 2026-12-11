@@ -197,3 +197,8 @@
     order: -1;
   }
 }
+
+.comments {
+  justify-self: start;
+  font-size: var(--text-1);
+}

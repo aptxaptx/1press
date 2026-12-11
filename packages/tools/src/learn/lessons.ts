@@ -303,8 +303,12 @@ export function lintLesson(
   return problems;
 }
 
+/** First publication of the lesson library; a lesson's own `published` date wins when set. */
+export const LESSONS_PUBLISHED = '2026-12-11';
+
 /** schema.org Article structured data for a lesson page (CLAUDE.md section 25). */
 export function lessonJsonLd(lesson: Lesson, url: string): Record<string, unknown> {
+  const published = (lesson as Lesson & { published?: string }).published ?? LESSONS_PUBLISHED;
   const track = findTrack(lesson.track);
   const words = wordCount(lesson);
   return {
@@ -314,6 +318,7 @@ export function lessonJsonLd(lesson: Lesson, url: string): Record<string, unknow
     description: lesson.summary,
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    datePublished: published,
     inLanguage: 'en',
     articleSection: track?.name ?? lesson.track,
     wordCount: words,

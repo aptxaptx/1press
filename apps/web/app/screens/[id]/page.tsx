@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { canonicalVariant, screenTitle } from '@/lib/seo/titles';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Tag, TagLink } from '@1press/ui';
@@ -25,13 +26,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const sc = await getScreen((await params).id);
   if (!sc) return { title: 'Screen not found' };
   const type = typeLabel(sc.screenType).toLowerCase();
+  const self = { id: sc.id, viewport: sc.viewport, theme: sc.theme };
+  const canonical = canonicalVariant(
+    sc.variants.some((v) => v.id === sc.id) ? sc.variants : [...sc.variants, self],
+    sc.id,
+  );
+  const typed = /\b(page|screen)$/.test(type) ? type : `${type} page`;
   return {
-    title: `${sc.app.name} ${type} (${sc.platform}, ${sc.theme})`,
+    title: screenTitle(sc.app.name, typed, sc.pageUrl),
     description:
       (sc.summary ?? `${sc.altText}.`) +
       ` A real ${type} from ${sc.app.name}, with its colors, elements and a prompt for your AI.`,
-    alternates: { canonical: `/screens/${sc.id}` },
-    openGraph: { images: [{ url: sc.displayUrl, alt: sc.altText }] },
+    alternates: { canonical: `/screens/${canonical}` },
   };
 }
 
@@ -139,7 +145,7 @@ export default async function ScreenPage({ params }: Props) {
 
         <aside className={s.aside}>
           <div className={s.labels}>
-            <TagLink href={`/library?type=${sc.screenType ?? ''}`} tone="accent">
+            <TagLink href={sc.screenType ? `/examples/${sc.screenType}` : '/library'} tone="accent">
               {type}
             </TagLink>
             {sc.autoCaptured && <Tag>Auto-captured</Tag>}
@@ -235,7 +241,7 @@ export default async function ScreenPage({ params }: Props) {
               <ul className={s.tags}>
                 {sc.uiElements.map((e) => (
                   <li key={e.slug}>
-                    <TagLink href={`/library?element=${e.slug}`}>{e.name}</TagLink>
+                    <TagLink href={`/ui-elements/${e.slug}`}>{e.name}</TagLink>
                   </li>
                 ))}
               </ul>

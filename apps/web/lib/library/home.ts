@@ -42,7 +42,7 @@ export async function homeData(): Promise<HomeData> {
     asAnon(async (sql) => {
       const apps = await sql`
         select a.slug, a.name, count(l.id)::int as screens
-        from apps a join library_pages l on l.app_id = a.id and l.theme = 'light'
+        from apps a join library_pages l on l.app_id = a.id and l.preferred
         where a.status = 'published' group by a.id order by count(l.id) desc, a.name limit 24`;
       const [t] = await sql`select
         (select count(*) from screens where status = 'published')::int as screens,

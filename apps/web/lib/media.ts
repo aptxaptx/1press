@@ -22,6 +22,8 @@ export function resolveMediaPath(key: string[], root = ROOT): string | null {
     key.some((p) => p === '' || p === '.' || p === '..' || p.includes('\\') || p.includes('\0'))
   )
     return null;
+  // Private inputs (Press my app screenshot uploads, D-press-06) are never served publicly.
+  if (key[0] === 'press' && key[1] === 'uploads') return null;
   const file = path.resolve(root, ...key);
   if (!file.startsWith(root + path.sep)) return null;
   if (!(path.extname(file).toLowerCase() in TYPES)) return null;
@@ -36,4 +38,17 @@ export function mediaContentType(file: string): string {
 export function mediaUrl(key: string): string {
   const base = process.env.R2_PUBLIC_URL;
   return base ? `${base.replace(/\/$/, '')}/${key}` : `/media/${key}`;
+}
+
+/**
+ * Write bytes under a storage key and return its public URL. Local disk until R2 is wired (the
+ * R2 upload replaces this body; callers keep the same contract).
+ */
+export async function writeMedia(key: string, bytes: Uint8Array): Promise<string> {
+  const file = resolveMediaPath(key.split('/'));
+  if (!file) throw new Error(`invalid media key ${key}`);
+  const { mkdir, writeFile } = await import('node:fs/promises');
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, bytes);
+  return mediaUrl(key);
 }
