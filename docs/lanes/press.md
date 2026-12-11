@@ -24,7 +24,7 @@ Task details: docs/PLAN.md. Tick tasks here, never in docs/PROGRESS.md.
 - [x] P3-04 Blind voting
 - [x] P3-05 Leaderboard
 - [x] P3-06 Monthly schedule and report
-- [ ] P3-07 Phase 3 gate
+- [x] P3-07 Phase 3 gate (mechanics green on a labeled fixture pilot; real numbers wait on model keys, see D-press-11)
 
 ## Where things live
 
@@ -51,8 +51,20 @@ Task details: docs/PLAN.md. Tick tasks here, never in docs/PROGRESS.md.
 - D-press-08 /dna lookup posts to a route handler (/dna/go) that answers with a real 303. The root loading.tsx makes pages stream, so redirect() inside a page becomes a client-side refresh.
 - D-press-09 The lane does not create the phase-2 or phase-3 git tags or the phase videos; main tags after it merges and re-runs the gate specs (section 41: main re-checks gates).
 - D-press-10 Taste DNA palette roles are chosen for readability: ink and muted must reach 4.5:1 and 2.5:1 on the canvas, and a surface must sit within 1.35:1 of it. White hero text and dark footer bands no longer pose as ink and surface.
+- D-press-11 No model keys exist in this build, so the phase 3 gate (e2e/gates/phase3.spec.ts) seeds a clearly labeled fixture pilot month (20 briefs, fixture model names, curator votes) into the local test database only and removes it afterwards. No fixture data is ever written to a shared or production database, and /benchmark shows "The first leaderboard is on its way" until a real month closes. To publish the real first leaderboard: set ANTHROPIC_API_KEY (and BENCHMARK_PROVIDERS for other models), run `tsx apps/workers/src/benchmark/cli.ts run`, let curators vote in the pilot, then `cli.ts close --month YYYY-MM` (or let the hourly `tick` do it).
 
-## Notes and next steps
+## Phase review (senior designer and engineer)
+
+Five weakest things found after phase 2 and 3, top three fixed:
+
+1. Fixed: the result page scrolled sideways at 390px (grid tracks grew to a wide child's min-content width).
+2. Fixed: Taste DNA labeled white hero text and a dark footer as ink and surface; roles now follow contrast with the canvas (D-press-10), with a test.
+3. Fixed: the reprint's "inspired by" label was position: fixed, so it floated mid-page in full-page captures and the slider; it now sits in the page flow after the footer.
+4. Logged: the Copy prompt status line reserves space under the button even when empty, leaving a visible gap in the score panel.
+5. Logged: with left-aligned reprints the slider's default 50% shows a mostly empty "after" half; consider starting at 35% or showing the reprint's hero first.
+
+Also open: Lighthouse was not run in this lane (no local install); the shared /media route has its own "trace the whole project" build warning (request filed).
+
 
 - Phase 2 gate green on lane/press: `e2e/gates/phase2.spec.ts` (press about 3.5 s on the fixture site, X card 1200x628 PNG about 200 KB). Run the press e2e with: fixture site on 127.0.0.1:4599, worker running, web on 3003 with PRESS_ALLOW_HOSTS=127.0.0.1 PRESS_DNA_BASE_URL=http://127.0.0.1:4599/, then `cd e2e && npx playwright test -c press/playwright.config.ts`.
 - Not run in this lane: Lighthouse (no local Lighthouse install; main runs it in CI). Logged for main.

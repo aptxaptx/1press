@@ -7,7 +7,14 @@
  */
 import sharp from 'sharp';
 import type { Sql } from '@1press/db';
-import { contrastRatio, isNeutral, luminance, rgbToHsl, toHex, type RGBA } from '@1press/taste/color';
+import {
+  contrastRatio,
+  isNeutral,
+  luminance,
+  rgbToHsl,
+  toHex,
+  type RGBA,
+} from '@1press/taste/color';
 import type { OutlineSection, PressOutline } from '@1press/taste/press/index';
 import type { StyleFeatures } from '@1press/taste/press/index';
 import type { Mark, TasteResult } from '@1press/taste/sample';
@@ -31,7 +38,17 @@ export class UploadError extends Error {
 /** Detect the image type from its first bytes; the file name and claimed MIME type are ignored. */
 export function detectImageType(bytes: Uint8Array): ImageType | null {
   const b = bytes;
-  if (b.length >= 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 && b[4] === 0x0d && b[5] === 0x0a && b[6] === 0x1a && b[7] === 0x0a)
+  if (
+    b.length >= 8 &&
+    b[0] === 0x89 &&
+    b[1] === 0x50 &&
+    b[2] === 0x4e &&
+    b[3] === 0x47 &&
+    b[4] === 0x0d &&
+    b[5] === 0x0a &&
+    b[6] === 0x1a &&
+    b[7] === 0x0a
+  )
     return 'png';
   if (b.length >= 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpeg';
   if (
@@ -117,12 +134,19 @@ export async function analyzePixels(bytes: Uint8Array): Promise<PixelAnalysis> {
   }
   const buckets = [...counts.values()]
     .map((c) => ({
-      rgba: { r: Math.round(c.r / c.n), g: Math.round(c.g / c.n), b: Math.round(c.b / c.n), a: 1 } as RGBA,
+      rgba: {
+        r: Math.round(c.r / c.n),
+        g: Math.round(c.g / c.n),
+        b: Math.round(c.b / c.n),
+        a: 1,
+      } as RGBA,
       share: c.n / total,
     }))
     .sort((a, b) => b.share - a.share);
   const canvasC = buckets[0]?.rgba ?? { r: 255, g: 255, b: 255, a: 1 };
-  const palette = buckets.slice(0, 8).map((b) => ({ hex: toHex(b.rgba), share: Number(b.share.toFixed(4)) }));
+  const palette = buckets
+    .slice(0, 8)
+    .map((b) => ({ hex: toHex(b.rgba), share: Number(b.share.toFixed(4)) }));
   // Accents: saturated colors covering at least 0.2% of the image, merged by hue.
   const accentHues: { hue: number; hex: string }[] = [];
   for (const b of buckets) {
@@ -131,8 +155,11 @@ export async function analyzePixels(bytes: Uint8Array): Promise<PixelAnalysis> {
     if (accentHues.every((a) => Math.min(Math.abs(a.hue - h), 360 - Math.abs(a.hue - h)) > 25))
       accentHues.push({ hue: h, hex: toHex(b.rgba) });
   }
-  const textLike = buckets.find((b) => b.share >= 0.003 && contrastRatio(b.rgba, canvasC) >= 3) ??
-    buckets.slice(1).sort((a, b) => contrastRatio(b.rgba, canvasC) - contrastRatio(a.rgba, canvasC))[0];
+  const textLike =
+    buckets.find((b) => b.share >= 0.003 && contrastRatio(b.rgba, canvasC) >= 3) ??
+    buckets
+      .slice(1)
+      .sort((a, b) => contrastRatio(b.rgba, canvasC) - contrastRatio(a.rgba, canvasC))[0];
   return {
     width: meta.width ?? info.width,
     height: meta.height ?? info.height,
@@ -148,7 +175,12 @@ export async function analyzePixels(bytes: Uint8Array): Promise<PixelAnalysis> {
 export function scorePixels(a: PixelAnalysis): TasteResult {
   const marks: Mark[] = [];
   const rules: Record<string, number> = {};
-  rules.accent_count = a.accents.length <= 1 ? 1 : a.accents.length === 2 ? 0.8 : Math.max(0, 1 - (a.accents.length - 1) * 0.2);
+  rules.accent_count =
+    a.accents.length <= 1
+      ? 1
+      : a.accents.length === 2
+        ? 0.8
+        : Math.max(0, 1 - (a.accents.length - 1) * 0.2);
   if (a.accents.length > 2) {
     marks.push({
       rule: 'color-count',
@@ -160,7 +192,8 @@ export function scorePixels(a: PixelAnalysis): TasteResult {
       evidence: a.accents.slice(0, 5),
     });
   }
-  rules.contrast = a.textContrast >= 7 ? 1 : a.textContrast >= 4.5 ? 0.85 : a.textContrast >= 3 ? 0.5 : 0.2;
+  rules.contrast =
+    a.textContrast >= 7 ? 1 : a.textContrast >= 4.5 ? 0.85 : a.textContrast >= 3 ? 0.5 : 0.2;
   if (a.textContrast < 4.5) {
     marks.push({
       rule: 'contrast',
@@ -178,7 +211,8 @@ export function scorePixels(a: PixelAnalysis): TasteResult {
       rule: 'restraint',
       severity: 'low',
       title: 'Busy surface',
-      detail: 'No small set of colors dominates the screen, which usually means gradients, photos or many fills.',
+      detail:
+        'No small set of colors dominates the screen, which usually means gradients, photos or many fills.',
       fix: 'Use one canvas color and one surface color; let content, not fills, carry the page.',
       learn: 'foundations/hierarchy',
     });
@@ -207,7 +241,17 @@ function hexToRgba(hex: string): RGBA {
   return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255, a: 1 };
 }
 
-const KINDS: OutlineSection['kind'][] = ['hero', 'features', 'pricing', 'list', 'form', 'quote', 'cta', 'content', 'footer'];
+const KINDS: OutlineSection['kind'][] = [
+  'hero',
+  'features',
+  'pricing',
+  'list',
+  'form',
+  'quote',
+  'cta',
+  'content',
+  'footer',
+];
 const SEVERITIES = ['high', 'medium', 'low'] as const;
 
 /** Coerce model JSON into a safe PressOutline (text only, bounded lengths). */
@@ -216,27 +260,44 @@ export function normalizeOutline(raw: unknown, fallbackName = 'Your app'): Press
   const str = (v: unknown, n: number) => (typeof v === 'string' ? clip(cleanText(v), n) : '');
   const sections = (Array.isArray(o.sections) ? o.sections : []).slice(0, 12).map((s) => {
     const r = (s ?? {}) as Record<string, unknown>;
-    const kind = KINDS.includes(r.kind as OutlineSection['kind']) ? (r.kind as OutlineSection['kind']) : 'content';
+    const kind = KINDS.includes(r.kind as OutlineSection['kind'])
+      ? (r.kind as OutlineSection['kind'])
+      : 'content';
     return {
       kind,
       heading: str(r.heading, 120) || null,
-      body: (Array.isArray(r.body) ? r.body : []).map((b) => str(b, 280)).filter(Boolean).slice(0, 3),
-      items: (Array.isArray(r.items) ? r.items : []).slice(0, 6).map((it) => {
-        const i = (it ?? {}) as Record<string, unknown>;
-        const item: OutlineSection['items'][number] = { title: str(i.title, 80), body: str(i.body, 160) };
-        const meta = str(i.meta, 40);
-        if (meta) item.meta = meta;
-        return item;
-      }).filter((i) => i.title),
-      actions: (Array.isArray(r.actions) ? r.actions : []).slice(0, 3).map((a) => {
-        const x = (a ?? {}) as Record<string, unknown>;
-        return { label: str(x.label, 40), primary: x.primary === true };
-      }).filter((a) => a.label),
+      body: (Array.isArray(r.body) ? r.body : [])
+        .map((b) => str(b, 280))
+        .filter(Boolean)
+        .slice(0, 3),
+      items: (Array.isArray(r.items) ? r.items : [])
+        .slice(0, 6)
+        .map((it) => {
+          const i = (it ?? {}) as Record<string, unknown>;
+          const item: OutlineSection['items'][number] = {
+            title: str(i.title, 80),
+            body: str(i.body, 160),
+          };
+          const meta = str(i.meta, 40);
+          if (meta) item.meta = meta;
+          return item;
+        })
+        .filter((i) => i.title),
+      actions: (Array.isArray(r.actions) ? r.actions : [])
+        .slice(0, 3)
+        .map((a) => {
+          const x = (a ?? {}) as Record<string, unknown>;
+          return { label: str(x.label, 40), primary: x.primary === true };
+        })
+        .filter((a) => a.label),
     } satisfies OutlineSection;
   });
   const outline: PressOutline = {
     name: str(o.name, 40) || fallbackName,
-    nav: (Array.isArray(o.nav) ? o.nav : []).map((n) => str(n, 30)).filter(Boolean).slice(0, 7),
+    nav: (Array.isArray(o.nav) ? o.nav : [])
+      .map((n) => str(n, 30))
+      .filter(Boolean)
+      .slice(0, 7),
     sections,
   };
   if (outline.sections.length === 0) return placeholderOutline(outline.name);
@@ -249,15 +310,22 @@ export function normalizeMarks(raw: unknown): Mark[] {
     const s = (v: unknown, n: number) => (typeof v === 'string' ? clip(v.trim(), n) : '');
     const title = s(r.title, 120);
     if (!title) return [];
-    const severity = SEVERITIES.includes(r.severity as Mark['severity']) ? (r.severity as Mark['severity']) : 'medium';
+    const severity = SEVERITIES.includes(r.severity as Mark['severity'])
+      ? (r.severity as Mark['severity'])
+      : 'medium';
     return [
       {
-        rule: s(r.rule, 40).toLowerCase().replace(/[^a-z0-9-]+/g, '-') || 'ai-review',
+        rule:
+          s(r.rule, 40)
+            .toLowerCase()
+            .replace(/[^a-z0-9-]+/g, '-') || 'ai-review',
         severity,
         title,
         detail: s(r.detail, 400),
         fix: s(r.fix, 400),
-        learn: /^[a-z0-9-]+\/[a-z0-9-]+$/.test(String(r.learn)) ? String(r.learn) : 'foundations/hierarchy',
+        learn: /^[a-z0-9-]+\/[a-z0-9-]+$/.test(String(r.learn))
+          ? String(r.learn)
+          : 'foundations/hierarchy',
       },
     ];
   });
@@ -289,7 +357,9 @@ export async function analyzeImage(
   if (opts.live) {
     try {
       // Vision input: at most 1568px on the long side keeps cost predictable.
-      const scaled = await sharp(bytes).resize({ width: 1440, height: 2400, fit: 'inside', withoutEnlargement: true }).toBuffer();
+      const scaled = await sharp(bytes)
+        .resize({ width: 1440, height: 2400, fit: 'inside', withoutEnlargement: true })
+        .toBuffer();
       const reply = await callClaude({
         feature: 'press_vision',
         model: MODELS.strong,
@@ -298,7 +368,10 @@ export async function analyzeImage(
         sql: opts.sql,
         maxTokens: 8000,
         content: [
-          { type: 'image', source: { type: 'base64', media_type: MIME[type], data: scaled.toString('base64') } },
+          {
+            type: 'image',
+            source: { type: 'base64', media_type: MIME[type], data: scaled.toString('base64') },
+          },
           { type: 'text', text: VISION_PROMPT },
         ],
       });
@@ -309,7 +382,11 @@ export async function analyzeImage(
       const marks = [...aiMarks, ...base.marks];
       return {
         pixels,
-        result: { score: Math.round(base.score * 0.4 + aiScore * 0.6), marks, rules: { ...base.rules, ai_review: aiScore / 100 } },
+        result: {
+          score: Math.round(base.score * 0.4 + aiScore * 0.6),
+          marks,
+          rules: { ...base.rules, ai_review: aiScore / 100 },
+        },
         outline,
         features,
         mode: 'ai',
@@ -319,12 +396,23 @@ export async function analyzeImage(
       console.error('[press] vision analysis failed, using pixel rules', err);
     }
   }
-  return { pixels, result: base, outline: placeholderOutline(), features, mode: 'rules', costCents: 0 };
+  return {
+    pixels,
+    result: base,
+    outline: placeholderOutline(),
+    features,
+    mode: 'rules',
+    costCents: 0,
+  };
 }
 
 /** Before images for an upload press: WebP (max 1440 wide, 4000 tall) and a JPEG thumb. */
-export async function uploadBeforeImages(bytes: Uint8Array): Promise<{ image: Buffer; width: number }> {
-  const resized = await sharp(bytes).resize({ width: 1440, withoutEnlargement: true }).toBuffer({ resolveWithObject: true });
+export async function uploadBeforeImages(
+  bytes: Uint8Array,
+): Promise<{ image: Buffer; width: number }> {
+  const resized = await sharp(bytes)
+    .resize({ width: 1440, withoutEnlargement: true })
+    .toBuffer({ resolveWithObject: true });
   const h = Math.min(resized.info.height, 4000);
   const image = await sharp(resized.data)
     .extract({ left: 0, top: 0, width: resized.info.width, height: h })

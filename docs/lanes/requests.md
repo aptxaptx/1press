@@ -17,6 +17,7 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - [ ] [press] Safe fetch and capture (P1-14, engine): the press lane has a press-local safe URL check and capture in apps/workers/src/press/. Engine can lift them into the shared worker; press will switch to the shared one after merge.
 - [ ] [press] Media: press files are served by the press lane at /press/media/[...path] from ./storage (D-05). When main builds the shared /media route or R2 driver, press switches its URL builder.
 - [ ] [press] Shared /media route: block keys under `press/uploads/` (private screenshot inputs; see D-press-06). Files: apps/web/lib/media.ts.
+- [ ] [press] `next build` warns "Dynamic filesystem access causes tracing of the whole project" for apps/web/lib/media.ts line 3; add `/* turbopackIgnore: true */` inside the path.resolve/path.join calls (the press lane did this in lib/press/storage.ts). Files: apps/web/lib/media.ts.
 - [ ] [press] Nav or footer link to /dna (Taste DNA lookup) under Tools or Product. Files: apps/web/lib/nav.ts.
 - [ ] [press] Sitemaps (phase 5): include public /r/[id] results with score and /dna/[domain] cards; robots allows /r and /dna, blocks /api.
 ## tools

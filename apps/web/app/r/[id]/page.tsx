@@ -126,7 +126,9 @@ export default async function ResultPage({ params }: Params) {
                 <span data-testid="press-score">{row.score ?? '–'}</span>
                 <span className={styles.scoreMax}>/100</span>
               </p>
-              {row.score !== null ? <p className={styles.verdict}>{scoreVerdict(row.score)}</p> : null}
+              {row.score !== null ? (
+                <p className={styles.verdict}>{scoreVerdict(row.score)}</p>
+              ) : null}
             </div>
             {row.prompt ? (
               <div className={styles.prompt}>
@@ -207,9 +209,7 @@ export default async function ResultPage({ params }: Params) {
               <h2 id="taste-title" className={styles.h2}>
                 The {view.tasteLabel} taste
               </h2>
-              <p className={styles.sub}>
-                {view.taste?.summary ?? 'The tokens this reprint uses.'}
-              </p>
+              <p className={styles.sub}>{view.taste?.summary ?? 'The tokens this reprint uses.'}</p>
             </div>
             <TasteTokensView tokens={view.tokens} />
           </section>

@@ -3,7 +3,11 @@ import type { PressStatus } from '@1press/taste/press/index';
 
 export const STEPS: { status: PressStatus; label: string; detail: string }[] = [
   { status: 'queued', label: 'In line', detail: 'Your press starts in a moment.' },
-  { status: 'capturing', label: 'Capturing', detail: 'Taking the page at desktop and phone sizes.' },
+  {
+    status: 'capturing',
+    label: 'Capturing',
+    detail: 'Taking the page at desktop and phone sizes.',
+  },
   { status: 'scoring', label: 'Scoring', detail: 'Checking it against the taste standard.' },
   { status: 'reprinting', label: 'Reprinting', detail: 'Setting it again in your chosen taste.' },
 ];

@@ -17,7 +17,13 @@ interface Props {
   onStatus?: (status: PressStatus) => void;
 }
 
-export function PressProgress({ id, initialStatus = 'queued', retryHref, onDone, onStatus }: Props) {
+export function PressProgress({
+  id,
+  initialStatus = 'queued',
+  retryHref,
+  onDone,
+  onStatus,
+}: Props) {
   const router = useRouter();
   const [status, setStatus] = useState<PressStatus>(initialStatus);
   const [error, setError] = useState<string | null>(null);

@@ -25,7 +25,9 @@ export async function GET(_req: Request, ctx: { params: Promise<{ path: string[]
       'X-Content-Type-Options': 'nosniff',
     };
     // Reprint HTML is shown sandboxed: no scripts, no same-origin access.
-    if (ext === 'html') headers['Content-Security-Policy'] = "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:";
+    if (ext === 'html')
+      headers['Content-Security-Policy'] =
+        "sandbox; default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:";
     return new Response(new Uint8Array(body), { headers });
   } catch {
     return new Response('Not found', { status: 404 });

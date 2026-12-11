@@ -66,4 +66,8 @@ export async function serveDir(root: string): Promise<FixtureServer> {
   };
 }
 
-export const FIXTURE_SITE = path.join(path.dirname(new URL(import.meta.url).pathname), 'fixtures', 'site');
+export const FIXTURE_SITE = path.join(
+  path.dirname(new URL(import.meta.url).pathname),
+  'fixtures',
+  'site',
+);

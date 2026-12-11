@@ -135,12 +135,19 @@ interface RenderState {
   lastCtaIndex: number;
 }
 
-function renderActions(actions: OutlineAction[], allowPrimary: boolean, state: RenderState): string {
+function renderActions(
+  actions: OutlineAction[],
+  allowPrimary: boolean,
+  state: RenderState,
+): string {
   if (actions.length === 0) return '';
   let primaryIdx = allowPrimary ? actions.findIndex((a) => a.primary) : -1;
   if (allowPrimary && primaryIdx < 0 && !state.primaryUsed) primaryIdx = 0;
   if (primaryIdx >= 0) state.primaryUsed = true;
-  const ordered = primaryIdx > 0 ? [actions[primaryIdx]!, ...actions.filter((_, i) => i !== primaryIdx)] : actions;
+  const ordered =
+    primaryIdx > 0
+      ? [actions[primaryIdx]!, ...actions.filter((_, i) => i !== primaryIdx)]
+      : actions;
   const btns = ordered
     .map(
       (a, i) =>
@@ -213,7 +220,11 @@ export interface ReprintOptions {
 }
 
 /** Deterministic template reprint: a complete standalone HTML document. */
-export function renderReprint(outline: PressOutline, taste: Taste, opts: ReprintOptions = {}): string {
+export function renderReprint(
+  outline: PressOutline,
+  taste: Taste,
+  opts: ReprintOptions = {},
+): string {
   const state: RenderState = {
     primaryUsed: false,
     lastCtaIndex: outline.sections.map((s) => s.kind).lastIndexOf('cta'),
@@ -224,7 +235,9 @@ export function renderReprint(outline: PressOutline, taste: Taste, opts: Reprint
         .map((n) => `<li><a href="#">${e(n)}</a></li>`)
         .join('')}</ul></nav>`
     : '';
-  const sections = outline.sections.map((s, i) => renderSection(s, i, state, outline.name)).join('\n');
+  const sections = outline.sections
+    .map((s, i) => renderSection(s, i, state, outline.name))
+    .join('\n');
   return `<!doctype html>
 <html lang="${e(opts.lang ?? 'en')}">
 <head>
@@ -257,15 +270,22 @@ export function sanitizeHtml(html: string): string {
   let out = html;
   out = out.replace(/<script\b[\s\S]*?<\/script\s*>/gi, '');
   out = out.replace(/<script\b[^>]*>/gi, '');
-  out = out.replace(/<(svg|iframe|object|video|audio|picture|canvas|noscript|template)\b[\s\S]*?<\/\1\s*>/gi, '');
-  out = out.replace(/<(img|iframe|object|embed|source|link|base|input type="image"|svg|video|audio|picture|track)\b[^>]*>/gi, '');
+  out = out.replace(
+    /<(svg|iframe|object|video|audio|picture|canvas|noscript|template)\b[\s\S]*?<\/\1\s*>/gi,
+    '',
+  );
+  out = out.replace(
+    /<(img|iframe|object|embed|source|link|base|input type="image"|svg|video|audio|picture|track)\b[^>]*>/gi,
+    '',
+  );
   out = out.replace(/<meta\b[^>]*http-equiv[^>]*>/gi, '');
   out = out.replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
   out = out.replace(
     /\s(href|src|srcset|action|formaction|poster|background|xlink:href)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,
     (_m, attr: string, val: string) => {
       const v = val.replace(/^["']|["']$/g, '').trim();
-      if (attr.toLowerCase() === 'href' && (v.startsWith('#') || v === '')) return ` href="${v || '#'}"`;
+      if (attr.toLowerCase() === 'href' && (v.startsWith('#') || v === ''))
+        return ` href="${v || '#'}"`;
       return attr.toLowerCase() === 'href' ? ' href="#"' : '';
     },
   );
@@ -319,7 +339,9 @@ Tokens (scheme ${taste.tokens.scheme}): ${JSON.stringify(taste.tokens)}
 Outline: ${JSON.stringify(outline)}
 Add this exact line as a small label in the page flow after the footer (never position: fixed): "${reprintLabel(taste)}"`,
     });
-    const match = reply.text.match(/<!doctype html[\s\S]*<\/html>/i) ?? reply.text.match(/<html[\s\S]*<\/html>/i);
+    const match =
+      reply.text.match(/<!doctype html[\s\S]*<\/html>/i) ??
+      reply.text.match(/<html[\s\S]*<\/html>/i);
     if (!match) throw new Error('no HTML document in reply');
     const html = ensureLabel(sanitizeHtml(match[0]), taste);
     return { html, mode: 'ai', costCents: reply.costCents };
