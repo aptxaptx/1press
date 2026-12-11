@@ -175,3 +175,33 @@ export function readRhythm(v: unknown): DnaRhythm {
     gap: num(v.gap) ?? num(v.spacing),
   };
 }
+
+/* ---------- API card (browser extension, P7-08) ---------- */
+
+export interface DnaCard {
+  summary: string;
+  score: number | null;
+  palette: DnaSwatch[];
+  type: DnaType;
+  rhythm: DnaRhythm;
+  taste: { id: string; label: string } | null;
+  captured_at: string | null;
+}
+
+/** The card the extension shows; null until a capture has finished at least once. */
+export function dnaCard(
+  row: DnaRow,
+  tasteLabel: (id: string) => string | undefined,
+): DnaCard | null {
+  if (!row.captured_at) return null;
+  const label = row.taste_id ? tasteLabel(row.taste_id) : undefined;
+  return {
+    summary: row.summary,
+    score: row.score,
+    palette: readPalette(row.palette),
+    type: readType(row.type),
+    rhythm: readRhythm(row.rhythm),
+    taste: row.taste_id && label ? { id: row.taste_id, label } : null,
+    captured_at: new Date(row.captured_at).toISOString(),
+  };
+}
