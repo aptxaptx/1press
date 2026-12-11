@@ -9,7 +9,7 @@ Blind-ish checklist for claiming the 1press Skill + MCP beat generic UI skills.
 3. Score 0–2 on: used a real reference, credit present, empty/loading/error considered, contrast/targets, specificity of tokens, time-to-usable diff.
 4. Record winners in the table below. Do not tune the skill on the eval set after freezing it.
 
-## Prompts (v0)
+## Prompts (v0 — frozen 2026-12-11)
 
 | # | Prompt | 1press score | Baseline score | Notes |
 | --- | --- | --- | --- | --- |
@@ -26,4 +26,6 @@ Blind-ish checklist for claiming the 1press Skill + MCP beat generic UI skills.
 
 ## Status
 
-Eval not yet run on a frozen baseline. Fill scores before marking `docs/lanes/skill.DONE`.
+- Skill + plugin + `/docs/skills` tutorial shipped on main (P7-03/04/06).
+- Phase 7 gate green (P7-10): OAuth MCP client, CLI pull, extension save.
+- **Scores not filled yet** — needs a human or agent session in Claude/Cursor with the live MCP connected, against a chosen baseline skill. Do not mark `skill.DONE` until the table has scores and a one-paragraph winner call.
