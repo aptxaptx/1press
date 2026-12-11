@@ -1,0 +1,20 @@
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--surface-sunk);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+}

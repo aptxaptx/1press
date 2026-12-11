@@ -6,21 +6,21 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 
 ## Next steps
 
-0. PARALLEL BUILD: read CLAUDE.md section 41 first. Main owns untagged tasks only; merge lane/* branches after every task. Start with P1-04 to P1-07 (shared web shell) because the UI lanes need it.
-
-1. P1-01 Monorepo scaffold. pnpm is not installed globally; use `npx pnpm@9` or install via corepack into the project.
-2. Docker is not installed, so local Postgres is PGlite (see DECISIONS D-04).
+0. PARALLEL BUILD: read CLAUDE.md section 41 first. Main owns untagged tasks only; merge lane/* branches after every task.
+1. Shared shell is done (P1-04 to P1-07): tokens, packages/ui primitives and illustrations, header, footer, theme, 404, error, /dev/ui. Lanes can build pages on it now.
+2. Next for main: P1-02 (self-check runner), P1-03 (time machine recorder), then P1-08 to P1-13. Migrations 0001_core and 0002_rls already exist with passing schema and RLS tests; verify them against the P1-08 and P1-10 acceptance before ticking.
+3. Environment: the dev server and local Postgres need local port binding, which the default sandbox blocks (see D-32). e2e screenshots: `cd e2e && node shots.mjs ../.cache/shots / /dev/ui`.
 
 
 ## Phase 1. Wedge
 
-- [ ] P1-01 Monorepo scaffold
+- [x] P1-01 Monorepo scaffold
 - [ ] P1-02 Self-check loop runner
 - [ ] P1-03 Time machine recorder
-- [ ] P1-04 Web app shell and tokens
-- [ ] P1-05 UI primitives
-- [ ] P1-06 Illustrations
-- [ ] P1-07 Global layout
+- [x] P1-04 Web app shell and tokens
+- [x] P1-05 UI primitives
+- [x] P1-06 Illustrations
+- [x] P1-07 Global layout
 - [ ] P1-08 Schema migrations (phase 1 tables)
 - [ ] P1-09 Local Postgres and DB client
 - [ ] P1-10 Row-level security

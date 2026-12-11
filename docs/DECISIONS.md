@@ -71,3 +71,9 @@ State at planning time: every key in .env is empty; Docker, the Supabase CLI, fl
 **D-29 pnpm installed into `./.bin/pnpm`** (supersedes D-02's `npx pnpm@9`), npm and pnpm caches in `./.cache`. Scripts prepend `./.bin/pnpm/bin` to PATH.
 
 **D-30 Aggregate views (item_stats, creator_stats) run with owner rights** so pull counts are public while raw pull rows stay private to admins and the credited creator.
+
+**D-31 Theme override in localStorage with a tiny inline script (refines D-17).** Reading a cookie in the root layout would make every page dynamic and break the static-first budget in section 31. An inline script sets `data-theme` before paint from localStorage, so there is no flash and pages stay static. A cookie is still written for future server use.
+
+**D-32 Local servers need port binding outside the sandbox.** The Claude Code sandbox blocks `listen` and local TCP connects, so the dev server, Postgres and e2e runs are started with the sandbox off. Settings option: `sandbox.network.allowLocalBinding: true`.
+
+**D-33 Status tags carry color in a dot, not the text.** Success, warning and danger text on light surfaces fails 4.5:1, so those tags use ink text and an 8px status dot (found by axe on /dev/ui).
