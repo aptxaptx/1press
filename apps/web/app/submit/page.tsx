@@ -21,8 +21,26 @@ const STATUS: Record<string, string> = {
 
 const day = new Intl.DateTimeFormat('en', { dateStyle: 'medium' });
 
-export default async function SubmitPage() {
-  const user = await requireUser('/submit');
+/** A prefilled link, e.g. from the browser extension's "Save to 1press": public http(s) only. */
+function prefill(raw: string | string[] | undefined): string | undefined {
+  const v = Array.isArray(raw) ? raw[0] : raw;
+  if (!v || v.length > 2000) return undefined;
+  try {
+    const u = new URL(v);
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.toString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+export default async function SubmitPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const url = prefill((await searchParams).url);
+  // Signed-out visitors come back to the same prefilled form after sign-in.
+  const user = await requireUser(url ? `/submit?url=${encodeURIComponent(url)}` : '/submit');
   const mine = await as(userClaims(user.id), (sql) => mySubmissions(sql, user.id));
   return (
     <div className={s.page}>
@@ -34,7 +52,7 @@ export default async function SubmitPage() {
           library and the Explorer captures the rest.
         </p>
       </header>
-      <SubmitForm />
+      <SubmitForm initialUrl={url} />
       {mine.length ? (
         <section className={s.mine} aria-labelledby="mine">
           <h2 id="mine" className={s.h2}>

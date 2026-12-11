@@ -11,8 +11,8 @@ What is mocked today, and what each key turns on. All keys go in `.env` (see `.e
 | FLY_API_TOKEN | Deploying the Rust service and workers | Run locally |
 | VERCEL_TOKEN | Preview deploys and staging.1press.com | Local production build plus Cloudflare tunnel (D-09) |
 | GITHUB_TOKEN plus a git remote | Pushing, CI, previews per commit | Local commits and tags only (D-03) |
-| RESEND_API_KEY | Email | Local outbox at `storage/outbox/` |
-| NEXT_PUBLIC_POSTHOG_KEY | Product analytics | Events logged to console in dev |
+| RESEND_API_KEY, ONEPRESS_UNSUBSCRIBE_SECRET | Email; the secret signs unsubscribe links and is required in production | Local outbox at `storage/outbox/`; a dev secret outside production |
+| NEXT_PUBLIC_POSTHOG_KEY, NEXT_PUBLIC_POSTHOG_HOST | Product analytics (cookie-light; host defaults to us.i.posthog.com) | Events logged to console in dev |
 | SENTRY_DSN | Error reporting | Structured logs only |
 
 Machine tools missing at planning time:

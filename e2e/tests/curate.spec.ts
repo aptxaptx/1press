@@ -112,3 +112,19 @@ test('rejecting needs a reason', async ({ page }) => {
     psql(`select status from submissions where url = 'https://reject-${stamp}.example.com/'`),
   ).toBe('rejected');
 });
+
+test('a /submit?url= link survives sign-in and prefills the form', async ({ page }) => {
+  const stamp = newStamp();
+  const target = `https://e2e-${stamp}.example.com/pricing`;
+  await page.goto(`/submit?url=${encodeURIComponent(target)}`);
+  await expect(page).toHaveURL(/\/signin\?next=/);
+  await page.getByLabel('Email').fill(`prefill-${stamp}@example.com`);
+  await page.getByRole('button', { name: 'Email me a sign-in link' }).click();
+  await page.getByTestId('dev-magic-link').click();
+  await page.waitForURL((u) => u.pathname === '/submit');
+  await expect(page.getByLabel('App link')).toHaveValue(target);
+
+  // Anything but a public http(s) link is ignored.
+  await page.goto(`/submit?url=${encodeURIComponent('javascript:alert(1)')}`);
+  await expect(page.getByLabel('App link')).toHaveValue('');
+});

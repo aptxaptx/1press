@@ -5,7 +5,7 @@ import { Button, Input } from '@1press/ui';
 import { submitApp, type SubmitState } from '@/lib/curation/actions';
 import s from './submit.module.css';
 
-export function SubmitForm() {
+export function SubmitForm({ initialUrl }: { initialUrl?: string }) {
   const form = useRef<HTMLFormElement>(null);
   const [state, action, pending] = useActionState<SubmitState, FormData>(async (prev, data) => {
     const next = await submitApp(prev, data);
@@ -26,7 +26,7 @@ export function SubmitForm() {
         inputMode="url"
         required
         placeholder="https://"
-        defaultValue={state.values?.url}
+        defaultValue={state.values?.url ?? initialUrl}
         hint="The public page you want in the library, such as its pricing or onboarding."
       />
       <div className={s.field}>
