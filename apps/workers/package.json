@@ -16,7 +16,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "seed:verify": "tsx src/seed/verify.ts",
-    "seed:patterns": "tsx src/seed/load-patterns.ts"
+    "seed:patterns": "tsx src/seed/load-patterns.ts",
+    "scale": "tsx src/ops/scaler.ts",
+    "queue:replay": "tsx src/ops/replay.ts",
+    "gold:eval": "tsx src/gold/cli.ts"
   },
   "dependencies": {
     "@1press/db": "workspace:*",

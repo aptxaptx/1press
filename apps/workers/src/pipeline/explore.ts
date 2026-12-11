@@ -1,3 +1,4 @@
+import sharp from 'sharp';
 import type { Sql } from '@1press/db';
 import type { PageSample } from '@1press/taste';
 import { screenColors } from '../analyze/colors';
@@ -6,15 +7,24 @@ import { EmbeddingUnavailableError, embedImage, embedText } from '../analyze/emb
 import { ocrTextFromSample } from '../analyze/ocr';
 import { tagScreen } from '../analyze/tag';
 import { capturePage, type CaptureOptions } from '../capture/capture';
+import { recordInteractions } from '../capture/interactions';
+import { sampleKey } from '../gold/eval';
 import { dHash, isNearDuplicate, type PageFingerprint } from '../discover/near-dup';
 import { collectSitemapUrls, planPages, type PlannedPage } from '../discover/site-map';
 import { cropScreen } from '../crops/crops';
 import { detectFlows, stepNote } from '../flows/detect';
 import { robotsCache, safeFetch } from '../net/safe-fetch';
-import { scorePage } from '../score';
+import { routeScreen, rubricAvg, rubricFor, scorePage } from '../score';
 import { storage as defaultStorage, type Storage } from '../storage';
 import type { CaptureResult, ScreenTags } from '../types';
-import { createVersion, upsertApp, upsertFlow, upsertScreen, type AppInput } from './publish';
+import {
+  createVersion,
+  replaceScreenVideos,
+  upsertApp,
+  upsertFlow,
+  upsertScreen,
+  type AppInput,
+} from './publish';
 
 /**
  * The Explorer for one web app (section 21 steps 2 to 6): map, capture, analyze, score, publish.
@@ -33,6 +43,8 @@ export interface ExploreOptions {
   log?: (msg: string) => void;
   /** Use sitemaps when mapping (default true). */
   sitemaps?: boolean;
+  /** Pages per app that get interaction videos (default 3; 0 turns videos off). */
+  videoPages?: number;
 }
 
 export interface ExploreReport {
@@ -43,6 +55,8 @@ export interface ExploreReport {
   screens: number;
   flows: number;
   crops: number;
+  videos: number;
+  routes: Record<'reference' | 'library' | 'candidate', number>;
   costCents: number;
   embeddings: boolean;
 }
@@ -70,6 +84,8 @@ export async function exploreApp(
     screens: 0,
     flows: 0,
     crops: 0,
+    videos: 0,
+    routes: { reference: 0, library: 0, candidate: 0 },
     costCents: 0,
     embeddings: true,
   };
@@ -182,6 +198,23 @@ export async function exploreApp(
     const page = report.pages.find((p) => p.url === key);
     if (page) page.screenType = tags.screenType;
     const ocr = ocrTextFromSample(primary.sample);
+    // The tagger's inputs, kept beside the images so the gold-set eval can re-tag (P4-11).
+    await store.put(
+      sampleKey(primary.full.key),
+      Buffer.from(JSON.stringify({ sample: primary.sample, outline: primary.outline })),
+      'application/json',
+    );
+    // Score stage: the page's rubric comes from its desktop light render (P4-06).
+    const primaryScore = scorePage(primary.sample);
+    const review = await rubricFor({
+      taste: primaryScore,
+      screenshot: shot,
+      appName: app.name,
+      url: result.finalUrl,
+    });
+    report.costCents += review.usage?.costCents ?? 0;
+    if (review.fallbackReason)
+      log(`${app.slug}: rubric fallback for ${result.finalUrl}: ${review.fallbackReason}`);
     let textEmb: number[] | null = null;
     try {
       [textEmb] = (await embedText([`${tags.title}. ${tags.summary} ${ocr.slice(0, 1500)}`])) as [
@@ -203,15 +236,22 @@ export async function exploreApp(
           report.embeddings = false;
         }
       }
-      const score = scorePage(s.sample);
+      const isPrimary = s === primary;
+      const score = isPrimary ? primaryScore : scorePage(s.sample);
+      // Only the desktop light render can become a curator candidate; variants follow their score.
+      const route = routeScreen(score.score, isPrimary ? review.rubric : null);
+      report.routes[route]++;
       // Without dark mode the single render is labeled by how it actually looks (D-engine-12).
-      const theme = result.hasDarkMode ? s.theme : appearance(s.sample);
+      const theme = result.hasDarkMode
+        ? s.theme
+        : await appearance(s.sample, await store.get(s.full.key));
       const id = await upsertScreen(sql, {
         appId,
         versionId,
         pageUrl: norm(result.finalUrl),
         viewport: s.viewport,
         theme,
+        matchAnyTheme: !result.hasDarkMode,
         image: s.full,
         tags: {
           ...tags,
@@ -223,6 +263,18 @@ export async function exploreApp(
         ocrText: ocr,
         colors: screenColors(s.sample),
         tasteScore: score.score,
+        score: {
+          marks: score.marks,
+          route,
+          ...(isPrimary
+            ? {
+                rubric: review.rubric,
+                rubricAvg: rubricAvg(review.rubric),
+                rubricModel: review.model,
+                rubricNote: review.note,
+              }
+            : {}),
+        },
         textEmbedding: textEmb,
         imageEmbedding: imgEmb,
       });
@@ -246,6 +298,39 @@ export async function exploreApp(
             log(`${app.slug}: crops failed for ${result.finalUrl}: ${msg(e)}`);
           }
         }
+      }
+    }
+  }
+
+  // 4b. Interaction videos on the pages most likely to have them (pricing toggles, menus, FAQs).
+  const videoPages = opts.videoPages ?? 3;
+  if (videoPages > 0) {
+    const order = ['pricing', 'home', 'features', 'product', 'help-center', 'docs'];
+    const rank = (t: string | undefined) => order.indexOf(t ?? '') + 1 || order.length + 1;
+    const pick = [...captures.values()]
+      .map(({ result }) => {
+        const page = report.pages.find(
+          (p) => norm(p.url) === norm(result.url) || norm(p.url) === norm(result.finalUrl),
+        );
+        return { result, type: page?.screenType ?? page?.pageType };
+      })
+      .sort((a, b) => rank(a.type) - rank(b.type))
+      .slice(0, videoPages);
+    for (const { result } of pick) {
+      const screenId = screenIdsByUrl.get(norm(result.finalUrl));
+      const shot = result.shots.find((s) => s.viewport === 1440 && s.theme === 'light');
+      if (!screenId || !shot) continue;
+      try {
+        const clips = await recordInteractions(result.finalUrl, {
+          keyBase: shot.full.key.replace(/\/[^/]+$/, ''),
+          storage: store,
+          browser: opts.capture?.browser,
+          log,
+        });
+        await replaceScreenVideos(sql, screenId, clips);
+        report.videos += clips.length;
+      } catch (e) {
+        log(`${app.slug}: videos failed for ${result.finalUrl}: ${msg(e)}`);
       }
     }
   }
@@ -324,8 +409,19 @@ const slugify = (s: string) =>
     .replace(/^-|-$/g, '');
 const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
 
-/** Light or dark from the page's own background, for pages that ignore prefers-color-scheme. */
-function appearance(sample: PageSample): 'light' | 'dark' {
+/**
+ * Light or dark for pages that ignore prefers-color-scheme: the mean luminance of the whole page
+ * (a dark hero over a light page is light), else the page background (D-engine-12, D-engine-20).
+ */
+export async function appearance(
+  sample: PageSample,
+  full?: Buffer | null,
+): Promise<'light' | 'dark'> {
+  if (full) {
+    const { channels } = await sharp(full).resize({ width: 64 }).greyscale().stats();
+    const mean = (channels[0]?.mean ?? 255) / 255;
+    return mean < 0.45 ? 'dark' : 'light';
+  }
   const ds = extractDesignSystem([sample]);
   const bg = ds.palette.find((p) => p.role === 'background')?.hex;
   return bg && isDarkHex(bg) ? 'dark' : 'light';

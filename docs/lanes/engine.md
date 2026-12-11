@@ -14,13 +14,13 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 ### Phase 4
 - [x] P4-01 Discover sources
 - [x] P4-02 Site mapper
-- [ ] P4-03 Interaction videos
+- [x] P4-03 Interaction videos
 - [x] P4-04 Flow detection
 - [x] P4-05 Element crops
-- [ ] P4-06 Score stage
-- [ ] P4-07 Recrawl and redesign watch
+- [x] P4-06 Score stage
+- [x] P4-07 Recrawl and redesign watch
 - [x] P4-08 Mobile capture
-- [ ] P4-09 Worker scaling
+- [x] P4-09 Worker scaling
 - [ ] P4-10 Admin dashboard
 - [ ] P4-11 Gold set tooling
 - [ ] P4-12 Scale run
@@ -37,7 +37,7 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 
 See docs/DECISIONS.md entries D-engine-*.
 
-## Capture issues found while curating (fix before P4-12)
+## Capture issues found while curating (fixed in D-engine-20, verify during P4-12)
 
 - Cookie banners still cover content on Mercury, Perplexity, Claude, GitHub, Stripe (CSS hiding misses them). Add selectors or a consent-dialog heuristic that hides fixed bottom overlays with accept/reject buttons.
 - Lazy sections render as empty black on Vercel home and Perplexity Pro: scroll the page in steps before the full-page shot and wait for images.
@@ -45,4 +45,7 @@ See docs/DECISIONS.md entries D-engine-*.
 
 ## Next steps
 
-Start P1-14.
+
+2. P4-10 /admin dashboard (apps/web/app/admin, lane-owned route): queue, failures, coverage, tagging accuracy, cost and AI spend, budgets, takedowns, users and roles.
+3. P4-11 gold set labeling UI and accuracy eval.
+4. P4-12 scale run to 100 apps (fix the capture issues above first), then P4-13 gate.

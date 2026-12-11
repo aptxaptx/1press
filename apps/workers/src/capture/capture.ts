@@ -150,16 +150,54 @@ const INIT_SCRIPT = `${NAME_SHIM}
   else add();
 })();`;
 
+/**
+ * Scroll down in steps so lazy images and scroll-triggered reveals load, then wait (bounded) for
+ * images to finish, and return to the top.
+ */
 const SCROLL_SCRIPT = `(async () => {
   const max = ${MAX_FULL_HEIGHT};
-  const step = Math.max(200, window.innerHeight);
-  for (let y = 0; y < Math.min(document.documentElement.scrollHeight, max); y += step) {
+  const step = Math.max(200, Math.round(window.innerHeight * 0.75));
+  const deadline = Date.now() + 8000;
+  for (let y = 0; y < Math.min(document.documentElement.scrollHeight, max) && Date.now() < deadline; y += step) {
     window.scrollTo(0, y);
-    await new Promise((r) => setTimeout(r, 80));
+    await new Promise((r) => setTimeout(r, 180));
   }
+  const pending = Array.from(document.images).filter((i) => !i.complete && i.getBoundingClientRect().top < max);
+  await Promise.race([
+    Promise.all(pending.map((i) => new Promise((r) => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); }))),
+    new Promise((r) => setTimeout(r, 3000)),
+  ]);
   window.scrollTo(0, 0);
-  await new Promise((r) => setTimeout(r, 80));
+  await new Promise((r) => setTimeout(r, 120));
   return true;
+})()`;
+
+/**
+ * Consent overlays the selector list misses: fixed or sticky boxes that talk about cookies or
+ * consent and offer a few buttons are hidden with CSS. Nothing is clicked (D-engine-20).
+ */
+export const HIDE_CONSENT_SCRIPT = `(() => {
+  const words = /\\b(cookies?|consent|gdpr|tracking technologies|privacy (choices|preferences|settings))\\b/i;
+  let hidden = 0;
+  for (const el of Array.from(document.querySelectorAll('body *'))) {
+    const s = getComputedStyle(el);
+    if (s.position !== 'fixed' && s.position !== 'sticky') continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const text = (el.innerText || '').slice(0, 1500);
+    if (!words.test(text)) continue;
+    const buttons = el.querySelectorAll('button, [role="button"], a[href="#"], input[type="button"]').length;
+    if (buttons < 1 || buttons > 8 || text.length > 1500) continue;
+    // Not the site header: headers are short and hold navigation.
+    if (el.querySelector('nav') && r.top < 5 && r.height < 120) continue;
+    el.style.setProperty('display', 'none', 'important');
+    hidden++;
+  }
+  if (hidden && document.body) {
+    document.documentElement.style.setProperty('overflow', 'auto', 'important');
+    document.body.style.setProperty('overflow', 'auto', 'important');
+  }
+  return hidden;
 })()`;
 
 const FONTS_SCRIPT = `Promise.race([
@@ -202,7 +240,47 @@ async function guardRoutes(
   });
 }
 
-async function settle(page: Page): Promise<void> {
+/**
+ * A sandboxed context: no cookies, storage, service workers, downloads or permissions, reduced
+ * motion, consent banners hidden, every request held to the URL guard. Shared by page capture
+ * and interaction videos.
+ */
+export async function newCaptureContext(
+  cb: CaptureBrowser,
+  opts: {
+    viewport: { width: number; height: number };
+    colorScheme?: Theme;
+    reducedMotion?: 'reduce' | 'no-preference';
+    recordVideo?: { dir: string; size: { width: number; height: number } };
+  },
+  blocked: string[] = [],
+): Promise<BrowserContext> {
+  const context = await cb.browser.newContext({
+    viewport: opts.viewport,
+    deviceScaleFactor: 1,
+    colorScheme: opts.colorScheme ?? 'light',
+    reducedMotion: opts.reducedMotion ?? 'reduce',
+    userAgent: userAgent(cb.browser),
+    locale: 'en-US',
+    timezoneId: 'UTC',
+    javaScriptEnabled: true,
+    acceptDownloads: false,
+    serviceWorkers: 'block',
+    permissions: [],
+    ignoreHTTPSErrors: false,
+    ...(opts.recordVideo ? { recordVideo: opts.recordVideo } : {}),
+  });
+  try {
+    await context.addInitScript(INIT_SCRIPT);
+    await guardRoutes(context, cb.guard, blocked);
+  } catch (e) {
+    await context.close().catch(() => {});
+    throw e;
+  }
+  return context;
+}
+
+export async function settle(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
   await page.evaluate(FONTS_SCRIPT).catch(() => {});
 }
@@ -250,23 +328,15 @@ export async function capturePage(url: string, opts: CaptureOptions): Promise<Ca
 
   for (const theme of themes) {
     const first = viewports[0] ?? 1440;
-    const context = await cb.browser.newContext({
-      viewport: { width: first, height: VIEWPORT_HEIGHTS[first] },
-      deviceScaleFactor: 1,
-      colorScheme: theme,
-      reducedMotion: 'reduce',
-      userAgent: userAgent(cb.browser),
-      locale: 'en-US',
-      timezoneId: 'UTC',
-      javaScriptEnabled: true,
-      acceptDownloads: false,
-      serviceWorkers: 'block',
-      permissions: [],
-      ignoreHTTPSErrors: false,
-    });
+    const context = await newCaptureContext(
+      cb,
+      {
+        viewport: { width: first, height: VIEWPORT_HEIGHTS[first] },
+        colorScheme: theme,
+      },
+      blocked,
+    );
     try {
-      await context.addInitScript(INIT_SCRIPT);
-      await guardRoutes(context, guard, blocked);
       const page = await context.newPage();
       page.setDefaultTimeout(NAV_TIMEOUT_MS);
 
@@ -280,8 +350,10 @@ export async function capturePage(url: string, opts: CaptureOptions): Promise<Ca
       const landed = await checkUrl(page.url(), guard);
       if (!landed.ok) throw new BlockedUrlError(page.url(), landed.reason);
       await settle(page);
+      await page.evaluate(HIDE_CONSENT_SCRIPT).catch(() => 0);
       await page.evaluate(SCROLL_SCRIPT).catch(() => {});
       await settle(page);
+      await page.evaluate(HIDE_CONSENT_SCRIPT).catch(() => 0);
       timings[`${theme}.nav`] = Date.now() - tn;
 
       if (theme === themes[0]) {

@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><title>Lazy - Acme</title>
+<style>
+body{margin:0;font:16px/1.6 system-ui;color:#1c1b3a;background:#fff}
+header{position:sticky;top:0;background:#fff;padding:16px}
+section{min-height:900px;padding:48px}
+.reveal{opacity:0;transition:opacity .2s}
+.reveal.on{opacity:1}
+.consent{position:fixed;left:0;right:0;bottom:0;padding:24px;background:#1c1b3a;color:#fff}
+</style></head>
+<body>
+<header><nav><a href="/">Acme</a> <a href="/pricing">Pricing</a></nav></header>
+<section><h1>Plan your work</h1></section>
+<section><p class="reveal" id="late">Revealed when scrolled into view</p></section>
+<section><p>Bottom of the page</p></section>
+<div class="consent" id="c">We use cookies to improve your experience. <button>Accept all</button> <button>Manage</button></div>
+<script>
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); e.target.textContent = 'Revealed when scrolled into view'; } }));
+document.querySelectorAll('.reveal').forEach((el) => { el.textContent = ''; io.observe(el); });
+</script>
+</body></html>

@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import type { Sql } from '@1press/db';
+import { RUBRIC_KEYS, rubricAvg, type Rubric } from '../score';
 import type { DesignSystem } from '../types';
-import { buildPrompt, buildVariants, PROMPT_TOOLS, type PatternTokens } from './prompt-stub';
+import { buildPrompt, buildVariants, PROMPT_TOOLS, type PatternTokens } from '@1press/taste/prompt';
 
 /**
  * P1-18: the first curated patterns. Curated entries live in patterns.json (written by a curator
@@ -9,16 +10,7 @@ import { buildPrompt, buildVariants, PROMPT_TOOLS, type PatternTokens } from './
  * design system, builds the prompt and its tool variants, and upserts them by slug.
  */
 
-export const RUBRIC_KEYS = [
-  'hierarchy',
-  'composition',
-  'typography',
-  'color',
-  'copy',
-  'craft',
-  'originality',
-] as const;
-export type Rubric = Record<(typeof RUBRIC_KEYS)[number], number>;
+export { RUBRIC_KEYS, rubricAvg, type Rubric };
 
 /** Lesson slugs under /learn that why points may link to (tools lane, P8). */
 export const PRINCIPLES = [
@@ -62,9 +54,6 @@ export const PATTERN_MIN_AVG = 3.5;
 const HYPE =
   /\b(stunning|seamless(ly)?|elevate[sd]?|sleek|revolutionary|game[- ]chang\w*|cutting[- ]edge|world[- ]class|best[- ]in[- ]class|beautiful(ly)?)\b/i;
 const EMOJI = /\p{Extended_Pictographic}/u;
-
-export const rubricAvg = (r: Rubric) =>
-  Math.round((RUBRIC_KEYS.reduce((a, k) => a + r[k], 0) / RUBRIC_KEYS.length) * 100) / 100;
 
 /** Section 5 checks for one curated pattern. Returns a list of problems (empty = valid). */
 export function validatePattern(p: CuratedPattern): string[] {

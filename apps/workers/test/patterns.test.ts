@@ -10,7 +10,7 @@ import {
   validatePattern,
   type CuratedPattern,
 } from '../src/seed/patterns';
-import { buildVariants, creditLine, PROMPT_TOOLS } from '../src/seed/prompt-stub';
+import { buildVariants, creditLine, PROMPT_TOOLS } from '@1press/taste/prompt';
 import type { DesignSystem, StoredImage } from '../src/types';
 import { freshDb } from './db';
 
