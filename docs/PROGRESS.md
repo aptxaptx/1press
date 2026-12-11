@@ -21,10 +21,10 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P1-05 UI primitives
 - [x] P1-06 Illustrations
 - [x] P1-07 Global layout
-- [ ] P1-08 Schema migrations (phase 1 tables)
-- [ ] P1-09 Local Postgres and DB client
-- [ ] P1-10 Row-level security
-- [ ] P1-11 Taxonomy seed
+- [x] P1-08 Schema migrations (phase 1 tables)
+- [x] P1-09 Local Postgres and DB client
+- [x] P1-10 Row-level security
+- [x] P1-11 Taxonomy seed
 - [ ] P1-12 Taste rules v1
 - [ ] P1-13 Prompt and token generators
 - [x] P1-14 Safe fetch and capture worker [lane: engine]

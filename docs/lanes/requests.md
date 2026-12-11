@@ -36,12 +36,12 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - `@1press/tools` and `@1press/community` are web dependencies and in `transpilePackages`.
 - `/@:handle` and `/@:handle/:path*` rewrite to `/u/...` in apps/web/next.config.ts.
 - Shared `/media/[...key]` route serves ./storage (D-05); use `mediaUrl(key)` from apps/web/lib/media.ts. Press lane can switch from /press/media.
-- Still open on main: P1-11 taxonomy (engine vocab), P1-12 `scoreSample` (one engine for press, tools and engine), P1-13 prompt generators, P1-30 auth `getViewer()`, phase 5 sitemaps.
+- P1-11 taxonomy landed: `@1press/db/taxonomy` (TAXONOMY, taxonomyLeaves, seedTaxonomy). Still open on main: P1-12 `scoreSample` (one engine for press, tools and engine), P1-13 prompt generators, P1-30 auth `getViewer()`, phase 5 sitemaps.
 - [ ] [engine] Element crops in search (P4-05): `element_crops` rows (element_type, bbox, image_url, 512-d CLIP `embedding`) are now written by the Explorer. Search (web and Rust service) and the /ui-elements/[element] hubs should query them by `element_type` and by image embedding, linking each crop to its screen.
 
 ## mcp
 
-- [mcp] Root package.json script `"search:eval": "cargo test --manifest-path services/mcp/Cargo.toml --test golden -- --nocapture"` and the same line in scripts/check.sh's loop (P1-21 says `pnpm search:eval` runs in the check loop). Until then run the cargo command directly. Files: package.json, scripts/check.sh.
+- [x] [mcp] Root package.json script `"search:eval": "cargo test --manifest-path services/mcp/Cargo.toml --test golden -- --nocapture"` and the same line in scripts/check.sh's loop (P1-21 says `pnpm search:eval` runs in the check loop). Until then run the cargo command directly. Files: package.json, scripts/check.sh.
 - [mcp] Embeddings: the Rust service embeds queries with fastembed AllMiniLML6V2 (384 dims). Ingestion (engine lane) must write screens.text_embedding with the same model, or vector search will rank nonsense. Only matters when built with `--features fastembed`.
 - [ ] [tools] Pattern pages and MCP why points: link each `why[].principle` with `principleHref(slug)` from `@1press/tools/learn/client` (resolves to a lesson or glossary term, falls back to /learn). New principle slugs need an entry in packages/tools/src/learn/principles.ts; a test lists the slugs the seed patterns use. Engine and mcp lanes: please stick to that vocabulary.
 

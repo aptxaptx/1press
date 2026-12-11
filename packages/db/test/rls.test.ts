@@ -53,6 +53,21 @@ describe('row-level security', () => {
     expect(rows.map((r) => r.tablename)).toEqual([]);
   });
 
+  it('no table with a publish state is anon-readable without a gate', async () => {
+    // Tables with status, visibility or public columns must gate anon reads on them (or on
+    // ownership/staff helpers, which are false for anon). Allow-list: public metadata only.
+    const ALLOW = new Set(['benchmark_months']);
+    const rows = await sql<{ tablename: string; qual: string }[]>`
+      select p.tablename, coalesce(p.qual, 'true') as qual from pg_policies p
+      where p.schemaname = 'public' and p.cmd in ('SELECT', 'ALL')
+        and p.roles && array['anon', 'public']::name[]
+        and exists (select 1 from information_schema.columns c where c.table_schema = 'public'
+          and c.table_name = p.tablename and c.column_name in ('status', 'visibility', 'public'))`;
+    const gate = /\b(status|visibility|public)\b|auth\.uid\(\)|is_curator\(\)|is_admin\(\)/;
+    const open = rows.filter((r) => !ALLOW.has(r.tablename) && !gate.test(r.qual));
+    expect(open).toEqual([]);
+  });
+
   it('visitors read published screens only', async () => {
     const rows = await as(anonClaims, (tx) => tx<{ id: string }[]>`select id from screens`, sql);
     expect(rows.map((r) => r.id)).toEqual([screenId]);
