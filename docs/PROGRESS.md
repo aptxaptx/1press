@@ -110,14 +110,14 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P6-01 Creator schema [lane: community]
 - [x] P6-02 Profile page [lane: community]
 - [x] P6-03 Applications and invites [lane: community]
-- [ ] P6-04 Studio for patterns [lane: community]
-- [ ] P6-05 Design systems [lane: community]
-- [ ] P6-06 Exports [lane: community]
-- [ ] P6-07 Fork and remix [lane: community]
-- [ ] P6-08 Creator analytics [lane: community]
-- [ ] P6-09 Notifications [lane: community]
-- [ ] P6-10 Claiming [lane: community]
-- [ ] P6-11 Phase 6 gate [lane: community]
+- [x] P6-04 Studio for patterns [lane: community]
+- [x] P6-05 Design systems [lane: community]
+- [x] P6-06 Exports [lane: community]
+- [x] P6-07 Fork and remix [lane: community]
+- [x] P6-08 Creator analytics [lane: community]
+- [x] P6-09 Notifications [lane: community]
+- [x] P6-10 Claiming [lane: community]
+- [x] P6-11 Phase 6 gate [lane: community]
 
 ## Phase 7. Distribution
 
@@ -152,24 +152,24 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 
 ## Phase 9. Community
 
-- [ ] P9-01 Votes and saves everywhere [lane: community]
-- [ ] P9-02 Trending [lane: community]
-- [ ] P9-03 Comments and reports [lane: community]
-- [ ] P9-04 Follows and feed [lane: community]
-- [ ] P9-05 Collections [lane: community]
-- [ ] P9-06 Weekly breakdowns [lane: community]
-- [ ] P9-07 Lifecycle emails [lane: community]
-- [ ] P9-08 Community policy [lane: community]
-- [ ] P9-09 Analytics and privacy [lane: community]
-- [ ] P9-10 Phase 9 gate [lane: community]
+- [x] P9-01 Votes and saves everywhere [lane: community]
+- [x] P9-02 Trending [lane: community]
+- [x] P9-03 Comments and reports [lane: community]
+- [x] P9-04 Follows and feed [lane: community]
+- [x] P9-05 Collections [lane: community]
+- [x] P9-06 Weekly breakdowns [lane: community]
+- [x] P9-07 Lifecycle emails [lane: community]
+- [x] P9-08 Community policy [lane: community]
+- [x] P9-09 Analytics and privacy [lane: community]
+- [x] P9-10 Phase 9 gate [lane: community]
 
 ## Phase 10. Brand builder
 
-- [ ] P10-01 Brief and taste picks [lane: community]
-- [ ] P10-02 Generation [lane: community]
-- [ ] P10-03 Refine [lane: community]
-- [ ] P10-04 Ship [lane: community]
-- [ ] P10-05 Phase 10 gate [lane: community]
+- [x] P10-01 Brief and taste picks [lane: community]
+- [x] P10-02 Generation [lane: community]
+- [x] P10-03 Refine [lane: community]
+- [x] P10-04 Ship [lane: community]
+- [x] P10-05 Phase 10 gate [lane: community]
 
 ## Finish
 
