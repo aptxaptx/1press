@@ -56,3 +56,7 @@ Weakest five, top three fixed:
 - Cookie banners still cover content on Mercury, Perplexity, Claude, GitHub, Stripe (CSS hiding misses them). Add selectors or a consent-dialog heuristic that hides fixed bottom overlays with accept/reject buttons.
 - Lazy sections render as empty black on Vercel home and Perplexity Pro: scroll the page in steps before the full-page shot and wait for images.
 - Revolut /our-pricing-plans is labeled dark by appearance but is mostly light (D-engine-12 uses the first screen background); use the area-weighted background of the full page.
+
+## Progress (2026-12-11 cloud)
+
+P4-12 scale crawl running against `onepress_engine` on 127.0.0.1:54322 (tmux session `1press-scale`, log `logs/scale-p4.log`). Concurrency 3, 8 pages/app, full seed+wave plan queued. Tick P4-12 only after `DATABASE_URL=…onepress_engine pnpm --filter @1press/workers explorer:report` has no problems and counts meet phase 4 targets (or log a justified stub in IMPROVEMENTS after 3 failed attempts).
