@@ -1,7 +1,7 @@
 import type { Sql } from '@1press/db';
 import type { PageSample } from '@1press/taste';
 import { screenColors } from '../analyze/colors';
-import { extractDesignSystem } from '../analyze/design-system';
+import { extractDesignSystem, isDarkHex } from '../analyze/design-system';
 import { EmbeddingUnavailableError, embedImage, embedText } from '../analyze/embeddings';
 import { ocrTextFromSample } from '../analyze/ocr';
 import { tagScreen } from '../analyze/tag';
@@ -193,17 +193,19 @@ export async function exploreApp(
         }
       }
       const score = scorePage(s.sample);
+      // Without dark mode the single render is labeled by how it actually looks (D-engine-12).
+      const theme = result.hasDarkMode ? s.theme : appearance(s.sample);
       const id = await upsertScreen(sql, {
         appId,
         versionId,
         pageUrl: norm(result.finalUrl),
         viewport: s.viewport,
-        theme: s.theme,
+        theme,
         image: s.full,
         tags: {
           ...tags,
           styles:
-            s.theme === 'dark' && !tags.styles.includes('dark')
+            theme === 'dark' && !tags.styles.includes('dark')
               ? [...tags.styles, 'dark']
               : tags.styles,
         },
@@ -283,3 +285,10 @@ const slugify = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 const msg = (e: unknown) => (e instanceof Error ? e.message : String(e));
+
+/** Light or dark from the page's own background, for pages that ignore prefers-color-scheme. */
+function appearance(sample: PageSample): 'light' | 'dark' {
+  const ds = extractDesignSystem([sample]);
+  const bg = ds.palette.find((p) => p.role === 'background')?.hex;
+  return bg && isDarkHex(bg) ? 'dark' : 'light';
+}
