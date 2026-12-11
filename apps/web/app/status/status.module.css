@@ -1,0 +1,50 @@
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0 !important;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.name {
+  font-weight: var(--weight-strong);
+}
+
+.detail {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.state::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  vertical-align: 1px;
+  background: var(--success);
+}
+
+.state[data-state='degraded']::before {
+  background: var(--warning);
+}
+
+.state[data-state='down']::before {
+  background: var(--danger);
+}

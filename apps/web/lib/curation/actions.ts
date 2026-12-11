@@ -11,6 +11,8 @@ import { parseSubmissionUrl } from './validate';
 export interface SubmitState {
   ok?: boolean;
   error?: string;
+  /** Echoed back so a validation error does not clear the form (React resets it). */
+  values?: { url: string; note: string };
 }
 
 const MAX_FILES = 4;
@@ -19,8 +21,10 @@ const DAILY_LIMIT = 10;
 
 export async function submitApp(_prev: SubmitState, form: FormData): Promise<SubmitState> {
   const user = await requireUser('/submit');
-  const url = parseSubmissionUrl(String(form.get('url') ?? ''));
-  if (!url) return { error: 'Enter the public web address of the app, starting with https://.' };
+  const values = { url: String(form.get('url') ?? ''), note: String(form.get('note') ?? '') };
+  const fail = (error: string): SubmitState => ({ error, values });
+  const url = parseSubmissionUrl(values.url);
+  if (!url) return fail('Enter the public web address of the app, starting with https://.');
   const note =
     String(form.get('note') ?? '')
       .trim()
@@ -30,14 +34,14 @@ export async function submitApp(_prev: SubmitState, form: FormData): Promise<Sub
     .filter(
       (f): f is File => typeof f === 'object' && f !== null && 'arrayBuffer' in f && f.size > 0,
     );
-  if (files.length > MAX_FILES) return { error: `Attach up to ${MAX_FILES} screenshots.` };
+  if (files.length > MAX_FILES) return fail(`Attach up to ${MAX_FILES} screenshots.`);
 
   const meta: { i: number; url: string; width: number; height: number }[] = [];
   for (const [i, f] of files.entries()) {
-    if (f.size > MAX_BYTES) return { error: `${f.name} is over 8 MB.` };
+    if (f.size > MAX_BYTES) return fail(`${f.name} is over 8 MB.`);
     const bytes = new Uint8Array(await f.arrayBuffer());
     const info = imageInfo(bytes);
-    if (!info) return { error: `${f.name} is not a PNG, JPEG or WebP image.` };
+    if (!info) return fail(`${f.name} is not a PNG, JPEG or WebP image.`);
     const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 32);
     const mediaUrl = await writeMedia(
       `submissions/${user.id}/${hash}${IMAGE_EXT[info.format]}`,
@@ -55,7 +59,7 @@ export async function submitApp(_prev: SubmitState, form: FormData): Promise<Sub
       values (${user.id}, ${url}, ${note}, ${meta.map((m) => m.url)}, ${sql.json(meta)})`;
     return 'ok' as const;
   });
-  if (result === 'limit') return { error: `You can submit ${DAILY_LIMIT} apps a day. Thank you.` };
+  if (result === 'limit') return fail(`You can submit ${DAILY_LIMIT} apps a day. Thank you.`);
   revalidatePath('/curate');
   return { ok: true };
 }

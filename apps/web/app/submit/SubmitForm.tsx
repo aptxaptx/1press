@@ -26,13 +26,21 @@ export function SubmitForm() {
         inputMode="url"
         required
         placeholder="https://"
+        defaultValue={state.values?.url}
         hint="The public page you want in the library, such as its pricing or onboarding."
       />
       <div className={s.field}>
         <label htmlFor="note" className={s.label}>
           Why it is good <span className={s.optional}>(optional)</span>
         </label>
-        <textarea id="note" name="note" maxLength={500} rows={3} className={s.textarea} />
+        <textarea
+          id="note"
+          name="note"
+          maxLength={500}
+          rows={3}
+          className={s.textarea}
+          defaultValue={state.values?.note}
+        />
       </div>
       <div className={s.field}>
         <label htmlFor="screenshots" className={s.label}>
