@@ -129,3 +129,34 @@ export async function upsertFlow(sql: Sql, f: FlowInput): Promise<string> {
     returning id`;
   return row!.id;
 }
+
+/** Replace a screen's interaction videos (P4-03). */
+export async function replaceScreenVideos(
+  sql: Sql,
+  screenId: string,
+  clips: {
+    kind: string;
+    label: string;
+    mp4: string;
+    webm: string;
+    poster: string;
+    durationMs: number;
+    bytes: number;
+  }[],
+): Promise<void> {
+  await sql.begin(async (tx) => {
+    await tx`delete from public.screen_videos where screen_id = ${screenId}`;
+    for (const [i, c] of clips.entries())
+      await tx`insert into public.screen_videos ${tx({
+        screen_id: screenId,
+        kind: c.kind,
+        label: c.label,
+        mp4_url: c.mp4,
+        webm_url: c.webm,
+        poster_url: c.poster,
+        duration_ms: c.durationMs,
+        bytes: c.bytes,
+        position: i,
+      })}`;
+  });
+}

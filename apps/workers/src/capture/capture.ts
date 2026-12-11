@@ -202,7 +202,47 @@ async function guardRoutes(
   });
 }
 
-async function settle(page: Page): Promise<void> {
+/**
+ * A sandboxed context: no cookies, storage, service workers, downloads or permissions, reduced
+ * motion, consent banners hidden, every request held to the URL guard. Shared by page capture
+ * and interaction videos.
+ */
+export async function newCaptureContext(
+  cb: CaptureBrowser,
+  opts: {
+    viewport: { width: number; height: number };
+    colorScheme?: Theme;
+    reducedMotion?: 'reduce' | 'no-preference';
+    recordVideo?: { dir: string; size: { width: number; height: number } };
+  },
+  blocked: string[] = [],
+): Promise<BrowserContext> {
+  const context = await cb.browser.newContext({
+    viewport: opts.viewport,
+    deviceScaleFactor: 1,
+    colorScheme: opts.colorScheme ?? 'light',
+    reducedMotion: opts.reducedMotion ?? 'reduce',
+    userAgent: userAgent(cb.browser),
+    locale: 'en-US',
+    timezoneId: 'UTC',
+    javaScriptEnabled: true,
+    acceptDownloads: false,
+    serviceWorkers: 'block',
+    permissions: [],
+    ignoreHTTPSErrors: false,
+    ...(opts.recordVideo ? { recordVideo: opts.recordVideo } : {}),
+  });
+  try {
+    await context.addInitScript(INIT_SCRIPT);
+    await guardRoutes(context, cb.guard, blocked);
+  } catch (e) {
+    await context.close().catch(() => {});
+    throw e;
+  }
+  return context;
+}
+
+export async function settle(page: Page): Promise<void> {
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {});
   await page.evaluate(FONTS_SCRIPT).catch(() => {});
 }
@@ -250,23 +290,15 @@ export async function capturePage(url: string, opts: CaptureOptions): Promise<Ca
 
   for (const theme of themes) {
     const first = viewports[0] ?? 1440;
-    const context = await cb.browser.newContext({
-      viewport: { width: first, height: VIEWPORT_HEIGHTS[first] },
-      deviceScaleFactor: 1,
-      colorScheme: theme,
-      reducedMotion: 'reduce',
-      userAgent: userAgent(cb.browser),
-      locale: 'en-US',
-      timezoneId: 'UTC',
-      javaScriptEnabled: true,
-      acceptDownloads: false,
-      serviceWorkers: 'block',
-      permissions: [],
-      ignoreHTTPSErrors: false,
-    });
+    const context = await newCaptureContext(
+      cb,
+      {
+        viewport: { width: first, height: VIEWPORT_HEIGHTS[first] },
+        colorScheme: theme,
+      },
+      blocked,
+    );
     try {
-      await context.addInitScript(INIT_SCRIPT);
-      await guardRoutes(context, guard, blocked);
       const page = await context.newPage();
       page.setDefaultTimeout(NAV_TIMEOUT_MS);
 

@@ -7,6 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Sql } from '@1press/db';
 import { launchCaptureBrowser, type CaptureBrowser } from '../src/capture/capture';
 import { HostRateLimiter } from '../src/net/rate-limit';
+import { findFfmpeg } from '../src/capture/interactions';
 import { exploreApp } from '../src/pipeline/explore';
 import { createLocalStorage } from '../src/storage';
 import { freshDb } from './db';
@@ -24,7 +25,7 @@ const PAGES: Record<string, string> = {
   ),
   '/pricing': shell(
     'Pricing - Acme',
-    '<h1>Pricing</h1><p>Monthly or yearly billing.</p><div class="cards"><div class="card"><h2>Free</h2><p>$0 per month</p></div><div class="card"><h2>Pro</h2><p>$10 per month</p><a class="btn" href="/signup">Choose Pro</a></div><div class="card"><h2>Team</h2><p>$20 per month</p></div></div>',
+    '<h1>Pricing</h1><p>Monthly or yearly billing.</p><details><summary>Can I switch plans later?</summary><p>Yes, any time.</p></details><div class="cards"><div class="card"><h2>Free</h2><p>$0 per month</p></div><div class="card"><h2>Pro</h2><p>$10 per month</p><a class="btn" href="/signup">Choose Pro</a></div><div class="card"><h2>Team</h2><p>$20 per month</p></div></div>',
   ),
   '/features': shell('Features - Acme', '<h1>Features</h1><p>Boards, docs and cycles.</p>'),
   // Same page under another path: must be skipped as a near-duplicate.
@@ -136,6 +137,12 @@ describe('exploreApp', () => {
     const types = new Set(crops.map((c) => c.element_type));
     for (const t of ['navbar', 'footer', 'plan-card', 'form']) expect(types).toContain(t);
     expect(crops.filter((c) => c.element_type === 'plan-card')).toHaveLength(3);
+    if (await findFfmpeg()) {
+      expect(report.videos).toBeGreaterThan(0);
+      const vids = await sql<{ kind: string; page_url: string }[]>`
+        select v.kind, s.page_url from public.screen_videos v join public.screens s on s.id = v.screen_id`;
+      expect(vids).toContainEqual({ kind: 'accordion', page_url: `${base}/pricing` });
+    }
     expect(v!.ds.palette.find((p) => p.role === 'accent')?.hex).toBe('#5b45e0');
   }, 300_000);
 });

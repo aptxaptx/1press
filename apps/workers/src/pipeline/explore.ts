@@ -6,6 +6,7 @@ import { EmbeddingUnavailableError, embedImage, embedText } from '../analyze/emb
 import { ocrTextFromSample } from '../analyze/ocr';
 import { tagScreen } from '../analyze/tag';
 import { capturePage, type CaptureOptions } from '../capture/capture';
+import { recordInteractions } from '../capture/interactions';
 import { dHash, isNearDuplicate, type PageFingerprint } from '../discover/near-dup';
 import { collectSitemapUrls, planPages, type PlannedPage } from '../discover/site-map';
 import { cropScreen } from '../crops/crops';
@@ -14,7 +15,14 @@ import { robotsCache, safeFetch } from '../net/safe-fetch';
 import { scorePage } from '../score';
 import { storage as defaultStorage, type Storage } from '../storage';
 import type { CaptureResult, ScreenTags } from '../types';
-import { createVersion, upsertApp, upsertFlow, upsertScreen, type AppInput } from './publish';
+import {
+  createVersion,
+  replaceScreenVideos,
+  upsertApp,
+  upsertFlow,
+  upsertScreen,
+  type AppInput,
+} from './publish';
 
 /**
  * The Explorer for one web app (section 21 steps 2 to 6): map, capture, analyze, score, publish.
@@ -33,6 +41,8 @@ export interface ExploreOptions {
   log?: (msg: string) => void;
   /** Use sitemaps when mapping (default true). */
   sitemaps?: boolean;
+  /** Pages per app that get interaction videos (default 3; 0 turns videos off). */
+  videoPages?: number;
 }
 
 export interface ExploreReport {
@@ -43,6 +53,7 @@ export interface ExploreReport {
   screens: number;
   flows: number;
   crops: number;
+  videos: number;
   costCents: number;
   embeddings: boolean;
 }
@@ -70,6 +81,7 @@ export async function exploreApp(
     screens: 0,
     flows: 0,
     crops: 0,
+    videos: 0,
     costCents: 0,
     embeddings: true,
   };
@@ -246,6 +258,39 @@ export async function exploreApp(
             log(`${app.slug}: crops failed for ${result.finalUrl}: ${msg(e)}`);
           }
         }
+      }
+    }
+  }
+
+  // 4b. Interaction videos on the pages most likely to have them (pricing toggles, menus, FAQs).
+  const videoPages = opts.videoPages ?? 3;
+  if (videoPages > 0) {
+    const order = ['pricing', 'home', 'features', 'product', 'help-center', 'docs'];
+    const rank = (t: string | undefined) => order.indexOf(t ?? '') + 1 || order.length + 1;
+    const pick = [...captures.values()]
+      .map(({ result }) => {
+        const page = report.pages.find(
+          (p) => norm(p.url) === norm(result.url) || norm(p.url) === norm(result.finalUrl),
+        );
+        return { result, type: page?.screenType ?? page?.pageType };
+      })
+      .sort((a, b) => rank(a.type) - rank(b.type))
+      .slice(0, videoPages);
+    for (const { result } of pick) {
+      const screenId = screenIdsByUrl.get(norm(result.finalUrl));
+      const shot = result.shots.find((s) => s.viewport === 1440 && s.theme === 'light');
+      if (!screenId || !shot) continue;
+      try {
+        const clips = await recordInteractions(result.finalUrl, {
+          keyBase: shot.full.key.replace(/\/[^/]+$/, ''),
+          storage: store,
+          browser: opts.capture?.browser,
+          log,
+        });
+        await replaceScreenVideos(sql, screenId, clips);
+        report.videos += clips.length;
+      } catch (e) {
+        log(`${app.slug}: videos failed for ${result.finalUrl}: ${msg(e)}`);
       }
     }
   }
