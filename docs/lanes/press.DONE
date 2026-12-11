@@ -1,0 +1,21 @@
+press lane: done
+
+Phase 2 (Press my app, except P2-10 which is the mcp lane) and phase 3 (Benchmark) are built and
+ticked in docs/lanes/press.md.
+
+- Press: /press (URL or screenshot, taste picker, SSE progress, roller animation), worker pipeline
+  (safe fetch, capture at 1440 and 390, taste-rule score and top 5 marks, content outline with logos
+  stripped, template or Claude reprint labeled "inspired by"), /r/[id] result (keyboard slider,
+  Copy prompt logs a pull, tokens, share, MCP install), share cards for X, LinkedIn and Instagram,
+  daily limits and AI budget.
+- Taste DNA: /dna lookup, /dna/[domain] card page, OG card, 7-day cache.
+- Benchmark: schema, 20 briefs, resumable runner, blind voting, Wilson leaderboard, CSV, monthly
+  schedule and report.
+- Gates: e2e/gates/phase2.spec.ts (press in about 3.5 s, valid X card) and e2e/gates/phase3.spec.ts
+  (20-brief pilot leaderboard reproduces from CSV) pass with `cd e2e && npx playwright test -c
+  press/playwright.config.ts` (15 tests).
+
+Mocked or waiting: no model keys, so reprints use the template renderer and the real first
+leaderboard waits on ANTHROPIC_API_KEY (D-press-11). Auth is a dev-cookie stub until main's helper
+lands. Open requests for main are in docs/lanes/requests.md under press. Main still tags phase-2
+and phase-3 and records the phase videos after its merge re-check (D-press-09).

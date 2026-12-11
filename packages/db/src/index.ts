@@ -39,7 +39,11 @@ export function createDb(url: string, max = 4): Sql {
  * Run `fn` inside a transaction with the given claims and database role, exactly as Supabase
  * PostgREST would, so row-level security applies.
  */
-export async function as<T>(claims: Claims, fn: (sql: Sql) => Promise<T>, sql: Sql = db()): Promise<T> {
+export async function as<T>(
+  claims: Claims,
+  fn: (sql: Sql) => Promise<T>,
+  sql: Sql = db(),
+): Promise<T> {
   return (await sql.begin(async (tx) => {
     await tx`select set_config('request.jwt.claims', ${JSON.stringify(claims)}, true)`;
     await tx.unsafe(`set local role ${claims.role}`);

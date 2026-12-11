@@ -1,0 +1,5 @@
+tools lane DONE (2026-12-11), branch lane/tools.
+
+Phase 8 (Tools and Learn): ten free tools under /tools (color palette, contrast, type scale, spacing and radius, icon picker, logo starter, screenshot to tokens, taste DNA doorway, system exporter) and /check (taste checker, roast mode, fix prompt, URL mode, shared results). Every tool exports tokens and/or a prompt, saves to tool_saves when signed in and to the browser otherwise. /learn with 17 Markdown lessons in six tracks, quizzes, local progress synced on sign-in, badges, a daily drill with streak, and /glossary with one link per term per page.
+
+Logic and tests: packages/tools (269 vitest). E2E: e2e/gates/phase8.spec.ts plus e2e/tools/*.spec.ts (29 green on 3004). Open requests for main: docs/lanes/requests.md under "tools". Decisions: D-tools-01 to D-tools-10. Follow-ups: docs/lanes/tools.md.

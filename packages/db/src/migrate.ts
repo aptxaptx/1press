@@ -13,7 +13,9 @@ export async function migrate(url = databaseUrl(), opts: { reset?: boolean; log?
   const sql = postgres(url, { max: 1, onnotice: () => undefined });
   try {
     if (opts.reset) {
-      await sql.unsafe('drop schema if exists public cascade; create schema public; drop schema if exists auth cascade;');
+      await sql.unsafe(
+        'drop schema if exists public cascade; create schema public; drop schema if exists auth cascade;',
+      );
     }
     const [row] = await sql<{ has_auth: boolean }[]>`
       select exists (select 1 from pg_namespace where nspname = 'auth') as has_auth`;
@@ -21,8 +23,12 @@ export async function migrate(url = databaseUrl(), opts: { reset?: boolean; log?
     const isSupabase = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL) && has_auth;
     if (!isSupabase) await sql.unsafe(readFileSync(SHIM, 'utf8'));
     await sql`create table if not exists public._migrations (name text primary key, applied_at timestamptz not null default now())`;
-    const done = new Set((await sql<{ name: string }[]>`select name from public._migrations`).map((r) => r.name));
-    const files = readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith('.sql')).sort();
+    const done = new Set(
+      (await sql<{ name: string }[]>`select name from public._migrations`).map((r) => r.name),
+    );
+    const files = readdirSync(MIGRATIONS_DIR)
+      .filter((f) => f.endsWith('.sql'))
+      .sort();
     const applied: string[] = [];
     for (const f of files) {
       if (done.has(f)) continue;
@@ -43,7 +49,9 @@ export async function migrate(url = databaseUrl(), opts: { reset?: boolean; log?
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   migrate(databaseUrl(), { reset: process.argv.includes('--reset'), log: true })
-    .then((a) => console.log(a.length ? `migrations applied: ${a.length}` : 'migrations up to date'))
+    .then((a) =>
+      console.log(a.length ? `migrations applied: ${a.length}` : 'migrations up to date'),
+    )
     .catch((e) => {
       console.error(e);
       process.exit(1);

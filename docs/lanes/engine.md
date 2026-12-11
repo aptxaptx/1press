@@ -5,22 +5,22 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 ## Checklist
 
 ### Phase 1
-- [ ] P1-14 Safe fetch and capture worker
+- [x] P1-14 Safe fetch and capture worker
 - [x] P1-15 Job queue
-- [ ] P1-16 Analyze and tag
-- [ ] P1-17 First 20 apps
-- [ ] P1-18 First patterns
+- [x] P1-16 Analyze and tag
+- [x] P1-17 First 20 apps
+- [x] P1-18 First patterns
 
 ### Phase 4
 - [x] P4-01 Discover sources
-- [ ] P4-02 Site mapper
-- [ ] P4-03 Interaction videos
-- [ ] P4-04 Flow detection
-- [ ] P4-05 Element crops
-- [ ] P4-06 Score stage
-- [ ] P4-07 Recrawl and redesign watch
-- [ ] P4-08 Mobile capture
-- [ ] P4-09 Worker scaling
+- [x] P4-02 Site mapper
+- [x] P4-03 Interaction videos
+- [x] P4-04 Flow detection
+- [x] P4-05 Element crops
+- [x] P4-06 Score stage
+- [x] P4-07 Recrawl and redesign watch
+- [x] P4-08 Mobile capture
+- [x] P4-09 Worker scaling
 - [ ] P4-10 Admin dashboard
 - [ ] P4-11 Gold set tooling
 - [ ] P4-12 Scale run
@@ -37,6 +37,15 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 
 See docs/DECISIONS.md entries D-engine-*.
 
+## Capture issues found while curating (fixed in D-engine-20, verify during P4-12)
+
+- Cookie banners still cover content on Mercury, Perplexity, Claude, GitHub, Stripe (CSS hiding misses them). Add selectors or a consent-dialog heuristic that hides fixed bottom overlays with accept/reject buttons.
+- Lazy sections render as empty black on Vercel home and Perplexity Pro: scroll the page in steps before the full-page shot and wait for images.
+- Revolut /our-pricing-plans is labeled dark by appearance but is mostly light (D-engine-12 uses the first screen background); use the area-weighted background of the full page.
+
 ## Next steps
 
-Start P1-14.
+
+2. P4-10 /admin dashboard (apps/web/app/admin, lane-owned route): queue, failures, coverage, tagging accuracy, cost and AI spend, budgets, takedowns, users and roles.
+3. P4-11 gold set labeling UI and accuracy eval.
+4. P4-12 scale run to 100 apps (fix the capture issues above first), then P4-13 gate.

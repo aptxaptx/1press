@@ -112,7 +112,11 @@ function scoreEntry(e: IconEntry, words: string[], joined: string): number {
 
 /** Rank: exact name, then name prefix, then name contains, then tag matches. */
 export function searchIcons(entries: IconEntry[], query: string, limit = 60): IconEntry[] {
-  const words = query.toLowerCase().trim().split(/[\s\-_]+/).filter(Boolean);
+  const words = query
+    .toLowerCase()
+    .trim()
+    .split(/[\s\-_]+/)
+    .filter(Boolean);
   if (words.length === 0) return entries.slice(0, limit);
   const joined = words.join('-');
   return entries
@@ -132,7 +136,8 @@ export interface RenderOptions {
   color?: string;
 }
 
-const SAFE_COLOR = /^(currentColor|#[0-9a-fA-F]{3,8}|[a-zA-Z]+|(rgb|rgba|hsl|hsla|oklch|oklab)\([\d\s.,%/-]+\)|var\(--[\w-]+\))$/;
+const SAFE_COLOR =
+  /^(currentColor|#[0-9a-fA-F]{3,8}|[a-zA-Z]+|(rgb|rgba|hsl|hsla|oklch|oklab)\([\d\s.,%/-]+\)|var\(--[\w-]+\))$/;
 
 /** A complete, standalone <svg> string for one icon. */
 export function renderIconSvg(entry: IconEntry, set: IconSetId, opts: RenderOptions = {}): string {
@@ -149,7 +154,9 @@ export function renderIconSvg(entry: IconEntry, set: IconSetId, opts: RenderOpti
 export function iconsPrompt(tokens: IconTokens): string {
   const meta = ICON_SETS[tokens.set];
   const names = tokens.icons.map((n) => `${n} (${meta.componentName(n)})`);
-  const example = meta.componentName(tokens.icons[0] ?? (tokens.set === 'heroicons' ? 'home' : 'house'));
+  const example = meta.componentName(
+    tokens.icons[0] ?? (tokens.set === 'heroicons' ? 'home' : 'house'),
+  );
   const lines = [`Use ${meta.label} icons for every icon. Never use emoji as icons.`];
   if (tokens.set === 'lucide') {
     lines.push(
@@ -167,7 +174,9 @@ export function iconsPrompt(tokens: IconTokens): string {
       `Render at ${tokens.size}px: <${example} width={${tokens.size}} height={${tokens.size}} aria-hidden />. The stroke is ${tokens.stroke}; to change it set stroke-width on the svg with CSS.`,
     );
   }
-  lines.push(`Icons inherit currentColor, sit at one size across the product, and buttons that only show an icon need an aria-label and a 44px target.`);
+  lines.push(
+    `Icons inherit currentColor, sit at one size across the product, and buttons that only show an icon need an aria-label and a 44px target.`,
+  );
   if (names.length) lines.push(`Use these icons: ${names.join(', ')}.`);
   lines.push(`Icons: ${meta.label} (${meta.license} license, ${meta.url}).`);
   return lines.join('\n');

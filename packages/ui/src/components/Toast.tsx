@@ -4,7 +4,12 @@ import * as T from '@radix-ui/react-toast';
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
 import s from './Toast.module.css';
 
-type Toast = { id: number; title: string; description?: string; tone?: 'neutral' | 'success' | 'danger' };
+type Toast = {
+  id: number;
+  title: string;
+  description?: string;
+  tone?: 'neutral' | 'success' | 'danger';
+};
 const Ctx = createContext<(t: Omit<Toast, 'id'>) => void>(() => {});
 
 export function useToast() {
@@ -29,7 +34,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             }}
           >
             <T.Title className={s.title}>{t.title}</T.Title>
-            {t.description ? <T.Description className={s.description}>{t.description}</T.Description> : null}
+            {t.description ? (
+              <T.Description className={s.description}>{t.description}</T.Description>
+            ) : null}
           </T.Root>
         ))}
         <T.Viewport className={s.viewport} label="Notifications ({hotkey})" />

@@ -13,7 +13,7 @@ governor = "0.10.4"
 hex = "0.4.3"
 moka = { version = "0.12.16", features = ["future"] }
 rmcp = { version = "3.13.0", features = ["server", "transport-streamable-http-server", "macros"] }
-schemars = "1.2.3"
+schemars = { version = "1.2.3", features = ["uuid1", "chrono04"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 sha2 = "0.11.3"

@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "1press",
+  "short_name": "1press",
+  "version": "0.1.0",
+  "description": "Save any site to 1press and see its Taste DNA: palette, type, rhythm and a taste score.",
+  "homepage_url": "https://1press.com/",
+  "action": {
+    "default_title": "1press: Taste DNA of this site",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "permissions": ["activeTab"],
+  "host_permissions": ["https://1press.com/*"],
+  "minimum_chrome_version": "120"
+}

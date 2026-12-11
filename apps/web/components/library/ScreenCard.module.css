@@ -1,0 +1,86 @@
+.card {
+  display: grid;
+  gap: var(--space-2);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+.link {
+  display: grid;
+  gap: var(--space-3);
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-card);
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-sunk);
+  background-size: cover;
+  background-position: top center;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* display:none keeps the lazy full capture from loading until the card is hovered. */
+.full {
+  display: none;
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: auto;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .link:hover .full {
+    display: block;
+    animation: scroll var(--duration) linear 0.4s forwards;
+  }
+}
+
+@keyframes scroll {
+  to {
+    transform: translateY(var(--travel));
+  }
+}
+
+.link:hover .frame {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+
+.title {
+  font-weight: var(--weight-strong);
+  line-height: 1.35;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.app {
+  color: inherit;
+}
+
+.app:hover {
+  color: var(--ink);
+}

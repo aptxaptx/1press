@@ -18,7 +18,12 @@ export function Tabs({
   onValueChange?: (v: string) => void;
 }) {
   return (
-    <T.Root className={s.root} defaultValue={defaultValue ?? tabs[0]?.value} value={value} onValueChange={onValueChange}>
+    <T.Root
+      className={s.root}
+      defaultValue={defaultValue ?? tabs[0]?.value}
+      value={value}
+      onValueChange={onValueChange}
+    >
       <T.List className={s.list} aria-label={label}>
         {tabs.map((t) => (
           <T.Trigger key={t.value} value={t.value} className={s.trigger}>

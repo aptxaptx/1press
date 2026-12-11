@@ -1,0 +1,4 @@
+{
+  "extends": "../tsconfig.json",
+  "include": ["*.ts", "../gates/phase2.spec.ts", "../gates/phase3.spec.ts"]
+}
