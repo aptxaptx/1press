@@ -24,10 +24,8 @@ export default function DocsMcpPage() {
           body: (
             <>
               <p>
-                Public server: <code>{MCP_URL}</code>. Optional API key header{' '}
-                <code>Authorization: Bearer 1p_…</code> for higher limits and your workspace system.
-                Local development: <code>http://localhost:3002/mcp</code> after{' '}
-                <code>cargo run</code> in <code>services/mcp</code>.
+                Endpoint: <code>{MCP_URL}</code>. Optional: <code>Authorization: Bearer 1p_…</code>{' '}
+                for higher limits and your workspace system (create a key when signed in on 1press).
               </p>
               {CLIENTS.map((c) => (
                 <div key={c.id} style={{ marginTop: 24 }}>
@@ -37,14 +35,14 @@ export default function DocsMcpPage() {
               ))}
               <p>
                 Also install the Skill so the agent knows when and how to call these tools:{' '}
-                <Link href="/docs/skills">Skill tutorial</Link>.
+                <Link href="/docs/skills">Skill guide</Link>.
               </p>
             </>
           ),
         },
         {
           id: 'tools',
-          title: 'Tools',
+          title: 'What your agent can do',
           body: (
             <ul>
               <li>
@@ -86,30 +84,13 @@ export default function DocsMcpPage() {
           ),
         },
         {
-          id: 'rest',
-          title: 'REST mirror',
+          id: 'more',
+          title: 'CLI and HTTP',
           body: (
             <p>
-              The same capabilities are under <code>/v1</code> with OpenAPI at{' '}
-              <code>/v1/openapi.json</code>. See the <Link href="/docs/api">API guide</Link>.
+              Prefer MCP inside agents. For scripts and CI use the <Link href="/docs/cli">CLI</Link>
+              . For plain HTTP see the <Link href="/docs/api">API guide</Link>.
             </p>
-          ),
-        },
-        {
-          id: 'source',
-          title: 'Run from source',
-          body: (
-            <>
-              <CodeBlock
-                label="services/mcp"
-                code={`git clone https://github.com/aptxaptx/1press.git
-cd 1press/services/mcp
-PORT=3002 DATABASE_URL=postgres://postgres@127.0.0.1:54322/onepress cargo run`}
-              />
-              <p>
-                Full notes in the repo: <code>services/mcp/README.md</code>. License: AGPL-3.0.
-              </p>
-            </>
           ),
         },
       ]}

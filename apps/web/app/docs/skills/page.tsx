@@ -91,8 +91,8 @@ export default function DocsSkillsPage() {
                   Mirror the same files under <code>plugins/1press/skills/1press/</code>.
                 </li>
                 <li>
-                  Add an eval fixture under <code>skills/1press/evals/</code> and update{' '}
-                  <code>docs/skill/EVAL.md</code> if you change the frozen set.
+                  Add a short eval note under <code>skills/1press/evals/</code> (prompt + expected
+                  tools).
                 </li>
                 <li>
                   Refresh the zip:{' '}

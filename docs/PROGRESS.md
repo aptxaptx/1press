@@ -3,12 +3,12 @@
 Live preview: not deployed yet (no Vercel/Fly tokens; see docs/SETUP.md). Updated 2026-12-11 (America/Toronto).
 
 Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md.
-Backend map: **docs/BACKEND.md** (system is largely built; deploy + engine scale + finish remain).
+Public open-source surface focuses on Skill + MCP + CLI for users (see README). Maintainers-only system map: `docs/internal/BACKEND.md`.
 
 ## Next steps
 
 0. PARALLEL BUILD: read CLAUDE.md section 41 first. Main owns untagged tasks only; merge lane/* branches after every task.
-1. Main is done with phases 1 and 5 (tags phase-1, phase-5) and tagged phase-8 after re-running its gate on main. press, tools and community lanes are DONE and merged. **Backend (workers, Rust MCP/REST/OAuth/search, db+RLS, taste, CLI) is already on main** — see docs/BACKEND.md.
+1. Main is done with phases 1 and 5 (tags phase-1, phase-5) and tagged phase-8 after re-running its gate on main. press, tools and community lanes are DONE and merged. Public docs no longer advertise backend layout.
 2. Blocked, needs a human:
    - P1-36 Deploy: no VERCEL_TOKEN or FLY_API_TOKEN. With tokens: `bash scripts/deploy.sh`. Without: `ONEPRESS_TUNNEL=1 bash scripts/deploy.sh` on a build VM only (it publishes the local server).
 2.0 Done on main (2026-12-11, cloud): open-source Skill + MCP surface on main — `skills/1press`, `plugins/1press` (incl. `.mcp.json`), `.claude-plugin/marketplace.json`, `/docs/mcp`, `/docs/api`, `/docs/cli`, `/docs/skills`, `CONTRIBUTING.md`, `@1press/install`, `public/skills/1press.zip`. Ticked P7-03, P7-04, P7-06. CLAUDE.md §30 → Apple minimalism (43b); run.sh / MASTER_PROMPT updated; §41 lists design + sources. Sources bootstrap S-01…S-09 on main; S-10 / sources.DONE still open. Still waiting: engine P4-12/13, P7-10 gate re-run, design.DONE, skill EVAL scores, F-01/F-02.

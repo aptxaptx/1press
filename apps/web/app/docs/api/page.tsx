@@ -23,8 +23,8 @@ export default function DocsApiPage() {
           body: (
             <>
               <p>
-                Production: <code>https://mcp.1press.com</code>. Local:{' '}
-                <code>http://localhost:3002</code>. OpenAPI 3.1: <code>GET /v1/openapi.json</code>.
+                Base: <code>https://mcp.1press.com</code>. OpenAPI 3.1:{' '}
+                <code>GET /v1/openapi.json</code>.
               </p>
               <CodeBlock
                 label="Example"

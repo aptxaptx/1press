@@ -1,4 +1,6 @@
-# Backend and system status
+# Backend and system status (maintainers only)
+
+Not linked from the public README or `/docs/*`. End users should see Skill + MCP + CLI only.
 
 Honest map of what exists in the repo today (2026-12-11). The product system is largely **built**; deploy, engine scale-out, and finish docs are what remain.
 

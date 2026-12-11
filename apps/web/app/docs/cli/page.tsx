@@ -48,7 +48,7 @@ npx 1press check app/page.tsx`}
                 <code>check</code> — score files; <code>--min 70</code> for CI
               </li>
               <li>
-                <code>press</code> — queue a Press my app run when the API is configured
+                <code>press</code> — score a public site when you are signed in with access
               </li>
             </ul>
           ),
@@ -62,18 +62,6 @@ npx 1press check app/page.tsx`}
               the CLI in shells, hooks and CI. Pair with the <Link href="/docs/skills">Skill</Link>{' '}
               so the agent knows when to call which command.
             </p>
-          ),
-        },
-        {
-          id: 'source',
-          title: 'From this repo',
-          body: (
-            <CodeBlock
-              label="packages/cli"
-              language="bash"
-              code={`pnpm --filter 1press build
-node packages/cli/dist/cli.js search pricing`}
-            />
           ),
         },
       ]}

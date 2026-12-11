@@ -1,8 +1,8 @@
-# Setup
+# Setup (maintainers)
 
-What is mocked today, and what each key turns on. All keys go in `.env` (see `.env.example`). Nothing here blocks the build; each part runs on a local mock until its key exists (docs/DECISIONS.md D-01).
+Env keys for running the full product locally. **End users of the open-source Skill/MCP do not need this** — they connect to `https://mcp.1press.com/mcp` and install the Skill (see the root README).
 
-**System status:** the backend and product system are largely built in-repo (web, workers, Rust MCP/REST, db). See **docs/BACKEND.md**. Deploy still needs cloud tokens (P1-36).
+What is mocked today, and what each key turns on. All keys go in `.env` (see `.env.example`). Nothing here blocks the build; each part runs on a local mock until its key exists (docs/DECISIONS.md D-01). Internal system map: `docs/internal/BACKEND.md`.
 
 | Key(s) | Turns on | Mock used until then |
 | --- | --- | --- |
@@ -35,7 +35,6 @@ Founder to-dos (human-only, section 39):
 - `API_KEY_PEPPER` on the Rust service and the web app (API keys are created on /me/keys and verified by the service). Required in production.
 - `PRESS_WAIT_SECS` (default 45): how long the press tool waits for the press worker.
 - `TRUSTED_IP_HEADER`: defaults to fly-client-ip on Fly; set it only to a header your own proxy overwrites.
-
 
 ## Auth (main, P1-30)
 
