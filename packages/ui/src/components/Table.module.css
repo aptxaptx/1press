@@ -1,8 +1,5 @@
 .wrap {
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-control);
-  background: var(--surface);
 }
 
 .table {
@@ -26,8 +23,14 @@
 }
 
 .table th {
+  color: var(--muted);
+  font-size: var(--text-0);
   font-weight: var(--weight-strong);
-  background: var(--surface-sunk);
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 0;
 }
 
 .table tr:last-child td {

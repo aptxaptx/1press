@@ -25,13 +25,22 @@ body {
   font-optical-sizing: auto;
 }
 
+/* Display heads in the serif (brand layer, section 43a); card and row titles stay in the sans. */
 h1,
-h2,
-h3 {
+h2 {
   font-family: var(--font-head);
-  font-weight: var(--weight-head);
+  font-weight: 500;
   line-height: var(--leading-head);
-  letter-spacing: var(--tracking-head);
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-head);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   margin: 0;
   text-wrap: balance;
 }

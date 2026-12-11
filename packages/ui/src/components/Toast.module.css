@@ -19,20 +19,31 @@
   display: grid;
   gap: var(--space-1);
   padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--ink);
-  border-radius: var(--radius-control);
+  border: 0;
+  border-radius: 20px;
   background: var(--surface);
   box-shadow: var(--shadow-pop);
   animation: in var(--dur-slow) var(--ease-out);
 }
 
-.success {
-  border-left-color: var(--success);
+/* Status lives in a small dot before the title, like Tag. */
+.success .title::before,
+.danger .title::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  vertical-align: 1px;
 }
 
-.danger {
-  border-left-color: var(--danger);
+.success .title::before {
+  background: var(--success);
+}
+
+.danger .title::before {
+  background: var(--danger);
 }
 
 .title {

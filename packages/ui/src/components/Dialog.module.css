@@ -63,8 +63,8 @@
   height: var(--target);
   margin-right: calc(var(--space-2) * -1);
   border: 0;
-  border-radius: var(--radius-control);
-  background: transparent;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunk);
   color: var(--ink);
   cursor: pointer;
 }
