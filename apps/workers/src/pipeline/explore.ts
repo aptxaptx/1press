@@ -12,7 +12,7 @@ import { collectSitemapUrls, planPages, type PlannedPage } from '../discover/sit
 import { cropScreen } from '../crops/crops';
 import { detectFlows, stepNote } from '../flows/detect';
 import { robotsCache, safeFetch } from '../net/safe-fetch';
-import { scorePage } from '../score';
+import { routeScreen, rubricAvg, rubricFor, scorePage } from '../score';
 import { storage as defaultStorage, type Storage } from '../storage';
 import type { CaptureResult, ScreenTags } from '../types';
 import {
@@ -54,6 +54,7 @@ export interface ExploreReport {
   flows: number;
   crops: number;
   videos: number;
+  routes: Record<'reference' | 'library' | 'candidate', number>;
   costCents: number;
   embeddings: boolean;
 }
@@ -82,6 +83,7 @@ export async function exploreApp(
     flows: 0,
     crops: 0,
     videos: 0,
+    routes: { reference: 0, library: 0, candidate: 0 },
     costCents: 0,
     embeddings: true,
   };
@@ -194,6 +196,17 @@ export async function exploreApp(
     const page = report.pages.find((p) => p.url === key);
     if (page) page.screenType = tags.screenType;
     const ocr = ocrTextFromSample(primary.sample);
+    // Score stage: the page's rubric comes from its desktop light render (P4-06).
+    const primaryScore = scorePage(primary.sample);
+    const review = await rubricFor({
+      taste: primaryScore,
+      screenshot: shot,
+      appName: app.name,
+      url: result.finalUrl,
+    });
+    report.costCents += review.usage?.costCents ?? 0;
+    if (review.fallbackReason)
+      log(`${app.slug}: rubric fallback for ${result.finalUrl}: ${review.fallbackReason}`);
     let textEmb: number[] | null = null;
     try {
       [textEmb] = (await embedText([`${tags.title}. ${tags.summary} ${ocr.slice(0, 1500)}`])) as [
@@ -215,7 +228,11 @@ export async function exploreApp(
           report.embeddings = false;
         }
       }
-      const score = scorePage(s.sample);
+      const isPrimary = s === primary;
+      const score = isPrimary ? primaryScore : scorePage(s.sample);
+      // Only the desktop light render can become a curator candidate; variants follow their score.
+      const route = routeScreen(score.score, isPrimary ? review.rubric : null);
+      report.routes[route]++;
       // Without dark mode the single render is labeled by how it actually looks (D-engine-12).
       const theme = result.hasDarkMode ? s.theme : appearance(s.sample);
       const id = await upsertScreen(sql, {
@@ -235,6 +252,18 @@ export async function exploreApp(
         ocrText: ocr,
         colors: screenColors(s.sample),
         tasteScore: score.score,
+        score: {
+          marks: score.marks,
+          route,
+          ...(isPrimary
+            ? {
+                rubric: review.rubric,
+                rubricAvg: rubricAvg(review.rubric),
+                rubricModel: review.model,
+                rubricNote: review.note,
+              }
+            : {}),
+        },
         textEmbedding: textEmb,
         imageEmbedding: imgEmb,
       });

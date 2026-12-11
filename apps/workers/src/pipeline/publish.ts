@@ -66,6 +66,15 @@ export interface ScreenInput {
   ocrText: string;
   colors: string[];
   tasteScore: number | null;
+  /** Score stage output (P4-06); omitted fields keep their stored values. */
+  score?: {
+    marks: unknown[];
+    route: 'reference' | 'library' | 'candidate';
+    rubric?: Record<string, number> | null;
+    rubricAvg?: number | null;
+    rubricModel?: string | null;
+    rubricNote?: string | null;
+  };
   textEmbedding: number[] | null;
   imageEmbedding: number[] | null;
   status?: 'published' | 'draft';
@@ -98,6 +107,20 @@ export async function upsertScreen(sql: Sql, s: ScreenInput): Promise<string> {
     tag_confidence: s.tags.confidence,
     taste_score: s.tasteScore,
     status: s.status ?? 'published',
+    ...(s.score
+      ? {
+          taste_marks: sql.json(s.score.marks as never),
+          score_route: s.score.route,
+          ...(s.score.rubric !== undefined
+            ? {
+                rubric: s.score.rubric ? sql.json(s.score.rubric as never) : null,
+                rubric_avg: s.score.rubricAvg ?? null,
+                rubric_model: s.score.rubricModel ?? null,
+                rubric_note: s.score.rubricNote ?? null,
+              }
+            : {}),
+        }
+      : {}),
   };
   if (existing) {
     await sql`update public.screens set ${sql(values)}, text_embedding = ${vec(s.textEmbedding)}::vector,

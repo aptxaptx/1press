@@ -131,6 +131,17 @@ describe('exploreApp', () => {
     const [v] = await sql<
       { ds: { palette: { role: string; hex: string }[] } }[]
     >`select design_system as ds from public.app_versions`;
+    const scored = await sql<
+      { viewport: number; theme: string; route: string; avg: number | null; model: string | null }[]
+    >`
+      select viewport, theme, score_route as route, rubric_avg as avg, rubric_model as model from public.screens`;
+    for (const r of scored) {
+      expect(['reference', 'library', 'candidate']).toContain(r.route);
+      if (r.viewport === 1440 && r.theme === 'light')
+        expect(r).toMatchObject({ model: 'heuristic' });
+      else expect([r.avg, r.route === 'candidate']).toEqual([null, false]);
+    }
+    expect(Object.values(report.routes).reduce((a, b) => a + b, 0)).toBe(report.screens);
     const crops = await sql<{ element_type: string; image_url: string }[]>`
       select element_type, image_url from public.element_crops order by element_type`;
     expect(report.crops).toBe(crops.length);
