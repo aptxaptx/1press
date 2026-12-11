@@ -21,12 +21,12 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P1-05 UI primitives
 - [x] P1-06 Illustrations
 - [x] P1-07 Global layout
-- [ ] P1-08 Schema migrations (phase 1 tables)
-- [ ] P1-09 Local Postgres and DB client
-- [ ] P1-10 Row-level security
-- [ ] P1-11 Taxonomy seed
-- [ ] P1-12 Taste rules v1
-- [ ] P1-13 Prompt and token generators
+- [x] P1-08 Schema migrations (phase 1 tables)
+- [x] P1-09 Local Postgres and DB client
+- [x] P1-10 Row-level security
+- [x] P1-11 Taxonomy seed
+- [x] P1-12 Taste rules v1
+- [x] P1-13 Prompt and token generators
 - [x] P1-14 Safe fetch and capture worker [lane: engine]
 - [x] P1-15 Job queue [lane: engine]
 - [x] P1-16 Analyze and tag [lane: engine]
@@ -54,26 +54,26 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 
 ## Phase 2. Press my app
 
-- [ ] P2-01 Press data and limits [lane: press]
-- [ ] P2-02 Tastes [lane: press]
-- [ ] P2-03 Press pipeline: capture and score [lane: press]
-- [ ] P2-04 Reprint generation [lane: press]
-- [ ] P2-05 Screenshot input [lane: press]
-- [ ] P2-06 Press page and roller animation [lane: press]
-- [ ] P2-07 Result page [lane: press]
-- [ ] P2-08 Share cards [lane: press]
-- [ ] P2-09 Taste DNA [lane: press]
-- [ ] P2-10 press and check_taste MCP tools [lane: mcp]
-- [ ] P2-11 Phase 2 gate [lane: press]
+- [x] P2-01 Press data and limits [lane: press]
+- [x] P2-02 Tastes [lane: press]
+- [x] P2-03 Press pipeline: capture and score [lane: press]
+- [x] P2-04 Reprint generation [lane: press]
+- [x] P2-05 Screenshot input [lane: press]
+- [x] P2-06 Press page and roller animation [lane: press]
+- [x] P2-07 Result page [lane: press]
+- [x] P2-08 Share cards [lane: press]
+- [x] P2-09 Taste DNA [lane: press]
+- [x] P2-10 press and check_taste MCP tools [lane: mcp]
+- [x] P2-11 Phase 2 gate [lane: press]
 
 ## Phase 3. Benchmark
 
-- [ ] P3-01 Benchmark schema [lane: press]
-- [ ] P3-02 Twenty briefs [lane: press]
-- [ ] P3-03 Runner [lane: press]
-- [ ] P3-04 Blind voting [lane: press]
-- [ ] P3-05 Leaderboard [lane: press]
-- [ ] P3-06 Monthly schedule and report [lane: press]
+- [x] P3-01 Benchmark schema [lane: press]
+- [x] P3-02 Twenty briefs [lane: press]
+- [x] P3-03 Runner [lane: press]
+- [x] P3-04 Blind voting [lane: press]
+- [x] P3-05 Leaderboard [lane: press]
+- [x] P3-06 Monthly schedule and report [lane: press]
 - [ ] P3-07 Phase 3 gate [lane: press]
 
 ## Phase 4. Explorer at scale
@@ -134,21 +134,21 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 
 ## Phase 8. Tools and Learn
 
-- [ ] P8-01 Color palette tool [lane: tools]
-- [ ] P8-02 Contrast checker [lane: tools]
-- [ ] P8-03 Type scale [lane: tools]
-- [ ] P8-04 Spacing and radius [lane: tools]
-- [ ] P8-05 Icon picker [lane: tools]
-- [ ] P8-06 Logo starter [lane: tools]
-- [ ] P8-07 Screenshot to tokens [lane: tools]
-- [ ] P8-08 Taste checker and roast mode [lane: tools]
-- [ ] P8-09 System exporter [lane: tools]
-- [ ] P8-10 Tool saves [lane: tools]
-- [ ] P8-11 Lessons infrastructure [lane: tools]
-- [ ] P8-12 First lessons [lane: tools]
-- [ ] P8-13 Progress, badges and drills [lane: tools]
-- [ ] P8-14 Glossary [lane: tools]
-- [ ] P8-15 Phase 8 gate [lane: tools]
+- [x] P8-01 Color palette tool [lane: tools]
+- [x] P8-02 Contrast checker [lane: tools]
+- [x] P8-03 Type scale [lane: tools]
+- [x] P8-04 Spacing and radius [lane: tools]
+- [x] P8-05 Icon picker [lane: tools]
+- [x] P8-06 Logo starter [lane: tools]
+- [x] P8-07 Screenshot to tokens [lane: tools]
+- [x] P8-08 Taste checker and roast mode [lane: tools]
+- [x] P8-09 System exporter [lane: tools]
+- [x] P8-10 Tool saves [lane: tools]
+- [x] P8-11 Lessons infrastructure [lane: tools]
+- [x] P8-12 First lessons [lane: tools]
+- [x] P8-13 Progress, badges and drills [lane: tools]
+- [x] P8-14 Glossary [lane: tools]
+- [x] P8-15 Phase 8 gate [lane: tools]
 
 ## Phase 9. Community
 

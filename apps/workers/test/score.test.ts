@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PageSample, StyleSample } from '@1press/taste';
+import { scoreSample } from '@1press/taste';
 import { interimScore, scorePage } from '../src/score';
 
 function el(over: Partial<StyleSample>): StyleSample {
@@ -70,7 +71,8 @@ describe('interim score', () => {
     expect(interimScore(page([tiny], 'x', 1440)).rules['targets']).toBeUndefined();
     expect(interimScore(page([tiny], 'x', 390)).rules['targets']).toBeLessThan(1);
   });
-  it('scorePage falls back to the interim scorer', () => {
-    expect(scorePage(page([el({})])).score).toBe(100);
+  it('scorePage delegates to the shared scoreSample engine (P1-12)', () => {
+    const sample = page([el({})]);
+    expect(scorePage(sample)).toEqual(scoreSample(sample));
   });
 });

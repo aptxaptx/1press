@@ -51,7 +51,7 @@ export const TOOLS: ToolMeta[] = [
     id: 'logo-starter',
     name: 'Logo starter',
     summary: 'Wordmarks and simple marks from a name, monochrome first.',
-    runs: 'Browser + AI',
+    runs: 'Browser',
     href: '/tools/logo-starter',
   },
   {

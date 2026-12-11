@@ -1,0 +1,70 @@
+.list {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  list-style: none;
+  padding: 0;
+}
+
+.brandCard {
+  align-content: start;
+  justify-items: start;
+  min-height: 100%;
+}
+
+.swatches {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.swatches span {
+  flex: 1;
+}
+
+.brandName {
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-size: var(--text-3);
+  line-height: var(--leading-head);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  list-style: none;
+  padding: 0;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.stepNum {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: var(--weight-strong);
+}
+
+.stepTitle {
+  font-size: var(--text-2);
+  font-family: var(--font-body);
+  font-weight: var(--weight-strong);
+  margin-bottom: var(--space-1);
+}

@@ -1,0 +1,228 @@
+/* Glossary pages (CLAUDE.md sections 17, 25 and 30). Tokens only. */
+
+.head {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-12) 0 var(--space-8);
+  max-width: 720px;
+}
+
+.title {
+  font-size: var(--text-5);
+}
+
+.lede {
+  font-size: var(--text-3);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding-bottom: var(--space-8);
+}
+
+.letters a {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: var(--target);
+  min-block-size: var(--target);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: var(--weight-strong);
+}
+
+.letters a:hover {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+.letters a:focus-visible,
+.terms a:focus-visible,
+.lessonCard:focus-visible,
+.relatedPill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.groups {
+  display: grid;
+  gap: var(--space-10);
+  padding-bottom: var(--space-20);
+  max-width: 880px;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--space-4);
+  scroll-margin-top: calc(var(--nav-height) + var(--space-4));
+}
+
+.letter {
+  font-size: var(--text-4);
+  color: var(--muted);
+}
+
+.terms {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.termRow {
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.termRow dt a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  font-weight: var(--weight-strong);
+  color: var(--ink);
+}
+
+.termRow dt a:hover {
+  color: var(--accent-ink);
+}
+
+.termRow dd {
+  margin: 0;
+  align-self: center;
+  color: var(--muted);
+}
+
+/* Term page */
+
+.article {
+  max-width: 68ch;
+  padding-bottom: var(--space-20);
+}
+
+.termHead {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-12) 0 var(--space-8);
+}
+
+.aliases {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.body {
+  font-size: 17px;
+}
+
+.section {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-10);
+}
+
+.sectionTitle {
+  font-size: var(--text-3);
+}
+
+.lessonCards,
+.related {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lessonCards {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.lessonCard {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.lessonCard:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.lessonCardTitle {
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-size: var(--text-3);
+  line-height: var(--leading-head);
+}
+
+.lessonCardSummary {
+  color: var(--muted);
+}
+
+.lessonCardMeta {
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.relatedPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--text-1);
+  text-decoration: none;
+}
+
+.relatedPill:hover {
+  text-decoration: underline;
+}
+
+.back {
+  margin-top: var(--space-10);
+}
+
+@media (max-width: 600px) {
+  .head,
+  .termHead {
+    padding-top: var(--space-8);
+  }
+
+  .title {
+    font-size: var(--text-4);
+  }
+
+  .lede {
+    font-size: var(--text-2);
+  }
+
+  .group {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+
+  .termRow {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

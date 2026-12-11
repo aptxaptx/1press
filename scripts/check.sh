@@ -40,6 +40,7 @@ if command -v cargo > /dev/null && [ -f services/mcp/Cargo.toml ]; then
   run 1 "cargo fmt" cargo fmt --manifest-path services/mcp/Cargo.toml -- --check
   run 1 "cargo clippy" cargo clippy --manifest-path services/mcp/Cargo.toml --all-targets -- -D warnings
   run 1 "cargo test" cargo test --manifest-path services/mcp/Cargo.toml
+  run 1 "search golden set (precision@10, zero-result rate)" cargo test --manifest-path services/mcp/Cargo.toml --test golden -- --nocapture
 else
   record SKIP "1 rust (cargo or services/mcp missing)"
 fi
