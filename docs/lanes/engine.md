@@ -9,7 +9,7 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 - [x] P1-15 Job queue
 - [x] P1-16 Analyze and tag
 - [x] P1-17 First 20 apps
-- [ ] P1-18 First patterns
+- [x] P1-18 First patterns
 
 ### Phase 4
 - [x] P4-01 Discover sources
@@ -36,6 +36,12 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 ## Decisions (lane)
 
 See docs/DECISIONS.md entries D-engine-*.
+
+## Capture issues found while curating (fix before P4-12)
+
+- Cookie banners still cover content on Mercury, Perplexity, Claude, GitHub, Stripe (CSS hiding misses them). Add selectors or a consent-dialog heuristic that hides fixed bottom overlays with accept/reject buttons.
+- Lazy sections render as empty black on Vercel home and Perplexity Pro: scroll the page in steps before the full-page shot and wait for images.
+- Revolut /our-pricing-plans is labeled dark by appearance but is mostly light (D-engine-12 uses the first screen background); use the area-weighted background of the full page.
 
 ## Next steps
 
