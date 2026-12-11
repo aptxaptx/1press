@@ -1,0 +1,13 @@
+.intro {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.by {
+  color: var(--muted);
+  font-size: var(--text-1);
+}

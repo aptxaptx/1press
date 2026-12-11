@@ -12,6 +12,8 @@ const config: NextConfig = {
     '@1press/community',
   ],
   serverExternalPackages: ['postgres'],
+  // Curator hub intros are read from disk at render time (P5-08).
+  outputFileTracingIncludes: { '/**/*': ['./content/hubs/**/*.md'] },
   // Rewrite barrel imports to direct ones so one Toast import does not ship every Radix primitive.
   experimental: {
     optimizePackageImports: ['@1press/ui'],

@@ -1,0 +1,82 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-10);
+  padding: var(--space-10) 0 var(--space-20);
+}
+
+.head,
+.group,
+.more,
+.narrow {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-5);
+  max-width: 22ch;
+}
+
+.lede {
+  color: var(--muted);
+  font-size: var(--text-3);
+  max-width: 60ch;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-6);
+  padding: 0 var(--gutter);
+}
+
+.more {
+  padding: 0;
+}
+
+.group {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.h2 {
+  font-size: var(--text-3);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+}
+
+.count {
+  color: var(--muted);
+  font-size: var(--text-1);
+}

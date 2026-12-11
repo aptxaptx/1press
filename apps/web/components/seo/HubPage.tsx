@@ -1,0 +1,68 @@
+import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { Crumbs, type Crumb } from '@/components/library/Crumbs';
+import { Grid } from '@/components/library/Grid';
+import type { ScreenCard } from '@/lib/library/queries';
+import type { HubLink } from '@/lib/seo/hubs';
+import s from './HubPage.module.css';
+
+/** Shared layout for SEO hubs: breadcrumbs, title, curator intro slot, grid, cross-links. */
+export function HubPage({
+  crumbs,
+  title,
+  lede,
+  intro,
+  items,
+  libraryHref,
+  total,
+  groups,
+  children,
+}: {
+  crumbs: Crumb[];
+  title: string;
+  lede: ReactNode;
+  intro?: ReactNode;
+  items?: ScreenCard[];
+  libraryHref?: string;
+  total?: number;
+  groups: { title: string; links: HubLink[] }[];
+  children?: ReactNode;
+}) {
+  return (
+    <div className={s.page}>
+      <div className={s.head}>
+        <Crumbs items={crumbs} />
+        <h1 className={s.title}>{title}</h1>
+        <p className={s.lede}>{lede}</p>
+      </div>
+      {intro}
+      {items && items.length ? (
+        <section aria-label="Examples" className={s.grid}>
+          <Grid items={items} />
+          {libraryHref && total && total > items.length ? (
+            <p className={s.more}>
+              <Link href={libraryHref}>See all {total} in the library</Link>
+            </p>
+          ) : null}
+        </section>
+      ) : null}
+      {children}
+      {groups
+        .filter((g) => g.links.length)
+        .map((g) => (
+          <nav key={g.title} aria-label={g.title} className={s.group}>
+            <h2 className={s.h2}>{g.title}</h2>
+            <ul className={s.chips}>
+              {g.links.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={s.chip}>
+                    {l.name} <span className={s.count}>{l.count}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+    </div>
+  );
+}
