@@ -28,11 +28,11 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [ ] P1-12 Taste rules v1
 - [ ] P1-13 Prompt and token generators
 - [ ] P1-14 Safe fetch and capture worker [lane: engine]
-- [ ] P1-15 Job queue [lane: engine]
+- [x] P1-15 Job queue [lane: engine]
 - [ ] P1-16 Analyze and tag [lane: engine]
 - [ ] P1-17 First 20 apps [lane: engine]
 - [ ] P1-18 First patterns [lane: engine]
-- [ ] P1-19 Rust service scaffold [lane: mcp]
+- [x] P1-19 Rust service scaffold [lane: mcp]
 - [ ] P1-20 Hybrid search [lane: mcp]
 - [ ] P1-21 Golden search set [lane: mcp]
 - [ ] P1-22 MCP server [lane: mcp]
@@ -78,7 +78,7 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 
 ## Phase 4. Explorer at scale
 
-- [ ] P4-01 Discover sources [lane: engine]
+- [x] P4-01 Discover sources [lane: engine]
 - [ ] P4-02 Site mapper [lane: engine]
 - [ ] P4-03 Interaction videos [lane: engine]
 - [ ] P4-04 Flow detection [lane: engine]
@@ -107,7 +107,7 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 
 ## Phase 6. Creators
 
-- [ ] P6-01 Creator schema [lane: community]
+- [x] P6-01 Creator schema [lane: community]
 - [ ] P6-02 Profile page [lane: community]
 - [ ] P6-03 Applications and invites [lane: community]
 - [ ] P6-04 Studio for patterns [lane: community]
