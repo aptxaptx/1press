@@ -5,7 +5,7 @@ import { as, userClaims } from '@1press/db';
 import { isCurator, requireUser } from '@/lib/auth';
 import { fixTags, reviewDraft } from '@/lib/curation/actions';
 import { curateQueue } from '@/lib/curation/queue';
-import { FeatureToggle, SubmissionReview } from './CurateForms';
+import { FeatureToggle, MakePattern, SubmissionReview } from './CurateForms';
 import s from './curate.module.css';
 
 export const metadata: Metadata = { title: 'Curator queue', robots: { index: false } };
@@ -31,6 +31,7 @@ export default async function CuratePage() {
           <a href="#submissions">Submissions ({q.counts.submissions})</a>
           <a href="#drafts">Explorer drafts ({q.counts.drafts})</a>
           <a href="#tags">Low-confidence tags ({q.counts.low})</a>
+          <a href="#candidates">Featured candidates ({q.counts.candidates})</a>
           <a href="#featuring">Featuring</a>
         </nav>
       </header>
@@ -163,6 +164,51 @@ export default async function CuratePage() {
           </ul>
         ) : (
           <p className={s.muted}>Every published screen is tagged with confidence.</p>
+        )}
+      </section>
+
+      <section id="candidates" aria-labelledby="candidates-h" className={s.section}>
+        <h2 id="candidates-h" className={s.h2}>
+          Featured candidates
+        </h2>
+        <p className={s.muted}>
+          Explorer screens the rubric model scored highest. Turn the best into patterns; the rest
+          stay in the library. Reference screens never appear here.
+        </p>
+        {q.candidates.length ? (
+          <ul className={s.grid}>
+            {q.candidates.map((c) => (
+              <li key={c.id} className={s.card} data-testid="candidate">
+                <Link href={`/screens/${c.id}`}>
+                  <img
+                    src={c.thumb_url ?? c.image_url}
+                    alt={`${c.app_name} ${c.screen_type ?? 'screen'}`}
+                    className={s.thumb}
+                    loading="lazy"
+                  />
+                </Link>
+                <span>
+                  {c.app_name} · {c.screen_type ?? 'untyped'} · rubric{' '}
+                  {c.rubric_avg?.toFixed(1) ?? 'none'}
+                </span>
+                {c.rubric_note ? <p className={s.muted}>{c.rubric_note}</p> : null}
+                {c.marks.length ? (
+                  <ul className={s.marks} aria-label="Taste marks">
+                    {c.marks.slice(0, 4).map((m, i) => (
+                      <li key={i}>
+                        {m.severity}: {m.title}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className={s.muted}>No taste marks.</p>
+                )}
+                <MakePattern id={c.id} appName={c.app_name} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={s.muted}>No candidates waiting.</p>
         )}
       </section>
 

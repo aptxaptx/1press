@@ -3,7 +3,9 @@
 import { createHash } from 'node:crypto';
 import { revalidatePath } from 'next/cache';
 import { as, userClaims } from '@1press/db';
-import { IMAGE_EXT, imageInfo } from '@1press/community/studio';
+import { IMAGE_EXT, imageInfo, slugify } from '@1press/community/studio';
+import { buildPrompt, buildVariants } from '@1press/taste/prompt';
+import { parseWhyLines, tokensFromSystem, type CapturedSystem } from '@1press/taste/tokens';
 import { getSessionUser, isCurator, requireUser } from '@/lib/auth';
 import { writeMedia } from '@/lib/media';
 import { parseSubmissionUrl } from './validate';
@@ -147,4 +149,84 @@ export async function featurePattern(_prev: ReviewState, form: FormData): Promis
   revalidatePath('/curate');
   revalidatePath('/');
   return { done: on ? 'Featured' : 'Unfeatured' };
+}
+
+/**
+ * Turn a featured candidate (an Explorer screen the rubric model sent to curators) into a pattern
+ * in review. Tokens come from the app version's captured design system; the curator writes the
+ * title and 3 to 5 why points, then approves it in the studio review queue.
+ */
+export interface MakePatternState extends ReviewState {
+  /** Echoed back so a validation error does not clear the form (React resets it). */
+  values?: { title: string; why: string };
+}
+
+export async function makeCandidatePattern(
+  _prev: MakePatternState,
+  form: FormData,
+): Promise<MakePatternState> {
+  const user = await curator();
+  const id = String(form.get('id') ?? '');
+  const values = { title: String(form.get('title') ?? ''), why: String(form.get('why') ?? '') };
+  const title = values.title.trim().slice(0, 120);
+  const why = parseWhyLines(values.why);
+  if (!title) return { error: 'Give the pattern a title.', values };
+  if (why.length < 3)
+    return { error: 'Write 3 to 5 why points, one per line as "Title: body".', values };
+  try {
+    const slug = await as(userClaims(user.id), async (sql) => {
+      const [row] = await sql<
+        {
+          app_name: string;
+          app_slug: string;
+          screen_type: string | null;
+          ui_elements: string[];
+          rubric: Record<string, number> | null;
+          rubric_avg: number | null;
+          ds: CapturedSystem | null;
+        }[]
+      >`
+        select a.name as app_name, a.slug as app_slug, s.screen_type, s.ui_elements, s.rubric,
+          s.rubric_avg, v.design_system as ds
+        from screens s join apps a on a.id = s.app_id
+        left join app_versions v on v.id = s.app_version_id
+        where s.id = ${id} and s.score_route = 'candidate' and s.status = 'published'`;
+      if (!row) throw new Error('That screen is not a featured candidate.');
+      const tokens = tokensFromSystem(row.ds);
+      const base = slugify(`${row.app_slug} ${title}`).slice(0, 70) || 'pattern';
+      const [taken] = await sql<{ n: number }[]>`
+        select count(*)::int as n from patterns where slug = ${base} or slug like ${base + '-%'}`;
+      const slug = taken?.n ? `${base}-${taken.n + 1}` : base;
+      const screenType = row.screen_type ?? 'screen';
+      const input = {
+        slug,
+        title,
+        appName: row.app_name,
+        screenType,
+        tokens,
+        why,
+        structure: row.ui_elements.length
+          ? row.ui_elements.map((e) => e.replace(/-/g, ' '))
+          : ['The main content of the screen'],
+      };
+      await sql`insert into patterns ${sql({
+        slug,
+        screen_id: id,
+        title,
+        tokens: sql.json(tokens as never),
+        prompt: buildPrompt(input),
+        prompt_variants: sql.json(buildVariants(input) as never),
+        why: sql.json(why as never),
+        rubric: sql.json((row.rubric ?? {}) as never),
+        rubric_avg: row.rubric_avg,
+        status: 'review',
+      })}`;
+      return slug;
+    });
+    revalidatePath('/curate');
+    revalidatePath('/studio/review');
+    return { done: `Pattern ${slug} is in the review queue` };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : 'Could not make the pattern', values };
+  }
 }

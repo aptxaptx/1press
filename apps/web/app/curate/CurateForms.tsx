@@ -1,7 +1,14 @@
 'use client';
 
 import { useActionState } from 'react';
-import { featurePattern, reviewSubmission, type ReviewState } from '@/lib/curation/actions';
+import Link from 'next/link';
+import {
+  featurePattern,
+  makeCandidatePattern,
+  reviewSubmission,
+  type MakePatternState,
+  type ReviewState,
+} from '@/lib/curation/actions';
 import type { Term } from '@/lib/curation/queue';
 import s from './curate.module.css';
 
@@ -122,5 +129,58 @@ export function FeatureToggle({
         </span>
       ) : null}
     </form>
+  );
+}
+
+export function MakePattern({ id, appName }: { id: string; appName: string }) {
+  const [state, action, pending] = useActionState<MakePatternState, FormData>(
+    makeCandidatePattern,
+    {},
+  );
+  if (state.done)
+    return (
+      <p role="status" className={s.done}>
+        {state.done}. <Link href="/studio/review">Open the review queue</Link>
+      </p>
+    );
+  return (
+    <details className={s.make} open={state.error ? true : undefined}>
+      <summary className={s.secondary}>Make pattern</summary>
+      <form action={action} className={s.review}>
+        <input type="hidden" name="id" value={id} />
+        <label className={s.small}>
+          Title
+          <input
+            name="title"
+            required
+            maxLength={120}
+            defaultValue={state.values?.title}
+            className={s.select}
+            placeholder={`${appName} pricing with a yearly toggle`}
+          />
+        </label>
+        <label className={s.small}>
+          Why it works: 3 to 5 lines as &ldquo;Title: body&rdquo;, optionally ending in
+          #principle-slug
+          <textarea
+            name="why"
+            rows={5}
+            required
+            defaultValue={state.values?.why}
+            className={s.select}
+          />
+        </label>
+        {state.error ? (
+          <p role="alert" className={s.error}>
+            {state.error}
+          </p>
+        ) : null}
+        <div className={s.actions}>
+          <button className={s.primary} type="submit" disabled={pending}>
+            Send to review
+          </button>
+        </div>
+      </form>
+    </details>
   );
 }
