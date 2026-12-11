@@ -568,6 +568,16 @@ pub struct TokenForm {
     pub token: Option<String>,
 }
 
+/// client_id, user_id, code_challenge, redirect_uri, scopes, still valid.
+type CodeRow = (
+    String,
+    Uuid,
+    Option<String>,
+    Option<String>,
+    Vec<String>,
+    bool,
+);
+
 #[derive(Serialize)]
 struct TokenResponse {
     access_token: String,
@@ -697,7 +707,7 @@ pub async fn token(
                 );
             };
             // Single use: the row is deleted whatever happens next.
-            let row: Option<(String, Uuid, Option<String>, Option<String>, Vec<String>, bool)> = match sqlx::query_as(
+            let row: Option<CodeRow> = match sqlx::query_as(
                 "delete from public.oauth_tokens where token_hash = $1 and kind = 'code'
                  returning client_id, user_id, code_challenge, redirect_uri, scopes, expires_at > now()",
             )
