@@ -1,0 +1,190 @@
+/* Palette views: ramps, theme previews and the contrast table. Tokens only. */
+
+.ramps {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.rampRow {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.rampName {
+  font-family: var(--font-body);
+  font-size: var(--text-1);
+  font-weight: var(--weight-strong);
+}
+
+.ramp {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.swatch {
+  display: grid;
+  align-content: end;
+  gap: var(--space-1);
+  min-height: 72px;
+  padding: var(--space-2);
+}
+
+.step {
+  font-size: var(--text-1);
+  font-weight: var(--weight-strong);
+}
+
+.mark {
+  font-weight: var(--weight-body);
+}
+
+.hex {
+  font-family: var(--font-mono);
+  font-size: var(--text-1);
+}
+
+/* Theme previews: every color comes from the generated theme via --p-* properties. */
+.themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.theme {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--p-canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.themeLabel {
+  font-size: var(--text-1);
+  font-weight: var(--weight-strong);
+  color: var(--p-muted);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--p-surface);
+  color: var(--p-ink);
+  border: 1px solid var(--p-line);
+  border-radius: var(--radius-card);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.cardTitle {
+  font-size: var(--text-3);
+  color: var(--p-ink);
+}
+
+.cardBody {
+  color: var(--p-ink);
+}
+
+.cardMuted {
+  color: var(--p-muted);
+  font-size: var(--text-1);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--p-line);
+  font-size: var(--text-1);
+  font-weight: var(--weight-strong);
+}
+
+.badge[data-tone='success'] {
+  color: var(--p-success);
+}
+
+.badge[data-tone='warning'] {
+  color: var(--p-warning);
+}
+
+.badge[data-tone='danger'] {
+  color: var(--p-danger);
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--p-accent);
+  color: var(--p-on-accent);
+  font-weight: var(--weight-strong);
+}
+
+.link {
+  color: var(--p-accent);
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Contrast table cells */
+.ratioCell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.pairChip {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  font-weight: var(--weight-strong);
+  font-size: var(--text-1);
+}
+
+.ratio {
+  font-family: var(--font-mono);
+  font-size: var(--text-1);
+  min-width: 6ch;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
