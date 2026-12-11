@@ -853,3 +853,40 @@ pub fn service(state: AppState) -> StreamableHttpService<OnePressMcp, LocalSessi
         cfg,
     )
 }
+
+/// Resolve the caller once per HTTP request. Invalid or expired tokens get an HTTP 401 with
+/// `WWW-Authenticate` pointing at the protected resource metadata, so clients refresh or start
+/// OAuth. With `required` (the /account/mcp endpoint) anonymous requests get the same 401.
+pub async fn auth_layer(
+    axum::extract::State((state, required)): axum::extract::State<(AppState, bool)>,
+    mut req: axum::extract::Request,
+    next: axum::middleware::Next,
+) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    let path = if required { "/account/mcp" } else { "/mcp" };
+    let peer = req
+        .extensions()
+        .get::<axum::extract::ConnectInfo<std::net::SocketAddr>>()
+        .map(|c| c.0.ip());
+    let unauthorized = |error: Option<&str>| {
+        let mut r = (
+            axum::http::StatusCode::UNAUTHORIZED,
+            axum::Json(serde_json::json!({ "error": error.unwrap_or("unauthorized"), "error_description": "Sign in to 1press: connect with OAuth or send an API key." })),
+        )
+            .into_response();
+        r.headers_mut().insert(
+            axum::http::header::WWW_AUTHENTICATE,
+            crate::oauth::www_authenticate(&state.config.public_url, path, error),
+        );
+        r
+    };
+    match auth::resolve(&state, req.headers(), peer, None).await {
+        Ok(c) if required && c.user_id.is_none() => unauthorized(None),
+        Ok(c) => {
+            req.extensions_mut().insert(c);
+            next.run(req).await
+        }
+        Err(AppError::Unauthorized) => unauthorized(Some("invalid_token")),
+        Err(e) => e.into_response(),
+    }
+}

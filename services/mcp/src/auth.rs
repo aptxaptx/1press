@@ -153,7 +153,8 @@ pub async fn resolve(
     // OAuth access token (P7-01).
     let hash = hash_secret(&state.config.pepper, &token);
     let row: Option<(Uuid, Vec<String>, String)> = sqlx::query_as(
-        "select user_id, scopes, client_id from public.oauth_tokens where token_hash = $1 and kind = 'access' and expires_at > now()",
+        "select t.user_id, t.scopes, c.name from public.oauth_tokens t join public.oauth_clients c on c.client_id = t.client_id
+         where t.token_hash = $1 and t.kind = 'access' and t.expires_at > now()",
     )
     .bind(&hash)
     .fetch_optional(&state.db)

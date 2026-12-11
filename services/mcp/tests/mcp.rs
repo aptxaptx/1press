@@ -258,10 +258,18 @@ async fn api_key_unlocks_my_system_and_attributes_pulls() {
 async fn bad_api_key_is_refused_not_anonymous() {
     let st = common::state(&[]).await;
     let base = common::serve(st).await;
-    let c = client(&base, Some("1p_abcdefgh_notarealsecretvalue00")).await;
-    let r = call(&c, "search_patterns", json!({"query": "pricing"})).await;
-    assert_eq!(r.is_error, Some(true));
-    c.cancel().await.ok();
+    let cfg = StreamableHttpClientTransportConfig::with_uri(format!("{base}/mcp"))
+        .auth_header("1p_abcdefgh_notarealsecretvalue00".to_string());
+    let err = ClientConfig::default()
+        .serve(StreamableHttpClientTransport::from_config(cfg))
+        .await
+        .err()
+        .expect("initialize must fail with a bad key");
+    let msg = format!("{err:?}");
+    assert!(
+        msg.contains("AuthRequired") && msg.contains("invalid_token"),
+        "{msg}"
+    );
 }
 
 #[tokio::test]

@@ -26,6 +26,8 @@ pub struct Config {
     /// The one request header holding the real client IP, set by our proxy. Defaults to
     /// fly-client-ip on Fly (FLY_APP_NAME set), otherwise none: the socket address is used.
     pub trusted_ip_header: Option<String>,
+    /// HMAC secret shared with the web consent page (OAUTH_SHARED_SECRET).
+    pub oauth_secret: String,
 }
 
 #[derive(Debug, thiserror::Error)]
@@ -34,6 +36,8 @@ pub enum ConfigError {
     Invalid(String, &'static str),
     #[error("API_KEY_PEPPER must be set in production")]
     MissingPepper,
+    #[error("OAUTH_SHARED_SECRET must be set in production")]
+    MissingOauthSecret,
 }
 
 impl Config {
@@ -51,6 +55,11 @@ impl Config {
             _ => "dev-pepper-not-secret".into(),
         };
         let nonempty = |k: &str| get(k).filter(|v| !v.trim().is_empty());
+        let oauth_secret = match nonempty("OAUTH_SHARED_SECRET") {
+            Some(s) => s,
+            None if production => return Err(ConfigError::MissingOauthSecret),
+            None => "dev-oauth-secret-not-secret".into(),
+        };
         Ok(Self {
             bind,
             database_url: nonempty("DATABASE_URL")
@@ -74,6 +83,7 @@ impl Config {
             trusted_ip_header: nonempty("TRUSTED_IP_HEADER")
                 .map(|h| h.trim().to_ascii_lowercase())
                 .or_else(|| nonempty("FLY_APP_NAME").map(|_| "fly-client-ip".into())),
+            oauth_secret,
         })
     }
 
@@ -146,6 +156,17 @@ mod tests {
             cfg(&[("APP_ENV", "production")]),
             Err(ConfigError::MissingPepper)
         ));
-        assert!(cfg(&[("APP_ENV", "production"), ("API_KEY_PEPPER", "x")]).is_ok());
+        assert!(matches!(
+            cfg(&[("APP_ENV", "production"), ("API_KEY_PEPPER", "x")]),
+            Err(ConfigError::MissingOauthSecret)
+        ));
+        assert!(
+            cfg(&[
+                ("APP_ENV", "production"),
+                ("API_KEY_PEPPER", "x"),
+                ("OAUTH_SHARED_SECRET", "y")
+            ])
+            .is_ok()
+        );
     }
 }
