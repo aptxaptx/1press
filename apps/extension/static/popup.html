@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>1press</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body data-state="reading">
+    <main class="popup">
+      <header class="top">
+        <a class="brand" data-home href="https://1press.com/" target="_blank" rel="noopener"
+          >1press</a
+        >
+        <span class="tag">Taste DNA</span>
+      </header>
+
+      <section class="site" aria-labelledby="domain">
+        <h1 id="domain" class="domain">&nbsp;</h1>
+        <p id="summary" class="summary" hidden></p>
+      </section>
+
+      <section id="state" class="state" role="status" aria-live="polite">
+        <div id="loading" class="roller" aria-hidden="true"><span></span></div>
+        <p id="state-lead" class="lead">Reading this site.</p>
+        <p id="state-detail" class="muted"></p>
+        <button id="retry" class="secondary" type="button" hidden>Try again</button>
+      </section>
+
+      <section id="card" class="card" aria-label="Taste DNA" hidden>
+        <div id="palette" class="panel">
+          <h2 class="h2">Palette</h2>
+          <ul id="swatches" class="swatches"></ul>
+        </div>
+        <div id="score" class="panel score">
+          <h2 class="h2">Taste score</h2>
+          <p class="score-value"><span id="score-value">–</span><span class="of">/100</span></p>
+        </div>
+        <dl id="facts" class="facts panel"></dl>
+      </section>
+
+      <footer id="actions" class="actions">
+        <a id="save" class="primary" href="https://1press.com/submit" target="_blank" rel="noopener"
+          >Save to 1press</a
+        >
+        <a id="full" class="link" href="https://1press.com/dna" target="_blank" rel="noopener"
+          >Open the full card</a
+        >
+      </footer>
+
+      <p id="credit" class="credit">
+        Measured by
+        <a data-home href="https://1press.com/" target="_blank" rel="noopener">1press</a> from the
+        public home page. Shown for study, credited to <span id="credit-domain">this site</span>.
+      </p>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
