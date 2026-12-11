@@ -129,6 +129,16 @@ State at planning time: every key in .env is empty; Docker, the Supabase CLI, fl
 
 **D-tools-05 The pasted-code checker reads source, not a render.** /check scores pasted CSS, HTML, JSX/TSX (Tailwind classes included) from the text itself; URL checks reuse the main lane's page rules (P1-12) through the worker capture once available, and fall back to fetching the HTML and scoring it as code. Pasted code is only held in memory for the request and stored only when the user shares the result.
 
+
+**D-tools-06 Screenshot to tokens stays in the browser.** Quantization runs on a canvas and the page promises the image never leaves the browser. Claude vision (type and spacing guesses) is a follow-up behind ANTHROPIC_API_KEY with an explicit "analyze with AI" opt-in, logged in docs/lanes/tools.md.
+
+**D-tools-07 /tools/taste-dna is a doorway, not a second DNA engine.** It normalizes a domain and opens /dna/<domain>, which the press lane owns.
+
+**D-tools-08 Shared checks store a hash, never the code.** Share re-scores on the server (so scores cannot be forged), stores score, marks, roast and the SHA-256 of the input in public.checks with public=true, and /check/[id] is noindex. Existing RLS allows anonymous inserts. A per-process rate limit (20 URL checks, 30 shares per 10 minutes per hashed IP) stands in until main ships the shared limiter.
+
+**D-tools-09 Learn progress syncs through tool_saves.** Signed-out progress lives in localStorage; when signed in it merges into one tool_saves row (tool = 'learn-progress'), because lesson_progress references a lessons table that stays empty while lessons are Markdown files. Drills use 12 built-in pairs drawn as data until curated library pairs exist.
+
+**D-tools-10 Unknown /check/[id] is a soft 404.** The shared root loading.tsx streams responses, so notFound() renders the not-found UI with status 200; the page is noindex. Tests assert the not-found UI, not the status.
 **D-engine-13 Element crops.** Cut from the 1440 light render only, by DOM box from the capture outline: semantic tags and ARIA roles (navbar, footer, form, table, sidebar, modal, tabs, search-field), one per type per screen, plus up to 4 plan cards (2 to 5 same-width siblings, each 160px or larger, each containing a price). Boxes padded 8px, under 48x24 image px dropped, over 60% overlap with an earlier crop skipped. Stored as WebP q85 beside the screen's images with a CLIP image embedding (null when models are off). Crop failures are logged and never fail the screen.
 
 **D-engine-14 Pattern callouts and curated seed data.** Callout `x` and `y` are fractions (0 to 1) of the full screenshot's width and height, so they survive thumbnails and responsive images. Seed patterns live in apps/workers/src/seed/patterns.json, written by curators from the captured screens; `pnpm seed:patterns` derives tokens from the app version's captured design system, builds the prompt and five tool variants with the local prompt stub until P1-13 lands, and upserts by slug as published (featured ones get featured_at). The curator's screen type also corrects the screen row. A pattern averages 3.5 or more on the rubric; featured ones 4 or more with exactly 3 callouts.
