@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { CodeBlock, Tabs, Tag } from '@1press/ui';
 import { tokensToCss, tokensToJson } from '@1press/taste';
 import { principleHref } from '@1press/tools/learn/principles';
+import { GlossaryText } from '@/components/GlossaryText';
 import { Container } from '@/components/page/Container';
 import { Capture } from '@/components/library/Capture';
 import { CopyPrompt } from '@/components/library/CopyPrompt';
@@ -63,6 +64,8 @@ export default async function PatternPage({ params }: Props) {
     creator: p.creator?.handle ?? null,
   };
   const path = `/p/${p.slug}`;
+  // Each glossary term is linked once on the page (section 17).
+  const glossaryLinked = new Set<string>();
   const type = typeLabel(p.screenType);
   const jsonLd = [
     {
@@ -172,7 +175,9 @@ export default async function PatternPage({ params }: Props) {
           {p.why.map((w, i) => (
             <li key={i} className={s.point}>
               <h3 className={s.pointTitle}>{w.title}</h3>
-              <p>{w.body}</p>
+              <p>
+                <GlossaryText text={w.body} linked={glossaryLinked} />
+              </p>
               {w.principle && (
                 <Link href={principleHref(w.principle)} className={s.learn}>
                   Learn: {principleName(w.principle)}

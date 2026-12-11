@@ -106,3 +106,12 @@ test('Pattern comments live on their own page, linked from the pattern', async (
   );
   expect(serious(await new AxeBuilder({ page }).analyze())).toEqual([]);
 });
+
+test('why points link glossary terms once per page', async ({ page }) => {
+  await page.goto('/p/chatgpt-pricing-monochrome-four-cards-segmented');
+  const why = page.locator('section', { has: page.getByRole('heading', { name: 'Why it works' }) });
+  const links = why.locator('a[href^="/glossary/"]');
+  expect(await links.count()).toBeGreaterThan(0);
+  const hrefs = await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+  expect(new Set(hrefs).size).toBe(hrefs.length);
+});
