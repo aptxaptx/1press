@@ -1,0 +1,110 @@
+{
+ "hits": [
+  {
+   "id": 136333,
+   "title": "Alrighty: A 10x better email experience",
+   "tagline": "The smart inbox that only shows you what matters.",
+   "slug": "ZSv-alrighty-a-10x-better-email-experience",
+   "created_at": "2026-12-10T20:02:14.219Z",
+   "total_vote_count": 5,
+   "company": {
+    "id": 24395,
+    "model_type": "Company",
+    "model_id": 24395,
+    "name": "Alrighty",
+    "url": "https://alrighty.me",
+    "slug": "alrighty",
+    "logo": "https://bookface-images.s3.amazonaws.com/small_logos/b4dd92fd129337a5cc1b3409b9d8bd4faa271160.png",
+    "tags": [
+     "AI",
+     "AI Assistant"
+    ],
+    "batch": "Summer 2021",
+    "industry": "Consumer",
+    "search_path": "https://bookface.ycombinator.com/company/24395"
+   },
+   "search_path": "https://www.ycombinator.com/launches/ZSv-alrighty-a-10x-better-email-experience"
+  },
+  {
+   "id": 136765,
+   "title": "CedanaRL: 260x faster physical simulation for RL",
+   "tagline": "Enabling a future where everything is simulated",
+   "slug": "ZZt-cedanarl-260x-faster-physical-simulation-for-rl",
+   "created_at": "2026-12-10T20:01:46.300Z",
+   "total_vote_count": 4,
+   "company": {
+    "id": 28812,
+    "model_type": "Company",
+    "model_id": 28812,
+    "name": "Cedana",
+    "url": "https://cedana.ai",
+    "slug": "cedana",
+    "logo": "https://bookface-images.s3.amazonaws.com/small_logos/765d8a1a78a1c5939f354a26be87d3c1c1696290.png",
+    "tags": [
+     "Deep Learning",
+     "Developer Tools",
+     "Cloud Computing",
+     "Infrastructure",
+     "AI"
+    ],
+    "batch": "Summer 2023",
+    "industry": "B2B",
+    "search_path": "https://bookface.ycombinator.com/company/28812"
+   },
+   "search_path": "https://www.ycombinator.com/launches/ZZt-cedanarl-260x-faster-physical-simulation-for-rl"
+  },
+  {
+   "id": 136103,
+   "title": "Paasa: Global investing for Indians, without the 40% US estate tax trap",
+   "tagline": "One account for Indians to invest globally, estate-tax-friendly",
+   "slug": "ZPD-paasa-global-investing-for-indians-without-the-40-us-estate-tax-trap",
+   "created_at": "2026-12-10T16:00:00.075Z",
+   "total_vote_count": 3,
+   "company": {
+    "id": 29789,
+    "model_type": "Company",
+    "model_id": 29789,
+    "name": "Paasa",
+    "url": "https://paasa.com",
+    "slug": "paasa",
+    "logo": "https://bookface-images.s3.amazonaws.com/small_logos/69545faa0fc0f7ee6b89313f1c320d59486f1802.png",
+    "tags": [
+     "Fintech",
+     "Consumer",
+     "Investing",
+     "Emerging Markets"
+    ],
+    "batch": "Summer 2024",
+    "industry": "Fintech",
+    "search_path": "https://bookface.ycombinator.com/company/29789"
+   },
+   "search_path": "https://www.ycombinator.com/launches/ZPD-paasa-global-investing-for-indians-without-the-40-us-estate-tax-trap"
+  },
+  {
+   "id": 136597,
+   "title": "Augment Data: first-person video of real skilled work, recorded to your spec",
+   "tagline": "Egocentric training data from real factories, workshops and job sites, for physical AI",
+   "slug": "ZXB-augment-data-first-person-video-of-real-skilled-work-recorded-to-your-spec",
+   "created_at": "2026-12-10T15:27:14.015Z",
+   "total_vote_count": 2,
+   "company": {
+    "id": 29568,
+    "model_type": "Company",
+    "model_id": 29568,
+    "name": "Augment Inc.",
+    "url": "https://augmentinc.co",
+    "slug": "augment-inc",
+    "logo": "https://bookface-images.s3.amazonaws.com/small_logos/ed7adf2496c4443a8cb1ccf4a4aba4e346b8d33c.png",
+    "tags": [],
+    "batch": "Summer 2024",
+    "industry": "B2B",
+    "search_path": "https://bookface.ycombinator.com/company/29568"
+   },
+   "search_path": "https://www.ycombinator.com/launches/ZXB-augment-data-first-person-video-of-real-skilled-work-recorded-to-your-spec"
+  }
+ ],
+ "nbHits": 3557,
+ "page": 0,
+ "nbPages": 50,
+ "hitsPerPage": 20
+}

@@ -1,0 +1,74 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 28px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-1);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.link {
+  position: relative;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+/* Extends the hit area to 44px without changing the pill's size. */
+.link::before {
+  content: '';
+  position: absolute;
+  inset: -8px 0;
+}
+
+.neutral {
+  background: var(--surface-sunk);
+  color: var(--ink);
+}
+
+a.neutral:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.accent {
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+
+a.accent:hover {
+  color: var(--accent-ink);
+  background: var(--line);
+}
+
+.success,
+.warning,
+.danger {
+  background: var(--surface-sunk);
+  color: var(--ink);
+}
+
+/* Status color lives in a dot so text keeps 4.5:1 contrast in both themes. */
+.success::after,
+.warning::after,
+.danger::after {
+  content: '';
+  order: -1;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.success::after {
+  background: var(--success);
+}
+
+.warning::after {
+  background: var(--warning);
+}
+
+.danger::after {
+  background: var(--danger);
+}
