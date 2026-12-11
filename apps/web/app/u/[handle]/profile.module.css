@@ -109,6 +109,18 @@
   object-position: top;
 }
 
+.palette {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-self: stretch;
+  width: 100%;
+}
+
+.palette span:first-child {
+  grid-column: span 2;
+}
+
 .sysMark {
   font-family: var(--font-head);
   font-size: var(--text-3);

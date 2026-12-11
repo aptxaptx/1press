@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { fontFamily } from '@1press/community/preview';
 import { contrastRatio } from '@1press/community/exports';
 import { REQUIRED_COLOR_ROLES, type SystemTokens } from '@1press/community/systems';
@@ -32,7 +33,17 @@ export function TokenTables({ tokens }: { tokens: SystemTokens }) {
   const maxSpace = Math.max(1, ...spacing.map(([, v]) => v));
 
   return (
-    <div className={s.groups}>
+    <div
+      className={s.groups}
+      style={
+        {
+          '--sys-accent': tokens.color.light.accent,
+          '--sys-soft': tokens.color.light['accent-soft'],
+          '--sys-surface': tokens.color.light.surface,
+          '--sys-line': tokens.color.light.line,
+        } as CSSProperties
+      }
+    >
       <section className={s.group} aria-labelledby="tok-color">
         <h3 id="tok-color" className={s.h3}>
           Color
@@ -110,7 +121,7 @@ export function TokenTables({ tokens }: { tokens: SystemTokens }) {
                           fontFamily: font ? fontFamily(font.stack, FONT_ALIASES) : undefined,
                         }}
                       >
-                        Taste in one press
+                        {step.size >= 28 ? 'One press' : 'Taste in one press'}
                       </span>
                     </td>
                     <td className={s.num}>{step.size}px</td>
@@ -155,7 +166,10 @@ export function TokenTables({ tokens }: { tokens: SystemTokens }) {
           ))}
           {Object.entries(tokens.shadow).map(([name, v]) => (
             <li key={`s-${name}`}>
-              <span className={`${s.shape} ${s.shadowShape}`} style={{ boxShadow: v }} />
+              <span
+                className={`${s.shape} ${s.shadowShape}`}
+                style={{ boxShadow: v, borderRadius: Math.min(tokens.radius.card ?? 10, 24) }}
+              />
               <span>
                 {name} <code className={s.code}>{v}</code>
               </span>
