@@ -19,7 +19,8 @@ export const PRICES_PER_MTOK: Record<string, { input: number; output: number }> 
 };
 
 export function isAiLive(): boolean {
-  return Boolean(process.env.ANTHROPIC_API_KEY);
+  // Product policy: Press uses the deterministic template renderer only.
+  return false;
 }
 
 export function costCents(model: string, inputTokens: number, outputTokens: number): number {

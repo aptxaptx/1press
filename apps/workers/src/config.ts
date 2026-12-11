@@ -29,7 +29,8 @@ export const config = {
 export function isLive(i: Integration): boolean {
   switch (i) {
     case 'anthropic':
-      return !!config.anthropicKey;
+      // Product policy: no LLM. Heuristic tagger + template Press only (D-08).
+      return false;
     case 'redis':
       return !!(config.redis.url && config.redis.token);
     case 'r2':
