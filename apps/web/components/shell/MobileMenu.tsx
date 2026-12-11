@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Dialog } from '@1press/ui';
 import { primaryNav } from '@/lib/nav';
+import { ThemeToggle } from './ThemeToggle';
 import s from './Header.module.css';
 
 export function MobileMenu() {
@@ -42,6 +43,10 @@ export function MobileMenu() {
             </Link>
           </li>
         </ul>
+        <div className={s.sheetTheme}>
+          <span>Theme</span>
+          <ThemeToggle />
+        </div>
       </nav>
     </Dialog>
   );

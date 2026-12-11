@@ -1,0 +1,37 @@
+{
+  "name": "1press",
+  "version": "0.1.0",
+  "description": "Search 1press, pull a design system into your repo as tokens.css and CLAUDE.md, and check UI code against the taste standard.",
+  "keywords": [
+    "1press",
+    "design system",
+    "design tokens",
+    "ui",
+    "claude",
+    "cursor",
+    "mcp"
+  ],
+  "homepage": "https://1press.com/docs/cli",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "1press": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "lint": "eslint src test",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2"
+  }
+}

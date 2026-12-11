@@ -35,6 +35,12 @@ const samples: { [K in EmailKind]: EmailDataMap[K] } = {
   creator_approved: { name: 'Ada' },
   featured: { itemTitle: 'Calm settings', itemType: 'pattern', slug: 'calm-settings' },
   claim_approved: { domain: 'linear.app' },
+  pattern_review: {
+    decision: 'changes',
+    itemTitle: 'Calm settings',
+    patternId: '7d0c2a5e-6f1b-4c2e-9a77-0c1f6d1b2a3c',
+    reason: 'Crop to the settings panel so the toggles read at thumbnail size.',
+  },
   benchmark: { month: 'November 2026', winRate: 0.68, briefs: 20, topModel: 'Claude' },
 };
 
@@ -93,6 +99,9 @@ describe('emails', () => {
     expect(primary('featured')).toBe('https://1press.com/p/calm-settings');
     expect(primary('benchmark')).toBe('https://1press.com/benchmark');
     expect(primary('pull_milestone')).toBe('https://1press.com/studio');
+    expect(primary('pattern_review')).toBe(
+      'https://1press.com/studio/7d0c2a5e-6f1b-4c2e-9a77-0c1f6d1b2a3c',
+    );
   });
 
   it('escapes dynamic values', () => {

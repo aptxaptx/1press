@@ -9,17 +9,20 @@ pub mod export;
 pub mod health;
 pub mod mcp;
 pub mod models;
+pub mod oauth;
 pub mod press;
 pub mod pulls;
 pub mod ratelimit;
 pub mod repo;
 pub mod search;
 pub mod state;
+pub mod widget;
 
 use axum::{
     Router,
     routing::{get, post},
 };
+use tower::Layer;
 use tower_http::{cors::CorsLayer, trace::TraceLayer};
 
 pub use state::AppState;
@@ -39,7 +42,37 @@ pub fn router(state: AppState) -> Router {
         .route("/v1/press/{id}", get(api::get_press))
         .route("/v1/check", post(api::check))
         .route("/v1/openapi.json", get(api::openapi))
-        .nest_service("/mcp", mcp::service(state.clone()))
+        .route(
+            "/.well-known/oauth-protected-resource",
+            get(oauth::protected_resource_root),
+        )
+        .route(
+            "/.well-known/oauth-protected-resource/mcp",
+            get(oauth::protected_resource_mcp),
+        )
+        .route(
+            "/.well-known/oauth-protected-resource/account/mcp",
+            get(oauth::protected_resource_account),
+        )
+        .route(
+            "/.well-known/oauth-authorization-server",
+            get(oauth::authorization_server),
+        )
+        .route("/oauth/register", post(oauth::register))
+        .route("/oauth/authorize", get(oauth::authorize))
+        .route("/oauth/approve", get(oauth::approve))
+        .route("/oauth/token", post(oauth::token))
+        .route("/oauth/revoke", post(oauth::revoke))
+        .nest_service(
+            "/mcp",
+            axum::middleware::from_fn_with_state((state.clone(), false), mcp::auth_layer)
+                .layer(mcp::service(state.clone())),
+        )
+        .nest_service(
+            "/account/mcp",
+            axum::middleware::from_fn_with_state((state.clone(), true), mcp::auth_layer)
+                .layer(mcp::service(state.clone())),
+        )
         .layer(CorsLayer::permissive())
         .layer(TraceLayer::new_for_http())
         .with_state(state)

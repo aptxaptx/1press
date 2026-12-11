@@ -156,11 +156,68 @@ export async function seedCommunity(sql: Sql): Promise<Record<string, string>> {
   // Design systems with versions and version-aware pulls (P6-05).
   await seedSystems(sql, ids);
 
+  // Weekly issue #1 and a public collection (P9-05, P9-06).
+  await seedWeekly(sql, ids);
+
   // A dev invite code: "founding-invite".
   await sql`insert into creator_invites (code_hash, note, created_by, expires_at)
     values (${hashInviteCode('founding-invite')}, 'Seed invite for local development', ${ids.dennis!}, now() + interval '365 days')
     on conflict (code_hash) do nothing`;
   return ids;
+}
+
+/**
+ * Weekly breakdown #1 (published, not sent) embedding two fixture screens, and Mira's public
+ * collection of the seeded patterns. Idempotent: skips what exists.
+ */
+export async function seedWeekly(sql: Sql, ids: Record<string, string>): Promise<void> {
+  const shots = await sql<{ id: string; slug: string; screen_id: string }[]>`
+    select p.id, p.slug, p.screen_id from patterns p
+    where p.slug in ('calm-three-tier-pricing', 'quiet-metrics-dashboard', 'one-step-welcome', 'grouped-settings-toggles')
+    order by p.slug`;
+  const by = (slug: string) => shots.find((s) => s.slug === slug);
+  const pricing = by('calm-three-tier-pricing');
+  const dashboard = by('quiet-metrics-dashboard');
+  const existing = await sql`select 1 from weekly_issues where number = 1`;
+  if (!existing.length && pricing && dashboard) {
+    const body = [
+      'Most pricing pages shout. This one is quiet, and it sells better for it. Three plans, one highlighted, one button in the accent color.',
+      '## One primary action',
+      'Only the middle plan uses the violet. The other two plans use outline buttons, so the eye lands on one choice first.',
+      `![The highlighted middle plan](screen:${pricing.screen_id})`,
+      '## Numbers you can read',
+      [
+        '- Prices sit on one baseline, in the same size.',
+        '- Feature lists are short: four lines each, no tooltips.',
+        '- The yearly toggle sits above the plans, not inside them.',
+      ].join('\n'),
+      `The same restraint shows up in the [quiet metrics dashboard](/p/${dashboard.slug}): two numbers on top, the table underneath.`,
+      `![Two key numbers above one table](screen:${dashboard.screen_id})`,
+      '**Take away:** one accent, one action, and type sizes you can count on one hand.',
+    ].join('\n\n');
+    await sql`insert into weekly_issues (number, slug, title, summary, body, author_id, published_at)
+      values (1, '1-the-quiet-pricing-page', 'The quiet pricing page',
+        'Why a pricing page with one accent and one action reads faster than one that shouts.',
+        ${body}, ${ids.dennis ?? null}, now() - interval '2 days')
+      on conflict (number) do nothing`;
+  }
+  const mira = ids.mira;
+  if (mira) {
+    const [have] = await sql<
+      { id: string }[]
+    >`select id from collections where owner_id = ${mira} and title = 'Calm product screens'`;
+    if (!have && shots.length) {
+      const [c] = await sql<
+        { id: string }[]
+      >`insert into collections (owner_id, title, description, visibility)
+        values (${mira}, 'Calm product screens', 'Screens that do one thing well, with one accent and room to breathe.', 'public')
+        returning id`;
+      for (const [i, s] of shots.entries()) {
+        await sql`insert into collection_items (collection_id, item_type, item_id, position)
+          values (${c!.id}, 'pattern', ${s.id}, ${i}) on conflict do nothing`;
+      }
+    }
+  }
 }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop() ?? '')) {

@@ -10,13 +10,13 @@ export function typeLabel(type: string | null): string {
 }
 
 /**
- * One library card: a fixed-ratio crop of the top of the screen (no layout shift), a blurred
+ * One library card: a fixed 16:10 crop of the top of the screen (no layout shift), a blurred
  * placeholder while it loads, and on hover the full capture scrolls by slowly as a preview.
  */
 export function ScreenCard({ card, priority = false }: { card: Card; priority?: boolean }) {
-  // On hover the full capture (fetched only then) scrolls past the 4:3 frame.
+  // On hover the full capture (fetched only then) scrolls past the 16:10 frame.
   const ratio = card.height / Math.max(card.width, 1);
-  const travel = Math.max(0, Math.min(ratio - 0.75, 8));
+  const travel = Math.max(0, Math.min(ratio - 0.625, 8));
   return (
     <article className={s.card}>
       <Link href={`/screens/${card.id}`} className={s.link} prefetch={false}>

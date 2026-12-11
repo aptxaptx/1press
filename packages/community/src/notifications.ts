@@ -12,6 +12,9 @@ export const NOTIFICATION_KINDS = [
   'featured',
   'pull_milestone',
   'claim_approved',
+  'pattern_approved',
+  'pattern_changes',
+  'pattern_rejected',
 ] as const;
 export type NotificationKind = (typeof NOTIFICATION_KINDS)[number];
 
@@ -35,6 +38,8 @@ export interface NotificationPayload {
   applicationId?: string;
   claimId?: string;
   domain?: string;
+  /** Curator's note on a pattern review (changes requested or rejected). */
+  reason?: string | null;
 }
 
 /**
@@ -47,6 +52,46 @@ export const EMAIL_KINDS: readonly NotificationKind[] = [
   'featured',
   'pull_milestone',
   'claim_approved',
+  'pattern_approved',
+  'pattern_changes',
+  'pattern_rejected',
+];
+
+/**
+ * The unsubscribe key a kind is filed under. The three pattern review outcomes share one switch,
+ * so a creator turns review emails off once.
+ */
+export function emailGroup(kind: string): string {
+  return kind.startsWith('pattern_') ? 'pattern_review' : kind;
+}
+
+/** Email switches shown in notification settings, in order. Keys are unsubscribe kinds. */
+export const EMAIL_PREFERENCES: readonly { kind: string; label: string; hint: string }[] = [
+  {
+    kind: 'comment',
+    label: 'Comments on your work',
+    hint: 'When someone comments on a pattern or system you made.',
+  },
+  {
+    kind: 'pattern_review',
+    label: 'Review decisions',
+    hint: 'When a curator approves, rejects or asks for changes.',
+  },
+  { kind: 'featured', label: 'Featured work', hint: 'When a curator features your work.' },
+  { kind: 'pull_milestone', label: 'Pull milestones', hint: 'At 100, 1,000 and 10,000 pulls.' },
+  { kind: 'claim_approved', label: 'Claims', hint: 'When a claim you made is approved.' },
+  {
+    kind: 'creator_approved',
+    label: 'Creator application',
+    hint: 'When your application is approved.',
+  },
+  { kind: 'first_pull', label: 'First pull tips', hint: 'One email after your first pull.' },
+  { kind: 'weekly', label: 'Weekly breakdown', hint: 'One standout app, every week.' },
+  {
+    kind: 'benchmark',
+    label: 'Monthly benchmark',
+    hint: 'How AI output with 1press compares, once a month.',
+  },
 ];
 
 export function formatCount(n: number): string {
@@ -64,6 +109,8 @@ function itemName(p: NotificationPayload): string {
   return p.itemType === 'system' ? 'your design system' : 'your pattern';
 }
 
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
 /** One plain sentence for the in-app list. No emoji, no hype. */
 export function notificationText(kind: string, payload: NotificationPayload = {}): string {
   switch (kind) {
@@ -74,13 +121,19 @@ export function notificationText(kind: string, payload: NotificationPayload = {}
     case 'creator_approved':
       return 'Your creator application was approved. You can publish from the studio.';
     case 'featured':
-      return `${itemName(payload)} is now featured on 1press.`;
+      return `${cap(itemName(payload))} is now featured on 1press.`;
     case 'pull_milestone':
       return `Your work has been pulled ${formatCount(payload.milestone ?? payload.total ?? 0)} times.`;
     case 'claim_approved':
       return payload.domain
         ? `Your claim for ${payload.domain} was approved. Pulls now credit you.`
         : 'Your claim was approved. Pulls now credit you.';
+    case 'pattern_approved':
+      return `${cap(itemName(payload))} was approved and is now published.`;
+    case 'pattern_changes':
+      return `A curator asked for changes to ${itemName(payload)}.`;
+    case 'pattern_rejected':
+      return `${cap(itemName(payload))} was not approved.`;
     default:
       return 'You have a new notification.';
   }
@@ -95,6 +148,15 @@ export function notificationLink(kind: string, payload: NotificationPayload = {}
     case 'featured':
       if (payload.slug) return `${payload.itemType === 'system' ? '/s/' : '/p/'}${payload.slug}`;
       return '/studio';
+    case 'pattern_approved':
+      if (payload.itemType === 'system')
+        return payload.slug ? `/s/${payload.slug}` : '/studio/systems';
+      return payload.slug ? `/p/${payload.slug}` : '/studio';
+    case 'pattern_changes':
+    case 'pattern_rejected':
+      if (payload.itemType === 'system')
+        return payload.itemId ? `/studio/systems/edit/${payload.itemId}` : '/studio/systems';
+      return payload.itemId ? `/studio/${payload.itemId}` : '/studio';
     case 'creator_approved':
     case 'pull_milestone':
     case 'claim_approved':
@@ -110,7 +172,11 @@ export function notificationLink(kind: string, payload: NotificationPayload = {}
  */
 export function shouldEmail(kind: string, unsubscribed: readonly string[] = []): boolean {
   if (!isNotificationKind(kind) || !EMAIL_KINDS.includes(kind)) return false;
-  return !unsubscribed.includes('all') && !unsubscribed.includes(kind);
+  return (
+    !unsubscribed.includes('all') &&
+    !unsubscribed.includes(kind) &&
+    !unsubscribed.includes(emailGroup(kind))
+  );
 }
 
 /** Apply an unsubscribe to the stored list (idempotent; 'all' collapses the list). */

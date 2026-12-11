@@ -37,7 +37,7 @@ const fontCache = new Map<string, Promise<ArrayBuffer>>();
 function font(file: string): Promise<ArrayBuffer> {
   let p = fontCache.get(file);
   if (!p) {
-    p = readFile(path.join(repoRoot(), 'apps/web/lib/press/fonts', file)).then(
+    p = readFile(path.join(/* turbopackIgnore: true */ repoRoot(), 'apps/web/lib/press/fonts', file)).then(
       (b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer,
     );
     fontCache.set(file, p);

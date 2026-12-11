@@ -1,0 +1,15 @@
+.by {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.pager {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  margin-top: var(--space-10);
+}

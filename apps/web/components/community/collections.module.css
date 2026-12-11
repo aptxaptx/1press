@@ -1,0 +1,207 @@
+/* Collection cards and the owner's item list (P9-05). tokens.css only. */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.card {
+  display: grid;
+  height: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.card:hover {
+  border-color: var(--accent);
+  color: inherit;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.covers {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 2px;
+  aspect-ratio: 8 / 5;
+  background: var(--line);
+}
+
+.covers > :first-child {
+  grid-row: span 2;
+}
+
+.covers img,
+.blank {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  background: var(--surface-sunk);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.title {
+  font-weight: var(--weight-strong);
+}
+
+.meta {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+/* Owner list with reorder controls */
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 32px 120px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.row:focus-within {
+  border-color: var(--accent);
+}
+
+.pos {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  text-align: center;
+}
+
+.rowThumb {
+  display: block;
+  width: 120px;
+  aspect-ratio: 8 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-sunk);
+  border: 1px solid var(--line);
+}
+
+.rowThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.rowText {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.rowTitle {
+  font-weight: var(--weight-strong);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowTitle:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+.rowTitle:focus-visible,
+.icon:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.controls {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.icon {
+  display: inline-grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.icon:hover:not([disabled]) {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.icon[disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 72px minmax(0, 1fr);
+    grid-template-areas: 'thumb text' 'controls controls';
+  }
+
+  .pos {
+    display: none;
+  }
+
+  .rowThumb {
+    grid-area: thumb;
+    width: 72px;
+  }
+
+  .rowText {
+    grid-area: text;
+  }
+
+  .controls {
+    grid-area: controls;
+    justify-content: flex-end;
+  }
+}
+
+.hiddenLive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
