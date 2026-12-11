@@ -1,0 +1,117 @@
+/* Threaded comments (P9-03). tokens.css only. */
+
+.section {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-16);
+  max-width: 760px;
+}
+
+.section h2 {
+  margin-bottom: 0;
+}
+
+.total {
+  font-family: var(--font-body);
+  font-size: var(--text-2);
+  color: var(--muted);
+  font-weight: var(--weight-body);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.thread,
+.replies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-6);
+}
+
+.replies {
+  margin-top: var(--space-4);
+  padding-left: var(--space-5);
+  border-left: 2px solid var(--line);
+}
+
+.comment {
+  display: grid;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.author {
+  font-weight: var(--weight-strong);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.author:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+.time {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.body {
+  margin-top: var(--space-2);
+  padding-left: calc(32px + var(--space-3));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.removed {
+  font-style: italic;
+}
+
+.actionsWrap {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: calc(32px + var(--space-3) - var(--space-2));
+}
+
+.actionsWrap > form {
+  padding-left: var(--space-2);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0 var(--space-1);
+}
+
+.confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-1);
+  color: var(--ink);
+  padding-left: var(--space-2);
+}
+
+@media (max-width: 600px) {
+  .replies {
+    padding-left: var(--space-3);
+  }
+
+  .body {
+    padding-left: 0;
+  }
+
+  .actionsWrap {
+    padding-left: 0;
+  }
+}
