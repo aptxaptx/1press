@@ -33,7 +33,12 @@ export function isLive(i: Integration): boolean {
     case 'redis':
       return !!(config.redis.url && config.redis.token);
     case 'r2':
-      return !!(config.r2.accountId && config.r2.accessKeyId && config.r2.secretAccessKey && config.r2.bucket);
+      return !!(
+        config.r2.accountId &&
+        config.r2.accessKeyId &&
+        config.r2.secretAccessKey &&
+        config.r2.bucket
+      );
     case 'sentry':
       return !!env('SENTRY_DSN');
   }
