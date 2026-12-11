@@ -37,3 +37,9 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - `/@:handle` and `/@:handle/:path*` rewrite to `/u/...` in apps/web/next.config.ts.
 - Shared `/media/[...key]` route serves ./storage (D-05); use `mediaUrl(key)` from apps/web/lib/media.ts. Press lane can switch from /press/media.
 - Still open on main: P1-11 taxonomy (engine vocab), P1-12 `scoreSample` (one engine for press, tools and engine), P1-13 prompt generators, P1-30 auth `getViewer()`, phase 5 sitemaps.
+- [community] Link `/community/moderation` (comments and reports) and `/community/weekly` (write, publish, send weekly issues) from `/curate`; link `/studio/review` (pattern review) and `/creators/review` too.
+- [community] Mount `<Analytics />` from apps/web/components/community/Analytics.tsx once in the root layout (cookie-light; no-op without NEXT_PUBLIC_POSTHOG_KEY). Call `track()` from apps/web/lib/community/analytics.ts at search, press, pattern view, pull and sign-up.
+- [community] Mount on cards and pattern pages: `SaveButton`, `VoteButton`, `AddToCollection` (state from `socialState()` in apps/web/lib/community/items.ts) and `<Comments itemType itemId viewer path />`. Home and library "trending" sort: `trendingItems(limit, { itemType })` from apps/web/lib/community/trending.ts.
+- [community] Account menu: /feed, /me/collections, /me/notifications, /me/privacy, /studio, /brand.
+- [community] `.env.example` and docs/SETUP.md: `ONEPRESS_UNSUBSCRIBE_SECRET` (required in production for email), `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, `RESEND_API_KEY`.
+- [community] Root `apps/web/app/loading.tsx` makes every route stream, so `notFound()` and `redirect()` answer HTTP 200 instead of 404/307 (seen on /s/unknown). Consider moving loading.tsx into route groups that need it; matters for SEO (soft 404s).
