@@ -175,9 +175,7 @@ describe('comments, reports, collections, featuring log, GDPR', () => {
     await t.asUser(member, (tx) => tx`select delete_my_account('mem')`);
     expect(await t.sql`select id from profiles where id = ${member}`).toHaveLength(0);
     expect(await t.sql`select id from auth.users where id = ${member}`).toHaveLength(0);
-    const [{ c }] = (await t.sql<{ c: string }[]>`select count(*) as c from pulls`) as [
-      { c: string },
-    ];
-    expect(Number(c)).toBe(2);
+    const [count] = await t.sql<{ c: string }[]>`select count(*) as c from pulls`;
+    expect(Number(count?.c)).toBe(2);
   });
 });

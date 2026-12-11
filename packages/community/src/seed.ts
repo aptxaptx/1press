@@ -133,10 +133,10 @@ export async function seedCommunity(sql: Sql): Promise<Record<string, string>> {
   await follow('lee', 'mira');
   await follow('sam', 'ana');
   await follow('dennis', 'tomas');
-  const [{ c }] = (await sql<
+  const [seeded] = await sql<
     { c: string }[]
-  >`select count(*) as c from pulls where client = 'seed'`) as [{ c: string }];
-  if (Number(c) === 0) {
+  >`select count(*) as c from pulls where client = 'seed'`;
+  if (Number(seeded?.c ?? 0) === 0) {
     const pats = await sql<
       { id: string; creator_id: string }[]
     >`select id, creator_id from patterns where creator_id is not null`;
