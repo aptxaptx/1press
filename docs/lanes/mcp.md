@@ -19,7 +19,7 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 - [x] P7-07 npm CLI
 - [x] P7-08 Browser extension
 - [x] P7-09 Prompt variants for app builders
-- [ ] P7-10 Phase 7 gate
+- [x] P7-10 Phase 7 gate
 
 ## Notes
 
@@ -37,6 +37,8 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 - D-mcp-12 ChatGPT app = MCP Apps standard widget on the same server.
 
 ## Next steps
+
+**DONE 2026-12-11:** P7-10 gate 3/3 on main (`mcp/gate.config.ts`). Wrote `docs/lanes/mcp.DONE`.
 
 Status: packaging done on main. Only P7-10 left for this lane. Gate: `cd e2e && npx playwright test -c mcp/gate.config.ts` (OAuth/CLI/extension were green 2026-12-11; re-run after skill/plugin merge). Then write `docs/lanes/mcp.DONE`, commit, stop.
 

@@ -4,6 +4,8 @@ const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   distDir: process.env.NEXT_DIST_DIR ?? '.next',
+  // Playwright and local e2e hit the dev server via 127.0.0.1
+  allowedDevOrigins: ['127.0.0.1', 'localhost'],
   transpilePackages: [
     '@1press/ui',
     '@1press/taste',

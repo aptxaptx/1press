@@ -1,0 +1,15 @@
+# mcp lane DONE
+
+Finished on main 2026-12-11.
+
+## Shipped
+
+- Rust MCP + REST + OAuth + hybrid search (P1-19…P1-23, P2-10, P7-01/02/05)
+- Skill + Claude plugin + editor install docs (P7-03/04/06) on main
+- npm CLI, browser extension, builder prompt variants (P7-07/08/09)
+- **P7-10 gate green:** `cd e2e && npx playwright test -c mcp/gate.config.ts` — 3/3 passed (OAuth MCP client search/get_pattern/get_my_system, CLI pull, extension save)
+
+## Notes
+
+- Directory submissions (Claude/ChatGPT/Cursor registries) remain human-only (section 39).
+- Public OSS docs stay Skill/MCP/CLI focused; no backend layout in README.
