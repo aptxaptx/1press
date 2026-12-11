@@ -22,8 +22,10 @@ export default async function CuratePage() {
         <p className={s.lede}>
           The <Link href="/standard">taste standard</Link> is the only test. Creator drafts, systems
           and claims are in the <Link href="/studio/review">studio review queue</Link>; comments and
-          reports in <Link href="/community/moderation">moderation</Link>. Tagging accuracy is
-          measured against the <Link href="/admin/gold">gold labels</Link>.
+          reports in <Link href="/community/moderation">moderation</Link>; weekly issues in{' '}
+          <Link href="/community/weekly">weekly</Link>; creator applications in{' '}
+          <Link href="/creators/review">creator review</Link>. Tagging accuracy is measured against
+          the <Link href="/admin/gold">gold labels</Link>.
         </p>
         <nav aria-label="Queue sections" className={s.jump}>
           <a href="#submissions">Submissions ({q.counts.submissions})</a>

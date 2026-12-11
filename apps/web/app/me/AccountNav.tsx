@@ -3,12 +3,14 @@ import s from './account.module.css';
 
 const LINKS = [
   { href: '/me', label: 'Overview' },
+  { href: '/feed', label: 'Feed' },
   { href: '/me/saved', label: 'Saved' },
   { href: '/me/collections', label: 'Collections' },
   { href: '/me/workspace', label: 'Workspace' },
   { href: '/me/keys', label: 'API keys' },
   { href: '/me/notifications', label: 'Notifications' },
   { href: '/me/privacy', label: 'Privacy' },
+  { href: '/brand', label: 'Brand builder' },
 ] as const;
 
 export function AccountNav({
@@ -19,6 +21,9 @@ export function AccountNav({
   role?: string;
 }) {
   const staff = [
+    ...(role === 'creator' || role === 'curator' || role === 'admin'
+      ? [{ href: '/studio', label: 'Studio' }]
+      : []),
     ...(role === 'curator' || role === 'admin'
       ? [{ href: '/curate', label: 'Curator queue' }]
       : []),
