@@ -4,6 +4,7 @@
  *   --target N        apps to reach (default 100); the list is padded 15% for failures
  *   --concurrency N   explore jobs at once (default 4)
  *   --pages N         pages per app (default 14)
+ *   --apps a,b        only these app slugs, re-run even if they ran today
  *   --skip-captured   leave out apps that already have current screens
  *   --dry-run         print the app list and stop
  * Jobs go through the queue (explorer_jobs), so failures, costs and replays show in /admin.
@@ -73,6 +74,7 @@ async function main() {
       target: { type: 'string', default: '100' },
       concurrency: { type: 'string', default: '4' },
       pages: { type: 'string', default: '14' },
+      apps: { type: 'string' },
       'skip-captured': { type: 'boolean', default: false },
       'dry-run': { type: 'boolean', default: false },
     },
@@ -91,6 +93,8 @@ async function main() {
       log('discover', r);
     }
     let plan = await buildPlan(sql, Number(values.target), Number(values.pages));
+    const only = values.apps ? new Set(values.apps.split(',').map((x) => x.trim())) : null;
+    if (only) plan = plan.filter((j) => only.has(j.app.slug));
     if (values['skip-captured']) {
       const have = new Set(
         (
@@ -110,7 +114,9 @@ async function main() {
     const day = new Date().toISOString().slice(0, 10);
     for (const j of plan)
       await q.enqueue('explore', j, {
-        idempotencyKey: `scale:${j.app.slug}:${day}`,
+        idempotencyKey: only
+          ? `scale:${j.app.slug}:${new Date().toISOString()}`
+          : `scale:${j.app.slug}:${day}`,
         maxAttempts: 2,
       });
     const controller = new AbortController();
