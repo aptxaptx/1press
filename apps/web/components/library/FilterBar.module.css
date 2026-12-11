@@ -1,25 +1,120 @@
+/* Feed controls (section 43): underline sort tabs and grey segmented toggles in a sticky row,
+   then a row of grey pill filters. Same shapes as the home feed controls. */
+.wrap {
+  margin-bottom: var(--space-6);
+}
+
+.wrap[aria-busy='true'] {
+  opacity: 0.7;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
 .bar {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3) var(--space-6);
-  padding: var(--space-6) 0;
-  margin-bottom: var(--space-8);
-  border-bottom: 1px solid var(--line);
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 12px var(--gutter);
+  background: var(--canvas);
 }
 
-.bar[aria-busy='true'] {
-  opacity: 0.7;
-  transition: opacity var(--dur-fast) var(--ease-out);
+.tabs {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.fields,
+.tab {
+  position: relative;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab[aria-pressed='true'] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+}
+
 .view {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* Grey segmented pill, like the iOS / Web switch in the reference. */
+.segment {
+  display: inline-flex;
+  gap: 2px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunk);
+}
+
+.segment button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.segment button:hover {
+  color: var(--ink);
+}
+
+.segment button[aria-pressed='true'] {
+  background: var(--canvas);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+:global([data-theme='dark']) .segment button[aria-pressed='true'] {
+  background: #333;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme='light'])) .segment button[aria-pressed='true'] {
+    background: #333;
+  }
+}
+
+.fields {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
+  padding-top: var(--space-2);
 }
 
 .field {
@@ -31,34 +126,36 @@
 
 .select {
   min-height: var(--target);
-  max-width: 200px;
-  padding: 0 var(--space-8) 0 var(--space-4);
-  border: 1px solid var(--line);
+  max-width: 220px;
+  padding: 0 36px 0 16px;
+  border: 0;
   border-radius: var(--radius-pill);
-  background: var(--surface)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%235d5b7a' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E")
-    no-repeat right 14px center;
+  background: var(--surface-sunk)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23888' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E")
+    no-repeat right 16px center;
   color: var(--ink);
   font: inherit;
-  font-size: var(--text-1);
+  font-size: 15px;
+  font-weight: 500;
   text-overflow: ellipsis;
   appearance: none;
   cursor: pointer;
 }
 
 .select:hover {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  background-color: var(--surface-hover);
 }
 
 .select[data-active='true'] {
-  border-color: var(--accent);
-  background-color: var(--accent-soft);
-  color: var(--accent-ink);
+  background-color: var(--ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23999' stroke-width='1.6'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
+  color: var(--canvas);
 }
 
 .select:focus-visible,
 .colorField:focus-within,
-.toggle button:focus-visible {
+.segment button:focus-visible,
+.tab:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
@@ -67,26 +164,28 @@
   align-items: center;
   gap: var(--space-2);
   min-height: var(--target);
-  padding: 0 var(--space-4);
-  border: 1px solid var(--line);
+  padding: 0 16px;
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  font-size: var(--text-1);
+  background: var(--surface-sunk);
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
 }
 
+.colorField:hover {
+  background: var(--surface-hover);
+}
+
 .colorField[data-active='true'] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
+  background: var(--ink);
+  color: var(--canvas);
 }
 
 .colorDot {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  border: 1px solid var(--line);
-  background: conic-gradient(#c2413a, #b7791f, #1f8a5b, #2b7bd1, #5b45e0, #c2413a);
+  background: conic-gradient(#c4332b, #a8650a, #1a7f4e, #2563eb, #7c3aed, #c4332b);
 }
 
 .color {
@@ -98,51 +197,20 @@
   cursor: pointer;
 }
 
-.toggle {
-  display: inline-flex;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.toggle button {
-  min-height: var(--target);
-  padding: 0 var(--space-4);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  font-size: var(--text-1);
-  cursor: pointer;
-}
-
-.toggle button:first-of-type {
-  border-radius: var(--radius-pill) 0 0 var(--radius-pill);
-}
-
-.toggle button:last-of-type {
-  border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
-  margin-left: -1px;
-}
-
-.toggle button[aria-pressed='true'] {
-  position: relative;
-  border-color: var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent-ink);
-}
-
 @media (max-width: 720px) {
   .fields {
     flex-wrap: nowrap;
     overflow-x: auto;
-    width: 100%;
     margin: 0 calc(var(--gutter) * -1);
-    padding: 2px var(--gutter);
+    padding: 8px var(--gutter) 2px;
     scrollbar-width: none;
   }
 
+  .view {
+    width: 100%;
+  }
+
   .select {
-    max-width: 170px;
+    max-width: 180px;
   }
 }

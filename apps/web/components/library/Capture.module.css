@@ -5,12 +5,19 @@
   min-width: 0;
 }
 
-.frame {
-  max-height: min(80vh, 920px);
-  overflow: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-card);
+/* The capture sits inset on a big grey mat, like a print, the same tile the library cards use. */
+.mat {
+  padding: clamp(20px, 6%, 72px);
+  border-radius: var(--radius-tile);
   background: var(--surface-sunk);
+}
+
+.frame {
+  max-height: min(76vh, 880px);
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--canvas);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
   overscroll-behavior: contain;
 }
 
@@ -56,7 +63,12 @@
   list-style: none;
 }
 
+.notes {
+  padding: 0 var(--space-2);
+}
+
 .notes li {
+  color: var(--muted);
   display: flex;
   gap: var(--space-3);
   align-items: baseline;
@@ -69,8 +81,8 @@
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
+  background: var(--surface-sunk);
+  color: var(--ink);
   font-size: 12px;
   font-weight: var(--weight-strong);
 }

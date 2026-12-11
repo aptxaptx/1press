@@ -13,11 +13,11 @@
   min-height: var(--target);
   width: 100%;
   padding: 0 var(--space-4);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-control);
-  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunk);
   color: var(--ink);
-  transition: border-color var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .input::placeholder {
@@ -25,7 +25,13 @@
 }
 
 .input:hover {
-  border-color: var(--muted);
+  background: var(--surface-hover);
+}
+
+/* Multi-line and select fields keep a soft 16px corner instead of a pill. */
+textarea.input,
+select.input {
+  border-radius: 16px;
 }
 
 textarea.input {
@@ -33,13 +39,13 @@ textarea.input {
 }
 
 .input:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--focus) 25%, transparent);
+  outline: 2px solid var(--focus);
   outline-offset: 0;
-  border-color: var(--focus);
 }
 
 .input[aria-invalid='true'] {
-  border-color: var(--danger);
+  outline: 2px solid var(--danger);
+  outline-offset: 0;
 }
 
 .hint {
