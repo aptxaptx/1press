@@ -110,10 +110,15 @@ interface NewPress {
 /**
  * Reuse a finished press of the same input and taste from the last PRESS_CACHE_HOURS: copy it
  * into a new row (mode 'cache') so the new visitor gets their own result and share link.
+ * Only public sources, or the caller's own rows, are eligible — never another member's private press.
  */
 export async function copyFromCache(p: NewPress): Promise<string | null> {
   const sql = db();
   const since = new Date(Date.now() - PRESS_CACHE_HOURS * 3600 * 1000);
+  const visible =
+    p.viewer.userId != null
+      ? sql`(src.public = true or src.user_id = ${p.viewer.userId})`
+      : sql`src.public = true`;
   const [row] = await sql`
     insert into public.presses (
       user_id, visitor_hash, ip_hash, input_url, upload_url, input_kind, input_hash, taste_id,
@@ -129,6 +134,7 @@ export async function copyFromCache(p: NewPress): Promise<string | null> {
     from public.presses src
     where src.input_hash = ${p.inputHash} and src.taste_id = ${p.tasteId}
       and src.status = 'done' and src.created_at >= ${since}
+      and ${visible}
     order by src.created_at desc
     limit 1
     returning id
