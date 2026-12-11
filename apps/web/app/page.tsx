@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buttonClass } from '@1press/ui';
+import { HeroInstall } from '@/components/home/HeroInstall';
 import { Container } from '@/components/page/Container';
 import { Grid } from '@/components/library/Grid';
 import { homeData, type HomeData } from '@/lib/library/home';
@@ -37,20 +38,23 @@ export default async function Home() {
   return (
     <div className={s.page}>
       <section className={s.hero}>
-        <h1 className={s.title}>Taste, in one press.</h1>
-        <p className={s.lede}>
-          The open design reference library.
-          {data && ` ${data.totals.screens.toLocaleString('en-US')} real screens from ${data.totals.apps} apps,`}{' '}
-          free to browse, ready for your AI.
-        </p>
-        <div className={s.ctas}>
-          <Link href="/library" className={s.primary}>
-            Browse for free
-          </Link>
-          <Link href="/press" className={s.secondary}>
-            Press my app <span aria-hidden="true">→</span>
-          </Link>
+        <div className={s.heroCopy}>
+          <h1 className={s.title}>Taste, in one press.</h1>
+          <p className={s.lede}>
+            The open design reference library
+            {data && ` of ${data.totals.screens.toLocaleString('en-US')} real screens`}. Free to
+            browse, one line to put inside your AI.
+          </p>
+          <div className={s.ctas}>
+            <Link href="/library" className={s.primary}>
+              Browse for free
+            </Link>
+            <Link href="/docs/mcp" className={s.secondary}>
+              View docs <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
+        <HeroInstall />
       </section>
 
       {columns.length > 0 && (

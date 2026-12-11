@@ -8,16 +8,20 @@
 /* Hero: one huge tight grotesk line, centred, nothing else competing. */
 .hero {
   display: grid;
-  justify-items: center;
-  padding: 128px 0 120px;
-  text-align: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 64px;
+  padding: 112px 0 120px;
+}
+
+.heroCopy {
+  min-width: 0;
 }
 
 .title {
   margin: 0;
-  max-width: 14ch;
   font-family: var(--font-body);
-  font-size: clamp(48px, 6.6vw, 92px);
+  font-size: clamp(48px, 5.6vw, 84px);
   font-weight: 650;
   line-height: 1.02;
   letter-spacing: -0.04em;
@@ -25,17 +29,25 @@
 }
 
 .lede {
-  max-width: 34ch;
-  margin: 28px 0 0;
+  max-width: 30ch;
+  margin: 24px 0 0;
   color: var(--muted);
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.45;
 }
 
 .ctas {
   display: flex;
   gap: 8px;
-  margin-top: 40px;
+  margin-top: 36px;
+}
+
+@media (max-width: 1000px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    padding: 72px 0 80px;
+  }
 }
 
 .primary,
@@ -358,7 +370,7 @@
   }
 
   .hero {
-    padding: 72px 0 64px;
+    padding: 48px 0 64px;
   }
 
   .lede {
