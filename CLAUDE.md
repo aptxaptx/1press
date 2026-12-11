@@ -779,3 +779,7 @@ Routing and ranking: one normalized schema (item, platform, screen type, UI elem
 Surfaces: /sources (all providers with counts, access type and last sync), a provider filter in search, provider field in every MCP/API result, and a public status of every adapter. The MCP and Skill (section 44) search across all providers by default.
 
 Built by an eighth lane, `sources` (worktree ~/1press-lanes/sources, branch lane/sources, port 3007, run by run-sources.sh). Main merges it like the others and writes REPORT.md only after docs/lanes/sources.DONE also exists.
+
+### 43b. Update: Apple-style minimalism (owner, 2026-12-11; supersedes 43a and section 30's look)
+
+The owner wants a minimalistic, Apple-like site. White by default (#ffffff and #f5f5f7 bands), dark optional (#000/#1d1d1f). Ink #1d1d1f, secondary #6e6e73, ONE blue for actions and links (#0071e3 pills, #0066cc links with ›). System SF font stack (-apple-system, SF Pro, Inter fallback), big bold centred headlines with tight tracking, 17px body, generous whitespace, 18px radii, thin translucent 48px nav with 13px links. Imagery is the product itself: real library screens shown like a device lineup. No illustrations, no serif, no coral, no decorative gradients or grain. Keep the Mobbin library structure (section 43) underneath. Approved reference: docs/design-ref/1press-after-apple-light.png (home as committed on lane/design).
