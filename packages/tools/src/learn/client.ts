@@ -9,3 +9,4 @@ export * from './quiz';
 export * from './streak';
 export * from './glossary';
 export * from './drills';
+export * from './principles';
