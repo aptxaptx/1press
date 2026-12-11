@@ -1,0 +1,9 @@
+community lane: done (2026-12-11)
+
+Phases 6 (Creators), 9 (Community) and 10 (Brand builder) are complete on lane/community.
+- Phase 6: profiles at /@handle (served from /u/[handle]), creator applications and invites, studio with curator review, design systems (/systems, /s/[slug], 8 export formats with credit, fork and remix, versions), creator analytics, notifications with unsubscribe, claiming by DNS or email proof.
+- Phase 9: save, vote, comments and reports with moderation, follows and feed, collections, weekly breakdowns with send, lifecycle email outbox (one link, one unsubscribe), guidelines and featuring log, cookie-light analytics, GDPR export and delete.
+- Phase 10: brand builder (brief, taste picks, generate, refine sliders, ship to a private system, PDF sheet, logos, exports, MCP-active workspace system).
+Gates: e2e/community/gates/phase6.spec.ts, phase9.spec.ts, phase10.spec.ts all pass (44 of 44 lane e2e tests), with 239 unit and DB tests in packages/community.
+Open items for main: docs/lanes/requests.md ([community] entries) and docs/IMPROVEMENTS.md ([community] entries).
+Run: see "Local environment" in docs/lanes/community.md.

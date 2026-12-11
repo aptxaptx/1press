@@ -75,3 +75,5 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - [community] Account menu: /feed, /me/collections, /me/notifications, /me/privacy, /studio, /brand.
 - [community] `.env.example` and docs/SETUP.md: `ONEPRESS_UNSUBSCRIBE_SECRET` (required in production for email), `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, `RESEND_API_KEY`.
 - [community] Root `apps/web/app/loading.tsx` makes every route stream, so `notFound()` and `redirect()` answer HTTP 200 instead of 404/307 (seen on /s/unknown). Consider moving loading.tsx into route groups that need it; matters for SEO (soft 404s).
+- [community] apps/web/test/library-params.test.ts ("round-trips through a minimal, stable query string") fails on main as well as on lane/community. It's main-owned code (apps/web/lib/library), so the lane left it alone.
+- [community] When P1-30 lands, swap `currentUser()` in apps/web/lib/community/session.ts for the real session helper, and update `signInAs` in e2e/community/helpers.ts to match.
