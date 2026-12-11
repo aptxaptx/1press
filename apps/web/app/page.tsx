@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buttonClass } from '@1press/ui';
-import { Container } from '@/components/page/Container';
 import { Grid } from '@/components/library/Grid';
 import { homeData, type HomeData } from '@/lib/library/home';
 import { popularHubs } from '@/lib/seo/hubs';
@@ -26,7 +25,9 @@ export default async function Home() {
   const screensCol = hubs.filter((h) => h.href.startsWith('/examples/')).slice(0, 5);
   const flowsCol = hubs.filter((h) => h.href.startsWith('/flows/')).slice(0, 5);
   const elementsCol = hubs.filter((h) => h.href.startsWith('/ui-elements/')).slice(0, 5);
-  const appsCol = (data?.apps ?? []).slice(0, 5).map((a) => ({ name: a.name, href: `/a/${a.slug}` }));
+  const appsCol = (data?.apps ?? [])
+    .slice(0, 5)
+    .map((a) => ({ name: a.name, href: `/a/${a.slug}` }));
   const columns = [
     { label: 'Apps', links: appsCol, all: '/library' },
     { label: 'Screens', links: screensCol, all: '/examples' },
@@ -40,7 +41,8 @@ export default async function Home() {
         <h1 className={s.title}>Taste, in one press.</h1>
         <p className={s.lede}>
           The open design reference library.
-          {data && ` ${data.totals.screens.toLocaleString('en-US')} real screens from ${data.totals.apps} apps,`}{' '}
+          {data &&
+            ` ${data.totals.screens.toLocaleString('en-US')} real screens from ${data.totals.apps} apps,`}{' '}
           free to browse, ready for your AI.
         </p>
         <div className={s.ctas}>
@@ -88,7 +90,16 @@ export default async function Home() {
           </Link>
         </div>
         <Link href="/library" className={s.filter}>
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+          <svg
+            viewBox="0 0 20 20"
+            width="18"
+            height="18"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          >
             <path d="M3 6h8M15 6h2M3 14h2M9 14h8" />
             <circle cx="13" cy="6" r="2" />
             <circle cx="7" cy="14" r="2" />
@@ -172,7 +183,9 @@ export default async function Home() {
             with real patterns, with credit to who made them.
           </p>
         </div>
-        <code className={s.code}>claude mcp add --transport http 1press https://mcp.1press.com/mcp</code>
+        <code className={s.code}>
+          claude mcp add --transport http 1press https://mcp.1press.com/mcp
+        </code>
         <Link href="/docs/mcp" className={s.secondary}>
           Set up the MCP <span aria-hidden="true">→</span>
         </Link>
