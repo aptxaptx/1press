@@ -19,7 +19,7 @@ export default async function InvitePage({ params, searchParams }: Props) {
   const { error } = await searchParams;
   const user = await currentUser();
   return (
-    <main className={`${k.page} ${k.narrow}`} id="main">
+    <div className={`${k.page} ${k.narrow}`}>
       <header className={k.header}>
         <h1 className={k.title}>You are invited to publish on 1press</h1>
         <p className={k.lede}>
@@ -51,6 +51,6 @@ export default async function InvitePage({ params, searchParams }: Props) {
           Sign in to accept
         </Link>
       )}
-    </main>
+    </div>
   );
 }

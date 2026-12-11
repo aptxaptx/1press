@@ -23,7 +23,7 @@ export default async function ApplyPage() {
     : [];
   const app = existing[0];
   return (
-    <main className={`${k.page} ${k.narrow}`} id="main">
+    <div className={`${k.page} ${k.narrow}`}>
       <header className={k.header}>
         <h1 className={k.title}>Publish your taste</h1>
         <p className={k.lede}>
@@ -70,6 +70,6 @@ export default async function ApplyPage() {
           <ApplyForm />
         </>
       )}
-    </main>
+    </div>
   );
 }

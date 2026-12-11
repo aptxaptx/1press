@@ -27,7 +27,7 @@ export default async function CreatorsPage() {
       limit 120`,
   );
   return (
-    <main className={k.page} id="main">
+    <div className={k.page}>
       <header className={s.top}>
         <div className={k.header} style={{ marginBottom: 0 }}>
           <h1 className={k.title}>Creators</h1>
@@ -81,6 +81,6 @@ export default async function CreatorsPage() {
           })}
         </ul>
       )}
-    </main>
+    </div>
   );
 }

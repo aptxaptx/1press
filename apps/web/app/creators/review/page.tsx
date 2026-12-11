@@ -26,7 +26,7 @@ export default async function ReviewPage() {
     ]),
   );
   return (
-    <main className={k.page} id="main">
+    <div className={k.page}>
       <header className={k.header}>
         <h1 className={k.title}>Creator applications</h1>
         <p className={k.lede}>
@@ -113,6 +113,6 @@ export default async function ReviewPage() {
           </table>
         ) : null}
       </section>
-    </main>
+    </div>
   );
 }

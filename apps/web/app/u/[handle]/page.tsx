@@ -57,7 +57,7 @@ export default async function ProfilePage({ params }: Props) {
   };
 
   return (
-    <main className={k.page} id="main">
+    <div className={k.page}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
@@ -181,6 +181,6 @@ export default async function ProfilePage({ params }: Props) {
           </ul>
         )}
       </section>
-    </main>
+    </div>
   );
 }
