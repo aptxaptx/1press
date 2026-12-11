@@ -692,3 +692,37 @@ Time-lapse videos:
 - The full build time-lapse doubles as build-in-public launch content (section 26).
 
 Claude Code installs ffmpeg and cloudflared on the build machine if they are missing.
+
+## 41. Parallel build (overrides the strict phase order in sections 34 and 36)
+
+The founder asked for speed, so the build runs as six Claude Code loops at once. Each loop is a "lane" with its own git worktree and branch. This section overrides "never start a phase before the previous one passes" for lanes; quality bars and the self-check loop still apply.
+
+| Lane | Worktree | Branch | Dev port | Owns |
+| --- | --- | --- | --- | --- |
+| main (integrator) | ~/1press | main | 3000 | P1-01 to P1-13, P1-24 to P1-37, phase 5 (SEO), merging lanes, every phase gate re-check after merge, Finish (F-01, F-02) |
+| engine | ~/1press-lanes/engine | lane/engine | 3001 | P1-14 to P1-18, phase 4 (Explorer) |
+| mcp | ~/1press-lanes/mcp | lane/mcp | 3002 | P1-19 to P1-23, P2-10, phase 7 (Distribution) |
+| press | ~/1press-lanes/press | lane/press | 3003 | Phase 2 (except P2-10), phase 3 (Benchmark) |
+| tools | ~/1press-lanes/tools | lane/tools | 3004 | Phase 8 (Tools and Learn) |
+| community | ~/1press-lanes/community | lane/community | 3005 | Phases 6, 9 and 10 |
+
+Every task in docs/PROGRESS.md carries "[lane: X]"; untagged tasks belong to main. Only work on tasks your lane owns.
+
+Rules for every lane except main:
+
+- Your checklist is docs/lanes/<lane>.md (copy your tasks from PROGRESS.md on first run). Tick tasks there, never in docs/PROGRESS.md, so branches don't conflict. Keep notes, decisions and next steps for your lane in that file too; add decisions to docs/DECISIONS.md only with IDs prefixed by your lane (e.g. D-engine-03).
+- Before each task: `git merge --no-edit main` to pick up the shared foundation. Commit small and often on your branch. Push only if an origin remote exists.
+- Stay in your own space: your routes under apps/web/app (one folder per route you own), your own packages or files under apps/workers, services/mcp, packages/*/src/<your-area>. Do not edit shared files (root layout, tokens.css, global nav, root package.json, eslint and tsconfig bases, existing migrations). If you need a shared change, write it as a request in docs/lanes/requests.md under your lane and build behind a local stub until main lands it.
+- Database: add new migration files only, never edit existing ones; name them `<UTC timestamp>_<lane>_<what>.sql`.
+- Dependencies: add them only to the package.json of the app or package you own.
+- Run your own dev server on your lane's port, never on 3000. Do not write docs/LIVE_URL (main owns it).
+- Self-check loop from section 36 still runs on what you changed. Your lane's phase gate (e.g. P2-11) is yours to pass on your branch; main re-checks it after merging.
+- When every task you own is ticked, write docs/lanes/<lane>.DONE with a short summary, commit it, and stop.
+
+Rules for main:
+
+- After every task: for each lane branch (lane/engine, lane/mcp, lane/press, lane/tools, lane/community), run `git merge --no-edit lane/<name>`, fix conflicts, run typecheck and tests, commit. Then tick merged lane tasks in docs/PROGRESS.md (read docs/lanes/<lane>.md on main).
+- Handle docs/lanes/requests.md early: shared shell, tokens, nav and layout changes the lanes need come first.
+- Build the shared web shell (P1-04 to P1-07) before anything else, so the UI lanes inherit it quickly.
+- Keep the dev server on port 3000 and docs/LIVE_URL current.
+- Write docs/REPORT.md only after all five docs/lanes/<lane>.DONE files are on main, every phase gate passes after merge, and your own tasks are done.
