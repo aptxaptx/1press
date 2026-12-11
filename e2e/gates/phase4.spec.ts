@@ -27,7 +27,6 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => {
   await cleanupUsers();
-  await sql.end();
 });
 
 test('explorer report meets the phase 4 targets', async () => {

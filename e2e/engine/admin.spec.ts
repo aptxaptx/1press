@@ -22,7 +22,6 @@ test.beforeAll(async () => {
 test.afterAll(async () => {
   await sql`delete from gold_labels where labeled_by in (${admin.id}, ${curator.id})`;
   await cleanupUsers();
-  await sql.end();
 });
 
 test('signed-out visitors are sent to sign in', async ({ page }) => {
