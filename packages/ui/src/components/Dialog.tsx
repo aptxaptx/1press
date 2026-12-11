@@ -27,12 +27,20 @@ export function Dialog({
       {trigger ? <D.Trigger asChild>{trigger}</D.Trigger> : null}
       <D.Portal>
         <D.Overlay className={s.overlay} />
-        <D.Content className={[s.content, s[variant]].join(' ')} aria-describedby={description ? undefined : undefined}>
+        <D.Content
+          className={[s.content, s[variant]].join(' ')}
+          aria-describedby={description ? undefined : undefined}
+        >
           <div className={s.head}>
             <D.Title className={s.title}>{title}</D.Title>
             <D.Close className={s.close} aria-label="Close">
               <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M5 5l10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                <path
+                  d="M5 5l10 10M15 5 5 15"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
               </svg>
             </D.Close>
           </div>

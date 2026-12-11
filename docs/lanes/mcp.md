@@ -5,11 +5,11 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 ## Tasks
 
 - [x] P1-19 Rust service scaffold
-- [ ] P1-20 Hybrid search
-- [ ] P1-21 Golden search set
-- [ ] P1-22 MCP server
-- [ ] P1-23 REST API, keys and rate limits
-- [ ] P2-10 press and check_taste MCP tools
+- [x] P1-20 Hybrid search
+- [x] P1-21 Golden search set
+- [x] P1-22 MCP server
+- [x] P1-23 REST API, keys and rate limits
+- [x] P2-10 press and check_taste MCP tools
 - [ ] P7-01 OAuth 2.1
 - [ ] P7-02 Workspace and get_my_system
 - [ ] P7-03 Claude skill
@@ -28,4 +28,14 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 
 ## Decisions (lane-local; mirrored to docs/DECISIONS.md as D-mcp-NN)
 
+- D-mcp-07 MCP sessions on for older protocol clients (pull attribution needs clientInfo).
+- D-mcp-08 API key format and per-machine rate limits.
+- D-mcp-09 press goes through the presses queue; check_taste through /api/mcp/check.
+- D-mcp-10 Client IP from one trusted proxy header only.
+
 ## Next steps
+
+P7-01 OAuth design (in progress):
+- Rust `src/oauth.rs`: /.well-known/oauth-protected-resource[/mcp|/account/mcp], /.well-known/oauth-authorization-server, POST /oauth/register (DCR), GET /oauth/authorize (validates client, redirect, PKCE S256, then redirects to the web consent page with an HMAC-signed request token), GET /oauth/approve?approval= (web-signed approval: request token + user id; creates a 10 min code), POST /oauth/token (authorization_code with PKCE, refresh_token rotation), POST /oauth/revoke.
+- Shared secret OAUTH_SHARED_SECRET on Rust and web. Web consent page at apps/web/app/oauth/consent (lane-owned), uses getViewer stub until P1-30.
+- `/mcp` stays anonymous-friendly (invalid bearer -> HTTP 401 + WWW-Authenticate resource_metadata); `/account/mcp` requires a token (401 triggers OAuth in clients).

@@ -1,0 +1,941 @@
+/* Learn pages (CLAUDE.md sections 17 and 30). Tokens only; drill previews carry their own values. */
+
+/* ---------- Page heads ---------- */
+
+.head {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-12) 0 var(--space-10);
+  max-width: 720px;
+}
+
+.title {
+  font-size: var(--text-5);
+}
+
+.lede {
+  font-size: var(--text-3);
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.meta a {
+  color: var(--muted);
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.crumbs li {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.crumbs a {
+  color: var(--muted);
+}
+
+.sep {
+  color: var(--line);
+}
+
+/* ---------- /learn index ---------- */
+
+.indexLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--space-12);
+  align-items: start;
+  padding-bottom: var(--space-20);
+}
+
+.tracks {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.track {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.trackHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.trackTitle {
+  font-size: var(--text-4);
+}
+
+.trackTitle a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.trackTitle a:hover {
+  color: var(--accent-ink);
+}
+
+.trackDesc {
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.trackCount {
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.lessonList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.lessonItem {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.lessonLink {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: var(--space-2) 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.lessonLink:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+.lessonMin {
+  font-size: var(--text-1);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tick {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  flex: none;
+}
+
+.tickDone {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--surface);
+}
+
+.aside {
+  display: grid;
+  gap: var(--space-4);
+  position: sticky;
+  top: calc(var(--nav-height) + var(--space-6));
+}
+
+.summary,
+.asideCard {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.summaryTitle {
+  font-size: var(--text-3);
+}
+
+.summaryNote {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.stat {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.stat dt {
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.stat dd {
+  margin: 0;
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.statValue {
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-size: var(--text-4);
+  line-height: var(--leading-head);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.statOf {
+  white-space: nowrap;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--text-1);
+}
+
+/* ---------- Shared actions ---------- */
+
+.primaryLink,
+.primaryButton,
+.secondaryLink,
+.textButton,
+.choiceButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--target);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-weight: var(--weight-strong);
+  font-size: var(--text-1);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.primaryLink,
+.primaryButton {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+}
+
+.primaryLink:hover,
+.primaryButton:hover {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+  color: var(--on-accent);
+}
+
+.primaryButton:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.secondaryLink,
+.choiceButton {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.secondaryLink:hover,
+.choiceButton:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.textButton {
+  justify-self: start;
+  padding: 0 var(--space-3);
+  background: none;
+  border: 0;
+  color: var(--accent-ink);
+}
+
+.textButton:hover {
+  text-decoration: underline;
+}
+
+.primaryLink:focus-visible,
+.primaryButton:focus-visible,
+.secondaryLink:focus-visible,
+.textButton:focus-visible,
+.choiceButton:focus-visible,
+.option:focus-visible,
+.lessonLink:focus-visible,
+.pagerLink:focus-visible,
+.termPill:focus-visible,
+.term:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Track page ---------- */
+
+.trackLessons {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--space-20);
+  display: grid;
+  gap: var(--space-3);
+  max-width: 820px;
+}
+
+.trackLesson {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 24px;
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.trackNumber {
+  font-family: var(--font-head);
+  font-size: var(--text-4);
+  line-height: 1;
+  color: var(--muted);
+}
+
+.trackLessonBody {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.trackLessonTitle {
+  font-size: var(--text-3);
+}
+
+.trackLessonTitle a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.trackLessonTitle a:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+.trackLessonSummary {
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+/* ---------- Lesson ---------- */
+
+.lesson {
+  max-width: 68ch;
+  margin: 0 auto;
+  padding-bottom: var(--space-20);
+}
+
+.lessonHead {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-12) 0 var(--space-8);
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-5);
+  font-size: 17px;
+  line-height: var(--leading-body);
+}
+
+.prose h2 {
+  font-size: var(--text-4);
+  margin-top: var(--space-8);
+}
+
+.prose h3 {
+  font-size: var(--text-3);
+  margin-top: var(--space-4);
+}
+
+.prose ul,
+.prose ol {
+  margin: 0;
+  padding-left: var(--space-6);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.prose blockquote {
+  margin: 0;
+  padding: var(--space-1) 0 var(--space-1) var(--space-5);
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 1px var(--space-1);
+  border-radius: 6px;
+  background: var(--surface-sunk);
+}
+
+.term {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+
+.term:hover {
+  color: var(--accent-ink);
+  text-decoration-style: solid;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin: var(--space-2) 0;
+}
+
+.example {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  margin: 0;
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top-width: 4px;
+  border-radius: var(--radius-card);
+  font-size: var(--text-2);
+}
+
+.exampleDo {
+  border-top-color: var(--success);
+}
+
+.exampleDont {
+  border-top-color: var(--danger);
+}
+
+.exampleHead {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.exampleLabel {
+  font-weight: var(--weight-strong);
+  font-size: var(--text-1);
+}
+
+.exampleLabel::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+
+/* The label text stays ink for contrast; the dot and the top border carry the color. */
+.exampleDo .exampleLabel::before {
+  background: var(--success);
+}
+
+.exampleDont .exampleLabel::before {
+  background: var(--danger);
+}
+
+.exampleCaption {
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-size: var(--text-3);
+  line-height: var(--leading-head);
+}
+
+.example p {
+  color: var(--muted);
+}
+
+/* Quiz */
+
+.quiz {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  font-size: var(--text-2);
+}
+
+.quizLabel {
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.quizQuestion {
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-size: var(--text-3);
+  line-height: 1.3;
+}
+
+.quizOptions {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  width: 100%;
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--canvas);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.optionMark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: var(--text-1);
+  font-weight: var(--weight-strong);
+  color: var(--muted);
+}
+
+.optionRight {
+  border-color: var(--success);
+}
+
+.optionRight .optionMark {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--surface);
+}
+
+.optionWrong {
+  border-color: var(--danger);
+}
+
+.optionWrong .optionMark {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: var(--surface);
+}
+
+.optionDim {
+  color: var(--muted);
+}
+
+.quizFeedback {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.quizFeedback:empty {
+  display: none;
+}
+
+.feedbackRight {
+  color: var(--success);
+  font-weight: var(--weight-strong);
+}
+
+.feedbackWrong {
+  color: var(--danger);
+  font-weight: var(--weight-strong);
+}
+
+/* Completion, extras and pager */
+
+.completeBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-10);
+  padding: var(--space-5) var(--space-6);
+  background: var(--accent-soft);
+  border-radius: var(--radius-card);
+}
+
+.completeHint {
+  color: var(--ink);
+}
+
+.completeDone {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+}
+
+.completeDone svg {
+  flex: none;
+  color: var(--success);
+}
+
+.screens {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-10);
+}
+
+.screens h2 {
+  font-size: var(--text-3);
+}
+
+.lessonExtras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+}
+
+.lessonExtras section {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.extrasTitle {
+  font-size: var(--text-3);
+}
+
+.termList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.termPill {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--text-1);
+  text-decoration: none;
+}
+
+.termPill:hover {
+  text-decoration: underline;
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--line);
+}
+
+.pagerLink {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.pagerLink:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.pagerNext {
+  text-align: right;
+  grid-column: 2;
+}
+
+.pagerDir {
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.pagerTitle {
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-size: var(--text-3);
+  line-height: var(--leading-head);
+}
+
+/* ---------- Daily drill ---------- */
+
+.drill {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 1040px;
+  padding-bottom: var(--space-20);
+}
+
+.drillTop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.drillWhich {
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.streak {
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.streak strong {
+  color: var(--ink);
+}
+
+.streakBest {
+  color: var(--muted);
+}
+
+.drillPrompt {
+  font-size: var(--text-4);
+}
+
+.drillChoices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.choice {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow: hidden;
+  transition:
+    border-color var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out);
+}
+
+.choiceBetter {
+  border-color: var(--success);
+  box-shadow: 0 0 0 1px var(--success);
+}
+
+.choiceWorse {
+  border-color: var(--danger);
+}
+
+.choiceDim {
+  opacity: 0.7;
+}
+
+.choiceStage {
+  display: grid;
+  min-height: 220px;
+}
+
+/* Drill previews are always drawn on a light stage: their values are light-theme UI. */
+.stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-6);
+  background: #ffffff;
+  font-family: var(--font-body);
+  color: #1c1b3a;
+}
+
+.choiceFoot {
+  display: grid;
+  padding: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.choiceButton {
+  width: 100%;
+  border-radius: var(--radius-control);
+}
+
+.choiceResult {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: var(--target);
+  font-size: var(--text-1);
+}
+
+.choiceBetter .choiceResult svg {
+  color: var(--success);
+}
+
+.drillResult {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 68ch;
+}
+
+.drillResult:empty {
+  display: none;
+}
+
+.drillStreakNote {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.drillStreakNote:empty {
+  display: none;
+}
+
+.drillActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .indexLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .aside {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .drillChoices,
+  .pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .head,
+  .lessonHead {
+    padding-top: var(--space-8);
+  }
+
+  .title {
+    font-size: var(--text-4);
+  }
+
+  .lede {
+    font-size: var(--text-2);
+  }
+
+  .prose {
+    font-size: var(--text-2);
+  }
+
+  .trackLesson {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    padding: var(--space-5);
+  }
+
+  .trackNumber {
+    display: none;
+  }
+
+  .pager {
+    grid-template-columns: 1fr;
+  }
+
+  .pagerNext {
+    grid-column: 1;
+  }
+}

@@ -320,7 +320,7 @@ export function systemPrompt(tokens: ToolTokens, opts: SystemPromptOptions = {})
       ? ` Use these icons: ${s.icons.icons.map(oneLine).join(', ')}.`
       : '';
     lines.push(
-      `Icons: ${s.icons.set} at ${px(s.icons.size)} with stroke ${s.icons.stroke}, one set everywhere.${chosen}`,
+      `Icons: ${s.icons.set} at ${px(s.icons.size)}${s.icons.stroke > 0 ? ` with stroke ${s.icons.stroke}` : ''}, one set everywhere.${chosen}`,
     );
   } else {
     lines.push('Icons: one icon set at one size and one stroke width everywhere.');

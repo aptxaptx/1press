@@ -96,6 +96,7 @@ pub fn config(db_url: &str, extra: &[(&str, &str)]) -> Config {
         ("PUBLIC_URL", "http://mcp.1press.test"),
         ("API_KEY_PEPPER", "test-pepper"),
         ("PULL_FLUSH_MS", "50"),
+        ("TRUSTED_IP_HEADER", "x-test-ip"),
     ]
     .iter()
     .map(|(k, v)| (k.to_string(), v.to_string()))

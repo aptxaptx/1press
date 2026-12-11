@@ -1,11 +1,25 @@
 //! 1press MCP, REST API and search service (CLAUDE.md section 22).
 
+pub mod api;
+pub mod auth;
+pub mod check;
 pub mod config;
 pub mod error;
+pub mod export;
 pub mod health;
+pub mod mcp;
+pub mod models;
+pub mod press;
+pub mod pulls;
+pub mod ratelimit;
+pub mod repo;
+pub mod search;
 pub mod state;
 
-use axum::{Router, routing::get};
+use axum::{
+    Router,
+    routing::{get, post},
+};
 use tower_http::{cors::CorsLayer, trace::TraceLayer};
 
 pub use state::AppState;
@@ -14,6 +28,18 @@ pub use state::AppState;
 pub fn router(state: AppState) -> Router {
     Router::new()
         .route("/health", get(health::health))
+        .route("/v1/search", get(api::search_screens))
+        .route("/v1/patterns", get(api::search_patterns))
+        .route("/v1/patterns/{id}", get(api::get_pattern))
+        .route("/v1/systems", get(api::search_systems))
+        .route("/v1/systems/{id}", get(api::get_system))
+        .route("/v1/me/system", get(api::get_my_system))
+        .route("/v1/principles/{slug}", get(api::get_principle))
+        .route("/v1/press", post(api::press))
+        .route("/v1/press/{id}", get(api::get_press))
+        .route("/v1/check", post(api::check))
+        .route("/v1/openapi.json", get(api::openapi))
+        .nest_service("/mcp", mcp::service(state.clone()))
         .layer(CorsLayer::permissive())
         .layer(TraceLayer::new_for_http())
         .with_state(state)

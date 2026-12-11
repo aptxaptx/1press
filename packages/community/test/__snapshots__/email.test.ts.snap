@@ -1,0 +1,535 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`emails > benchmark > matches the snapshot 1`] = `
+{
+  "headers": {
+    "List-Unsubscribe": "<https://1press.com/unsubscribe?t=abc.def>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  },
+  "html": "<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>1press benchmark, November 2026: 68% win rate</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f2fa;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Does taste make AI output better? This month’s blind votes.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f2fa;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td style="padding:0 4px 16px 4px;font-family:Georgia, 'Times New Roman', serif;font-size:20px;font-weight:500;color:#1c1b3a;">1press</td></tr>
+<tr><td style="background-color:#ffffff;border:1px solid #e3e1f0;border-radius:16px;padding:32px;">
+<h1 style="margin:0 0 16px 0;font-family:Georgia, 'Times New Roman', serif;font-size:28px;font-weight:500;line-height:1.2;color:#1c1b3a;">November 2026 benchmark results</h1>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">Across 20 briefs, screens built with 1press won 68% of blind community votes against the same models without it.</p>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">Top model this month: Claude.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">
+<tr><td style="background-color:#5b45e0;border-radius:999px;">
+<a href="https://1press.com/benchmark" style="display:inline-block;padding:12px 24px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">See the leaderboard</a>
+</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:16px 4px 0 4px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12px;line-height:1.5;color:#5d5b7a;">
+You get this because benchmark emails are on. <a href="https://1press.com/unsubscribe?t=abc.def" style="color:#5d5b7a;text-decoration:underline;">Unsubscribe</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>",
+  "subject": "1press benchmark, November 2026: 68% win rate",
+  "text": "November 2026 benchmark results
+
+Across 20 briefs, screens built with 1press won 68% of blind community votes against the same models without it.
+
+Top model this month: Claude.
+
+See the leaderboard: https://1press.com/benchmark
+
+--
+You get this because benchmark emails are on.
+Unsubscribe: https://1press.com/unsubscribe?t=abc.def
+",
+}
+`;
+
+exports[`emails > claim_approved > matches the snapshot 1`] = `
+{
+  "headers": {
+    "List-Unsubscribe": "<https://1press.com/unsubscribe?t=abc.def>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  },
+  "html": "<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Your claim was approved</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f2fa;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Pulls now credit you.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f2fa;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td style="padding:0 4px 16px 4px;font-family:Georgia, 'Times New Roman', serif;font-size:20px;font-weight:500;color:#1c1b3a;">1press</td></tr>
+<tr><td style="background-color:#ffffff;border:1px solid #e3e1f0;border-radius:16px;padding:32px;">
+<h1 style="margin:0 0 16px 0;font-family:Georgia, 'Times New Roman', serif;font-size:28px;font-weight:500;line-height:1.2;color:#1c1b3a;">Your claim was approved</h1>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">Your claim for linear.app was approved. Pulls of its screens and patterns now credit you.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">
+<tr><td style="background-color:#5b45e0;border-radius:999px;">
+<a href="https://1press.com/studio" style="display:inline-block;padding:12px 24px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">Open the studio</a>
+</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:16px 4px 0 4px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12px;line-height:1.5;color:#5d5b7a;">
+You get this because you claimed work on 1press. <a href="https://1press.com/unsubscribe?t=abc.def" style="color:#5d5b7a;text-decoration:underline;">Unsubscribe</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>",
+  "subject": "Your claim was approved",
+  "text": "Your claim was approved
+
+Your claim for linear.app was approved. Pulls of its screens and patterns now credit you.
+
+Open the studio: https://1press.com/studio
+
+--
+You get this because you claimed work on 1press.
+Unsubscribe: https://1press.com/unsubscribe?t=abc.def
+",
+}
+`;
+
+exports[`emails > comment > matches the snapshot 1`] = `
+{
+  "headers": {
+    "List-Unsubscribe": "<https://1press.com/unsubscribe?t=abc.def>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  },
+  "html": "<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>@grace commented on Calm settings</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f2fa;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">A new comment on your work.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f2fa;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td style="padding:0 4px 16px 4px;font-family:Georgia, 'Times New Roman', serif;font-size:20px;font-weight:500;color:#1c1b3a;">1press</td></tr>
+<tr><td style="background-color:#ffffff;border:1px solid #e3e1f0;border-radius:16px;padding:32px;">
+<h1 style="margin:0 0 16px 0;font-family:Georgia, 'Times New Roman', serif;font-size:28px;font-weight:500;line-height:1.2;color:#1c1b3a;">New comment</h1>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">@grace commented on Calm settings.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">
+<tr><td style="background-color:#5b45e0;border-radius:999px;">
+<a href="https://1press.com/p/calm-settings" style="display:inline-block;padding:12px 24px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">Read the comment</a>
+</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:16px 4px 0 4px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12px;line-height:1.5;color:#5d5b7a;">
+You get this because comment emails are on. <a href="https://1press.com/unsubscribe?t=abc.def" style="color:#5d5b7a;text-decoration:underline;">Unsubscribe</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>",
+  "subject": "@grace commented on Calm settings",
+  "text": "New comment
+
+@grace commented on Calm settings.
+
+Read the comment: https://1press.com/p/calm-settings
+
+--
+You get this because comment emails are on.
+Unsubscribe: https://1press.com/unsubscribe?t=abc.def
+",
+}
+`;
+
+exports[`emails > creator_approved > matches the snapshot 1`] = `
+{
+  "headers": {
+    "List-Unsubscribe": "<https://1press.com/unsubscribe?t=abc.def>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  },
+  "html": "<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>You are a 1press creator</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f2fa;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Your application was approved.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f2fa;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td style="padding:0 4px 16px 4px;font-family:Georgia, 'Times New Roman', serif;font-size:20px;font-weight:500;color:#1c1b3a;">1press</td></tr>
+<tr><td style="background-color:#ffffff;border:1px solid #e3e1f0;border-radius:16px;padding:32px;">
+<h1 style="margin:0 0 16px 0;font-family:Georgia, 'Times New Roman', serif;font-size:28px;font-weight:500;line-height:1.2;color:#1c1b3a;">Your application was approved</h1>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">Hi Ada,</p>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">You can now publish patterns and design systems. Every pull credits you and shows in your analytics.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">
+<tr><td style="background-color:#5b45e0;border-radius:999px;">
+<a href="https://1press.com/studio" style="display:inline-block;padding:12px 24px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">Open the studio</a>
+</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:16px 4px 0 4px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12px;line-height:1.5;color:#5d5b7a;">
+You get this because you applied to be a 1press creator. <a href="https://1press.com/unsubscribe?t=abc.def" style="color:#5d5b7a;text-decoration:underline;">Unsubscribe</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>",
+  "subject": "You are a 1press creator",
+  "text": "Your application was approved
+
+Hi Ada,
+
+You can now publish patterns and design systems. Every pull credits you and shows in your analytics.
+
+Open the studio: https://1press.com/studio
+
+--
+You get this because you applied to be a 1press creator.
+Unsubscribe: https://1press.com/unsubscribe?t=abc.def
+",
+}
+`;
+
+exports[`emails > featured > matches the snapshot 1`] = `
+{
+  "headers": {
+    "List-Unsubscribe": "<https://1press.com/unsubscribe?t=abc.def>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  },
+  "html": "<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Calm settings is featured on 1press</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f2fa;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">A curator featured your work.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f2fa;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td style="padding:0 4px 16px 4px;font-family:Georgia, 'Times New Roman', serif;font-size:20px;font-weight:500;color:#1c1b3a;">1press</td></tr>
+<tr><td style="background-color:#ffffff;border:1px solid #e3e1f0;border-radius:16px;padding:32px;">
+<h1 style="margin:0 0 16px 0;font-family:Georgia, 'Times New Roman', serif;font-size:28px;font-weight:500;line-height:1.2;color:#1c1b3a;">Calm settings is featured</h1>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">A curator featured Calm settings. It now shows on the home page and in search.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">
+<tr><td style="background-color:#5b45e0;border-radius:999px;">
+<a href="https://1press.com/p/calm-settings" style="display:inline-block;padding:12px 24px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">See the pattern</a>
+</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:16px 4px 0 4px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12px;line-height:1.5;color:#5d5b7a;">
+You get this because you publish on 1press. <a href="https://1press.com/unsubscribe?t=abc.def" style="color:#5d5b7a;text-decoration:underline;">Unsubscribe</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>",
+  "subject": "Calm settings is featured on 1press",
+  "text": "Calm settings is featured
+
+A curator featured Calm settings. It now shows on the home page and in search.
+
+See the pattern: https://1press.com/p/calm-settings
+
+--
+You get this because you publish on 1press.
+Unsubscribe: https://1press.com/unsubscribe?t=abc.def
+",
+}
+`;
+
+exports[`emails > first_pull > matches the snapshot 1`] = `
+{
+  "headers": {
+    "List-Unsubscribe": "<https://1press.com/unsubscribe?t=abc.def>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  },
+  "html": "<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Your first pull landed</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f2fa;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">You pulled Stripe pricing page.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f2fa;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td style="padding:0 4px 16px 4px;font-family:Georgia, 'Times New Roman', serif;font-size:20px;font-weight:500;color:#1c1b3a;">1press</td></tr>
+<tr><td style="background-color:#ffffff;border:1px solid #e3e1f0;border-radius:16px;padding:32px;">
+<h1 style="margin:0 0 16px 0;font-family:Georgia, 'Times New Roman', serif;font-size:28px;font-weight:500;line-height:1.2;color:#1c1b3a;">Your first pull landed</h1>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">Hi Ada,</p>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">You pulled Stripe pricing page. If your AI is using it, the next screen is a search away.</p>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">Try a plain description, like &quot;pricing page with yearly toggle&quot;.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">
+<tr><td style="background-color:#5b45e0;border-radius:999px;">
+<a href="https://1press.com/library" style="display:inline-block;padding:12px 24px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">Search the library</a>
+</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:16px 4px 0 4px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12px;line-height:1.5;color:#5d5b7a;">
+You get this once, after your first pull on 1press. <a href="https://1press.com/unsubscribe?t=abc.def" style="color:#5d5b7a;text-decoration:underline;">Unsubscribe</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>",
+  "subject": "Your first pull landed",
+  "text": "Your first pull landed
+
+Hi Ada,
+
+You pulled Stripe pricing page. If your AI is using it, the next screen is a search away.
+
+Try a plain description, like "pricing page with yearly toggle".
+
+Search the library: https://1press.com/library
+
+--
+You get this once, after your first pull on 1press.
+Unsubscribe: https://1press.com/unsubscribe?t=abc.def
+",
+}
+`;
+
+exports[`emails > new_follower > matches the snapshot 1`] = `
+{
+  "headers": {
+    "List-Unsubscribe": "<https://1press.com/unsubscribe?t=abc.def>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  },
+  "html": "<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Grace Hopper followed you on 1press</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f2fa;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">You have a new follower.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f2fa;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td style="padding:0 4px 16px 4px;font-family:Georgia, 'Times New Roman', serif;font-size:20px;font-weight:500;color:#1c1b3a;">1press</td></tr>
+<tr><td style="background-color:#ffffff;border:1px solid #e3e1f0;border-radius:16px;padding:32px;">
+<h1 style="margin:0 0 16px 0;font-family:Georgia, 'Times New Roman', serif;font-size:28px;font-weight:500;line-height:1.2;color:#1c1b3a;">Grace Hopper followed you</h1>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">Grace Hopper will see what you publish next on 1press.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">
+<tr><td style="background-color:#5b45e0;border-radius:999px;">
+<a href="https://1press.com/@grace" style="display:inline-block;padding:12px 24px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">View their profile</a>
+</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:16px 4px 0 4px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12px;line-height:1.5;color:#5d5b7a;">
+You get this because follower emails are on. <a href="https://1press.com/unsubscribe?t=abc.def" style="color:#5d5b7a;text-decoration:underline;">Unsubscribe</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>",
+  "subject": "Grace Hopper followed you on 1press",
+  "text": "Grace Hopper followed you
+
+Grace Hopper will see what you publish next on 1press.
+
+View their profile: https://1press.com/@grace
+
+--
+You get this because follower emails are on.
+Unsubscribe: https://1press.com/unsubscribe?t=abc.def
+",
+}
+`;
+
+exports[`emails > pull_milestone > matches the snapshot 1`] = `
+{
+  "headers": {
+    "List-Unsubscribe": "<https://1press.com/unsubscribe?t=abc.def>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  },
+  "html": "<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Your work was pulled 1,000 times</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f2fa;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Builders are using your taste in their products.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f2fa;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td style="padding:0 4px 16px 4px;font-family:Georgia, 'Times New Roman', serif;font-size:20px;font-weight:500;color:#1c1b3a;">1press</td></tr>
+<tr><td style="background-color:#ffffff;border:1px solid #e3e1f0;border-radius:16px;padding:32px;">
+<h1 style="margin:0 0 16px 0;font-family:Georgia, 'Times New Roman', serif;font-size:28px;font-weight:500;line-height:1.2;color:#1c1b3a;">Pulled 1,000 times</h1>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">Your work on 1press has been pulled 1,000 times, led by Calm settings.</p>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">Each pull is a builder putting your taste into a real product, with credit to you.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">
+<tr><td style="background-color:#5b45e0;border-radius:999px;">
+<a href="https://1press.com/studio" style="display:inline-block;padding:12px 24px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">See your analytics</a>
+</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:16px 4px 0 4px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12px;line-height:1.5;color:#5d5b7a;">
+You get this because you publish on 1press and milestone emails are on. <a href="https://1press.com/unsubscribe?t=abc.def" style="color:#5d5b7a;text-decoration:underline;">Unsubscribe</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>",
+  "subject": "Your work was pulled 1,000 times",
+  "text": "Pulled 1,000 times
+
+Your work on 1press has been pulled 1,000 times, led by Calm settings.
+
+Each pull is a builder putting your taste into a real product, with credit to you.
+
+See your analytics: https://1press.com/studio
+
+--
+You get this because you publish on 1press and milestone emails are on.
+Unsubscribe: https://1press.com/unsubscribe?t=abc.def
+",
+}
+`;
+
+exports[`emails > weekly > matches the snapshot 1`] = `
+{
+  "headers": {
+    "List-Unsubscribe": "<https://1press.com/unsubscribe?t=abc.def>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  },
+  "html": "<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>1press weekly #12: How Linear makes settings feel calm</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f2fa;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">A close look at Linear.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f2fa;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td style="padding:0 4px 16px 4px;font-family:Georgia, 'Times New Roman', serif;font-size:20px;font-weight:500;color:#1c1b3a;">1press</td></tr>
+<tr><td style="background-color:#ffffff;border:1px solid #e3e1f0;border-radius:16px;padding:32px;">
+<h1 style="margin:0 0 16px 0;font-family:Georgia, 'Times New Roman', serif;font-size:28px;font-weight:500;line-height:1.2;color:#1c1b3a;">How Linear makes settings feel calm</h1>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">Issue 12 breaks down Linear, by Dennis.</p>
+<blockquote style="margin:0 0 16px 0;padding:0 0 0 16px;border-left:3px solid #e3e1f0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#5d5b7a;">Linear keeps settings quiet: one column, muted labels, and a single accent for the action that matters. The result reads in seconds.</blockquote>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">
+<tr><td style="background-color:#5b45e0;border-radius:999px;">
+<a href="https://1press.com/weekly/linear-settings" style="display:inline-block;padding:12px 24px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">Read the breakdown</a>
+</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:16px 4px 0 4px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12px;line-height:1.5;color:#5d5b7a;">
+You get this because you subscribed to the 1press weekly breakdown. <a href="https://1press.com/unsubscribe?t=abc.def" style="color:#5d5b7a;text-decoration:underline;">Unsubscribe</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>",
+  "subject": "1press weekly #12: How Linear makes settings feel calm",
+  "text": "How Linear makes settings feel calm
+
+Issue 12 breaks down Linear, by Dennis.
+
+> Linear keeps settings quiet: one column, muted labels, and a single accent for the action that matters. The result reads in seconds.
+
+Read the breakdown: https://1press.com/weekly/linear-settings
+
+--
+You get this because you subscribed to the 1press weekly breakdown.
+Unsubscribe: https://1press.com/unsubscribe?t=abc.def
+",
+}
+`;
+
+exports[`emails > welcome > matches the snapshot 1`] = `
+{
+  "headers": {
+    "List-Unsubscribe": "<https://1press.com/unsubscribe?t=abc.def>",
+    "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+  },
+  "html": "<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Welcome to 1press</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f3f2fa;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;">Put great real-world UI inside your AI tool.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f3f2fa;">
+<tr><td align="center" style="padding:32px 16px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+<tr><td style="padding:0 4px 16px 4px;font-family:Georgia, 'Times New Roman', serif;font-size:20px;font-weight:500;color:#1c1b3a;">1press</td></tr>
+<tr><td style="background-color:#ffffff;border:1px solid #e3e1f0;border-radius:16px;padding:32px;">
+<h1 style="margin:0 0 16px 0;font-family:Georgia, 'Times New Roman', serif;font-size:28px;font-weight:500;line-height:1.2;color:#1c1b3a;">Welcome to 1press</h1>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">Hi Ada,</p>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">1press is a free library of real UI you can pull into whatever your AI builds.</p>
+<p style="margin:0 0 16px 0;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#1c1b3a;">The fastest way to use it is the MCP: add it to Claude, ChatGPT or Cursor once, and your AI can search patterns and follow a design system on every screen.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 0 0;">
+<tr><td style="background-color:#5b45e0;border-radius:999px;">
+<a href="https://1press.com/docs/mcp" style="display:inline-block;padding:12px 24px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:999px;">Install the MCP</a>
+</td></tr>
+</table>
+</td></tr>
+<tr><td style="padding:16px 4px 0 4px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:12px;line-height:1.5;color:#5d5b7a;">
+You get this because you created a 1press account. <a href="https://1press.com/unsubscribe?t=abc.def" style="color:#5d5b7a;text-decoration:underline;">Unsubscribe</a>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>",
+  "subject": "Welcome to 1press",
+  "text": "Welcome to 1press
+
+Hi Ada,
+
+1press is a free library of real UI you can pull into whatever your AI builds.
+
+The fastest way to use it is the MCP: add it to Claude, ChatGPT or Cursor once, and your AI can search patterns and follow a design system on every screen.
+
+Install the MCP: https://1press.com/docs/mcp
+
+--
+You get this because you created a 1press account.
+Unsubscribe: https://1press.com/unsubscribe?t=abc.def
+",
+}
+`;

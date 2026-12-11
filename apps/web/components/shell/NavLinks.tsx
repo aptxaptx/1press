@@ -14,7 +14,11 @@ export function NavLinks() {
           const active = path === item.href || path.startsWith(`${item.href}/`);
           return (
             <li key={item.href}>
-              <Link href={item.href} className={s.navLink} aria-current={active ? 'page' : undefined}>
+              <Link
+                href={item.href}
+                className={s.navLink}
+                aria-current={active ? 'page' : undefined}
+              >
                 {item.label}
               </Link>
             </li>

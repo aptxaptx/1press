@@ -1,0 +1,1263 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`exports > claude-md > matches its snapshot 1`] = `
+{
+  "filename": "CLAUDE.md",
+  "mime": "text/markdown",
+}
+`;
+
+exports[`exports > claude-md > matches its snapshot 2`] = `
+"# Design system: Quiet Violet
+
+> Quiet Violet design system v3 from 1press: https://1press.com/s/quiet-violet. Made by Ada Lovelace (https://ada.dev). Forked from 1press by 1press: https://1press.com/s/1press.
+
+Follow this design system for every screen you build in this project.
+
+Calm lavender canvas, warm serif headlines, one violet accent.
+
+## Master prompt
+
+Build this screen with the 1press design system. Use the canvas color for the page and surface for cards. Headlines in Fraunces 500, body in Bricolage Grotesque. One violet accent for the primary action only. Keep spacing on a 4px grid, 10px radius on controls and 16px on cards.
+
+## Tokens
+
+| Color | Light | Dark |
+| --- | --- | --- |
+| canvas | #f3f2fa | #14132a |
+| surface | #ffffff | #1d1c38 |
+| ink | #1c1b3a | #eeedf9 |
+| muted | #5d5b7a | #a9a7c4 |
+| line | #e3e1f0 | #2c2a4a |
+| accent | #5b45e0 | #8f7dff |
+| accent-soft | #ebe7ff | #2b2560 |
+| success | #1f8a5b | #3fc28a |
+| warning | #b7791f | #e0a84a |
+| danger | #c2413a | #ef6b62 |
+
+- Fonts: heading Fraunces 500, body Bricolage Grotesque 400, mono JetBrains Mono 400.
+- Type scale: small 14px/1.6 400, body 16px/1.6 400, lead 20px/1.6 400, title 28px/1.1 500, headline 40px/1.1 500, display 56px/1.1 500.
+- Spacing: 4px grid; 1=4px, 2=8px, 3=12px, 4=16px, 6=24px, 8=32px, 12=48px, 16=64px.
+- Radius: control 10px, card 16px, pill 9999px.
+- Shadows: float \`0 4px 16px rgba(28, 27, 58, 0.08), 0 1px 2px rgba(28, 27, 58, 0.06)\`.
+- Motion: fast 150ms, base 200ms, slow 250ms; easing out ease-out.
+
+## Components
+
+- Button: Pill for the one primary action; quiet outline for the rest. Variants: primary, secondary, ghost.
+- Input: 44px tall field with a visible accent focus ring.
+- Card: White surface, 16px radius, no shadow unless it floats.
+- Nav: Top bar with links on the left and one accent pill on the right.
+- Modal: Centered dialog with a soft float shadow and one primary action.
+- Table: Hairline rows on surface, muted headers, numbers aligned right.
+- Toast: Bottom corner message that leaves after a few seconds.
+- Tabs: Text tabs with an accent underline on the selected one.
+
+## Rules
+
+- One primary action per screen.
+- Use about 4 type sizes and 2 weights.
+- Keep every spacing value on the 4px grid.
+- Text pairs reach 4.5:1 contrast; targets are at least 44px.
+- No decorative gradients or emoji icons.
+
+## Source
+
+Full tokens, live preview and other formats: https://1press.com/s/quiet-violet
+Keep the credit line above when you share this file.
+"
+`;
+
+exports[`exports > css > matches its snapshot 1`] = `
+{
+  "filename": "tokens.css",
+  "mime": "text/css",
+}
+`;
+
+exports[`exports > css > matches its snapshot 2`] = `
+"/* Quiet Violet design system v3 from 1press: https://1press.com/s/quiet-violet. Made by Ada Lovelace (https://ada.dev). Forked from 1press by 1press: https://1press.com/s/1press. */
+
+:root {
+  --color-canvas: #f3f2fa;
+  --color-surface: #ffffff;
+  --color-ink: #1c1b3a;
+  --color-muted: #5d5b7a;
+  --color-line: #e3e1f0;
+  --color-accent: #5b45e0;
+  --color-accent-soft: #ebe7ff;
+  --color-success: #1f8a5b;
+  --color-warning: #b7791f;
+  --color-danger: #c2413a;
+  --color-violet-100: #ebe7ff;
+  --color-violet-500: #5b45e0;
+  --color-violet-900: #2b2560;
+  --font-heading: "Fraunces", "Georgia", serif;
+  --font-heading-weight: 500;
+  --font-body: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body-weight: 400;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono-weight: 400;
+  --text-small-size: 14px;
+  --text-small-line-height: 1.6;
+  --text-small-weight: 400;
+  --text-body-size: 16px;
+  --text-body-line-height: 1.6;
+  --text-body-weight: 400;
+  --text-lead-size: 20px;
+  --text-lead-line-height: 1.6;
+  --text-lead-weight: 400;
+  --text-title-size: 28px;
+  --text-title-line-height: 1.1;
+  --text-title-weight: 500;
+  --text-headline-size: 40px;
+  --text-headline-line-height: 1.1;
+  --text-headline-weight: 500;
+  --text-display-size: 56px;
+  --text-display-line-height: 1.1;
+  --text-display-weight: 500;
+  --space-base: 4px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+  --shadow-float: 0 4px 16px rgba(28, 27, 58, 0.08), 0 1px 2px rgba(28, 27, 58, 0.06);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 250ms;
+  --ease-out: cubic-bezier(0, 0, 0.58, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-canvas: #14132a;
+    --color-surface: #1d1c38;
+    --color-ink: #eeedf9;
+    --color-muted: #a9a7c4;
+    --color-line: #2c2a4a;
+    --color-accent: #8f7dff;
+    --color-accent-soft: #2b2560;
+    --color-success: #3fc28a;
+    --color-warning: #e0a84a;
+    --color-danger: #ef6b62;
+    --color-violet-100: #2b2560;
+    --color-violet-500: #8f7dff;
+    --color-violet-900: #ebe7ff;
+  }
+}
+
+[data-theme="dark"] {
+  --color-canvas: #14132a;
+  --color-surface: #1d1c38;
+  --color-ink: #eeedf9;
+  --color-muted: #a9a7c4;
+  --color-line: #2c2a4a;
+  --color-accent: #8f7dff;
+  --color-accent-soft: #2b2560;
+  --color-success: #3fc28a;
+  --color-warning: #e0a84a;
+  --color-danger: #ef6b62;
+  --color-violet-100: #2b2560;
+  --color-violet-500: #8f7dff;
+  --color-violet-900: #ebe7ff;
+}
+"
+`;
+
+exports[`exports > cursorrules > matches its snapshot 1`] = `
+{
+  "filename": ".cursorrules",
+  "mime": "text/plain",
+}
+`;
+
+exports[`exports > cursorrules > matches its snapshot 2`] = `
+"# Quiet Violet design system v3 from 1press: https://1press.com/s/quiet-violet. Made by Ada Lovelace (https://ada.dev). Forked from 1press by 1press: https://1press.com/s/1press.
+
+You are building UI with the Quiet Violet design system. Follow it on every screen.
+
+Build this screen with the 1press design system. Use the canvas color for the page and surface for cards. Headlines in Fraunces 500, body in Bricolage Grotesque. One violet accent for the primary action only. Keep spacing on a 4px grid, 10px radius on controls and 16px on cards.
+
+Tokens:
+| Color | Light | Dark |
+| --- | --- | --- |
+| canvas | #f3f2fa | #14132a |
+| surface | #ffffff | #1d1c38 |
+| ink | #1c1b3a | #eeedf9 |
+| muted | #5d5b7a | #a9a7c4 |
+| line | #e3e1f0 | #2c2a4a |
+| accent | #5b45e0 | #8f7dff |
+| accent-soft | #ebe7ff | #2b2560 |
+| success | #1f8a5b | #3fc28a |
+| warning | #b7791f | #e0a84a |
+| danger | #c2413a | #ef6b62 |
+
+- Fonts: heading Fraunces 500, body Bricolage Grotesque 400, mono JetBrains Mono 400.
+- Type scale: small 14px/1.6 400, body 16px/1.6 400, lead 20px/1.6 400, title 28px/1.1 500, headline 40px/1.1 500, display 56px/1.1 500.
+- Spacing: 4px grid; 1=4px, 2=8px, 3=12px, 4=16px, 6=24px, 8=32px, 12=48px, 16=64px.
+- Radius: control 10px, card 16px, pill 9999px.
+- Shadows: float \`0 4px 16px rgba(28, 27, 58, 0.08), 0 1px 2px rgba(28, 27, 58, 0.06)\`.
+- Motion: fast 150ms, base 200ms, slow 250ms; easing out ease-out.
+
+Components:
+- Button: Pill for the one primary action; quiet outline for the rest.
+- Input: 44px tall field with a visible accent focus ring.
+- Card: White surface, 16px radius, no shadow unless it floats.
+- Nav: Top bar with links on the left and one accent pill on the right.
+- Modal: Centered dialog with a soft float shadow and one primary action.
+- Table: Hairline rows on surface, muted headers, numbers aligned right.
+- Toast: Bottom corner message that leaves after a few seconds.
+- Tabs: Text tabs with an accent underline on the selected one.
+
+Rules:
+- One primary action per screen.
+- Use about 4 type sizes and 2 weights.
+- Keep every spacing value on the 4px grid.
+- Text pairs reach 4.5:1 contrast; targets are at least 44px.
+- No decorative gradients or emoji icons.
+
+Source: https://1press.com/s/quiet-violet
+"
+`;
+
+exports[`exports > dtcg > matches its snapshot 1`] = `
+{
+  "filename": "quiet-violet.tokens.json",
+  "mime": "application/json",
+}
+`;
+
+exports[`exports > dtcg > matches its snapshot 2`] = `
+"{
+  "$description": "Quiet Violet design system v3 from 1press: https://1press.com/s/quiet-violet. Made by Ada Lovelace (https://ada.dev). Forked from 1press by 1press: https://1press.com/s/1press.",
+  "$extensions": {
+    "com.1press": {
+      "credit": "Quiet Violet design system v3 from 1press: https://1press.com/s/quiet-violet. Made by Ada Lovelace (https://ada.dev). Forked from 1press by 1press: https://1press.com/s/1press.",
+      "url": "https://1press.com/s/quiet-violet",
+      "slug": "quiet-violet",
+      "version": 3,
+      "forkedFrom": "https://1press.com/s/1press"
+    }
+  },
+  "color": {
+    "light": {
+      "$type": "color",
+      "canvas": {
+        "$value": "#f3f2fa"
+      },
+      "surface": {
+        "$value": "#ffffff"
+      },
+      "ink": {
+        "$value": "#1c1b3a"
+      },
+      "muted": {
+        "$value": "#5d5b7a"
+      },
+      "line": {
+        "$value": "#e3e1f0"
+      },
+      "accent": {
+        "$value": "#5b45e0"
+      },
+      "accent-soft": {
+        "$value": "#ebe7ff"
+      },
+      "success": {
+        "$value": "#1f8a5b"
+      },
+      "warning": {
+        "$value": "#b7791f"
+      },
+      "danger": {
+        "$value": "#c2413a"
+      },
+      "violet": {
+        "100": {
+          "$value": "#ebe7ff"
+        },
+        "500": {
+          "$value": "#5b45e0"
+        },
+        "900": {
+          "$value": "#2b2560"
+        }
+      }
+    },
+    "dark": {
+      "$type": "color",
+      "canvas": {
+        "$value": "#14132a"
+      },
+      "surface": {
+        "$value": "#1d1c38"
+      },
+      "ink": {
+        "$value": "#eeedf9"
+      },
+      "muted": {
+        "$value": "#a9a7c4"
+      },
+      "line": {
+        "$value": "#2c2a4a"
+      },
+      "accent": {
+        "$value": "#8f7dff"
+      },
+      "accent-soft": {
+        "$value": "#2b2560"
+      },
+      "success": {
+        "$value": "#3fc28a"
+      },
+      "warning": {
+        "$value": "#e0a84a"
+      },
+      "danger": {
+        "$value": "#ef6b62"
+      },
+      "violet": {
+        "100": {
+          "$value": "#2b2560"
+        },
+        "500": {
+          "$value": "#8f7dff"
+        },
+        "900": {
+          "$value": "#ebe7ff"
+        }
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "heading": {
+        "$value": [
+          "Fraunces",
+          "Georgia",
+          "serif"
+        ]
+      },
+      "body": {
+        "$value": [
+          "Bricolage Grotesque",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$value": [
+          "JetBrains Mono",
+          "ui-monospace",
+          "monospace"
+        ]
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "heading": {
+        "$value": 500
+      },
+      "body": {
+        "$value": 400
+      },
+      "mono": {
+        "$value": 400
+      }
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "small": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "14px",
+        "fontWeight": 400,
+        "lineHeight": 1.6,
+        "letterSpacing": "0px"
+      }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "16px",
+        "fontWeight": 400,
+        "lineHeight": 1.6,
+        "letterSpacing": "0px"
+      }
+    },
+    "lead": {
+      "$value": {
+        "fontFamily": "{font.family.body}",
+        "fontSize": "20px",
+        "fontWeight": 400,
+        "lineHeight": 1.6,
+        "letterSpacing": "0px"
+      }
+    },
+    "title": {
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontSize": "28px",
+        "fontWeight": 500,
+        "lineHeight": 1.1,
+        "letterSpacing": "0px"
+      }
+    },
+    "headline": {
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontSize": "40px",
+        "fontWeight": 500,
+        "lineHeight": 1.1,
+        "letterSpacing": "0px"
+      }
+    },
+    "display": {
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontSize": "56px",
+        "fontWeight": 500,
+        "lineHeight": 1.1,
+        "letterSpacing": "0px"
+      }
+    }
+  },
+  "spacing": {
+    "1": {
+      "$value": "4px"
+    },
+    "2": {
+      "$value": "8px"
+    },
+    "3": {
+      "$value": "12px"
+    },
+    "4": {
+      "$value": "16px"
+    },
+    "6": {
+      "$value": "24px"
+    },
+    "8": {
+      "$value": "32px"
+    },
+    "12": {
+      "$value": "48px"
+    },
+    "16": {
+      "$value": "64px"
+    },
+    "$type": "dimension"
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "10px"
+    },
+    "card": {
+      "$value": "16px"
+    },
+    "pill": {
+      "$value": "9999px"
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "float": {
+      "$value": [
+        {
+          "color": "rgba(28, 27, 58, 0.08)",
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "16px",
+          "spread": "0px"
+        },
+        {
+          "color": "rgba(28, 27, 58, 0.06)",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px"
+        }
+      ]
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "fast": {
+        "$value": "150ms"
+      },
+      "base": {
+        "$value": "200ms"
+      },
+      "slow": {
+        "$value": "250ms"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "out": {
+        "$value": [
+          0,
+          0,
+          0.58,
+          1
+        ]
+      }
+    }
+  }
+}
+"
+`;
+
+exports[`exports > figma > matches its snapshot 1`] = `
+{
+  "filename": "quiet-violet.figma-tokens.json",
+  "mime": "application/json",
+}
+`;
+
+exports[`exports > figma > matches its snapshot 2`] = `
+"{
+  "global": {
+    "fontFamilies": {
+      "heading": {
+        "value": "Fraunces",
+        "type": "fontFamilies"
+      },
+      "body": {
+        "value": "Bricolage Grotesque",
+        "type": "fontFamilies"
+      },
+      "mono": {
+        "value": "JetBrains Mono",
+        "type": "fontFamilies"
+      }
+    },
+    "fontWeights": {
+      "heading": {
+        "value": "500",
+        "type": "fontWeights"
+      },
+      "body": {
+        "value": "400",
+        "type": "fontWeights"
+      },
+      "mono": {
+        "value": "400",
+        "type": "fontWeights"
+      }
+    },
+    "fontSizes": {
+      "small": {
+        "value": "14",
+        "type": "fontSizes"
+      },
+      "body": {
+        "value": "16",
+        "type": "fontSizes"
+      },
+      "lead": {
+        "value": "20",
+        "type": "fontSizes"
+      },
+      "title": {
+        "value": "28",
+        "type": "fontSizes"
+      },
+      "headline": {
+        "value": "40",
+        "type": "fontSizes"
+      },
+      "display": {
+        "value": "56",
+        "type": "fontSizes"
+      }
+    },
+    "lineHeights": {
+      "small": {
+        "value": "160%",
+        "type": "lineHeights"
+      },
+      "body": {
+        "value": "160%",
+        "type": "lineHeights"
+      },
+      "lead": {
+        "value": "160%",
+        "type": "lineHeights"
+      },
+      "title": {
+        "value": "110%",
+        "type": "lineHeights"
+      },
+      "headline": {
+        "value": "110%",
+        "type": "lineHeights"
+      },
+      "display": {
+        "value": "110%",
+        "type": "lineHeights"
+      }
+    },
+    "typography": {
+      "small": {
+        "value": {
+          "fontFamily": "{fontFamilies.body}",
+          "fontWeight": "400",
+          "fontSize": "{fontSizes.small}",
+          "lineHeight": "{lineHeights.small}"
+        },
+        "type": "typography"
+      },
+      "body": {
+        "value": {
+          "fontFamily": "{fontFamilies.body}",
+          "fontWeight": "400",
+          "fontSize": "{fontSizes.body}",
+          "lineHeight": "{lineHeights.body}"
+        },
+        "type": "typography"
+      },
+      "lead": {
+        "value": {
+          "fontFamily": "{fontFamilies.body}",
+          "fontWeight": "400",
+          "fontSize": "{fontSizes.lead}",
+          "lineHeight": "{lineHeights.lead}"
+        },
+        "type": "typography"
+      },
+      "title": {
+        "value": {
+          "fontFamily": "{fontFamilies.heading}",
+          "fontWeight": "500",
+          "fontSize": "{fontSizes.title}",
+          "lineHeight": "{lineHeights.title}"
+        },
+        "type": "typography"
+      },
+      "headline": {
+        "value": {
+          "fontFamily": "{fontFamilies.heading}",
+          "fontWeight": "500",
+          "fontSize": "{fontSizes.headline}",
+          "lineHeight": "{lineHeights.headline}"
+        },
+        "type": "typography"
+      },
+      "display": {
+        "value": {
+          "fontFamily": "{fontFamilies.heading}",
+          "fontWeight": "500",
+          "fontSize": "{fontSizes.display}",
+          "lineHeight": "{lineHeights.display}"
+        },
+        "type": "typography"
+      }
+    },
+    "spacing": {
+      "1": {
+        "value": "4",
+        "type": "spacing"
+      },
+      "2": {
+        "value": "8",
+        "type": "spacing"
+      },
+      "3": {
+        "value": "12",
+        "type": "spacing"
+      },
+      "4": {
+        "value": "16",
+        "type": "spacing"
+      },
+      "6": {
+        "value": "24",
+        "type": "spacing"
+      },
+      "8": {
+        "value": "32",
+        "type": "spacing"
+      },
+      "12": {
+        "value": "48",
+        "type": "spacing"
+      },
+      "16": {
+        "value": "64",
+        "type": "spacing"
+      }
+    },
+    "borderRadius": {
+      "control": {
+        "value": "10",
+        "type": "borderRadius"
+      },
+      "card": {
+        "value": "16",
+        "type": "borderRadius"
+      },
+      "pill": {
+        "value": "9999",
+        "type": "borderRadius"
+      }
+    },
+    "boxShadow": {
+      "float": {
+        "value": [
+          {
+            "x": "0",
+            "y": "4",
+            "blur": "16",
+            "spread": "0",
+            "color": "rgba(28, 27, 58, 0.08)",
+            "type": "dropShadow"
+          },
+          {
+            "x": "0",
+            "y": "1",
+            "blur": "2",
+            "spread": "0",
+            "color": "rgba(28, 27, 58, 0.06)",
+            "type": "dropShadow"
+          }
+        ],
+        "type": "boxShadow"
+      }
+    },
+    "duration": {
+      "fast": {
+        "value": "150ms",
+        "type": "other"
+      },
+      "base": {
+        "value": "200ms",
+        "type": "other"
+      },
+      "slow": {
+        "value": "250ms",
+        "type": "other"
+      }
+    },
+    "easing": {
+      "out": {
+        "value": "cubic-bezier(0, 0, 0.58, 1)",
+        "type": "other"
+      }
+    }
+  },
+  "light": {
+    "color": {
+      "canvas": {
+        "value": "#f3f2fa",
+        "type": "color"
+      },
+      "surface": {
+        "value": "#ffffff",
+        "type": "color"
+      },
+      "ink": {
+        "value": "#1c1b3a",
+        "type": "color"
+      },
+      "muted": {
+        "value": "#5d5b7a",
+        "type": "color"
+      },
+      "line": {
+        "value": "#e3e1f0",
+        "type": "color"
+      },
+      "accent": {
+        "value": "#5b45e0",
+        "type": "color"
+      },
+      "accent-soft": {
+        "value": "#ebe7ff",
+        "type": "color"
+      },
+      "success": {
+        "value": "#1f8a5b",
+        "type": "color"
+      },
+      "warning": {
+        "value": "#b7791f",
+        "type": "color"
+      },
+      "danger": {
+        "value": "#c2413a",
+        "type": "color"
+      },
+      "violet": {
+        "100": {
+          "value": "#ebe7ff",
+          "type": "color"
+        },
+        "500": {
+          "value": "#5b45e0",
+          "type": "color"
+        },
+        "900": {
+          "value": "#2b2560",
+          "type": "color"
+        }
+      }
+    }
+  },
+  "dark": {
+    "color": {
+      "canvas": {
+        "value": "#14132a",
+        "type": "color"
+      },
+      "surface": {
+        "value": "#1d1c38",
+        "type": "color"
+      },
+      "ink": {
+        "value": "#eeedf9",
+        "type": "color"
+      },
+      "muted": {
+        "value": "#a9a7c4",
+        "type": "color"
+      },
+      "line": {
+        "value": "#2c2a4a",
+        "type": "color"
+      },
+      "accent": {
+        "value": "#8f7dff",
+        "type": "color"
+      },
+      "accent-soft": {
+        "value": "#2b2560",
+        "type": "color"
+      },
+      "success": {
+        "value": "#3fc28a",
+        "type": "color"
+      },
+      "warning": {
+        "value": "#e0a84a",
+        "type": "color"
+      },
+      "danger": {
+        "value": "#ef6b62",
+        "type": "color"
+      },
+      "violet": {
+        "100": {
+          "value": "#2b2560",
+          "type": "color"
+        },
+        "500": {
+          "value": "#8f7dff",
+          "type": "color"
+        },
+        "900": {
+          "value": "#ebe7ff",
+          "type": "color"
+        }
+      }
+    }
+  },
+  "$themes": [
+    {
+      "id": "light",
+      "name": "Light",
+      "selectedTokenSets": {
+        "global": "source",
+        "light": "enabled"
+      }
+    },
+    {
+      "id": "dark",
+      "name": "Dark",
+      "selectedTokenSets": {
+        "global": "source",
+        "dark": "enabled"
+      }
+    }
+  ],
+  "$metadata": {
+    "tokenSetOrder": [
+      "global",
+      "light",
+      "dark"
+    ],
+    "credit": "Quiet Violet design system v3 from 1press: https://1press.com/s/quiet-violet. Made by Ada Lovelace (https://ada.dev). Forked from 1press by 1press: https://1press.com/s/1press.",
+    "url": "https://1press.com/s/quiet-violet"
+  }
+}
+"
+`;
+
+exports[`exports > react-native > matches its snapshot 1`] = `
+{
+  "filename": "theme.ts",
+  "mime": "text/plain",
+}
+`;
+
+exports[`exports > react-native > matches its snapshot 2`] = `
+"// Quiet Violet design system v3 from 1press: https://1press.com/s/quiet-violet. Made by Ada Lovelace (https://ada.dev). Forked from 1press by 1press: https://1press.com/s/1press.
+// Pick colors.light or colors.dark with useColorScheme().
+export const theme = {
+  "meta": {
+    "credit": "Quiet Violet design system v3 from 1press: https://1press.com/s/quiet-violet. Made by Ada Lovelace (https://ada.dev). Forked from 1press by 1press: https://1press.com/s/1press.",
+    "url": "https://1press.com/s/quiet-violet",
+    "version": 3
+  },
+  "colors": {
+    "light": {
+      "canvas": "#f3f2fa",
+      "surface": "#ffffff",
+      "ink": "#1c1b3a",
+      "muted": "#5d5b7a",
+      "line": "#e3e1f0",
+      "accent": "#5b45e0",
+      "accentSoft": "#ebe7ff",
+      "success": "#1f8a5b",
+      "warning": "#b7791f",
+      "danger": "#c2413a"
+    },
+    "dark": {
+      "canvas": "#14132a",
+      "surface": "#1d1c38",
+      "ink": "#eeedf9",
+      "muted": "#a9a7c4",
+      "line": "#2c2a4a",
+      "accent": "#8f7dff",
+      "accentSoft": "#2b2560",
+      "success": "#3fc28a",
+      "warning": "#e0a84a",
+      "danger": "#ef6b62"
+    }
+  },
+  "fonts": {
+    "heading": {
+      "family": "Fraunces",
+      "weight": "500"
+    },
+    "body": {
+      "family": "Bricolage Grotesque",
+      "weight": "400"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weight": "400"
+    }
+  },
+  "text": {
+    "small": {
+      "fontFamily": "Bricolage Grotesque",
+      "fontSize": 14,
+      "lineHeight": 22,
+      "fontWeight": "400"
+    },
+    "body": {
+      "fontFamily": "Bricolage Grotesque",
+      "fontSize": 16,
+      "lineHeight": 26,
+      "fontWeight": "400"
+    },
+    "lead": {
+      "fontFamily": "Bricolage Grotesque",
+      "fontSize": 20,
+      "lineHeight": 32,
+      "fontWeight": "400"
+    },
+    "title": {
+      "fontFamily": "Fraunces",
+      "fontSize": 28,
+      "lineHeight": 31,
+      "fontWeight": "500"
+    },
+    "headline": {
+      "fontFamily": "Fraunces",
+      "fontSize": 40,
+      "lineHeight": 44,
+      "fontWeight": "500"
+    },
+    "display": {
+      "fontFamily": "Fraunces",
+      "fontSize": 56,
+      "lineHeight": 62,
+      "fontWeight": "500"
+    }
+  },
+  "spacing": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "6": 24,
+    "8": 32,
+    "12": 48,
+    "16": 64
+  },
+  "radius": {
+    "control": 10,
+    "card": 16,
+    "pill": 9999
+  },
+  "shadow": {
+    "float": {
+      "shadowColor": "#1c1b3a",
+      "shadowOffset": {
+        "width": 0,
+        "height": 4
+      },
+      "shadowOpacity": 0.08,
+      "shadowRadius": 8,
+      "elevation": 8
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": 150,
+      "base": 200,
+      "slow": 250
+    },
+    "easing": {
+      "out": [
+        0,
+        0,
+        0.58,
+        1
+      ]
+    }
+  }
+} as const;
+
+export type Theme = typeof theme;
+"
+`;
+
+exports[`exports > shadcn > matches its snapshot 1`] = `
+{
+  "filename": "shadcn-theme.css",
+  "mime": "text/css",
+}
+`;
+
+exports[`exports > shadcn > matches its snapshot 2`] = `
+"/* Quiet Violet design system v3 from 1press: https://1press.com/s/quiet-violet. Made by Ada Lovelace (https://ada.dev). Forked from 1press by 1press: https://1press.com/s/1press. */
+/* Paste into your globals.css, replacing the default shadcn variables. */
+
+@layer base {
+  :root {
+    --background: 247.5 44.4% 96.5%;
+    --foreground: 241.9 36.5% 16.7%;
+    --card: 0 0% 100%;
+    --card-foreground: 241.9 36.5% 16.7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 241.9 36.5% 16.7%;
+    --primary: 248.5 71.4% 57.5%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 250 100% 95.3%;
+    --secondary-foreground: 241.9 36.5% 16.7%;
+    --muted: 250 100% 95.3%;
+    --muted-foreground: 243.9 14.6% 41.8%;
+    --accent: 250 100% 95.3%;
+    --accent-foreground: 241.9 36.5% 16.7%;
+    --destructive: 3.1 54% 49.4%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 248 33.3% 91.2%;
+    --input: 248 33.3% 91.2%;
+    --ring: 248.5 71.4% 57.5%;
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 242.6 37.7% 12%;
+    --foreground: 245 50% 95.3%;
+    --card: 242.1 33.3% 16.5%;
+    --card-foreground: 245 50% 95.3%;
+    --popover: 242.1 33.3% 16.5%;
+    --popover-foreground: 245 50% 95.3%;
+    --primary: 248.3 100% 74.5%;
+    --primary-foreground: 241.9 36.5% 16.7%;
+    --secondary: 246.1 44.4% 26.1%;
+    --secondary-foreground: 245 50% 95.3%;
+    --muted: 246.1 44.4% 26.1%;
+    --muted-foreground: 244.1 19.7% 71.2%;
+    --accent: 246.1 44.4% 26.1%;
+    --accent-foreground: 245 50% 95.3%;
+    --destructive: 3.8 81.5% 66.1%;
+    --destructive-foreground: 241.9 36.5% 16.7%;
+    --border: 243.8 27.6% 22.7%;
+    --input: 243.8 27.6% 22.7%;
+    --ring: 248.3 100% 74.5%;
+  }
+}
+"
+`;
+
+exports[`exports > tailwind > matches its snapshot 1`] = `
+{
+  "filename": "tailwind.config.js",
+  "mime": "text/javascript",
+}
+`;
+
+exports[`exports > tailwind > matches its snapshot 2`] = `
+"// Quiet Violet design system v3 from 1press: https://1press.com/s/quiet-violet. Made by Ada Lovelace (https://ada.dev). Forked from 1press by 1press: https://1press.com/s/1press.
+// Dark mode: use the -dark shade of each color, e.g. dark:bg-canvas-dark.
+/** @type {import('tailwindcss').Config} */
+export default {
+  "darkMode": "class",
+  "theme": {
+    "extend": {
+      "colors": {
+        "canvas": {
+          "DEFAULT": "#f3f2fa",
+          "dark": "#14132a"
+        },
+        "surface": {
+          "DEFAULT": "#ffffff",
+          "dark": "#1d1c38"
+        },
+        "ink": {
+          "DEFAULT": "#1c1b3a",
+          "dark": "#eeedf9"
+        },
+        "muted": {
+          "DEFAULT": "#5d5b7a",
+          "dark": "#a9a7c4"
+        },
+        "line": {
+          "DEFAULT": "#e3e1f0",
+          "dark": "#2c2a4a"
+        },
+        "accent": {
+          "DEFAULT": "#5b45e0",
+          "dark": "#8f7dff"
+        },
+        "accent-soft": {
+          "DEFAULT": "#ebe7ff",
+          "dark": "#2b2560"
+        },
+        "success": {
+          "DEFAULT": "#1f8a5b",
+          "dark": "#3fc28a"
+        },
+        "warning": {
+          "DEFAULT": "#b7791f",
+          "dark": "#e0a84a"
+        },
+        "danger": {
+          "DEFAULT": "#c2413a",
+          "dark": "#ef6b62"
+        },
+        "violet": {
+          "100": "#ebe7ff",
+          "500": "#5b45e0",
+          "900": "#2b2560"
+        }
+      },
+      "fontFamily": {
+        "heading": [
+          "Fraunces",
+          "Georgia",
+          "serif"
+        ],
+        "body": [
+          "Bricolage Grotesque",
+          "system-ui",
+          "sans-serif"
+        ],
+        "mono": [
+          "JetBrains Mono",
+          "ui-monospace",
+          "monospace"
+        ]
+      },
+      "fontSize": {
+        "small": [
+          "0.875rem",
+          {
+            "lineHeight": "1.6",
+            "fontWeight": "400"
+          }
+        ],
+        "body": [
+          "1rem",
+          {
+            "lineHeight": "1.6",
+            "fontWeight": "400"
+          }
+        ],
+        "lead": [
+          "1.25rem",
+          {
+            "lineHeight": "1.6",
+            "fontWeight": "400"
+          }
+        ],
+        "title": [
+          "1.75rem",
+          {
+            "lineHeight": "1.1",
+            "fontWeight": "500"
+          }
+        ],
+        "headline": [
+          "2.5rem",
+          {
+            "lineHeight": "1.1",
+            "fontWeight": "500"
+          }
+        ],
+        "display": [
+          "3.5rem",
+          {
+            "lineHeight": "1.1",
+            "fontWeight": "500"
+          }
+        ]
+      },
+      "spacing": {
+        "1": "4px",
+        "2": "8px",
+        "3": "12px",
+        "4": "16px",
+        "6": "24px",
+        "8": "32px",
+        "12": "48px",
+        "16": "64px"
+      },
+      "borderRadius": {
+        "control": "10px",
+        "card": "16px",
+        "pill": "9999px"
+      },
+      "boxShadow": {
+        "float": "0 4px 16px rgba(28, 27, 58, 0.08), 0 1px 2px rgba(28, 27, 58, 0.06)"
+      },
+      "transitionDuration": {
+        "fast": "150ms",
+        "base": "200ms",
+        "slow": "250ms"
+      },
+      "transitionTimingFunction": {
+        "out": "cubic-bezier(0, 0, 0.58, 1)"
+      }
+    }
+  }
+};
+"
+`;

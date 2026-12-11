@@ -19,7 +19,10 @@ describe('Input', () => {
     const input = screen.getByLabelText('App link');
     expect(input.getAttribute('aria-invalid')).toBe('true');
     const ids = input.getAttribute('aria-describedby')!.split(' ');
-    expect(ids.map((id) => document.getElementById(id)?.textContent)).toEqual(['Public sites only', 'Use https']);
+    expect(ids.map((id) => document.getElementById(id)?.textContent)).toEqual([
+      'Public sites only',
+      'Use https',
+    ]);
   });
 });
 

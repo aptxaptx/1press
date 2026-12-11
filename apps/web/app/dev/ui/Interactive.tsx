@@ -8,7 +8,11 @@ export function Interactive() {
   return (
     <div className={s.stack}>
       <div className={s.row}>
-        <Dialog title="Save to a collection" description="Pick where this screen goes." trigger={<Button>Open dialog</Button>}>
+        <Dialog
+          title="Save to a collection"
+          description="Pick where this screen goes."
+          trigger={<Button>Open dialog</Button>}
+        >
           <div className={s.row}>
             <DialogClose asChild>
               <Button variant="primary">Save</Button>
@@ -23,15 +27,37 @@ export function Interactive() {
         </Tooltip>
         <Menu
           trigger={<Button>Open menu</Button>}
-          items={[{ label: 'Copy link' }, { label: 'Add to collection' }, { label: 'Report', danger: true }]}
+          items={[
+            { label: 'Copy link' },
+            { label: 'Add to collection' },
+            { label: 'Report', danger: true },
+          ]}
         />
-        <Button onClick={() => toast({ title: 'Prompt copied', description: 'Paste it into Claude Code.', tone: 'success' })}>Show toast</Button>
+        <Button
+          onClick={() =>
+            toast({
+              title: 'Prompt copied',
+              description: 'Paste it into Claude Code.',
+              tone: 'success',
+            })
+          }
+        >
+          Show toast
+        </Button>
       </div>
       <Tabs
         label="Prompt variants"
         tabs={[
-          { value: 'claude', label: 'Claude Code', content: <p className={s.muted}>Prompt for Claude Code.</p> },
-          { value: 'cursor', label: 'Cursor', content: <p className={s.muted}>Prompt for Cursor.</p> },
+          {
+            value: 'claude',
+            label: 'Claude Code',
+            content: <p className={s.muted}>Prompt for Claude Code.</p>,
+          },
+          {
+            value: 'cursor',
+            label: 'Cursor',
+            content: <p className={s.muted}>Prompt for Cursor.</p>,
+          },
           { value: 'v0', label: 'v0', content: <p className={s.muted}>Prompt for v0.</p> },
         ]}
       />

@@ -1,6 +1,10 @@
 import path from 'node:path';
 
-const ROOT = path.resolve(process.env.STORAGE_DIR ?? path.join(process.cwd(), '..', '..', 'storage'));
+// Local storage is a dev fallback for R2; keep it out of the server bundle's file tracing.
+const ROOT = path.resolve(
+  /*turbopackIgnore: true*/ process.env.STORAGE_DIR ??
+    path.join(process.cwd(), '..', '..', 'storage'),
+);
 const TYPES: Record<string, string> = {
   '.webp': 'image/webp',
   '.png': 'image/png',
@@ -13,7 +17,11 @@ const TYPES: Record<string, string> = {
 
 /** Maps /media/<key> to a file under the storage root. Returns null for traversal or unknown types. */
 export function resolveMediaPath(key: string[], root = ROOT): string | null {
-  if (key.length === 0 || key.some((p) => p === '' || p === '.' || p === '..' || p.includes('\\') || p.includes('\0'))) return null;
+  if (
+    key.length === 0 ||
+    key.some((p) => p === '' || p === '.' || p === '..' || p.includes('\\') || p.includes('\0'))
+  )
+    return null;
   const file = path.resolve(root, ...key);
   if (!file.startsWith(root + path.sep)) return null;
   if (!(path.extname(file).toLowerCase() in TYPES)) return null;

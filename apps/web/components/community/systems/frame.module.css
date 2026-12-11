@@ -1,0 +1,61 @@
+.frame {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.caption {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.toggle {
+  display: inline-flex;
+  padding: var(--space-1);
+  gap: var(--space-1);
+  background: var(--surface-sunk);
+  border-radius: var(--radius-pill);
+}
+
+.toggleButton {
+  min-height: 36px;
+  min-width: 72px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--text-1);
+  font-weight: var(--weight-strong);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+/* The group is 44px tall; each button's hit area extends to the group's padding. */
+.toggleButton {
+  position: relative;
+}
+
+.toggleButton::after {
+  content: '';
+  position: absolute;
+  inset: -4px -2px;
+}
+
+.toggleButton[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-float);
+}
+
+.toggleButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

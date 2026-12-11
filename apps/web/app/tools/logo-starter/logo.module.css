@@ -1,0 +1,95 @@
+/* Logo starter: concept cards shown on light and dark. Tokens only. */
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+.card {
+  display: grid;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.card[data-chosen] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.light,
+.dark {
+  display: grid;
+  place-items: center;
+  min-height: 128px;
+  padding: var(--space-4);
+  overflow: hidden;
+}
+
+.light {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.dark {
+  background: var(--ink);
+  color: var(--canvas);
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+}
+
+.mark svg {
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: 64px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.style {
+  font-size: var(--text-1);
+  font-weight: var(--weight-strong);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.empty {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-card);
+  max-width: 560px;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

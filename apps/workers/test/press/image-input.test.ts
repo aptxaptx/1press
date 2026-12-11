@@ -16,10 +16,10 @@ const solid = (
   h: number,
   fmt: 'png' | 'jpeg' | 'webp',
   color = { r: 250, g: 250, b: 250 },
-) => {
-  const img = sharp({ create: { width: w, height: h, channels: 3, background: color } });
-  return img[fmt]().toBuffer();
-};
+) =>
+  sharp({ create: { width: w, height: h, channels: 3, background: color } })
+    .toFormat(fmt)
+    .toBuffer();
 
 /** A tiny "screenshot": white page, dark heading bar, three loud accents. */
 export async function fixtureScreenshot(): Promise<Buffer> {

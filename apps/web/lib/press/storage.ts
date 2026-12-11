@@ -12,7 +12,7 @@ export function repoRoot(): string {
   if (cachedRoot) return cachedRoot;
   let dir = process.cwd();
   for (;;) {
-    if (existsSync(path.join(/* turbopackIgnore: true */ dir, 'pnpm-workspace.yaml'))) return (cachedRoot = dir);
+    if (existsSync(path.join(dir, 'pnpm-workspace.yaml'))) return (cachedRoot = dir);
     const up = path.dirname(dir);
     if (up === dir) return (cachedRoot = process.cwd());
     dir = up;
@@ -20,7 +20,7 @@ export function repoRoot(): string {
 }
 
 export function storageDir(): string {
-  return process.env.STORAGE_DIR || path.join(/* turbopackIgnore: true */ repoRoot(), 'storage');
+  return process.env.STORAGE_DIR || path.join(repoRoot(), 'storage');
 }
 
 /** A safe relative path inside storage, or null for absolute paths, `..` or odd characters. */
@@ -36,8 +36,8 @@ export function safeRelative(rel: string): string | null {
 export function storagePath(rel: string): string | null {
   const safe = safeRelative(rel);
   if (!safe) return null;
-  const root = path.resolve(/* turbopackIgnore: true */ storageDir());
-  const full = path.resolve(/* turbopackIgnore: true */ root, safe);
+  const root = path.resolve(/*turbopackIgnore: true*/ storageDir());
+  const full = path.resolve(/*turbopackIgnore: true*/ root, safe);
   return full.startsWith(root + path.sep) ? full : null;
 }
 
@@ -54,7 +54,7 @@ export async function readMedia(rel: string | null): Promise<Buffer | null> {
   const file = storagePath(rel);
   if (!file) return null;
   try {
-    return await readFile(/* turbopackIgnore: true */ file);
+    return await readFile(/*turbopackIgnore: true*/ file);
   } catch {
     return null;
   }
