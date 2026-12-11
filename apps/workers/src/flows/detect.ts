@@ -23,6 +23,8 @@ interface Template {
   name: string;
   /** Each step lists acceptable page types; the path must visit them in order. */
   steps: string[][];
+  /** Used only when no earlier template produced a flow of the same type. */
+  fallback?: boolean;
 }
 
 /** Ordered by preference; a page sequence is used by at most one flow. */
@@ -34,7 +36,7 @@ export const FLOW_TEMPLATES: Template[] = [
     steps: [['home'], ['features', 'customers'], ['sign-up']],
   },
   {
-    flowType: 'upgrade',
+    flowType: 'subscription-upgrade',
     name: 'Plans to sales',
     steps: [['home'], ['pricing'], ['contact', 'enterprise']],
   },
@@ -46,7 +48,12 @@ export const FLOW_TEMPLATES: Template[] = [
   {
     flowType: 'sign-in',
     name: 'Return and sign in',
-    steps: [['home'], ['pricing', 'features'], ['sign-in']],
+    steps: [['home'], ['pricing', 'features', 'docs'], ['sign-in']],
+  },
+  {
+    flowType: 'free-trial',
+    name: 'Features to plans',
+    steps: [['home'], ['features', 'customers', 'templates'], ['pricing']],
   },
   {
     flowType: 'product-tour',
@@ -54,11 +61,52 @@ export const FLOW_TEMPLATES: Template[] = [
     steps: [['home'], ['features'], ['customers', 'integrations', 'templates', 'changelog']],
   },
   {
-    flowType: 'documentation',
+    flowType: 'subscription-upgrade',
+    name: 'Enterprise review',
+    steps: [['home'], ['enterprise', 'security'], ['security', 'contact', 'customers', 'pricing']],
+  },
+  {
+    flowType: 'connect-integration',
+    name: 'Browse integrations',
+    steps: [['home'], ['integrations'], ['integrations', 'docs', 'sign-up', 'api-reference']],
+  },
+  {
+    flowType: 'product-tour',
     name: 'Find the docs',
-    steps: [['home'], ['docs'], ['docs', 'changelog', 'integrations']],
+    steps: [['home'], ['docs', 'api-reference'], ['docs', 'api-reference', 'changelog']],
+  },
+  {
+    flowType: 'contact-support',
+    name: 'Get help',
+    steps: [['home'], ['help-center', 'docs'], ['contact', 'help-center']],
+  },
+  {
+    flowType: 'product-tour',
+    name: 'Meet the company',
+    steps: [['home'], ['about'], ['careers', 'customers', 'blog', 'contact']],
+  },
+  { flowType: 'sign-up', name: 'Home to sign up', steps: [['home'], ['sign-up']], fallback: true },
+  { flowType: 'sign-in', name: 'Home to sign in', steps: [['home'], ['sign-in']], fallback: true },
+  {
+    flowType: 'onboarding',
+    name: 'Home to download',
+    steps: [['home'], ['download']],
+    fallback: true,
   },
 ];
+
+/** Locale roots like /en or /en-gb count as the home page too. */
+const ROOT_PATH = /^\/?([a-z]{2}([-_][a-z]{2})?\/?)?$/i;
+
+/** The page type a flow sees: the site root is always home, whatever the tagger called it. */
+export function flowPageType(url: string, screenType: string | null | undefined): string {
+  try {
+    if (ROOT_PATH.test(new URL(url).pathname)) return 'home';
+  } catch {
+    // fall through
+  }
+  return screenType || 'other';
+}
 
 const NOTES: Record<string, string> = {
   home: 'The home page says what the product does and points to one primary action.',
@@ -74,6 +122,12 @@ const NOTES: Record<string, string> = {
   changelog: 'The changelog shows a steady pace of shipping.',
   integrations: 'Integrations show the product fitting into tools the visitor already uses.',
   templates: 'Templates give a working start instead of a blank page.',
+  security: 'The security page answers what a reviewer needs before buying, in plain terms.',
+  'help-center': 'The help center starts from common questions, with search close at hand.',
+  'api-reference': 'The API reference shows each call with a working example.',
+  about: 'The about page explains who builds the product and why.',
+  careers: 'Careers shows the team and the open roles without filler.',
+  blog: 'The blog shows what the team thinks and ships.',
 };
 
 export function stepNote(pageType: string, index: number, total: number): string {
@@ -88,6 +142,7 @@ export function detectFlows(pages: FlowPage[], opts: { maxFlows?: number } = {})
   const out: DetectedFlow[] = [];
 
   for (const t of FLOW_TEMPLATES) {
+    if (t.fallback && out.some((f) => f.flowType === t.flowType)) continue;
     const path = findPath(t, pages, byUrl, used);
     if (!path) continue;
     const key = path.join(' > ');
