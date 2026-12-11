@@ -206,7 +206,9 @@
 .primary {
   background: var(--accent);
   color: var(--on-accent);
-  box-shadow: 0 1px 0 rgb(0 0 0 / 0.06), 0 6px 16px -6px color-mix(in srgb, var(--accent) 70%, transparent);
+  box-shadow:
+    0 1px 0 rgb(0 0 0 / 0.06),
+    0 6px 16px -6px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 .primary:hover {

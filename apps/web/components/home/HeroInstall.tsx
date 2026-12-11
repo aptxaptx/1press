@@ -93,11 +93,27 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       }}
     >
       {done ? (
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+        <svg
+          viewBox="0 0 20 20"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          aria-hidden="true"
+        >
           <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ) : (
-        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+        <svg
+          viewBox="0 0 20 20"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          aria-hidden="true"
+        >
           <rect x="7" y="7" width="10" height="10" rx="2" />
           <path d="M13 4.5V4a1 1 0 00-1-1H4a1 1 0 00-1 1v8a1 1 0 001 1h.5" strokeLinecap="round" />
         </svg>
@@ -112,7 +128,9 @@ export function HeroInstall() {
   const [kind, setKind] = useState<'mcp' | 'skill'>('mcp');
   const current = TABS.find((t) => t.id === tab)!;
   const install = current[kind];
-  const promptText = PROMPT.filter((l) => l.k === 'you').map((l) => l.t).join(' ');
+  const promptText = PROMPT.filter((l) => l.k === 'you')
+    .map((l) => l.t)
+    .join(' ');
   return (
     <div className={s.panel}>
       <div className={s.box}>

@@ -22,8 +22,11 @@ test('the press field leads to /press with the URL', async ({ page }) => {
 });
 
 test('value is visible above the fold at 390px', async ({ page }) => {
+  // 43a hero (owner-approved): Browse and Press my app are the first actions; the press field sits lower.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/', { waitUntil: 'networkidle' });
-  const field = await page.getByLabel(/Press your own app/).boundingBox();
-  expect(field!.y + field!.height).toBeLessThan(844);
+  for (const name of ['Browse for free', 'Press my app']) {
+    const box = await page.getByRole('main').getByRole('link', { name }).first().boundingBox();
+    expect(box!.y + box!.height).toBeLessThan(844);
+  }
 });

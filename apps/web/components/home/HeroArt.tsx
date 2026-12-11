@@ -52,14 +52,23 @@ export function HeroArt({ className }: { className?: string }) {
         <ellipse cx="220" cy="470" rx="200" ry="90" fill="#bfd7ff" opacity="0.6" />
       </g>
 
-      <g filter="url(#ha-wobble)" stroke={ink} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+      <g
+        filter="url(#ha-wobble)"
+        stroke={ink}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         {/* Stars */}
         <path d="M86 92l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#fff6c9" />
         <path d="M560 70l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#fff6c9" />
         <path d="M600 210l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#ffd9e6" />
 
         {/* Small balloon */}
-        <path d="M110 200c0-22 16-38 34-38s34 16 34 38c0 20-20 36-34 46-14-10-34-26-34-46z" fill="#ffb4c8" />
+        <path
+          d="M110 200c0-22 16-38 34-38s34 16 34 38c0 20-20 36-34 46-14-10-34-26-34-46z"
+          fill="#ffb4c8"
+        />
         <path d="M144 162c-8 14-10 54 0 84M144 162c8 14 10 54 0 84" fill="none" />
         <path d="M134 250l-4 14h28l-4-14" fill="#ffe1b0" />
         <path d="M137 240l-3 10M151 240l3 10" fill="none" />
@@ -93,14 +102,20 @@ export function HeroArt({ className }: { className?: string }) {
         <rect x="318" y="482" width="52" height="18" rx="9" fill="#ff6f57" stroke="none" />
 
         {/* Left island with a pricing card */}
-        <path d="M60 420c40-16 120-16 160 0-8 30-30 58-80 70-50-12-72-40-80-70z" fill="url(#ha-island)" />
+        <path
+          d="M60 420c40-16 120-16 160 0-8 30-30 58-80 70-50-12-72-40-80-70z"
+          fill="url(#ha-island)"
+        />
         <path d="M86 450l10 30M190 450l-12 28M140 470v40" fill="none" opacity="0.6" />
         <rect x="96" y="356" width="88" height="66" rx="10" fill="#ffffff" />
         <path d="M110 374h40M110 390h60M110 404h30" fill="none" />
         <rect x="150" y="400" width="24" height="12" rx="6" fill="#ff6f57" stroke="none" />
 
         {/* Right island with a toggle and a tiny tree */}
-        <path d="M480 300c30-12 96-12 126 0-6 24-24 44-63 52-39-8-57-28-63-52z" fill="url(#ha-island)" />
+        <path
+          d="M480 300c30-12 96-12 126 0-6 24-24 44-63 52-39-8-57-28-63-52z"
+          fill="url(#ha-island)"
+        />
         <rect x="500" y="262" width="58" height="30" rx="15" fill="#ffffff" />
         <circle cx="543" cy="277" r="10" fill="#9d7bff" />
         <path d="M584 296v-26" />

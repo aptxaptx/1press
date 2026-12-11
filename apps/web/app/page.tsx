@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buttonClass } from '@1press/ui';
 import { HeroInstall } from '@/components/home/HeroInstall';
-import { Container } from '@/components/page/Container';
 import { Grid } from '@/components/library/Grid';
 import { homeData, type HomeData } from '@/lib/library/home';
 import { popularHubs } from '@/lib/seo/hubs';
@@ -27,7 +26,9 @@ export default async function Home() {
   const screensCol = hubs.filter((h) => h.href.startsWith('/examples/')).slice(0, 5);
   const flowsCol = hubs.filter((h) => h.href.startsWith('/flows/')).slice(0, 5);
   const elementsCol = hubs.filter((h) => h.href.startsWith('/ui-elements/')).slice(0, 5);
-  const appsCol = (data?.apps ?? []).slice(0, 5).map((a) => ({ name: a.name, href: `/a/${a.slug}` }));
+  const appsCol = (data?.apps ?? [])
+    .slice(0, 5)
+    .map((a) => ({ name: a.name, href: `/a/${a.slug}` }));
   const columns = [
     { label: 'Apps', links: appsCol, all: '/library' },
     { label: 'Screens', links: screensCol, all: '/examples' },
@@ -84,8 +85,8 @@ export default async function Home() {
             Works with the AI you already use
           </h2>
           <p className={s.sub2}>
-            Add the 1press MCP for the live library, or the Skill for taste rules that work
-            offline. Pick your tool, copy one line.
+            Add the 1press MCP for the live library, or the Skill for taste rules that work offline.
+            Pick your tool, copy one line.
           </p>
           <Link href="/docs/mcp" className={s.link}>
             See every install <span aria-hidden="true">→</span>
@@ -129,7 +130,16 @@ export default async function Home() {
           </Link>
         </div>
         <Link href="/library" className={s.filter}>
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+          <svg
+            viewBox="0 0 20 20"
+            width="18"
+            height="18"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          >
             <path d="M3 6h8M15 6h2M3 14h2M9 14h8" />
             <circle cx="13" cy="6" r="2" />
             <circle cx="7" cy="14" r="2" />
@@ -202,7 +212,6 @@ export default async function Home() {
           </ul>
         </section>
       )}
-
     </div>
   );
 }

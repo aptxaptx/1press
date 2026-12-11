@@ -131,7 +131,7 @@
 }
 
 .ok {
-  color: #3fb950;
+  color: var(--success);
 }
 
 .blank {
