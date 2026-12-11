@@ -1,0 +1,26 @@
+.skip {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+  color: var(--on-accent);
+}
+
+.main {
+  min-height: calc(100vh - var(--nav-height));
+}
+
+.main:focus {
+  outline: none;
+}

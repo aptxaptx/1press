@@ -1,0 +1,65 @@
+.art {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  height: auto;
+}
+
+.line {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.thin {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.accent {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.accentFill {
+  fill: var(--accent);
+}
+
+.inkFill {
+  fill: var(--ink);
+}
+
+.paper {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.spin {
+  animation: spin 1.2s linear infinite;
+}
+
+.roll {
+  animation: roll 2.4s var(--ease-out) infinite alternate;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes roll {
+  from {
+    transform: translateX(-28px);
+  }
+  to {
+    transform: translateX(28px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin,
+  .roll {
+    animation: none;
+  }
+}

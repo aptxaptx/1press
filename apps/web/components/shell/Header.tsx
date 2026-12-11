@@ -1,0 +1,32 @@
+import Link from 'next/link';
+import { buttonClass } from '@1press/ui';
+import { Logo } from './Logo';
+import { NavLinks } from './NavLinks';
+import { HeaderSearch } from './HeaderSearch';
+import { ThemeToggle } from './ThemeToggle';
+import { MobileMenu } from './MobileMenu';
+import s from './Header.module.css';
+
+export function Header() {
+  return (
+    <header className={s.header}>
+      <div className={s.inner}>
+        <Link href="/" className={s.home} aria-label="1press home">
+          <Logo />
+        </Link>
+        <NavLinks />
+        <HeaderSearch />
+        <div className={s.actions}>
+          <ThemeToggle />
+          <Link href="/signin" className={s.signin}>
+            Sign in
+          </Link>
+          <Link href="/press" className={buttonClass('primary', 'md', s.press)}>
+            Press my app
+          </Link>
+          <MobileMenu />
+        </div>
+      </div>
+    </header>
+  );
+}

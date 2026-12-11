@@ -1,0 +1,4 @@
+docs/DECISIONS.md merge=union
+docs/IMPROVEMENTS.md merge=union
+docs/lanes/requests.md merge=union
+CHANGELOG.md merge=union
