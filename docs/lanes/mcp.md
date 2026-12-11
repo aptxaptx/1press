@@ -12,10 +12,10 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 - [x] P2-10 press and check_taste MCP tools
 - [x] P7-01 OAuth 2.1
 - [x] P7-02 Workspace and get_my_system
-- [ ] P7-03 Claude skill
-- [ ] P7-04 Claude Code plugin
+- [x] P7-03 Claude skill
+- [x] P7-04 Claude Code plugin
 - [x] P7-05 ChatGPT app
-- [ ] P7-06 Editor and agent installs
+- [x] P7-06 Editor and agent installs
 - [x] P7-07 npm CLI
 - [x] P7-08 Browser extension
 - [x] P7-09 Prompt variants for app builders
@@ -25,6 +25,7 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 
 - Local Postgres (scripts/pg.sh, port 54322) is started by main; the sandbox blocks local TCP, so DB and cargo commands run unsandboxed.
 - Rust tests create their own database per test binary (`onepress_mcp_t_<rand>`), apply packages/db/local/supabase_shim.sql + packages/db/migrations/*.sql, then services/mcp/tests/fixtures/seed.sql. Admin URL from TEST_DATABASE_ADMIN_URL (default postgres://postgres@127.0.0.1:54322/postgres).
+- 2026-12-11: P7-03/04/06 landed on **main** (`skills/1press`, `plugins/1press`, `.claude-plugin/marketplace.json`, `/docs/*`, `@1press/install`, zip). Rust MCP/REST backend was already built (P1-19…P1-23, P2-10, P7-01/02/05). Remaining: run P7-10 gate, then write `docs/lanes/mcp.DONE`.
 
 ## Decisions (lane-local; mirrored to docs/DECISIONS.md as D-mcp-NN)
 
@@ -37,7 +38,7 @@ Worktree ~/1press-lanes/mcp, branch lane/mcp, dev port 3002 (Rust service). Rule
 
 ## Next steps
 
-Status: everything done except P7-03/04/06 (agent output under skills/, plugins/, .claude-plugin/, packages/install, apps/web/app/docs; review, run its tests, commit) and the P7-10 tick. Gate: `cd e2e && npx playwright test -c mcp/gate.config.ts` (green 2026-12-11 for OAuth, CLI, extension). Review fixes done: per-IP limits on open endpoints, OAuth prune, instructions. After ticking P7-10: tag phase-7 only if main asks (main tags phases after merge), write docs/lanes/mcp.DONE, commit, stop.
+Status: packaging done on main. Only P7-10 left for this lane. Gate: `cd e2e && npx playwright test -c mcp/gate.config.ts` (OAuth/CLI/extension were green 2026-12-11; re-run after skill/plugin merge). Then write `docs/lanes/mcp.DONE`, commit, stop.
 
 Phase 7 split (2026-12-11): subagents on P7-03/04/06 (skills/, plugins/, packages/install, apps/web/app/docs), P7-07 (packages/cli), P7-08 (apps/extension), P7-09 (packages/taste/src/builders); main lane session does P7-05 (ChatGPT widget in Rust) then P7-10 gate (e2e/gates/phase7.spec.ts). Agents do not commit; review and commit each.
 

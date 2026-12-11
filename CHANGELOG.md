@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Docs: `docs/BACKEND.md` states the system is largely built; PROGRESS ticks P7-03/04/06 (skill, plugin, editor installs on main).
 - Open source: Agent Skill (`skills/1press`), Claude Code plugin + marketplace, `/docs/mcp` `/docs/api` `/docs/cli` `/docs/skills`, CONTRIBUTING.md, `@1press/install` client snippets, downloadable `1press.zip`.
 - Sources (section 45): providers migration, policy-gated adapters, `/sources` pages, vitest policy tests.
 - Spec: CLAUDE.md section 30 → Apple-style minimalism (43b); run.sh / MASTER_PROMPT resume + lane merge; section 41 lists design and sources lanes.

@@ -2,6 +2,8 @@
 
 What is mocked today, and what each key turns on. All keys go in `.env` (see `.env.example`). Nothing here blocks the build; each part runs on a local mock until its key exists (docs/DECISIONS.md D-01).
 
+**System status:** the backend and product system are largely built in-repo (web, workers, Rust MCP/REST, db). See **docs/BACKEND.md**. Deploy still needs cloud tokens (P1-36).
+
 | Key(s) | Turns on | Mock used until then |
 | --- | --- | --- |
 | NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, DATABASE_URL | Hosted Postgres, Supabase Auth (magic link, Google, GitHub) | PGlite on port 54329 with an auth shim; dev magic-link mock (D-04, D-07) |

@@ -57,7 +57,7 @@ npx pnpm@9 dev            # http://localhost:3000
 
 MCP locally: `cd services/mcp && PORT=3002 DATABASE_URL=… cargo run` then point your client at `http://localhost:3002/mcp`.
 
-See `docs/SETUP.md` for each service. Self-check: `bash scripts/check.sh`.
+The **backend is in this repo** (Postgres schema, workers, Rust MCP/REST/OAuth/search) — map in [`docs/BACKEND.md`](./docs/BACKEND.md). Env mocks: [`docs/SETUP.md`](./docs/SETUP.md). Self-check: `bash scripts/check.sh`.
 
 ## Contributing
 

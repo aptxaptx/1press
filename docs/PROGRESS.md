@@ -1,16 +1,17 @@
 # 1press progress
 
-Live preview: not deployed yet (no Vercel/Fly tokens; see docs/SETUP.md). Updated 2026-12-11.
+Live preview: not deployed yet (no Vercel/Fly tokens; see docs/SETUP.md). Updated 2026-12-11 (America/Toronto).
 
 Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md.
+Backend map: **docs/BACKEND.md** (system is largely built; deploy + engine scale + finish remain).
 
 ## Next steps
 
 0. PARALLEL BUILD: read CLAUDE.md section 41 first. Main owns untagged tasks only; merge lane/* branches after every task.
-1. Main is done with phases 1 and 5 (tags phase-1, phase-5) and tagged phase-8 after re-running its gate on main. press, tools and community lanes are DONE and merged.
+1. Main is done with phases 1 and 5 (tags phase-1, phase-5) and tagged phase-8 after re-running its gate on main. press, tools and community lanes are DONE and merged. **Backend (workers, Rust MCP/REST/OAuth/search, db+RLS, taste, CLI) is already on main** — see docs/BACKEND.md.
 2. Blocked, needs a human:
    - P1-36 Deploy: no VERCEL_TOKEN or FLY_API_TOKEN. With tokens: `bash scripts/deploy.sh`. Without: `ONEPRESS_TUNNEL=1 bash scripts/deploy.sh` on a build VM only (it publishes the local server).
-2.0 Done on main (2026-12-11, cloud): open-source Skill + MCP surface shipped on main — `skills/1press`, `plugins/1press` (incl. `.mcp.json`), `.claude-plugin/marketplace.json`, `/docs/mcp`, `/docs/api`, `/docs/cli`, `/docs/skills`, `CONTRIBUTING.md`, `@1press/install`, downloadable `public/skills/1press.zip`. CLAUDE.md section 30 updated to Apple minimalism (43b); run.sh / MASTER_PROMPT resume-aware and OSS-aware; section 41 lists design + sources lanes. Sources lane started: providers migration, adapters, `/sources`, policy tests (S-01…S-08). Still waiting: engine P4-12/13, sources S-09/S-10 + DONE, design.DONE, skill EVAL fill-in, F-01/F-02.
+2.0 Done on main (2026-12-11, cloud): open-source Skill + MCP surface on main — `skills/1press`, `plugins/1press` (incl. `.mcp.json`), `.claude-plugin/marketplace.json`, `/docs/mcp`, `/docs/api`, `/docs/cli`, `/docs/skills`, `CONTRIBUTING.md`, `@1press/install`, `public/skills/1press.zip`. Ticked P7-03, P7-04, P7-06. CLAUDE.md §30 → Apple minimalism (43b); run.sh / MASTER_PROMPT updated; §41 lists design + sources. Sources bootstrap S-01…S-09 on main; S-10 / sources.DONE still open. Still waiting: engine P4-12/13, P7-10 gate re-run, design.DONE, skill EVAL scores, F-01/F-02.
 2a. Done on main (2026-12-11 night): merged lane/design (Mobbin-style home, top bar, screen cards; token test follows the new #121212 dark canvas and 28px tiles). Fixed what the merge broke: new /flows index for the Flows tab (was a 404), home e2e follows the new press strip, home index hidden under 640px so the press strip stays above the fold at 390px, /press and /dna now link recent public presses and DNA cards so every sitemap URL stays within 3 clicks of home. Turbo 32/32, prettier clean, e2e home/info/linkgraph 14/14; press e2e needs a server that allows the 127.0.0.1 fixture (lane 3003 or production 3100 with the press env), not the plain dev server. lane/mcp merge still refused by the sandbox (plugins/1press/.mcp.json), partial files removed again. The sandbox also blocks binding and connecting to localhost ports, so dev server, e2e and screenshots run outside it.
 2b. Done on main (2026-12-11 evening): Featured candidates on /curate with Make pattern (engine request; tokensFromSystem in @1press/taste/tokens); glossary links in pattern why points; Close-ups of element crops on /ui-elements hubs; press pipeline scores with scoreSample (phase 2 and 3 gates re-run on main: 15/15 with DATABASE_URL on 54322); P7-09 builder-tuned variants for Lovable, v0, Bolt, Replit (seed patterns reloaded). Full turbo typecheck, lint and test: 32/32; prettier clean. lane/mcp merge retried and still refused by the sandbox (plugins/1press/.mcp.json); the failed attempt's partial files were removed.
 2c. Done on main (2026-12-11 afternoon): lane requests for analytics (funnel events wired), pattern comments at /p/<slug>/comments, /submit?url= prefill through sign-in, Taste DNA API card plus POST queue, account nav and /curate links, env docs. Remaining open requests belong to lanes (engine: Featured candidates on /curate, element crops; tools: glossary inline links, status-color contrast; mcp: P7-09 builder variants after its merge).
@@ -128,10 +129,10 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 
 - [x] P7-01 OAuth 2.1 [lane: mcp]
 - [x] P7-02 Workspace and get_my_system [lane: mcp]
-- [ ] P7-03 Claude skill [lane: mcp]
-- [ ] P7-04 Claude Code plugin [lane: mcp]
+- [x] P7-03 Claude skill [lane: mcp]
+- [x] P7-04 Claude Code plugin [lane: mcp]
 - [x] P7-05 ChatGPT app [lane: mcp]
-- [ ] P7-06 Editor and agent installs [lane: mcp]
+- [x] P7-06 Editor and agent installs [lane: mcp]
 - [x] P7-07 npm CLI [lane: mcp]
 - [x] P7-08 Browser extension [lane: mcp]
 - [x] P7-09 Prompt variants for app builders [lane: mcp]
