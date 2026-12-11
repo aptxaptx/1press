@@ -87,8 +87,8 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 - [x] P4-07 Recrawl and redesign watch [lane: engine]
 - [x] P4-08 Mobile capture [lane: engine]
 - [x] P4-09 Worker scaling [lane: engine]
-- [ ] P4-10 Admin dashboard [lane: engine]
-- [ ] P4-11 Gold set tooling [lane: engine]
+- [x] P4-10 Admin dashboard [lane: engine]
+- [x] P4-11 Gold set tooling [lane: engine]
 - [ ] P4-12 Scale run [lane: engine]
 - [ ] P4-13 Phase 4 gate [lane: engine]
 
