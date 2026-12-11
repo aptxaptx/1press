@@ -64,8 +64,8 @@ export default function SourcesPage() {
           body: (
             <>
               <p>
-                Indexed only when robots and terms allow. Results deep-link out; we store metadata at
-                most.
+                Indexed only when robots and terms allow. Results deep-link out; we store metadata
+                at most.
               </p>
               <ul>
                 {GALLERY.map((p) => (

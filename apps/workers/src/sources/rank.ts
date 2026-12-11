@@ -1,11 +1,7 @@
-import type { NormalizedItem, ProviderPolicy } from './types.ts';
+import type { NormalizedItem, ProviderPolicy } from './types';
 
 /** Rank by taste/quality, freshness proxy (caller may pass ageDays), and provider trust. */
-export function rankScore(
-  item: NormalizedItem,
-  policy: ProviderPolicy,
-  ageDays = 0,
-): number {
+export function rankScore(item: NormalizedItem, policy: ProviderPolicy, ageDays = 0): number {
   const freshness = Math.max(0, 1 - ageDays / 365);
   return item.qualityScore * 0.5 + policy.trustScore * 0.3 + freshness * 0.2;
 }

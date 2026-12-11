@@ -1,7 +1,7 @@
-import type { ProviderPolicy, SourceAdapter } from './types.ts';
-import { policyAllowsRun } from './types.ts';
-import { shadcnAdapter } from './shadcn.ts';
-import { galleryStub } from './gallery-stub.ts';
+import type { ProviderPolicy, SourceAdapter } from './types';
+import { policyAllowsRun } from './types';
+import { shadcnAdapter } from './shadcn';
+import { galleryStub } from './gallery-stub';
 
 const adapters: Record<string, SourceAdapter> = {
   shadcn: shadcnAdapter,

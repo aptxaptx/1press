@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { policyAllowsRun, type ProviderPolicy } from '../src/sources/types.ts';
-import { dedupeItems, rankScore } from '../src/sources/rank.ts';
-import { runDiscover } from '../src/sources/registry.ts';
-import { shadcnAdapter } from '../src/sources/shadcn.ts';
+import { policyAllowsRun, type ProviderPolicy } from '../src/sources/types';
+import { dedupeItems, rankScore } from '../src/sources/rank';
+import { runDiscover } from '../src/sources/registry';
+import { shadcnAdapter } from '../src/sources/shadcn';
 
 const allowed: ProviderPolicy = {
   slug: 'shadcn',

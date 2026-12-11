@@ -1,4 +1,4 @@
-import type { SourceAdapter } from './types.ts';
+import type { SourceAdapter } from './types';
 
 /** Policy-gated gallery stub: never fetches or stores images. */
 export function galleryStub(slug: string, site: string): SourceAdapter {

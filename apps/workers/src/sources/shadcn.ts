@@ -1,4 +1,4 @@
-import type { NormalizedItem, SourceAdapter } from './types.ts';
+import type { NormalizedItem, SourceAdapter } from './types';
 
 /** Offline-friendly shadcn registry adapter. Live fetch can replace fixture later. */
 const FIXTURE = [

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "1press": {
+      "type": "http",
+      "url": "https://mcp.1press.com/mcp"
+    }
+  }
+}

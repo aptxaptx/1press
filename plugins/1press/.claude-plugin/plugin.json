@@ -1,0 +1,13 @@
+{
+  "name": "1press",
+  "version": "0.1.0",
+  "description": "Search real-world UI, pull design systems and taste-check code via 1press.",
+  "author": {
+    "name": "1press",
+    "url": "https://github.com/aptxaptx/1press"
+  },
+  "homepage": "https://1press.com/docs/mcp",
+  "repository": "https://github.com/aptxaptx/1press",
+  "license": "AGPL-3.0-only",
+  "keywords": ["design", "ui", "mcp", "taste", "tokens"]
+}

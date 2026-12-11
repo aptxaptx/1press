@@ -99,3 +99,4 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - [sources] Add `provider` field and provider filter to MCP/API search results (services/mcp). Until then /api/sources exposes adapter status only.
 - [sources] Nav link: Sources -> /sources (footer Developers already requested on main).
 - [sources] Search UI: provider filter + open-license-only toggle on shared search — main owns library search files.
+- [sources] Search UI: provider filter + open-license-only toggle on shared library search files (main).
