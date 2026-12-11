@@ -14,3 +14,4 @@ playwright-report/
 .pglite/
 .next-build/
 docs/design-ref/
+apps/web/public/illustrations/src/

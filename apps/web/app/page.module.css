@@ -56,8 +56,25 @@
   height: auto;
 }
 
-:root[data-theme='dark'] .art :global(.haClouds) {
-  opacity: 0.32;
+.artImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.artDark {
+  display: none;
+}
+
+:root[data-theme='dark'] .artLight {
+  display: none;
+}
+
+:root[data-theme='dark'] .artDark {
+  display: block;
+  border-radius: 28px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
 }
 
 .title {
