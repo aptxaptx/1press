@@ -1,0 +1,122 @@
+.wrap {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.live {
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-size: var(--text-4);
+  line-height: var(--leading-head);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.step {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: var(--space-3) 0;
+  color: var(--muted);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+.step[data-state='now'],
+.step[data-state='done'] {
+  color: var(--ink);
+}
+
+.marker {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--line);
+  display: grid;
+  place-items: center;
+  transition:
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+
+.step[data-state='now'] .marker {
+  border-color: var(--accent);
+}
+
+.step[data-state='now'] .marker::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.step[data-state='done'] .marker {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.marker svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--on-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.text {
+  display: grid;
+}
+
+.label {
+  font-weight: var(--weight-strong);
+}
+
+.detail {
+  color: var(--muted);
+  font-size: var(--text-1);
+}
+
+.time {
+  color: var(--muted);
+  font-size: var(--text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.failed {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  color: var(--muted);
+}
+
+.retry {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+}
+
+.retry:hover {
+  color: var(--on-accent);
+  background: var(--accent-ink);
+}
+
+.retry:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

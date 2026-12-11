@@ -12,7 +12,8 @@ for (const scheme of ['light', 'dark']) {
     const page = await ctx.newPage();
     for (const p of paths) {
       await page.goto(base + p, { waitUntil: 'networkidle' });
-      const name = (p === '/' ? 'home' : p.replace(/^\//, '').replace(/\//g, '_')) + `-${width}-${scheme}.png`;
+      const name =
+        (p === '/' ? 'home' : p.replace(/^\//, '').replace(/\//g, '_')) + `-${width}-${scheme}.png`;
       await page.screenshot({ path: `${out}/${name}`, fullPage: true });
     }
     await ctx.close();

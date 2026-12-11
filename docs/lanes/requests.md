@@ -19,8 +19,8 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - [ ] [press] Sitemaps (phase 5): include public /r/[id] results with score and /dna/[domain] cards; robots allows /r and /dna, blocks /api.
 ## tools
 
-- [ ] [tools] Add `"@1press/tools": "workspace:*"` to apps/web/package.json dependencies and `'@1press/tools'` to `transpilePackages` in apps/web/next.config.ts. Why: /tools, /check, /learn and /glossary pages import tool logic from packages/tools. Until then the lane imports through a relative path in `apps/web/app/tools/_lib/tools.ts` (stub). Files: apps/web/package.json, apps/web/next.config.ts.
-- [ ] [tools] Global nav: "Learn" -> /learn and "Tools" -> /tools (section 9). Footer or Learn menu link to /glossary terms is optional. Files: global nav component.
+- [x] [tools] Add `"@1press/tools": "workspace:*"` to apps/web/package.json dependencies and `'@1press/tools'` to `transpilePackages` in apps/web/next.config.ts. Why: /tools, /check, /learn and /glossary pages import tool logic from packages/tools. Until then the lane imports through a relative path in `apps/web/app/tools/_lib/tools.ts` (stub). Files: apps/web/package.json, apps/web/next.config.ts.
+- [x] [tools] Global nav: "Learn" -> /learn and "Tools" -> /tools (section 9). Footer or Learn menu link to /glossary terms is optional. Files: global nav component.
 - [ ] [tools] Glossary inline linking across the site (P8-14): pattern why points and lesson bodies can wrap text with `linkGlossary()` from `@1press/tools/learn/glossary`; main decides where to apply it on shared pages. The page-level rule is one link per term per page (pass one `alreadyLinked` Set per request).
 - [ ] [tools] Sitemaps (phase 5): include /tools, /tools/[tool] (10 ids), /learn, /learn/[track]/[slug] (from `loadLessons()`), /glossary/[term] (from `GLOSSARY`).
 - [community] Rewrite `/@:handle` and `/@:handle/:path*` to `/u/:handle` and `/u/:handle/:path*` in apps/web/next.config.ts (Next.js treats `@` folders as parallel-route slots). Profiles live in apps/web/app/u/[handle].
@@ -38,3 +38,12 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - Shared `/media/[...key]` route serves ./storage (D-05); use `mediaUrl(key)` from apps/web/lib/media.ts. Press lane can switch from /press/media.
 - Still open on main: P1-11 taxonomy (engine vocab), P1-12 `scoreSample` (one engine for press, tools and engine), P1-13 prompt generators, P1-30 auth `getViewer()`, phase 5 sitemaps.
 - [ ] [engine] Element crops in search (P4-05): `element_crops` rows (element_type, bbox, image_url, 512-d CLIP `embedding`) are now written by the Explorer. Search (web and Rust service) and the /ui-elements/[element] hubs should query them by `element_type` and by image embedding, linking each crop to its screen.
+
+## mcp
+
+- [mcp] Root package.json script `"search:eval": "cargo test --manifest-path services/mcp/Cargo.toml --test golden -- --nocapture"` and the same line in scripts/check.sh's loop (P1-21 says `pnpm search:eval` runs in the check loop). Until then run the cargo command directly. Files: package.json, scripts/check.sh.
+- [mcp] Embeddings: the Rust service embeds queries with fastembed AllMiniLML6V2 (384 dims). Ingestion (engine lane) must write screens.text_embedding with the same model, or vector search will rank nonsense. Only matters when built with `--features fastembed`.
+- [ ] [tools] Pattern pages and MCP why points: link each `why[].principle` with `principleHref(slug)` from `@1press/tools/learn/client` (resolves to a lesson or glossary term, falls back to /learn). New principle slugs need an entry in packages/tools/src/learn/principles.ts; a test lists the slugs the seed patterns use. Engine and mcp lanes: please stick to that vocabulary.
+
+## main -> engine (2026-12-11)
+- Done on main: root .gitignore now ignores only `/storage/`, so `apps/workers/src/storage/index.ts` is tracked. Main copied your current file in; merge main and commit any later edits to it.

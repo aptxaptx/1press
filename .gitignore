@@ -5,7 +5,7 @@ target/
 .next/
 .cache/
 .bin/
-storage/
+/storage/
 .turbo/
 coverage/
 test-results/

@@ -1,11 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { FONT_PAIRS, RATIOS, generateTypeScale, lineHeightFor, typeAdvice, typePrompt } from '../src/typescale';
+import {
+  FONT_PAIRS,
+  RATIOS,
+  generateTypeScale,
+  lineHeightFor,
+  typeAdvice,
+  typePrompt,
+} from '../src/typescale';
 
 describe('generateTypeScale', () => {
   it('builds a major-third scale from 16px', () => {
     const t = generateTypeScale({ base: 16, ratio: 1.25 });
     expect(t.steps.map((s) => s.size)).toEqual([13, 16, 20, 25, 31, 39]);
-    expect(t.steps.map((s) => s.name)).toEqual(['text-1', 'text-2', 'text-3', 'text-4', 'text-5', 'text-6']);
+    expect(t.steps.map((s) => s.name)).toEqual([
+      'text-1',
+      'text-2',
+      'text-3',
+      'text-4',
+      'text-5',
+      'text-6',
+    ]);
     expect(t.steps.map((s) => s.use)).toEqual(['caption', 'body', 'lead', 'h3', 'h2', 'h1']);
     expect(t.headFamily).toBe('Fraunces');
     expect(t.bodyFamily).toBe('Bricolage Grotesque');
@@ -59,7 +73,9 @@ describe('typeAdvice', () => {
     expect(typeAdvice(generateTypeScale({ base: 12 })).join(' ')).toMatch(/hard to read/);
   });
   it('flags a third weight in a single-family system', () => {
-    const t = generateTypeScale({ families: { head: 'Manrope', body: 'Manrope', headWeight: 800 } });
+    const t = generateTypeScale({
+      families: { head: 'Manrope', body: 'Manrope', headWeight: 800 },
+    });
     expect(typeAdvice(t).join(' ')).toMatch(/third weight/);
   });
 });

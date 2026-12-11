@@ -8,7 +8,15 @@ export function TooltipProvider({ children }: { children: ReactNode }) {
   return <T.Provider delayDuration={300}>{children}</T.Provider>;
 }
 
-export function Tooltip({ content, children, side = 'top' }: { content: ReactNode; children: ReactNode; side?: 'top' | 'bottom' | 'left' | 'right' }) {
+export function Tooltip({
+  content,
+  children,
+  side = 'top',
+}: {
+  content: ReactNode;
+  children: ReactNode;
+  side?: 'top' | 'bottom' | 'left' | 'right';
+}) {
   return (
     <T.Root>
       <T.Trigger asChild>{children}</T.Trigger>

@@ -3,7 +3,14 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  transpilePackages: ['@1press/ui', '@1press/taste', '@1press/db', '@1press/tools', '@1press/community'],
+  distDir: process.env.NEXT_DIST_DIR ?? '.next',
+  transpilePackages: [
+    '@1press/ui',
+    '@1press/taste',
+    '@1press/db',
+    '@1press/tools',
+    '@1press/community',
+  ],
   serverExternalPackages: ['postgres'],
   images: { formats: ['image/webp'] },
   async rewrites() {

@@ -158,7 +158,12 @@ export function parseColor(input: string | null | undefined): RGBA | null {
     if (!/^[0-9a-f]+$/.test(hex)) return null;
     if (hex.length === 3 || hex.length === 4) {
       const c = hex.split('').map((ch) => parseInt(ch + ch, 16));
-      return { r: c[0] ?? 0, g: c[1] ?? 0, b: c[2] ?? 0, a: hex.length === 4 ? (c[3] ?? 255) / 255 : 1 };
+      return {
+        r: c[0] ?? 0,
+        g: c[1] ?? 0,
+        b: c[2] ?? 0,
+        a: hex.length === 4 ? (c[3] ?? 255) / 255 : 1,
+      };
     }
     if (hex.length === 6 || hex.length === 8) {
       const c = [0, 2, 4, 6].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -321,7 +326,11 @@ export function isLargeText(fontSize: number, fontWeight: number): boolean {
 }
 
 /** Minimum AA ratio for text at this size and weight. */
-export function requiredRatio(fontSize: number, fontWeight: number, level: 'AA' | 'AAA' = 'AA'): number {
+export function requiredRatio(
+  fontSize: number,
+  fontWeight: number,
+  level: 'AA' | 'AAA' = 'AA',
+): number {
   const large = isLargeText(fontSize, fontWeight);
   if (level === 'AAA') return large ? 4.5 : 7;
   return large ? 3 : 4.5;

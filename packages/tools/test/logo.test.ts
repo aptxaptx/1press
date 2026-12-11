@@ -43,21 +43,46 @@ describe('generateLogos', () => {
 });
 
 describe('isValidSvg', () => {
-  const ok = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0h10"/><g><circle r="1"/></g></svg>';
+  const ok =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0h10"/><g><circle r="1"/></g></svg>';
   it('accepts a clean svg', () => {
     expect(isValidSvg(ok)).toBe(true);
   });
   it.each([
     ['no xmlns', '<svg viewBox="0 0 10 10"></svg>'],
     ['no viewBox', '<svg xmlns="http://www.w3.org/2000/svg"></svg>'],
-    ['script', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><script>x</script></svg>'],
-    ['handler', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><path onclick="x" d="M0 0"/></svg>'],
-    ['external href', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use href="https://x.com/a.svg#b"/></svg>'],
-    ['js href', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><a href="javascript:x"><path d="M0 0"/></a></svg>'],
-    ['unbalanced', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><g><path d="M0 0"/></svg>'],
-    ['two roots', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"></svg>'],
-    ['raw ampersand', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><text>A & B</text></svg>'],
-    ['foreignObject', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><foreignObject/></svg>'],
+    [
+      'script',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><script>x</script></svg>',
+    ],
+    [
+      'handler',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><path onclick="x" d="M0 0"/></svg>',
+    ],
+    [
+      'external href',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><use href="https://x.com/a.svg#b"/></svg>',
+    ],
+    [
+      'js href',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><a href="javascript:x"><path d="M0 0"/></a></svg>',
+    ],
+    [
+      'unbalanced',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><g><path d="M0 0"/></svg>',
+    ],
+    [
+      'two roots',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"></svg>',
+    ],
+    [
+      'raw ampersand',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><text>A & B</text></svg>',
+    ],
+    [
+      'foreignObject',
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><foreignObject/></svg>',
+    ],
   ])('rejects %s', (_label, s) => {
     expect(isValidSvg(s)).toBe(false);
   });

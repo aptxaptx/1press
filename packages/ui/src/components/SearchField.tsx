@@ -1,6 +1,12 @@
 'use client';
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, type InputHTMLAttributes } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  type InputHTMLAttributes,
+} from 'react';
 import s from './SearchField.module.css';
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
@@ -10,7 +16,13 @@ type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
 };
 
 export const SearchField = forwardRef<HTMLInputElement, Props>(function SearchField(
-  { label = 'Search 1press', shortcut = true, className, placeholder = 'Search screens, patterns, apps', ...rest },
+  {
+    label = 'Search 1press',
+    shortcut = true,
+    className,
+    placeholder = 'Search screens, patterns, apps',
+    ...rest
+  },
   ref,
 ) {
   const inner = useRef<HTMLInputElement>(null);
@@ -35,7 +47,14 @@ export const SearchField = forwardRef<HTMLInputElement, Props>(function SearchFi
         <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
         <path d="M12.6 12.6 17 17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
-      <input ref={inner} type="search" aria-label={label} placeholder={placeholder} className={s.input} {...rest} />
+      <input
+        ref={inner}
+        type="search"
+        aria-label={label}
+        placeholder={placeholder}
+        className={s.input}
+        {...rest}
+      />
       {shortcut ? (
         <kbd className={s.kbd} aria-hidden="true">
           ⌘K

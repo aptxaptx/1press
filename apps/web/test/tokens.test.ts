@@ -2,7 +2,10 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-const css = readFileSync(fileURLToPath(new URL('../../../packages/ui/src/tokens.css', import.meta.url)), 'utf8');
+const css = readFileSync(
+  fileURLToPath(new URL('../../../packages/ui/src/tokens.css', import.meta.url)),
+  'utf8',
+);
 
 // CLAUDE.md section 30: every token, light then dark.
 const spec: Record<string, [string, string]> = {
@@ -19,7 +22,9 @@ const spec: Record<string, [string, string]> = {
 };
 
 describe('tokens.css matches section 30', () => {
-  const [light, ...darkBlocks] = css.split(/@media \(prefers-color-scheme: dark\)|:root\[data-theme='dark'\]/);
+  const [light, ...darkBlocks] = css.split(
+    /@media \(prefers-color-scheme: dark\)|:root\[data-theme='dark'\]/,
+  );
   for (const [name, [l, d]] of Object.entries(spec)) {
     it(`--${name}`, () => {
       expect(light).toContain(`--${name}: ${l};`);
