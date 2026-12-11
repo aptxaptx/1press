@@ -59,4 +59,4 @@ Weakest five, top three fixed:
 
 ## Progress (2026-12-11 cloud)
 
-P4-12 scale crawl still running (`tmux 1press-scale`, `logs/scale-p4.log`, `onepress_engine` :54322). Snapshot 2026-12-11 23:05 UTC: ~44 apps / ~1588 screens / ~122 flows; queue ~141 queued / 5 running / 40 done / 0 dead (~183 apps planned in jobs). Thin apps to re-run after drain: clerk,instagram,miro,neon,resend,threads,revolut,perplexity (+ named planner list). Frames loop healthy (~143 frames). Tick P4-12 only after clean `explorer:report`.
+P4-12 still running (`tmux 1press-scale`, `logs/scale-p4.log`). Snapshot 2026-12-11 23:50 UTC: ~70 apps / ~2545 screens / ~210 flows; queue ~115 queued / 5 running / 66 done / 0 dead. Patterns seed upserted 27 (3 screens still missing: stripe pricing, revolut pricing, discord login). Thin re-run helper: `scripts/p4-thin-rerun.sh`. Frames ~249. Tick P4-12 only after clean `explorer:report`.
