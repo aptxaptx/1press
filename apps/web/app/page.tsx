@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { buttonClass, CodeBlock, PressMascot } from '@1press/ui';
 import { Container } from '@/components/page/Container';
@@ -6,6 +7,8 @@ import { homeData, type HomeData } from '@/lib/library/home';
 import s from './page.module.css';
 
 export const revalidate = 300;
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 async function load(): Promise<HomeData | null> {
   try {
