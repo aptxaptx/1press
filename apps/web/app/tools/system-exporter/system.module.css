@@ -1,0 +1,157 @@
+/* System exporter: parts list, coverage, files and the empty state. Tokens only. */
+
+.fieldset {
+  display: grid;
+  gap: var(--space-3);
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.part {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+}
+
+.part + .part {
+  border-top: 1px solid var(--line);
+}
+
+.partText {
+  display: grid;
+  min-width: 0;
+}
+
+.partName {
+  font-weight: var(--weight-strong);
+}
+
+.coverage {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-3);
+}
+
+.cover {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.cover[data-source='tool'] {
+  border-color: var(--accent);
+}
+
+.cover[data-source='none'] {
+  background: transparent;
+  border-style: dashed;
+}
+
+.coverName {
+  font-weight: var(--weight-strong);
+}
+
+.coverFrom {
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.cover[data-source='tool'] .coverFrom {
+  color: var(--accent-ink);
+}
+
+.file {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+}
+
+.file pre {
+  max-height: 420px;
+  overflow: auto;
+}
+
+.fileHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filename {
+  font-family: var(--font-mono);
+  font-size: var(--text-1);
+  color: var(--muted);
+}
+
+.empty {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-8);
+  margin-bottom: var(--space-12);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+
+.empty > p {
+  max-width: 600px;
+}
+
+.toolLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+
+.toolLink {
+  display: grid;
+  gap: var(--space-1);
+  height: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  text-decoration: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.toolLink:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.toolLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toolName {
+  font-family: var(--font-head);
+  font-weight: var(--weight-head);
+  font-size: var(--text-3);
+  line-height: var(--leading-head);
+}
