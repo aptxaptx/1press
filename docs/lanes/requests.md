@@ -37,3 +37,4 @@ Add entries as: `- [lane] what is needed, why, file(s)`. Main ticks them when do
 - `/@:handle` and `/@:handle/:path*` rewrite to `/u/...` in apps/web/next.config.ts.
 - Shared `/media/[...key]` route serves ./storage (D-05); use `mediaUrl(key)` from apps/web/lib/media.ts. Press lane can switch from /press/media.
 - Still open on main: P1-11 taxonomy (engine vocab), P1-12 `scoreSample` (one engine for press, tools and engine), P1-13 prompt generators, P1-30 auth `getViewer()`, phase 5 sitemaps.
+- [ ] [engine] Element crops in search (P4-05): `element_crops` rows (element_type, bbox, image_url, 512-d CLIP `embedding`) are now written by the Explorer. Search (web and Rust service) and the /ui-elements/[element] hubs should query them by `element_type` and by image embedding, linking each crop to its screen.

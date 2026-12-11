@@ -7,6 +7,7 @@ import { ocrTextFromSample } from '../analyze/ocr';
 import { tagScreen } from '../analyze/tag';
 import { capturePage, type CaptureOptions } from '../capture/capture';
 import { collectSitemapUrls, planPages, type PlannedPage } from '../discover/site-map';
+import { cropScreen } from '../crops/crops';
 import { detectFlows, stepNote } from '../flows/detect';
 import { robotsCache, safeFetch } from '../net/safe-fetch';
 import { scorePage } from '../score';
@@ -40,6 +41,7 @@ export interface ExploreReport {
   pages: { url: string; pageType: string; screenType?: string; ok: boolean; error?: string }[];
   screens: number;
   flows: number;
+  crops: number;
   costCents: number;
   embeddings: boolean;
 }
@@ -66,6 +68,7 @@ export async function exploreApp(
     pages: [],
     screens: 0,
     flows: 0,
+    crops: 0,
     costCents: 0,
     embeddings: true,
   };
@@ -216,7 +219,26 @@ export async function exploreApp(
         imageEmbedding: imgEmb,
       });
       report.screens++;
-      if (s.viewport === 1440 && s.theme === 'light') screenIdsByUrl.set(norm(result.finalUrl), id);
+      if (s.viewport === 1440 && s.theme === 'light') {
+        screenIdsByUrl.set(norm(result.finalUrl), id);
+        // Element crops (P4-05) from the desktop light render only, so each component is cut once.
+        const full = await store.get(s.full.key);
+        if (full) {
+          try {
+            const crops = await cropScreen(sql, {
+              screenId: id,
+              image: full,
+              keyBase: s.full.key.replace(/\/[^/]+$/, ''),
+              outline: s.outline,
+              sample: s.sample,
+              storage: store,
+            });
+            report.crops += crops.length;
+          } catch (e) {
+            log(`${app.slug}: crops failed for ${result.finalUrl}: ${msg(e)}`);
+          }
+        }
+      }
     }
   }
 

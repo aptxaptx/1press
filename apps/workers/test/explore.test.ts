@@ -14,7 +14,7 @@ import { freshDb } from './db';
 const css = `:root{--bg:#fff;--ink:#1c1b3a;--accent:#5b45e0}@media (prefers-color-scheme:dark){:root{--bg:#14132a;--ink:#eeedf9}}
 body{margin:0;font:16px/1.6 system-ui;background:var(--bg);color:var(--ink)}nav{display:flex;gap:16px;padding:16px 32px}
 main{padding:32px}h1{font-size:40px;line-height:1.1}.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--accent);color:#fff}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid #e3e1f0;border-radius:16px;padding:24px}`;
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid #e3e1f0;border-radius:16px;padding:24px;min-height:200px}footer{padding:32px}`;
 const shell = (title: string, body: string) =>
   `<!doctype html><html><head><title>${title}</title><style>${css}</style></head><body><nav><a href="/">Acme</a><a href="/pricing">Pricing</a><a href="/features">Features</a><a href="/signup" class="btn">Sign up</a></nav><main>${body}</main><footer><a href="/terms">Terms</a></footer></body></html>`;
 const PAGES: Record<string, string> = {
@@ -125,6 +125,12 @@ describe('exploreApp', () => {
     const [v] = await sql<
       { ds: { palette: { role: string; hex: string }[] } }[]
     >`select design_system as ds from public.app_versions`;
+    const crops = await sql<{ element_type: string; image_url: string }[]>`
+      select element_type, image_url from public.element_crops order by element_type`;
+    expect(report.crops).toBe(crops.length);
+    const types = new Set(crops.map((c) => c.element_type));
+    for (const t of ['navbar', 'footer', 'plan-card', 'form']) expect(types).toContain(t);
+    expect(crops.filter((c) => c.element_type === 'plan-card')).toHaveLength(3);
     expect(v!.ds.palette.find((p) => p.role === 'accent')?.hex).toBe('#5b45e0');
   }, 300_000);
 });
