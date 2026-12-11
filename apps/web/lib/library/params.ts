@@ -129,3 +129,22 @@ export function activeFilters(query: LibraryQuery): { key: FilterKey; value: str
 export function isIndexable(query: LibraryQuery): boolean {
   return !query.q && activeFilters(query).length === 0 && query.page === 1;
 }
+
+/**
+ * Where a filtered or sorted library view should point crawlers (P5-06): one screen type (and
+ * optionally a category), one UI element or one flow type maps to its SEO hub; everything else
+ * to /library. Sort, grouping, theme and page never change the canonical.
+ */
+export function libraryCanonical(query: LibraryQuery): string {
+  if (query.q) return '/library';
+  const f: string[] = activeFilters(query)
+    .map((x) => x.key)
+    .filter((k) => k !== 'theme');
+  const only = (...keys: string[]) => f.length === keys.length && keys.every((k) => f.includes(k));
+  if (query.type && only('type')) return `/examples/${query.type}`;
+  if (query.type && query.category && only('type', 'category'))
+    return `/examples/${query.type}/${query.category}`;
+  if (query.element && only('element')) return `/ui-elements/${query.element}`;
+  if (query.flow && only('flow')) return `/flows/type/${query.flow}`;
+  return '/library';
+}

@@ -8,6 +8,7 @@ import { typeLabel } from '@/components/library/ScreenCard';
 import {
   activeFilters,
   isIndexable,
+  libraryCanonical,
   parseQuery,
   toSearch,
   withChange,
@@ -26,7 +27,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     title: query.q ? `“${query.q}” in the library` : 'Library',
     description:
       'Real screens from great apps, tagged by screen type, element, flow and style. Search, filter and pull any of them into your AI.',
-    alternates: { canonical: '/library' },
+    alternates: { canonical: libraryCanonical(query) },
     robots: indexable ? undefined : { index: false, follow: true },
   };
 }

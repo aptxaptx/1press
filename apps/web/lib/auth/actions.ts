@@ -38,7 +38,11 @@ export async function requestMagicLink(_prev: SignInState, form: FormData): Prom
   const perNetwork =
     process.env.NODE_ENV !== 'production' || allow(`signin:${await clientKey()}`, 30, 10 * 60_000);
   if (!perNetwork || !allow(`signin:${email}`, 3, 10 * 60_000))
-    return { status: 'error', email, message: 'Too many links requested. Try again in 10 minutes.' };
+    return {
+      status: 'error',
+      email,
+      message: 'Too many links requested. Try again in 10 minutes.',
+    };
 
   const confirm = new URL('/auth/confirm', await origin());
   confirm.searchParams.set('next', next);

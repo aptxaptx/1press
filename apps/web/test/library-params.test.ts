@@ -3,6 +3,7 @@ import {
   activeFilters,
   EMPTY_QUERY,
   isIndexable,
+  libraryCanonical,
   normalizeHex,
   parseQuery,
   toSearch,
@@ -64,5 +65,26 @@ describe('library URL state', () => {
   it('normalizes hex colors', () => {
     expect(normalizeHex('#FFF')).toBe('#ffffff');
     expect(normalizeHex('12345g')).toBeNull();
+  });
+});
+
+describe('libraryCanonical', () => {
+  const q = (o: Partial<typeof EMPTY_QUERY>) => ({ ...EMPTY_QUERY, ...o });
+  it('sends single-facet views to their hub, ignoring sort, theme and page', () => {
+    expect(libraryCanonical(q({ type: 'pricing', sort: 'new', page: 3 }))).toBe(
+      '/examples/pricing',
+    );
+    expect(libraryCanonical(q({ type: 'pricing', theme: 'dark' }))).toBe('/examples/pricing');
+    expect(libraryCanonical(q({ type: 'pricing', category: 'fintech' }))).toBe(
+      '/examples/pricing/fintech',
+    );
+    expect(libraryCanonical(q({ element: 'toggle' }))).toBe('/ui-elements/toggle');
+    expect(libraryCanonical(q({ flow: 'onboarding' }))).toBe('/flows/type/onboarding');
+  });
+  it('keeps everything else on /library', () => {
+    expect(libraryCanonical(q({}))).toBe('/library');
+    expect(libraryCanonical(q({ q: 'pricing', type: 'pricing' }))).toBe('/library');
+    expect(libraryCanonical(q({ type: 'pricing', element: 'toggle' }))).toBe('/library');
+    expect(libraryCanonical(q({ category: 'fintech' }))).toBe('/library');
   });
 });

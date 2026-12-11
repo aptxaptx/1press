@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { canonicalVariant, screenTitle } from '@/lib/seo/titles';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Tag, TagLink } from '@1press/ui';
@@ -25,12 +26,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const sc = await getScreen((await params).id);
   if (!sc) return { title: 'Screen not found' };
   const type = typeLabel(sc.screenType).toLowerCase();
+  const self = { id: sc.id, viewport: sc.viewport, theme: sc.theme };
+  const canonical = canonicalVariant(
+    sc.variants.some((v) => v.id === sc.id) ? sc.variants : [...sc.variants, self],
+    sc.id,
+  );
+  const typed = /\b(page|screen)$/.test(type) ? type : `${type} page`;
   return {
-    title: `${sc.app.name} ${type} (${sc.platform}, ${sc.theme})`,
+    title: screenTitle(sc.app.name, typed, sc.pageUrl),
     description:
       (sc.summary ?? `${sc.altText}.`) +
       ` A real ${type} from ${sc.app.name}, with its colors, elements and a prompt for your AI.`,
-    alternates: { canonical: `/screens/${sc.id}` },
+    alternates: { canonical: `/screens/${canonical}` },
     openGraph: { images: [{ url: sc.displayUrl, alt: sc.altText }] },
   };
 }

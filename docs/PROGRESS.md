@@ -95,11 +95,11 @@ Resume rule: start at the first unchecked task. Task details are in docs/PLAN.md
 ## Phase 5. SEO
 
 - [x] P5-01 Hub routes
-- [ ] P5-02 Titles and descriptions
+- [x] P5-02 Titles and descriptions
 - [ ] P5-03 Structured data
-- [ ] P5-04 Sitemaps
+- [x] P5-04 Sitemaps
 - [ ] P5-05 Alt text and OG images
-- [ ] P5-06 Canonicals, noindex and robots
+- [x] P5-06 Canonicals, noindex and robots
 - [ ] P5-07 Internal linking and breadcrumbs
 - [x] P5-08 Curator intro slots
 - [ ] P5-09 Revalidation on data change

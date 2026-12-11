@@ -5,10 +5,22 @@ import { test, expect } from '@playwright/test';
  * a description and a canonical pointing at itself. Private paths are disallowed and noindex.
  */
 test('sitemap pages have unique titles, descriptions and self canonicals', async ({ request }) => {
-  test.setTimeout(180_000);
-  const xml = await (await request.get('/sitemap.xml')).text();
-  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
-  expect(urls.length).toBeGreaterThan(20);
+  test.setTimeout(400_000);
+  const index = await (await request.get('/sitemap.xml')).text();
+  const maps = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname);
+  expect(maps.length).toBe(5);
+  const urls: string[] = [];
+  for (const map of maps) {
+    const res = await request.get(map);
+    expect(res.status(), map).toBe(200);
+    const xml = await res.text();
+    urls.push(...[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]!).pathname));
+    for (const m of xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g))
+      expect(m[1], `${map} image`).toMatch(/^https?:\/\//);
+  }
+  expect(urls.length).toBeGreaterThan(100);
+  // Every page is listed once, in one sitemap.
+  expect(urls.length).toBe(new Set(urls).size);
 
   const titles = new Map<string, string>();
   const problems: string[] = [];
@@ -44,4 +56,30 @@ test('robots.txt blocks private areas, and those pages say noindex', async ({ re
     await page.goto(p);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   }
+});
+
+test('filtered and sorted library views are noindex and point at their hub', async ({ page }) => {
+  const cases: [string, string][] = [
+    ['/library?type=pricing&sort=new', '/examples/pricing'],
+    ['/library?element=hero', '/ui-elements/hero'],
+    ['/library?flow=sign-up', '/flows/type/sign-up'],
+    ['/library?type=pricing&element=hero', '/library'],
+  ];
+  for (const [url, hub] of cases) {
+    await page.goto(url);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+    expect(new URL(canonical!).pathname, url).toBe(hub);
+  }
+});
+
+test('screen variants canonicalize to the light, widest capture', async ({ page, request }) => {
+  const xml = await (await request.get('/sitemap/screens.xml')).text();
+  const first = new URL(/<loc>([^<]+)<\/loc>/.exec(xml)![1]!).pathname;
+  await page.goto(first);
+  const dark = page.locator('a[href^="/screens/"]').filter({ hasText: /dark/i }).first();
+  test.skip((await dark.count()) === 0, 'no dark variant captured for this page');
+  await page.goto((await dark.getAttribute('href'))!);
+  const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+  expect(new URL(canonical!).pathname).toBe(first);
 });
