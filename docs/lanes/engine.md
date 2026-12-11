@@ -13,7 +13,7 @@ Worktree ~/1press-lanes/engine, branch lane/engine, dev port 3001. Owns P1-14 to
 
 ### Phase 4
 - [x] P4-01 Discover sources
-- [ ] P4-02 Site mapper
+- [x] P4-02 Site mapper
 - [ ] P4-03 Interaction videos
 - [x] P4-04 Flow detection
 - [x] P4-05 Element crops

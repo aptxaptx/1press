@@ -16,7 +16,7 @@ body{margin:0;font:16px/1.6 system-ui;background:var(--bg);color:var(--ink)}nav{
 main{padding:32px}h1{font-size:40px;line-height:1.1}.btn{display:inline-block;padding:12px 20px;border-radius:999px;background:var(--accent);color:#fff}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{border:1px solid #e3e1f0;border-radius:16px;padding:24px;min-height:200px}footer{padding:32px}`;
 const shell = (title: string, body: string) =>
-  `<!doctype html><html><head><title>${title}</title><style>${css}</style></head><body><nav><a href="/">Acme</a><a href="/pricing">Pricing</a><a href="/features">Features</a><a href="/signup" class="btn">Sign up</a></nav><main>${body}</main><footer><a href="/terms">Terms</a></footer></body></html>`;
+  `<!doctype html><html><head><title>${title}</title><style>${css}</style></head><body><nav><a href="/">Acme</a><a href="/pricing">Pricing</a><a href="/features">Features</a><a href="/product">Product</a><a href="/signup" class="btn">Sign up</a></nav><main>${body}</main><footer><a href="/terms">Terms</a></footer></body></html>`;
 const PAGES: Record<string, string> = {
   '/': shell(
     'Acme: plan work',
@@ -27,6 +27,8 @@ const PAGES: Record<string, string> = {
     '<h1>Pricing</h1><p>Monthly or yearly billing.</p><div class="cards"><div class="card"><h2>Free</h2><p>$0 per month</p></div><div class="card"><h2>Pro</h2><p>$10 per month</p><a class="btn" href="/signup">Choose Pro</a></div><div class="card"><h2>Team</h2><p>$20 per month</p></div></div>',
   ),
   '/features': shell('Features - Acme', '<h1>Features</h1><p>Boards, docs and cycles.</p>'),
+  // Same page under another path: must be skipped as a near-duplicate.
+  '/product': shell('Features - Acme', '<h1>Features</h1><p>Boards, docs and cycles.</p>'),
   '/signup': shell(
     'Sign up - Acme',
     '<h1>Create your account</h1><form><label>Email <input type="email"></label><label>Password <input type="password"></label><button class="btn">Sign up</button></form>',
@@ -92,6 +94,9 @@ describe('exploreApp', () => {
         .map((p) => new URL(p.url).pathname)
         .sort(),
     ).toEqual(['/', '/features', '/pricing', '/signup']);
+    expect(report.pages.find((p) => p.url.endsWith('/product'))?.error).toMatch(
+      /^near-duplicate of .*\/features$/,
+    );
     // 4 pages x 3 viewports x 2 themes (the fixture honours dark mode).
     expect(report.screens).toBe(24);
     expect(report.flows).toBeGreaterThanOrEqual(1);
