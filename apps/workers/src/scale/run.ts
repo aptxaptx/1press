@@ -68,7 +68,10 @@ export async function buildPlan(sql: Sql, target: number, pages: number): Promis
 }
 
 async function main() {
+  // pnpm forwards a lone `--` when callers write `pnpm explorer:run -- --concurrency N`.
+  const argv = process.argv.slice(2).filter((a) => a !== '--');
   const { values } = parseArgs({
+    args: argv,
     options: {
       discover: { type: 'boolean', default: false },
       target: { type: 'string', default: '100' },

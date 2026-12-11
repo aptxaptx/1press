@@ -40,7 +40,7 @@ pkill -f "next start -p 3100" 2>/dev/null || true
 pkill -f "onepress-mcp" 2>/dev/null || true
 mkdir -p logs
 (cd apps/web && NEXT_DIST_DIR=.next-build nohup npx next start -p 3100 > ../../logs/web-prod.log 2>&1 &)
-(PORT=8787 nohup services/mcp/target/release/onepress-mcp > logs/mcp-prod.log 2>&1 &)
+(PORT=8787 SITE_URL="${SITE_URL:-http://127.0.0.1:3100}" PUBLIC_URL="${PUBLIC_URL:-http://127.0.0.1:8787}" INTERNAL_API_URL="${INTERNAL_API_URL:-http://127.0.0.1:3100}" nohup services/mcp/target/release/onepress-mcp > logs/mcp-prod.log 2>&1 &)
 sleep 5
 check "http://localhost:3100" "http://localhost:8787"
 
