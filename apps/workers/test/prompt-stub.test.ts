@@ -6,7 +6,13 @@ const input = {
   title: 'Three-plan pricing with a quiet comparison table',
   appName: 'Linear',
   screenType: 'pricing',
-  tokens: { colors: { bg: '#08090a', text: '#f7f8f8', accent: '#5e6ad2' }, fonts: { heading: 'Inter', body: 'Inter' }, typeScale: [13, 15, 20, 48], spacing: [4, 8, 16, 32], radius: [6, 12] },
+  tokens: {
+    colors: { bg: '#08090a', text: '#f7f8f8', accent: '#5e6ad2' },
+    fonts: { heading: 'Inter', body: 'Inter' },
+    typeScale: [13, 15, 20, 48],
+    spacing: [4, 8, 16, 32],
+    radius: [6, 12],
+  },
   why: [{ title: 'One emphasis', body: 'Only the middle plan is highlighted.' }],
   structure: ['Header with plan toggle', 'Three plan cards', 'Comparison table'],
 };

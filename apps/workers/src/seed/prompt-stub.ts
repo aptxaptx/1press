@@ -70,14 +70,20 @@ export function buildPrompt(i: PromptInput): string {
 }
 
 const TOOL_PREFIX: Record<PromptTool, string> = {
-  'claude-code': 'Use the existing components and styling approach in this repo. Put the tokens in the project stylesheet, then build the page.',
-  cursor: 'Edit the current project. Add the tokens to the global stylesheet and build the screen as a new route using existing components.',
-  lovable: 'Create this screen in my Lovable app. Keep my existing pages and data; apply these tokens app-wide.',
+  'claude-code':
+    'Use the existing components and styling approach in this repo. Put the tokens in the project stylesheet, then build the page.',
+  cursor:
+    'Edit the current project. Add the tokens to the global stylesheet and build the screen as a new route using existing components.',
+  lovable:
+    'Create this screen in my Lovable app. Keep my existing pages and data; apply these tokens app-wide.',
   v0: 'Generate a React component for this screen with shadcn/ui primitives, themed with these tokens.',
   bolt: 'Add this screen to my Bolt project as a new page, using these tokens in the global CSS.',
 };
 
 export function buildVariants(i: PromptInput): Record<PromptTool, string> {
   const base = buildPrompt(i);
-  return Object.fromEntries(PROMPT_TOOLS.map((t) => [t, `${TOOL_PREFIX[t]}\n\n${base}`])) as Record<PromptTool, string>;
+  return Object.fromEntries(PROMPT_TOOLS.map((t) => [t, `${TOOL_PREFIX[t]}\n\n${base}`])) as Record<
+    PromptTool,
+    string
+  >;
 }

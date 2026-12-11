@@ -26,20 +26,32 @@ export async function upsertApp(sql: Sql, app: AppInput): Promise<string> {
   return row!.id;
 }
 
-export async function createVersion(sql: Sql, appId: string, ds: DesignSystem, diffSummary: string | null = null): Promise<string> {
+export async function createVersion(
+  sql: Sql,
+  appId: string,
+  ds: DesignSystem,
+  diffSummary: string | null = null,
+): Promise<string> {
   const [row] = await sql<{ id: string }[]>`
     insert into public.app_versions (app_id, design_system, diff_summary)
     values (${appId}, ${sql.json(ds as never)}, ${diffSummary}) returning id`;
   return row!.id;
 }
 
-export async function latestVersion(sql: Sql, appId: string): Promise<{ id: string; design_system: DesignSystem; captured_at: Date } | null> {
+export async function latestVersion(
+  sql: Sql,
+  appId: string,
+): Promise<{ id: string; design_system: DesignSystem; captured_at: Date } | null> {
   const [row] = await sql<{ id: string; design_system: DesignSystem; captured_at: Date }[]>`
     select id, design_system, captured_at from public.app_versions where app_id = ${appId} order by captured_at desc limit 1`;
   return row ?? null;
 }
 
-export async function updateVersionSystem(sql: Sql, versionId: string, ds: DesignSystem): Promise<void> {
+export async function updateVersionSystem(
+  sql: Sql,
+  versionId: string,
+  ds: DesignSystem,
+): Promise<void> {
   await sql`update public.app_versions set design_system = ${sql.json(ds as never)}, updated_at = now() where id = ${versionId}`;
 }
 
@@ -60,7 +72,8 @@ export interface ScreenInput {
   source?: 'explorer' | 'fixture';
 }
 
-const vec = (v: number[] | null): string | null => (v ? `[${v.map((x) => Number(x.toFixed(6))).join(',')}]` : null);
+const vec = (v: number[] | null): string | null =>
+  v ? `[${v.map((x) => Number(x.toFixed(6))).join(',')}]` : null;
 
 /** Insert a screen, or update it if this version already has the same page, viewport and theme. */
 export async function upsertScreen(sql: Sql, s: ScreenInput): Promise<string> {
