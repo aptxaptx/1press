@@ -737,3 +737,15 @@ The founder wants the product iterated, not just finished. Once docs/REPORT.md e
 4. Write docs/iterations/round-N.md: what you found, what you fixed, before and after screenshots, scores before and after. Update docs/REPORT.md and the time machine.
 
 Stop early and write docs/iterations/DONE if a round finds nothing worth fixing above "nit" level.
+
+## 43. Style reference (owner request)
+
+The owner points to https://mobbin.com as the reference for visual style. Take the feel, not the brand or assets:
+- a calm white (and true dark) canvas, lots of whitespace, very little chrome
+- content first: big grids of screenshot cards with soft rounded corners and thin hairline borders, no heavy shadows
+- one neutral sans (Inter-like), tight headings, small grey metadata text
+- black pill primary buttons, quiet secondary buttons, pill filter chips and tabs
+- a sticky, minimal top bar with a prominent search
+- hover: a subtle lift or zoom on cards, nothing flashy
+
+Every iteration round (section 42) judges pages against this reference and lists the gaps among its 10 weakest things. Don't copy Mobbin's logo, name, copy or images.
