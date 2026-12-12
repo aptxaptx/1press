@@ -59,4 +59,4 @@ Weakest five, top three fixed:
 
 ## Progress (2026-12-11 cloud)
 
-P4-12 draining with auto-restart loop (`drain.ts`, 8 min stuck window, exit-on-recover). Snapshot 2026-12-12 02:21 UTC: 112+ apps / ~3337 screens / ~259 flows; ~100 explore jobs still queued. Apps target met; screens/flows still short. After queue empty: `scripts/p4-thin-rerun.sh` → clean report → tick P4-12 → P4-13.
+P4-12 thin re-run in progress (`explorer:run --apps` 48 thin/named, pages 14, then drain). Snapshot 2026-12-12 03:20 UTC: report 102 apps / 3864 screens / 309 flows (only screens short of ~4500); failureRate 0.015, 0 dead. After queue empty + clean report → tick P4-12 → P4-13.

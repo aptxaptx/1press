@@ -138,13 +138,22 @@ async function main() {
       if (s && s.queued + s.running === 0) controller.abort();
     }, 30_000);
     const handlers = makeHandlers(() => sql);
+    const stuckAfterMs = 8 * 60_000;
     await runWorker({
       queue: q,
       handlers: { explore: handlers.explore },
       concurrency: Number(values.concurrency),
       pollMs: 2000,
       signal: controller.signal,
-      log: (m, extra) => log(m, extra),
+      stuckAfterMs,
+      stuckCheckEveryMs: 30_000,
+      log: (m, extra) => {
+        log(m, extra);
+        if (m === 'recovered stuck jobs') {
+          log('exiting after stuck recovery so slots can clear');
+          controller.abort();
+        }
+      },
     });
     clearInterval(watch);
     const report = await explorerReport(sql);
