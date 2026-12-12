@@ -88,11 +88,24 @@ export async function runWorker(opts: RunWorkerOptions): Promise<WorkerSummary> 
   const active = new Set<Promise<void>>();
   let lastStuckCheck = 0;
 
+  // Fail the job before stuck recovery so the slot frees even if the handler never returns.
+  const jobTimeoutMs =
+    stuckAfterMs > 60_000 ? stuckAfterMs - 60_000 : stuckAfterMs > 0 ? stuckAfterMs : 0;
+
   const run = async (job: Job) => {
     const handler = handlers[job.kind];
     try {
       if (!handler) throw new NonRetryableError(`no handler for kind ${job.kind}`);
-      const outcome = (await handler(job)) ?? {};
+      const work = Promise.resolve(handler(job)).then((o) => o ?? {});
+      const outcome =
+        jobTimeoutMs > 0
+          ? await Promise.race([
+              work,
+              sleep(jobTimeoutMs, signal).then(() => {
+                throw new Error(`job timeout after ${jobTimeoutMs}ms`);
+              }),
+            ])
+          : await work;
       await q.complete(job.id, outcome);
       summary.completed++;
       log('job done', { id: job.id, kind: job.kind });
