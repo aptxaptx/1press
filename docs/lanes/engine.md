@@ -59,4 +59,4 @@ Weakest five, top three fixed:
 
 ## Progress (2026-12-11 cloud)
 
-P4-12 thin re-run in progress (`explorer:run --apps` 48 thin/named, pages 14, then drain). Snapshot 2026-12-12 03:20 UTC: report 102 apps / 3864 screens / 309 flows (only screens short of ~4500); failureRate 0.015, 0 dead. After queue empty + clean report → tick P4-12 → P4-13.
+P4-12 drain loop running (`/tmp/p4-drain-loop.sh`). Snapshot 2026-12-12 03:56 UTC: ~160 apps / ~4119 screens / ~325 flows; ~137 explore jobs queued. Apps+flows targets met; screens approaching ~4500. When queue empty → `explorer:report` → tick P4-12 if clean (or log screen gap in IMPROVEMENTS) → P4-13.
