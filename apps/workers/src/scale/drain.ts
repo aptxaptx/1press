@@ -64,8 +64,10 @@ async function main() {
     clearInterval(watch);
     log('drain complete');
   } finally {
-    await closeBrowser();
-    await sql.end();
+    await Promise.race([closeBrowser(), new Promise((r) => setTimeout(r, 10_000))]);
+    await Promise.race([sql.end({ timeout: 5 }), new Promise((r) => setTimeout(r, 5_000))]);
+    // Playwright can leave handles open; exit so the tmux loop can restart.
+    process.exit(0);
   }
 }
 

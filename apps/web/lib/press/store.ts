@@ -110,15 +110,37 @@ interface NewPress {
 /**
  * Reuse a finished press of the same input and taste from the last PRESS_CACHE_HOURS: copy it
  * into a new row (mode 'cache') so the new visitor gets their own result and share link.
- * Only public sources, or the caller's own rows, are eligible — never another member's private press.
+ * Authorization: source must be public, or owned by the caller. Private presses belonging to
+ * another member are never selected, even when input_hash and taste_id match.
  */
 export async function copyFromCache(p: NewPress): Promise<string | null> {
   const sql = db();
   const since = new Date(Date.now() - PRESS_CACHE_HOURS * 3600 * 1000);
-  const visible =
+  // Resolve an authorized source first so the ownership check is not buried in an INSERT…SELECT.
+  const [src] =
     p.viewer.userId != null
-      ? sql`(src.public = true or src.user_id = ${p.viewer.userId})`
-      : sql`src.public = true`;
+      ? await sql<{ id: string }[]>`
+          select src.id
+          from public.presses src
+          where src.input_hash = ${p.inputHash}
+            and src.taste_id = ${p.tasteId}
+            and src.status = 'done'
+            and src.created_at >= ${since}
+            and (src.public = true or src.user_id = ${p.viewer.userId})
+          order by src.created_at desc
+          limit 1`
+      : await sql<{ id: string }[]>`
+          select src.id
+          from public.presses src
+          where src.input_hash = ${p.inputHash}
+            and src.taste_id = ${p.tasteId}
+            and src.status = 'done'
+            and src.created_at >= ${since}
+            and src.public = true
+          order by src.created_at desc
+          limit 1`;
+  if (!src?.id) return null;
+
   const [row] = await sql`
     insert into public.presses (
       user_id, visitor_hash, ip_hash, input_url, upload_url, input_kind, input_hash, taste_id,
@@ -132,11 +154,12 @@ export async function copyFromCache(p: NewPress): Promise<string | null> {
       src.after_html, src.prompt, src.outline, src.cards, ${p.public}::boolean, 'cache', src.id,
       jsonb_build_array(jsonb_build_object('status', 'done', 'at', now())), 0, now(), now()
     from public.presses src
-    where src.input_hash = ${p.inputHash} and src.taste_id = ${p.tasteId}
-      and src.status = 'done' and src.created_at >= ${since}
-      and ${visible}
-    order by src.created_at desc
-    limit 1
+    where src.id = ${src.id}
+      and src.status = 'done'
+      and (
+        src.public = true
+        or (${p.viewer.userId}::uuid is not null and src.user_id = ${p.viewer.userId}::uuid)
+      )
     returning id
   `;
   return (row?.id as string | undefined) ?? null;
