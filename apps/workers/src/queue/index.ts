@@ -157,6 +157,10 @@ export async function runWorker(opts: RunWorkerOptions): Promise<WorkerSummary> 
     const p = run(job).finally(() => active.delete(p));
     active.add(p);
   }
-  await Promise.all(active);
+  // Do not wait forever for hung handlers after abort (e.g. stuck recovery exit).
+  if (active.size) {
+    await Promise.race([Promise.all(active), sleep(15_000, undefined)]);
+    if (active.size) log('leaving hung handlers after shutdown', { count: active.size });
+  }
   return summary;
 }
