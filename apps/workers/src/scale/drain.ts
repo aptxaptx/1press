@@ -41,13 +41,25 @@ async function main() {
       }
     }
     const handlers = makeHandlers(() => sql);
+    // Short stuck window: hung Playwright sessions must not pin slots for 15+ minutes.
+    const stuckAfterMs = 8 * 60_000;
     await runWorker({
       queue: q,
       handlers: { explore: handlers.explore },
       concurrency,
       pollMs: 2000,
       signal: controller.signal,
-      log: (m, extra) => log(m, extra),
+      stuckAfterMs,
+      stuckCheckEveryMs: 30_000,
+      log: (m, extra) => {
+        log(m, extra);
+        // After recovering stuck rows the old handler promises still occupy slots —
+        // exit so a supervisor (tmux) can restart a clean worker.
+        if (m === 'recovered stuck jobs') {
+          log('exiting after stuck recovery so slots can clear');
+          controller.abort();
+        }
+      },
     });
     clearInterval(watch);
     log('drain complete');

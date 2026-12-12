@@ -59,4 +59,4 @@ Weakest five, top three fixed:
 
 ## Progress (2026-12-11 cloud)
 
-P4-12 draining (`drain.ts`, `logs/scale-p4.log`). Snapshot 2026-12-12 01:40 UTC: ~97 apps / ~3121 screens / ~249 flows; queue ~106 with job-level timeout (14 min) so hung captures free slots. After drain: `scripts/p4-thin-rerun.sh` → clean `explorer:report` → tick P4-12 → P4-13.
+P4-12 draining with auto-restart loop (`drain.ts`, 8 min stuck window, exit-on-recover). Snapshot 2026-12-12 02:21 UTC: 112+ apps / ~3337 screens / ~259 flows; ~100 explore jobs still queued. Apps target met; screens/flows still short. After queue empty: `scripts/p4-thin-rerun.sh` → clean report → tick P4-12 → P4-13.
