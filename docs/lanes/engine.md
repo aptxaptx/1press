@@ -59,4 +59,4 @@ Weakest five, top three fixed:
 
 ## Progress (2026-12-11 cloud)
 
-P4-12 still running (`tmux 1press-scale`, `logs/scale-p4.log`). Snapshot 2026-12-11 23:50 UTC: ~70 apps / ~2545 screens / ~210 flows; queue ~115 queued / 5 running / 66 done / 0 dead. Patterns seed upserted 27 (3 screens still missing: stripe pricing, revolut pricing, discord login). Thin re-run helper: `scripts/p4-thin-rerun.sh`. Frames ~249. Tick P4-12 only after clean `explorer:report`.
+P4-12 draining (`tmux 1press-scale` via `apps/workers/src/scale/drain.ts`, log `logs/scale-p4.log`). Snapshot 2026-12-12 00:53 UTC: ~81 apps / ~2950 screens / ~232 flows earlier; mid-report problems were count targets only (failureRate 0.017, 0 dead). Fixed worker stuck-recovery so hung captures cannot block the loop; added drain-only runner after a UTC-midnight requeue. Continue until queue empty → thin re-run (`scripts/p4-thin-rerun.sh`) → `flows:redetect` → clean `explorer:report` → tick P4-12.

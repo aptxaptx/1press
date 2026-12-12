@@ -114,14 +114,23 @@ async function main() {
     );
     if (values['dry-run']) return;
     const q = queue();
-    const day = new Date().toISOString().slice(0, 10);
-    for (const j of plan)
+    // Stable key across UTC midnight so a restart the next day does not double-queue.
+    const batch = only ? new Date().toISOString() : `p4-12-${values.pages}p`;
+    const alreadyDone = new Set(
+      (
+        await sql<{ slug: string }[]>`
+          select distinct coalesce(payload->'app'->>'slug', payload->>'slug') as slug
+          from public.explorer_jobs
+          where kind = 'explore' and status = 'done'`
+      ).map((r) => r.slug),
+    );
+    for (const j of plan) {
+      if (!only && alreadyDone.has(j.app.slug)) continue;
       await q.enqueue('explore', j, {
-        idempotencyKey: only
-          ? `scale:${j.app.slug}:${new Date().toISOString()}`
-          : `scale:${j.app.slug}:${day}`,
+        idempotencyKey: `scale:${j.app.slug}:${batch}`,
         maxAttempts: 2,
       });
+    }
     const controller = new AbortController();
     const watch = setInterval(async () => {
       const s = (await q.stats()).byKind.explore;

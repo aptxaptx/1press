@@ -124,7 +124,9 @@ export async function runWorker(opts: RunWorkerOptions): Promise<WorkerSummary> 
       }
     }
     if (active.size >= concurrency) {
-      await Promise.race(active);
+      // Race a short sleep so stuck recovery still runs when every slot is hung
+      // inside a handler (otherwise Promise.race(active) never resolves).
+      await Promise.race([...active, sleep(Math.min(pollMs, stuckEvery), signal)]);
       continue;
     }
     let job: Job | null = null;
